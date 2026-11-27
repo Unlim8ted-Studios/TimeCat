@@ -1,0 +1,128 @@
+import sys, time
+import argparse
+from game import Game
+from keyboard import KeyboardInput
+from render import choose_viewport_size
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(description="Play ASCIICat.")
+    parser.add_argument(
+        "--scene",
+        choices=(
+            "forest",
+            "eruption",
+            "dungeon",
+            "restoration",
+            "timebox",
+            "archive",
+            "boss",
+        ),
+        default="forest",
+        help="Start at a scene for previewing.",
+    )
+    parser.add_argument(
+        "--pygame",
+        action="store_true",
+        help="Use the optional Pygame testing renderer and input.",
+    )
+    parser.add_argument(
+        "--pygame-full",
+        action="store_true",
+        help="Draw directly at the window resolution using Pygame.",
+    )
+    parser.add_argument(
+        "--window-width", type=int, default=1280, help="Full-resolution window width."
+    )
+    parser.add_argument(
+        "--window-height", type=int, default=720, help="Full-resolution window height."
+    )
+    parser.add_argument(
+        "--width", type=int, default=100, help="Pygame test viewport width in pixels."
+    )
+    parser.add_argument(
+        "--height", type=int, default=42, help="Pygame test viewport height in pixels."
+    )
+    parser.add_argument(
+        "--scale", type=int, default=8, help="Initial Pygame window pixel scale."
+    )
+    options = parser.parse_args(arguments)
+    if options.pygame_full:
+        if options.pygame:
+            parser.error("Choose --pygame or --pygame-full.")
+        if options.window_width < 640 or options.window_height < 360:
+            parser.error("Full-resolution windows must be at least 640 x 360.")
+        from tools.pygame_full import run
+
+        run(options.scene, options.window_width, options.window_height)
+        return
+    if options.pygame:
+        if options.width < 20 or options.height < 12 or not 1 <= options.scale <= 32:
+            parser.error(
+                "Pygame requires width >= 20, height >= 12, and scale between 1 and 32."
+            )
+        from tools.tests.pygame_preview import run_preview
+
+        run_preview(options.scene, options.width, options.height, options.scale)
+        return
+    keyboard = KeyboardInput()
+    try:
+        sys.stdout.write("\x1b[2J\x1b[?25l")
+        sys.stdout.flush()
+        viewport_size = choose_viewport_size(keyboard)
+        if viewport_size is None:
+            return
+        width, height = viewport_size
+        game = Game(keyboard, width, height)
+        game.start_scene(options.scene)
+        import os
+
+        if game.dungeon is not None and os.environ.get("ASCIICAT_EDITOR_LEVEL"):
+            from tools.playtest import apply_editor_checkpoint
+
+            apply_editor_checkpoint(game)
+        previous_time = time.monotonic()
+        accumulator = 0
+        next_frame_time = previous_time
+        pending_presses = set()
+        sys.stdout.write("\x1b[2J\x1b[?25l")
+        sys.stdout.flush()
+        while True:
+            keyboard.update()
+            pending_presses.update(keyboard.pressed_keys)
+            if keyboard.down("x"):
+                break
+            now = time.monotonic()
+            accumulator += min(0.15, now - previous_time)
+            previous_time = now
+            while accumulator >= 1 / 120:
+                game.update(1 / 120, pending_presses)
+                pending_presses.clear()
+                accumulator -= 1 / 120
+            if now >= next_frame_time:
+                from render import viewport_limits
+
+                limit_width, limit_rows = viewport_limits()
+                if (
+                    game.camera.viewport_width > limit_width
+                    or game.camera.viewport_height > limit_rows * 2
+                ):
+                    game.camera.viewport_width = min(
+                        game.camera.viewport_width, limit_width
+                    )
+                    game.camera.viewport_height = min(
+                        game.camera.viewport_height, limit_rows * 2
+                    )
+                    sys.stdout.write("\x1b[2J")
+                sys.stdout.write(game.draw())
+                sys.stdout.flush()
+                next_frame_time = now + 1 / 25
+            time.sleep(0.002)
+    finally:
+        keyboard.close()
+        sys.stdout.write("\x1b[?2026l\x1b[0m\x1b[?7h\x1b[?25h\r\n")
+        sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

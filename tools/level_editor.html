@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ASCIICat / Level workshop</title>
+    <link rel="stylesheet" href="/editor/editor.css" />
+  </head>
+  <body>
+    <header>
+      <strong>ASCIICat / Level workshop</strong
+      ><button id="reload">Reload Python</button
+      ><button id="importSVG">Import SVG</button
+      ><button class="primary" id="save">Save Python</button
+      ><button id="play">Save & playtest</button>
+      <button id="stopPlay">Stop test</button>
+    </header>
+    <nav>
+      <button id="worldView">World map</button
+      ><button id="sectionView">Edit section</button
+      ><select id="level" aria-label="Level"></select
+      ><select id="timeline" aria-label="Timeline view">
+        <option value="stacked">Present above / past below</option>
+        <option value="moss">Present</option>
+        <option value="lab">Past</option></select
+      ><button id="addLevel">+ Chamber</button><button id="fit">Fit</button
+      ><span id="zoomLabel"></span
+      ><label
+        >Snap
+        <input id="snap" type="number" min=".05" step=".25" value="1" /></label
+      ><button id="selectTool">Select</button
+      ><button id="wireTool">Connect circuit</button
+      ><button id="undo">Undo</button><button id="redo">Redo</button
+      ><button id="levelSettings">Level settings</button>
+    </nav>
+    <main>
+      <aside>
+        <h2 id="entityHeading">Entity palette</h2>
+        <input
+          id="toolSearch"
+          placeholder="Find an entity…"
+          aria-label="Filter entity palette"
+        />
+        <div class="tools" id="tools"></div>
+        <h2><span id="listTitle">Sections</span> <span id="count"></span></h2>
+        <input
+          id="search"
+          placeholder="Filter objects…"
+          aria-label="Filter objects"
+        />
+        <div class="objects" id="objects"></div>
+        <h2>Playtest</h2>
+        <select id="playMode">
+          <option value="native">Pygame / full resolution</option>
+          <option value="preview">Pygame / terminal pixels</option>
+          <option value="terminal">Terminal</option></select
+        ><label
+          ><input type="checkbox" id="fromCursor" />Start at last clicked
+          point</label
+        >
+        <p class="muted">
+          Save & playtest uses the saved Python source and the selected
+          timeline. Close the game window to keep editing.
+        </p>
+        <h2>Python source</h2>
+        <p id="source"></p>
+      </aside>
+      <section class="stage">
+        <canvas id="canvas" tabindex="0" aria-label="Level canvas"></canvas>
+        <div class="hint">
+          Shift-click / drag empty space: multi-select · Wheel: zoom ·
+          Space-drag: pan · [ ]: rotate · Double-click wire: add point
+        </div>
+      </section>
+      <aside>
+        <h2>Inspector</h2>
+        <span id="selectedType"></span>
+        <div class="buttons">
+          <button id="duplicate">Duplicate</button
+          ><button id="delete">Delete</button
+          ><button id="rotateLeft">? 90°</button
+          ><button id="rotateRight">? 90°</button>
+        </div>
+        <div id="fields"></div>
+        <details>
+          <summary>Advanced object properties</summary>
+          <textarea id="raw" aria-label="Object properties"></textarea
+          ><button id="applyRaw">Apply properties</button>
+          <p class="muted">
+            This edits the selected Python builder call's arguments. Save
+            validates circuits and geometry before writing.
+          </p>
+        </details>
+      </aside>
+    </main>
+    <footer>
+      <span id="status">Connecting to local Python source…</span
+      ><span id="coordinates"></span>
+    </footer>
+    <input type="file" id="svgFile" accept=".svg,image/svg+xml" hidden />
+    <dialog id="settings">
+      <h2>Level metadata</h2>
+      <textarea id="settingsJSON" aria-label="Level metadata"></textarea>
+      <div class="buttons">
+        <button id="applySettings">Apply</button
+        ><button onclick="this.closest('dialog').close()">Cancel</button>
+      </div>
+      <p class="muted">
+        Bounds, floor, spawn checkpoint and story references. Preserve story IDs
+        and references.
+      </p>
+    </dialog>
+    <script type="module" src="/editor/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,311 @@
+"""Local level workshop: edit Python builders with backups and launch playtests.
+
+Run python level_editor.py or edit_levels.cmd. The editor uses localhost only.
+"""
+
+import argparse
+import subprocess
+import sys
+from urllib.parse import urlsplit, parse_qs
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(PROJECT_ROOT))
+from tools.level_source import save_source, revision
+from tools.entity_catalog import catalog
+from tools.svg_shapes import compile_svg
+import json
+import os
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tools.level_data import DATA_PATH, read_document, validate_document
+
+HTML_PATH = Path(__file__).with_name("level_editor.html")
+
+
+class EditorHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def reply(self, status, payload, content_type="application/json"):
+        data = (
+            payload.encode("utf-8")
+            if isinstance(payload, str)
+            else json.dumps(payload).encode("utf-8")
+        )
+        self.send_response(status)
+        self.send_header("Content-Type", content_type + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        try:
+            if self.path in ("/", "/level_editor.html"):
+                self.reply(200, HTML_PATH.read_text(encoding="utf-8"), "text/html")
+            elif self.path == "/api/level":
+                self.reply(200, read_document(self.server.data_path))
+            elif self.path.startswith("/api/art?"):
+                from tools.python_artwork import preview
+                from entities import Rat, Player
+
+                name = parse_qs(urlsplit(self.path).query).get("name", ["wake"])[0]
+                if name in self.server.pending_art:
+                    result = self.server.pending_art[name]
+                    self.reply(
+                        200, {"aspect": result["aspect"], "shapes": result["shapes"]}
+                    )
+                elif name in {**Rat.frame_counts, **Player.frame_counts}:
+                    self.reply(200, preview(name, 0 if name == "sleep" else 1))
+                else:
+                    from tools.art_library import preview as asset_preview
+                    try:
+                        self.reply(200, asset_preview(name, int(parse_qs(urlsplit(self.path).query).get("frame", ["0"])[0]), self.server.library_path))
+                    except ValueError:
+                        self.reply(404, {"error": "Unknown Python artwork"})
+            elif self.path == "/api/meta":
+                self.reply(
+                    200,
+                    {
+                        "source": str(self.server.data_path),
+                        "revision": revision(self.server.data_path),
+                        "catalog": catalog(),
+                    },
+                )
+            elif self.path == "/api/playtest":
+                self.reply(
+                    200,
+                    {
+                        "running": self.server.playtest is not None
+                        and self.server.playtest.poll() is None
+                    },
+                )
+            elif self.path.startswith("/editor/"):
+                relative = urlsplit(self.path).path.removeprefix("/editor/")
+                path = (HTML_PATH.parent / "editor" / relative).resolve()
+                if not path.is_relative_to(
+                    (HTML_PATH.parent / "editor").resolve()
+                ) or path.suffix not in (".js", ".css"):
+                    return self.reply(404, {"error": "Not found"})
+                self.reply(
+                    200,
+                    path.read_text(encoding="utf-8"),
+                    "text/javascript" if path.suffix == ".js" else "text/css",
+                )
+            else:
+                self.reply(404, {"error": "Not found"})
+        except (OSError, ValueError) as error:
+            self.reply(500, {"error": str(error)})
+
+    def do_PUT(self):
+        if self.path != "/api/level":
+            return self.reply(404, {"error": "Not found"})
+        expected = "http://" + self.headers.get("Host", "")
+        if (
+            self.headers.get("Origin", expected) != expected
+            or self.headers.get_content_type() != "application/json"
+        ):
+            return self.reply(403, {"error": "Save from this editor using JSON."})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 8_000_000:
+                raise ValueError("Level data must be smaller than 8 MB.")
+            document = validate_document(json.loads(self.rfile.read(length)))
+            path = Path(self.server.data_path)
+            expected = self.headers.get("If-Match")
+            if expected and revision(path) != expected:
+                raise FileExistsError(
+                    "The Python level file changed. Reload before saving."
+                )
+            from tools.python_artwork import save_artwork
+
+            referenced = {
+                item.get("artwork")
+                for level in document["levels"]
+                for item in level["objects"]
+            }
+            pending = {
+                name: result
+                for name, result in self.server.pending_art.items()
+                if name in referenced
+            }
+            save_artwork(pending, self.server.art_path)
+            from tools.art_library import promote
+            selected_assets = {item.get("entity_class") for level in document["levels"] for item in level["objects"] if item.get("type") == "actor"}
+            promoted = promote(selected_assets, self.server.art_path, self.server.library_path)
+            updated = save_source(path, document, self.headers.get("If-Match"))
+            self.reply(200, {"saved": True, "revision": updated, "source": str(path)})
+        except FileExistsError as error:
+            self.reply(409, {"error": str(error)})
+        except (ValueError, TypeError, KeyError, OSError) as error:
+            self.reply(400, {"error": str(error)})
+
+    def do_POST(self):
+        expected = "http://" + self.headers.get("Host", "")
+        if (
+            self.headers.get("Origin", expected) != expected
+            or self.headers.get_content_type() != "application/json"
+        ):
+            return self.reply(403, {"error": "Use this local editor."})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 4_000_000:
+                raise ValueError("Request is too large.")
+            data = json.loads(self.rfile.read(length))
+            if self.path == "/api/playtest" and data.get("action") == "stop":
+                process = self.server.playtest
+                if process is not None and process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=2)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                self.server.playtest = None
+                return self.reply(200, {"stopped": True})
+            if self.path == "/api/svg":
+                from tools.convert_svg import convert
+                import uuid
+
+                name = "draw_imported_" + uuid.uuid4().hex[:12]
+                result = convert(data["svg"], name)
+                self.server.pending_art[name] = result
+                return self.reply(200, result)
+            if self.path != "/api/playtest":
+                return self.reply(404, {"error": "Not found"})
+            document = read_document(self.server.data_path)
+            level = next(
+                (
+                    level
+                    for level in document["levels"]
+                    if level["id"] == data.get("level")
+                ),
+                None,
+            )
+            if level is None:
+                raise ValueError("Unknown playtest level.")
+            timeline = data.get("timeline", "moss")
+            if timeline not in ("lab", "moss"):
+                raise ValueError("Choose one timeline for playtesting.")
+            mode = data.get("mode", "native")
+            if mode not in ("native", "preview", "terminal"):
+                raise ValueError("Unknown playtest renderer.")
+            env = os.environ.copy()
+            env["ASCIICAT_EDITOR_LEVEL"] = level["id"]
+            env["ASCIICAT_EDITOR_TIMELINE"] = timeline
+            env["ASCIICAT_LEVEL_SOURCE"] = str(self.server.data_path)
+            env["ASCIICAT_ART_SOURCE"] = str(self.server.art_path)
+            spawn = data.get("spawn")
+            if spawn is not None and (
+                not isinstance(spawn, list)
+                or len(spawn) != 2
+                or any(not isinstance(value, (int, float)) for value in spawn)
+            ):
+                raise ValueError("Invalid spawn point.")
+            env["ASCIICAT_EDITOR_SPAWN"] = json.dumps(spawn)
+            interpreter = PROJECT_ROOT / ".venv-preview" / "Scripts" / "python.exe"
+            command = [
+                str(interpreter) if interpreter.exists() else sys.executable,
+                str(PROJECT_ROOT / "main.py"),
+                "--scene",
+                "dungeon",
+            ]
+            if mode != "terminal":
+                command.append("--pygame-full" if mode == "native" else "--pygame")
+            flags = (
+                (
+                    subprocess.CREATE_NEW_CONSOLE
+                    if mode == "terminal"
+                    else subprocess.CREATE_NO_WINDOW
+                )
+                if os.name == "nt"
+                else 0
+            )
+            previous = self.server.playtest
+            if previous is not None and previous.poll() is None:
+                previous.terminate()
+                try:
+                    previous.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    previous.kill()
+            self.server.playtest = subprocess.Popen(
+                command, cwd=PROJECT_ROOT, env=env, creationflags=flags
+            )
+            self.reply(200, {"launched": True, "pid": self.server.playtest.pid})
+        except (ValueError, KeyError, OSError, TypeError) as error:
+            self.reply(400, {"error": str(error)})
+
+
+def make_server(port=8765, data_path=DATA_PATH):
+    server = ThreadingHTTPServer(("127.0.0.1", port), EditorHandler)
+    server.data_path = Path(data_path)
+    server.playtest = None
+    server.pending_art = {}
+    server.art_path = (
+        PROJECT_ROOT / "entities.py"
+        if Path(data_path).resolve() == DATA_PATH.resolve()
+        else Path(data_path).parent / "entities.py"
+    )
+    if not server.art_path.exists():
+        import shutil
+
+        shutil.copy2(PROJECT_ROOT / "entities.py", server.art_path)
+    server.library_path = PROJECT_ROOT / "unused_entities.py" if Path(data_path).resolve() == DATA_PATH.resolve() else server.art_path.parent / "unused_entities.py"
+    if not server.library_path.exists() and (PROJECT_ROOT / "unused_entities.py").exists():
+        import shutil
+        shutil.copy2(PROJECT_ROOT / "unused_entities.py", server.library_path)
+    return server
+
+
+def main():
+    import threading
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument(
+        "--no-browser", action="store_true", help="Serve only, without a window."
+    )
+    parser.add_argument(
+        "--browser",
+        action="store_true",
+        help="Use a browser tab instead of the desktop window.",
+    )
+    options = parser.parse_args()
+    with make_server(options.port) as server:
+        url = f"http://127.0.0.1:{server.server_port}"
+        if sys.stdout is not None:
+            print("ASCIICat level editor: " + url, flush=True)
+        if options.no_browser or options.browser:
+            if options.browser:
+                webbrowser.open(url)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+        else:
+            from tools.editor_window import run_window
+
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                run_window(url)
+            finally:
+                server.shutdown()
+                thread.join(timeout=3)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        if os.name == "nt" and sys.stdout is None:
+            import ctypes
+
+            ctypes.windll.user32.MessageBoxW(
+                None, str(error), "ASCIICat level editor", 0x10
+            )
+        else:
+            raise

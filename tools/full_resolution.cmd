@@ -1,0 +1,8 @@
+@echo off
+setlocal
+cd /d "%~dp0.."
+if exist ".venv-preview\Scripts\python.exe" (
+    ".venv-preview\Scripts\python.exe" -m tools.pygame_full %*
+) else (
+    python -m tools.pygame_full %*
+)

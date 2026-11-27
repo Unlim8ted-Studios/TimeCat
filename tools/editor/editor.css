@@ -1,0 +1,277 @@
+:root {
+  color-scheme: dark;
+  font:
+    13px "Segoe UI",
+    sans-serif;
+  background: #111b1d;
+  color: #d9e7df;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header,
+nav,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #192629;
+  border-bottom: 1px solid #344b4d;
+}
+header strong {
+  font-size: 19px;
+  margin-right: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #415957;
+  background: #243537;
+  border-radius: 5px;
+  padding: 7px;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #3b5350;
+}
+button.primary,
+button.active {
+  background: #bddaa3;
+  color: #17251c;
+}
+button:disabled {
+  opacity: 0.4;
+}
+main {
+  display: grid;
+  grid-template-columns: 215px minmax(300px, 1fr) 295px;
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  padding: 13px;
+  overflow: auto;
+  background: #172326;
+}
+aside:first-child {
+  border-right: 1px solid #344b4d;
+}
+aside:last-child {
+  border-left: 1px solid #344b4d;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+h2 {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9eb9ae;
+}
+h3 {
+  font-size: 13px;
+  color: #bddaa3;
+  margin-top: 20px;
+}
+.tools,
+.objects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 9px 0;
+  max-height: 34vh;
+  overflow: auto;
+}
+.tools button,
+.objects button {
+  text-align: left;
+  font-size: 12px;
+}
+.objects button {
+  background: transparent;
+  border-color: transparent;
+}
+.objects button.active {
+  background: #365044;
+  color: #e3efd9;
+}
+label {
+  display: block;
+  font-size: 11px;
+  color: #acc1b7;
+  margin: 10px 0;
+}
+label > input,
+label > select,
+label > textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 12px;
+}
+label > input[type="checkbox"] {
+  width: auto;
+}
+textarea {
+  font:
+    11px Consolas,
+    monospace;
+  resize: vertical;
+  min-height: 110px;
+  width: 100%;
+}
+.muted {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #93aaa3;
+}
+.connection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  gap: 8px;
+  margin: 5px 0;
+}
+.connection button {
+  font-size: 10px;
+  padding: 4px;
+}
+nav {
+  flex-wrap: wrap;
+}
+nav label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+nav label input {
+  width: auto;
+  margin: 0;
+}
+footer {
+  min-height: 40px;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.error {
+  color: #f5aa93;
+}
+.hint {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  pointer-events: none;
+  background: #142022d9;
+  color: #a9c1b6;
+  font-size: 10px;
+  padding: 6px;
+  border-radius: 4px;
+}
+#source {
+  font:
+    10px Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  color: #87a097;
+}
+#snap {
+  width: 55px;
+}
+#selectedType {
+  font-weight: bold;
+  color: #c8dfb4;
+}
+dialog {
+  background: #1c2c2e;
+  color: #d9e7df;
+  border: 1px solid #6d8a7e;
+  border-radius: 8px;
+  width: 600px;
+}
+dialog textarea {
+  height: 350px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+details {
+  margin: 15px 0;
+}
+#level {
+  max-width: 210px;
+}
+@media (max-width: 1000px) {
+  main {
+    grid-template-columns: 175px minmax(230px, 1fr) 245px;
+  }
+  header strong {
+    font-size: 15px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 140px minmax(230px, 1fr);
+  }
+  aside:last-child {
+    position: absolute;
+    right: 0;
+    bottom: 40px;
+    max-height: 50vh;
+    width: 240px;
+    z-index: 5;
+    background: #172326f5;
+  }
+  nav {
+    font-size: 11px;
+  }
+}
+
+body.world-view #entityHeading,
+body.world-view #toolSearch,
+body.world-view #tools,
+body.world-view #search,
+body.world-view #raw,
+body.world-view #applyRaw {
+  display: none;
+}
+body.world-view #objects {
+  max-height: 55vh;
+}
+body.world-view #objects button {
+  padding: 12px 8px;
+}
+body.world-view .hint {
+  font-size: 11px;
+}
+body.world-view aside:last-child > .buttons {
+  display: none;
+}

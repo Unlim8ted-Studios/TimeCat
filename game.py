@@ -1,0 +1,201 @@
+from render import Camera
+from collisions import horizontal_limit
+from UI import UI
+from entities import Earth, Terrain
+from entities import Player, Tail
+from entities import Particle
+from particles import ParticleSystem
+
+
+class Game(UI):
+    """Coordinate world entities, story stages, and environmental effects."""
+
+    def __init__(self, keyboard, width=80, height=36, level_builder=None):
+        self.keyboard = keyboard
+        self.camera = Camera(width, height)
+        self.particle_systems = []
+        self.level_builder = level_builder
+        self.reset()
+
+    def reset(self):
+        from mechanics import SoftlockWatch
+
+        self.recovery = None
+        self.softlock_watch = SoftlockWatch()
+        self.entities = []
+        self.terrain = []
+        self.solids = []
+        self.world_left, self.world_right = 0, 865
+        for system in self.particle_systems:
+            system.clear()
+        self.particle_systems = []
+        self._effect_groups = {}
+        self.stage = "hike"
+        self.cutscene = None
+        self.dungeon = None
+        self.elapsed_time = self.stage_time = self.flash_time = self.storm_intensity = 0
+        self.storm = False
+        self.storm_factor = 0
+        self.water_level = -100
+        self.pressed_keys = set()
+        self.player = self.add(Player(self))
+        self.add(Tail(self.player))
+        self.camera.reset()
+        self.camera.zoom = 1
+        if self.level_builder is None:
+            from levels.level1 import initialize
+            initialize(self)
+        else:
+            self.level_builder(self)
+
+    def add(self, entity):
+        if isinstance(entity, ParticleSystem):
+            self.particle_systems.append(entity)
+            return entity
+        if isinstance(entity, Particle):
+            if entity.dead:
+                return None
+            self.particle_systems.append(ParticleSystem(particles=[entity]))
+            return entity
+        self.entities.append(entity)
+        if getattr(entity, "solid", False):
+            self.solids.append(entity)
+        return entity
+
+    def add_terrain(self, points, depth=100, roughness=3):
+        self.terrain.append(self.add(Terrain(points, depth, roughness)))
+
+    def surface(self, x):
+        return max(
+            (y for terrain in self.terrain if (y := terrain.surface(x)) is not None),
+            default=None,
+        )
+
+    def key_pressed(self, key):
+        return key in self.pressed_keys
+
+    def blocked(self, entity, delta_x):
+        return abs(horizontal_limit(self, entity, delta_x) - delta_x) > 1e-5
+
+    @property
+    def controls_locked(self):
+        return (
+            self.recovery is not None
+            or self.cutscene is not None
+            or self.stage == "awakening"
+            or (
+                self.dungeon is not None
+                and (
+                    self.dungeon.acquiring
+                    or self.dungeon.popup
+                    or self.dungeon.story_locked
+                )
+            )
+        )
+
+    def start_scene(self, name):
+        from levels import start_scene
+        start_scene(self, name)
+
+    def enter_dungeon(self):
+        from levels.level2 import enter
+        enter(self)
+
+    def enter_stage(self, stage):
+        self.stage = stage
+        self.stage_time = 0
+        from levels import current_level
+        handler = current_level(self)
+        if hasattr(handler, "enter_stage"):
+            handler.enter_stage(self, stage)
+
+    def update_story(self, delta_time):
+        self.stage_time += delta_time
+        from levels import current_level
+        current_level(self).update_game(self, delta_time)
+
+    def set_effect_group(self, name, enabled, create_systems):
+        """Create emitters once on activation; let their particles drain on stop."""
+        if enabled and name not in self._effect_groups:
+            systems = list(create_systems())
+            self._effect_groups[name] = systems
+            self.particle_systems.extend(systems)
+        elif not enabled:
+            for system in self._effect_groups.pop(name, []):
+                system.stop()
+
+    def update(self, delta_time, pressed_keys=()):
+        self.pressed_keys = set(pressed_keys)
+        if self.recovery is not None:
+            sequence = self.recovery
+            sequence.update(self, delta_time)
+            if sequence.finished:
+                self.recovery = None
+            return
+        boss = getattr(self.dungeon, "boss", None)
+        if boss is not None and boss.active and boss.hit_pause > 0:
+            boss.hit_pause = max(0, boss.hit_pause - delta_time)
+            return
+        self.elapsed_time += delta_time
+        self.flash_time = max(0, self.flash_time - delta_time)
+        self.update_story(delta_time)
+        for entity in self.entities[:]:
+            if not entity.dead and self.cutscene is None:
+                entity.update(self, delta_time)
+        if self.dungeon is not None and not self.controls_locked:
+            self.dungeon.puzzles.sync_boxes()
+            self.dungeon.puzzles.refresh()
+        self.camera.update(self, delta_time)
+        from levels import current_level
+        handler = current_level(self)
+        if hasattr(handler, "update_effects"):
+            handler.update_effects(self, delta_time)
+        for system in self.particle_systems[:]:
+            system.update(self, delta_time)
+        self.particle_systems = [
+            system for system in self.particle_systems if not system.dead
+        ]
+        self.entities = [entity for entity in self.entities if not entity.dead]
+        self.softlock_watch.update(self, delta_time)
+
+    def _draw_entities(self, canvas, include_particles=True):
+        drawables = list(self.entities)
+        if include_particles:
+            drawables.extend(
+                particle
+                for system in self.particle_systems
+                for particle in system.visible_particles(canvas)
+            )
+        camera_left, camera_right = canvas.x - 40, canvas.x + canvas.world_width + 40
+        for entity in sorted(drawables, key=lambda entity: entity.layer):
+            if (
+                entity.dead
+                or (
+                    not getattr(entity, "enabled", True)
+                    and not getattr(entity, "draw_when_disabled", False)
+                )
+                or (
+                    self.dungeon is not None
+                    and hasattr(entity, "editor_timelines")
+                    and self.dungeon.timeline not in entity.editor_timelines
+                )
+                or (isinstance(entity, Earth) and self.dungeon is None)
+            ):
+                continue
+            if entity.x + entity.width >= camera_left and entity.x <= camera_right:
+                if getattr(entity, "art_rotation", 0):
+                    from render import RotatedCanvas
+
+                    entity.draw(
+                        self,
+                        RotatedCanvas(
+                            canvas,
+                            entity.x + entity.width / 2,
+                            entity.y + entity.height / 2,
+                            entity.art_rotation,
+                        ),
+                    )
+                else:
+                    entity.draw(self, canvas)
+
+

@@ -1,0 +1,95 @@
+import math
+
+
+def clamp(value, minimum, maximum):
+    return max(minimum, min(maximum, value))
+
+
+def mix(start_color, end_color, amount):
+    return tuple(
+        (
+            int(start_channel + (end_channel - start_channel) * amount)
+            for start_channel, end_channel in zip(start_color, end_color)
+        )
+    )
+
+
+PAST = "lab"
+PRESENT = "moss"
+BOTH = (PAST, PRESENT)
+
+
+def overlaps(first, second):
+    return (
+        first.x < second.x + second.width
+        and first.x + first.width > second.x
+        and first.y < second.y + second.height
+        and first.y + first.height > second.y
+    )
+
+
+def tunnel_profile(distance, width, height=8, seed=17, roughness=1):
+    fade = max(0, min(1, distance / 8, (width - distance) / 8))
+    floor = (
+        (
+            math.sin((distance + seed) / 7) * 0.85
+            + math.sin((distance + seed * 2) / 2.4) * 0.2
+        )
+        * roughness
+        * fade
+    )
+    ceiling = (
+        height
+        + (
+            math.sin((distance + seed) / 4.1) * 0.8
+            + math.sin((distance + seed * 3) / 1.7) * 0.3
+        )
+        * roughness
+        * fade
+    )
+    return floor, max(floor + 7, ceiling)
+
+
+def build_burrow(world, data):
+    from entities import Entity
+
+    x, y, width, height = data["x"], data["y"], data["width"], data["height"]
+    parent = world.game.add(Entity(x, y, width, height, 2))
+    for distance in range(0, math.ceil(width), 2):
+        step = min(2, width - distance)
+        floor, ceiling = tunnel_profile(
+            distance, width, height, data.get("seed", 17), data.get("roughness", 1)
+        )
+        for bottom, top in ((y - 12, y + floor), (y + ceiling, y + height + 48)):
+            block = world.block(
+                x + distance,
+                bottom,
+                step,
+                top - bottom,
+                data.get("timelines", ("moss",)),
+            )
+            block.material = "dirt"
+            block.editor_id = data["id"]
+    return parent
+
+
+def section_bounds(data):
+    """World-space vertical bounds for a movable authored level section."""
+    bottom, top = data["floor"] - 12, data["floor"] + 36
+    for item in data["objects"]:
+        y = item["y"]
+        height = item.get("height", 17 if item["type"] in ("rat", "decoration") else 8)
+        bottom = min(bottom, y)
+        top = max(top, y + height)
+        if item["type"] == "piston":
+            bottom = min(bottom, item["floor"] - 20)
+    return data["left"], bottom, data["right"], top
+
+
+def follow_camera(game, camera, delta_time, zoom=1.0, height=0.35):
+    camera.zoom += (zoom - camera.zoom) * min(1, delta_time * 4)
+    if abs(camera.zoom - zoom) < 0.001:
+        camera.zoom = zoom
+    camera.x += (game.player.x - camera.visible_width * 0.36 - camera.x) * min(1, delta_time * 5)
+    camera.y += (game.player.y - camera.visible_height * height - camera.y) * min(1, delta_time * 5)
+    camera.shake_time = max(0, camera.shake_time - delta_time)

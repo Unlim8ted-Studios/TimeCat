@@ -1,0 +1,447 @@
+"""Load Python level-builder calls through the shared entity registry."""
+
+import math
+import keyword
+from pathlib import Path
+from types import SimpleNamespace
+from entities import Box, Door, Piston, SwingingPlatform, Wire
+from helpers import BOTH
+from entities import LooseObject, ButtonPedestal
+from entities import LightFixture, PlacementMark
+from entities import Decoration, Rat, Collapse
+
+DATA_PATH = Path(__file__).resolve().parents[1] / "levels"
+TYPES = {
+    "block",
+    "box",
+    "plate",
+    "door",
+    "wire",
+    "piston",
+    "swing",
+    "fixture",
+    "pedestal",
+    "prop",
+    "mark",
+    "decoration",
+    "rat",
+    "collapse",
+    "tunnel",
+    "particles",
+    "actor",
+}
+
+
+def validate_document(document):
+    if (
+        not isinstance(document, dict)
+        or document.get("version") != 1
+        or not isinstance(document.get("levels"), list)
+    ):
+        raise ValueError("Expected a version 1 level document.")
+    ids, names, objects = set(), set(), []
+    external_signals = set()
+    level_ids = set()
+    for level in document["levels"]:
+        if level.get("id") in level_ids or not isinstance(level.get("id"), str):
+            raise ValueError("Level IDs must be unique strings.")
+        if not level["id"].isidentifier() or keyword.iskeyword(level["id"]):
+            raise ValueError("Level IDs must be valid Python identifiers.")
+        level_ids.add(level["id"])
+        external_signals.update(level.get("signals", []))
+        for field in ("left", "right", "floor"):
+            _number(level.get(field), field)
+        if level["right"] <= level["left"]:
+            raise ValueError("Level right bound must exceed its left bound.")
+        _point(level.get("checkpoint"), "checkpoint")
+        if level.get("exit_timeline", "moss") not in BOTH:
+            raise ValueError("Unknown exit timeline.")
+        if level.get("exit_y") is not None:
+            _number(level["exit_y"], "exit_y")
+        for item in level.get("objects", []):
+            if (
+                item.get("type") not in TYPES
+                or not isinstance(item.get("id"), str)
+                or item["id"] in ids
+            ):
+                raise ValueError("Objects need a supported type and unique ID.")
+            if any(
+                not isinstance(key, str)
+                or not key.isidentifier()
+                or keyword.iskeyword(key)
+                for key in item
+            ):
+                raise ValueError(
+                    "Object property names must be valid Python keyword arguments."
+                )
+            ids.add(item["id"])
+            for field in ("x", "y"):
+                _number(item.get(field), field)
+            if any(t not in BOTH for t in item.get("timelines", BOTH)):
+                raise ValueError("Unknown object timeline.")
+            if item["type"] in ("block", "collapse", "tunnel"):
+                for field in ("width", "height"):
+                    _number(item.get(field), field)
+                    if item[field] <= 0:
+                        raise ValueError("Block dimensions must be positive.")
+            for field in ("layer", "art_width", "art_height"):
+                if field in item:
+                    _number(item[field], field)
+            if item["type"] == "plate":
+                if (
+                    not isinstance(item.get("name"), str)
+                    or not item["name"]
+                    or item["name"] in names
+                ):
+                    raise ValueError("Plate names must be nonempty and unique.")
+                names.add(item["name"])
+            if item["type"] == "box":
+                if item.get("timeline", "moss") not in BOTH:
+                    raise ValueError("Unknown box timeline.")
+                region = item.get("trapped_region")
+                if region is not None:
+                    if not isinstance(region, list) or len(region) != 3:
+                        raise ValueError("Trapped region needs left, right, floor.")
+                    for value in region:
+                        _number(value, "trapped region")
+            if item["type"] == "piston":
+                _number(item.get("floor"), "piston floor")
+            if item["type"] in ("swing", "collapse"):
+                _number(item.get("trigger_x"), "swing trigger")
+                if item["type"] == "swing":
+                    _point(item.get("checkpoint"), "swing checkpoint")
+            if item["type"] == "wire":
+                for point in item.get("route", []):
+                    _point(point, "wire point")
+            objects.append(item)
+    if not {
+        "dungeon_intro",
+        "collapsed_light",
+        "past_gate",
+        "restoration",
+        "timebox",
+        "archive",
+        "boss",
+    }.issubset(level_ids):
+        raise ValueError("Keep the story level IDs; their geometry is freely editable.")
+    for level in document["levels"]:
+        for name, reference in level.get("refs", {}).items():
+            if reference not in ids:
+                raise ValueError("Missing story reference: " + name)
+    intro = next(
+        level for level in document["levels"] if level["id"] == "dungeon_intro"
+    )
+    by_intro = {item["id"]: item for item in intro["objects"]}
+    for role, expected in (
+        ("bridge", "block"),
+        ("gate", "door"),
+        ("button", "pedestal"),
+    ):
+        ref = intro.get("refs", {}).get(role)
+        if ref not in by_intro or by_intro[ref]["type"] != expected:
+            raise ValueError("Keep the introductory " + role + " story object.")
+    by_id = {item["id"]: item for item in objects}
+    for item in objects:
+        if "rotation" in item:
+            _number(item["rotation"], "rotation")
+        if item["type"] == "actor":
+            from tools.art_library import known_actor
+
+            if not known_actor(item.get("entity_class")):
+                raise ValueError("Unknown actor class.")
+            if not isinstance(item.get("settings", {}), dict):
+                raise ValueError("Actor settings must be an object.")
+        if item["type"] == "particles":
+            from particles import ParticleSystem
+            import entities
+
+            name = item.get("particle_class", "Particle")
+            if name not in ("Particle", "FlyingLeaf", "FlyingBranch", "Bubble"):
+                raise ValueError("Unknown particle class.")
+            ParticleSystem(
+                rate=item.get("rate", 5),
+                burst=item.get("burst", 0),
+                duration=item.get("duration"),
+                max_particles=item.get("max_particles", 150),
+                particle_type=getattr(entities, name),
+                particle_settings=item.get("particle_settings", {}),
+            )
+        if item["type"] == "piston":
+            for key in ("speed", "travel"):
+                if key in item:
+                    _number(item[key], key)
+                    if item[key] < 0:
+                        raise ValueError(key + " cannot be negative.")
+            if item.get("signal_mode", "any") not in ("any", "all", "inverted"):
+                raise ValueError("Unknown signal mode.")
+        if item["type"] == "tunnel":
+            _number(item.get("roughness", 1), "Tunnel roughness")
+            _number(item.get("seed", 17), "Tunnel seed")
+            if not 0 <= item.get("roughness", 1) <= 2:
+                raise ValueError("Tunnel roughness must be between zero and two.")
+        if item["type"] == "wire" and item.get("source") not in names:
+            raise ValueError("Wires must start at a pressure plate.")
+        if item["type"] == "piston" and item.get("axis", "vertical") not in (
+            "horizontal",
+            "vertical",
+        ):
+            raise ValueError("Piston axis must be horizontal or vertical.")
+        if item["type"] == "plate" and item.get("weight_mode", "any") not in (
+            "any",
+            "box",
+        ):
+            raise ValueError("Plate weight mode must be any or box.")
+        if any(
+            source not in names and source not in external_signals
+            for source in item.get("latch_inputs", [])
+        ):
+            raise ValueError("Unknown latch source.")
+        sources = (
+            item.get("inputs", [])
+            if item["type"] == "door"
+            else (
+                item.get("inputs", [item.get("source")])
+                if item["type"] == "piston"
+                else [item.get("source")] if item["type"] == "wire" else []
+            )
+        )
+        if not isinstance(sources, list) or any(
+            source not in names and source not in external_signals for source in sources
+        ):
+            raise ValueError("Circuit references an unknown pressure plate.")
+        if item["type"] == "wire" and (
+            item.get("target") not in by_id
+            or by_id[item["target"]]["type"] not in ("door", "piston", "particles")
+        ):
+            raise ValueError("Wire target must reference a door or piston.")
+    return document
+
+
+def _number(value, label):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or abs(value) > 100000
+    ):
+        raise ValueError(label + " must be a finite number within the map limits.")
+
+
+def _point(value, label):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError(label + " needs two coordinates.")
+    for coordinate in value:
+        _number(coordinate, label)
+
+
+def read_document(path=DATA_PATH):
+    from tools.level_source import read_source
+    import os
+
+    if Path(path) == DATA_PATH:
+        path = os.environ.get("ASCIICAT_LEVEL_SOURCE", path)
+    return validate_document(read_source(path))
+
+
+def load_level(world, document, level_id):
+    level = next(level for level in document["levels"] if level["id"] == level_id)
+    for signal in level.get("signals", []):
+        world.external_signals.setdefault(signal, False)
+    objects = {}
+    for data in level["objects"]:
+        kind, x, y = data["type"], data["x"], data["y"]
+        timelines = data.get("timelines", BOTH)
+        if kind == "wire":
+            continue
+        if kind == "block":
+            item = world.block(x, y, data["width"], data["height"], timelines)
+        elif kind == "tunnel":
+            from helpers import build_burrow
+
+            item = build_burrow(world, data)
+        elif kind == "box":
+            item = world.box(
+                x,
+                y,
+                timebox=data.get("timebox", False),
+                timeline=data.get("timeline", "moss"),
+                trapped_region=data.get("trapped_region"),
+            )
+        elif kind == "plate":
+            item = world.plate(data["name"], x, y, timelines)
+        elif kind == "door":
+            item = world.add(
+                Door(
+                    world,
+                    x,
+                    y,
+                    data.get("inputs", []),
+                    timelines,
+                    data.get("latch", False),
+                )
+            )
+        elif kind == "piston":
+            item = world.add(
+                Piston(
+                    world,
+                    x,
+                    data["floor"],
+                    data["source"],
+                    data.get("axis", "vertical"),
+                )
+            )
+        elif kind == "swing":
+            item = world.add(
+                SwingingPlatform(
+                    world, x, y, data["trigger_x"], tuple(data["checkpoint"])
+                )
+            )
+        elif kind == "decoration" and data.get("kind") == "strand":
+            from entities import WebStrand
+
+            item = world.game.add(WebStrand(world, x, y, data.get("seed", 0)))
+        elif kind == "decoration":
+            item = world.game.add(
+                Decoration(
+                    world,
+                    x,
+                    y,
+                    data.get("kind", "plant"),
+                    data.get("text", ""),
+                    timelines,
+                    data.get("seed", 0),
+                )
+            )
+        elif kind == "particles":
+            from particles import ParticleSystem
+            import entities
+
+            particle_class = getattr(entities, data.get("particle_class", "Particle"))
+            item = world.game.add(
+                ParticleSystem(
+                    name=data["id"],
+                    position=(x, y),
+                    rate=data.get("rate", 5),
+                    burst=data.get("burst", 0),
+                    duration=data.get("duration"),
+                    max_particles=data.get("max_particles", 150),
+                    particle_type=particle_class,
+                    particle_settings=data.get("particle_settings", {}),
+                    enabled=lambda game, t=tuple(timelines), source=data.get(
+                        "source"
+                    ): game.dungeon.timeline
+                    in t
+                    and (not source or world.signal(source)),
+                )
+            )
+        elif kind == "actor":
+            from tools.entity_catalog import create_actor
+
+            item = create_actor(world, data)
+        elif kind == "rat":
+            item = world.game.add(Rat(world, x, y, data.get("sleeping", True)))
+        elif kind == "collapse":
+            item = world.game.add(
+                Collapse(world, x, y, data["width"], data["height"], data["trigger_x"])
+            )
+        elif kind == "prop":
+            item = world.game.add(LooseObject(x, y, data.get("seed", 0)))
+        elif kind == "pedestal":
+            item = world.game.add(ButtonPedestal(x, y))
+        elif kind == "mark":
+            item = world.game.add(PlacementMark(x, y, world))
+        elif kind == "fixture":
+            item = world.game.add(
+                LightFixture(
+                    SimpleNamespace(
+                        origin=x - 82, floor=y - 20, number=2, scene=world.scene
+                    )
+                )
+            )
+        if kind == "decoration" and data.get("kind") in (
+            "plant",
+            "flashlight",
+            "rocks",
+        ):
+            tunnels = [
+                entry
+                for entry in level["objects"]
+                if entry["type"] == "tunnel"
+                and entry["x"] <= x < entry["x"] + entry["width"]
+            ]
+            if tunnels:
+                from helpers import tunnel_profile
+
+                tunnel = tunnels[0]
+                item.y = (
+                    tunnel["y"]
+                    + tunnel_profile(
+                        x - tunnel["x"],
+                        tunnel["width"],
+                        tunnel["height"],
+                        tunnel.get("seed", 17),
+                        tunnel.get("roughness", 1),
+                    )[0]
+                )
+        if kind == "particles":
+            item.x, item.y, item.width, item.height = x, y, 1, 1
+        elif "layer" in data:
+            item.layer = data["layer"]
+        if kind != "particles" and data.get("artwork"):
+            item.artwork=data["artwork"]
+            import entities
+            drawing = getattr(entities, data["artwork"], None)
+            if drawing is not None and getattr(drawing, "_editor_art", False):
+                item.__class__ = type(data["artwork"] + type(item).__name__, (type(item),), {"draw": drawing.draw})
+            item.art_width=data.get("art_width",data.get("width",item.width))
+            item.art_height=data.get("art_height",data.get("height",item.height))
+        if kind == "actor":
+            item.editor_timelines = tuple(timelines)
+        objects[data["id"]] = item
+        item.editor_id = data["id"]
+        item.level_id = level["id"]
+        if kind not in ("piston", "particles") and data.get("rotation"):
+            item.art_rotation = data["rotation"]
+        if kind == "block":
+            item.material = data.get("material", "slab")
+        if kind == "piston":
+            item.rotation = data.get("rotation", 0)
+            item.starts_extended = data.get("starts_extended", False)
+            item.travel = data.get("travel", 16 if item.axis == "horizontal" else 15)
+            item.speed = data.get("speed", 12)
+            item.active_timelines = tuple(data.get("active_timelines", ["lab"]))
+            item.inputs = tuple(data.get("inputs", [item.source]))
+            item.signal_mode = data.get("signal_mode", "any")
+            angle = math.radians(item.rotation)
+            item.width = abs(14 * math.cos(angle)) + abs(4 * math.sin(angle))
+            item.height = abs(14 * math.sin(angle)) + abs(4 * math.cos(angle))
+            item.x, item.y = item.target_pose()
+            item.timelines = tuple(timelines)
+            item.enabled = world.timeline in item.timelines
+        if kind == "rat":
+            item.timelines = tuple(timelines)
+            item.enabled = world.timeline in item.timelines
+            item.hidden_until_button = data.get("hidden_until_button", False)
+        if kind == "plate":
+            item.weight_mode = data.get("weight_mode", "any")
+        if kind == "door":
+            item.normally_open = data.get("normally_open", False)
+            item.broken = data.get("broken", False)
+            item.latch_inputs = tuple(data.get("latch_inputs", []))
+    world.level_objects.update(objects)
+    for data in level["objects"]:
+        if data["type"] == "wire":
+            item = world.add(
+                Wire(
+                    world,
+                    data["source"],
+                    world.level_objects[data["target"]],
+                    data.get("timelines", BOTH),
+                    data.get("route"),
+                )
+            )
+            item.editor_id = data["id"]
+            item.level_id = level["id"]
+            objects[data["id"]] = item
+    world.level_objects.update(objects)
+    return level, objects

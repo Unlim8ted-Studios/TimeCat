@@ -1,0 +1,117 @@
+"""Physical box interactions, stable terminal presentation and recovery sequences."""
+import unittest
+from game import Game
+from tools.tests.test_story import Keyboard
+from render import Canvas
+from entities import Box
+from helpers import overlaps
+from mechanics import SoftlockWatch
+
+
+class InteractionRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.keyboard=Keyboard()
+        self.game=Game(self.keyboard,100,42)
+        self.game.enter_dungeon()
+        self.scene=self.game.dungeon
+        self.scene.preview_level(self.game,'restoration')
+        self.world=self.scene.puzzles
+        self.player=self.game.player
+
+    def test_box_pushes_chain_and_wall_stops_whole_chain(self):
+        first=self.world.box(750,-28)
+        second=self.world.box(755,-28)
+        self.player.x,self.player.y=746,-28
+        self.player.move(2,0)
+        self.assertGreater(first.x,750)
+        self.assertGreater(second.x,755)
+        self.assertFalse(overlaps(first,second))
+        self.world.block(764,-28,2,12)
+        self.player.move(25,0)
+        self.assertLessEqual(second.x+5,764.01)
+        self.assertLessEqual(first.x+5,second.x+.01)
+
+    def test_stretched_carry_drops_and_overlap_does_not_block_release(self):
+        box=self.world.box(750,-28)
+        self.world.carried=box;box.carried=True
+        self.player.x,self.player.y=730,-28
+        self.world.sync_boxes(.02)
+        self.assertIsNone(self.world.carried)
+        self.assertFalse(box.carried)
+        self.world.carried=box;box.carried=True
+        self.player.x,self.player.y=box.x,box.y
+        self.world.interact()
+        self.assertIsNone(self.world.carried)
+
+    def test_falling_box_lands_on_another_box(self):
+        lower=self.world.box(750,-28)
+        upper=self.world.box(750,-18)
+        for _ in range(180):self.world.sync_boxes(1/120)
+        self.assertAlmostEqual(upper.y,lower.y+lower.height,delta=.05)
+        self.assertFalse(overlaps(lower,upper))
+
+    def test_mouse_aim_rotates_player_without_changing_hitbox(self):
+        self.player.x,self.player.y=745,-28
+        self.keyboard.mouse_world=(755,-15)
+        for _ in range(20):self.player.update(self.game,.02)
+        self.assertGreater(self.player.tilt,.2)
+        self.assertEqual((self.player.width,self.player.height),(4,4))
+
+    def test_checkpoint_restore_is_hidden_until_fade(self):
+        self.player.x=760
+        self.scene.respawn(self.game,'spikes')
+        self.assertTrue(self.game.controls_locked)
+        self.game.update(.4)
+        self.assertGreater(self.player.x,740)
+        self.assertFalse(self.game.recovery.restored)
+        self.game.update(.8)
+        self.assertTrue(self.game.recovery.restored)
+        self.assertEqual(self.player.x,self.scene.active_data['checkpoint'][0])
+        self.game.update(1.2)
+        self.assertIsNone(self.game.recovery)
+
+    def test_four_recovery_variants_render_and_finish(self):
+        variants=set()
+        for reason in ('fall','spikes','acid','restart'):
+            self.scene.respawn(self.game,reason)
+            variants.add(self.game.recovery.variant)
+            self.game.update(.35)
+            self.game.render_frame(Canvas(100,42,700,-35,(0,0,0)))
+            self.game.update(2.4)
+            self.assertIsNone(self.game.recovery)
+        self.assertEqual(len(variants),4)
+
+    def test_softlock_timelapse_only_for_clear_trap_not_idle(self):
+        watch=SoftlockWatch()
+        self.player.x,self.player.y=745,-28
+        for _ in range(30):watch.update(self.game,.25)
+        self.assertIsNone(self.game.recovery)
+        self.world.block(744,-28,8,8)
+        for _ in range(16):watch.update(self.game,.25)
+        self.assertIsNotNone(self.game.recovery)
+        self.assertTrue(self.game.recovery.softlock)
+        self.game.update(2)
+        self.assertFalse(self.game.recovery.restored)
+        self.game.update(1.7)
+        self.assertTrue(self.game.recovery.restored)
+        self.game.update(1.2)
+        self.assertIsNone(self.game.recovery)
+
+    def test_acid_is_visible_above_floor_and_health_is_text(self):
+        self.scene.preview_level(self.game,'boss')
+        self.player.x=2000
+        boss=self.scene.boss
+        boss.phase=3;boss.state='combat';boss.acid=.7
+        canvas=Canvas(100,42,1950,-74,(9,12,17))
+        boss.draw_overlay(canvas)
+        _,row=canvas.screen_position(1960,boss.floor+1)
+        self.assertTrue(any(color[1]>color[0]*1.2 for color in canvas.pixels[int(row)]))
+        self.assertIn('CAT 5/5',self.scene.hint())
+        self.assertIn('CORE 5/5',self.scene.hint())
+
+    def test_terminal_frame_uses_synchronized_rows_without_newline_scroll(self):
+        frame=self.game.draw()
+        self.assertIn('\x1b[?2026h',frame)
+        self.assertTrue(frame.endswith('\x1b[?2026l'))
+        self.assertNotIn('\r\n',frame)
+        self.assertIn('\x1b[22;1f',frame)
