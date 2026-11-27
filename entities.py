@@ -33,6 +33,19 @@ class Entity:
         return None
 
 
+class ArtworkEntity(Entity):
+    """Shared placement and animation clock; subclasses own their drawing code."""
+    def __init__(self, x, y, width=None, height=16, fps=6, loop=True, frame=0, layer=3):
+        if width is None:
+            width = self._asset_entry["aspect"] * height
+        super().__init__(x, y, width, height, layer)
+        self.fps, self.loop, self.frame = fps, loop, frame
+        self.animation_time = 0
+
+    def update(self, game, delta_time):
+        self.animation_time += delta_time
+
+
 class Terrain(Entity):
     def __init__(self, points, depth=100, roughness=3):
         self.points = points
@@ -1183,1151 +1196,269 @@ class Rat(Entity):
             name, index = frame
             x, y, width, height = bounds
         if name == 'sleep' and index % 2 == 0:
-            canvas.path([
-                ('M', x + 0.6443871 * width, y + 0.2444853 * height),
-                ('C', x + 0.8550968 * width, y - 0.02769118 * height, x + 0.9100645 * width, y + 0.1861618 * height, x + 0.7818065 * width, y + 0.2153235 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03774719 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.387871 * width, y + 0.6235882 * height),
-                ('Q', x + 0.2596129 * width, y + 0.4972206 * height, x + 0.2412903 * width, y + 0.1667206 * height),
-                ('Q', x + 0.3787097 * width, y + 0.02091176 * height, x + 0.6535484 * width, y + 0.07923529 * height),
-                ('Q', x + 0.7726452 * width, y + 0.1958824 * height, x + 0.6627097 * width, y + 0.4194559 * height),
-                ('L', x + 0.5527742 * width, y + 0.6138676 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.387871 * width, y + 0.6235882 * height),
-                ('Q', x + 0.2596129 * width, y + 0.4972206 * height, x + 0.2412903 * width, y + 0.1667206 * height),
-                ('Q', x + 0.3787097 * width, y + 0.02091176 * height, x + 0.6535484 * width, y + 0.07923529 * height),
-                ('Q', x + 0.7726452 * width, y + 0.1958824 * height, x + 0.6627097 * width, y + 0.4194559 * height),
-                ('L', x + 0.5527742 * width, y + 0.6138676 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01887359 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4611613 * width, y + 0.5263824 * height),
-                ('Q', x + 0.3237419 * width, y + 0.4000147 * height, x + 0.3787097 * width, y + 0.1472794 * height),
-                ('Q', x + 0.4794839 * width, y + 0.05979412 * height, x + 0.6169032 * width, y + 0.1472794 * height),
-                ('L', x + 0.6077419 * width, y + 0.4972206 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2596129 * width, y + 0.6624706 * height),
-                ('Q', x + 0.232129 * width, y + 0.8374412 * height, x + 0.3512258 * width, y + 0.7985588 * height),
-                ('Q', x + 0.452 * width, y + 0.8763235 * height, x + 0.5710968 * width, y + 0.7791176 * height),
-                ('Q', x + 0.7268387 * width, y + 0.8277206 * height, x + 0.6993548 * width, y + 0.6624706 * height),
-                ('L', x + 0.7818065 * width, y + 0.5555441 * height),
-                ('L', x + 0.6443871 * width, y + 0.4486176 * height),
-                ('L', x + 0.4336774 * width, y + 0.4875 * height),
-                ('L', x + 0.2504516 * width, y + 0.5749853 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2596129 * width, y + 0.6624706 * height),
-                ('Q', x + 0.232129 * width, y + 0.8374412 * height, x + 0.3512258 * width, y + 0.7985588 * height),
-                ('Q', x + 0.452 * width, y + 0.8763235 * height, x + 0.5710968 * width, y + 0.7791176 * height),
-                ('Q', x + 0.7268387 * width, y + 0.8277206 * height, x + 0.6993548 * width, y + 0.6624706 * height),
-                ('L', x + 0.7818065 * width, y + 0.5555441 * height),
-                ('L', x + 0.6443871 * width, y + 0.4486176 * height),
-                ('L', x + 0.4336774 * width, y + 0.4875 * height),
-                ('L', x + 0.2504516 * width, y + 0.5749853 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01887359 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3237419 * width, y + 0.7888382 * height, 0, 0, (118, 83, 58), axis_x=(0.0916129 * width, -0 * height), axis_y=(0 * width, -0.09720588 * height))
-            canvas.ellipse(x + 0.6352258 * width, y + 0.7791176 * height, 0, 0, (121, 85, 60), axis_x=(0.0916129 * width, -0 * height), axis_y=(0 * width, -0.09720588 * height))
-            canvas.ellipse(x + 0.3237419 * width, y + 0.7888382 * height, 0, 0, (175, 121, 98), axis_x=(0.06412903 * width, -0 * height), axis_y=(0 * width, -0.06804412 * height))
-            canvas.ellipse(x + 0.6352258 * width, y + 0.7791176 * height, 0, 0, (175, 121, 98), axis_x=(0.06412903 * width, -0 * height), axis_y=(0 * width, -0.06804412 * height))
-            canvas.ellipse(x + 0.4245161 * width, y + 0.6333088 * height, 0, 0, (21, 28, 22), axis_x=(0.02290323 * width, -0 * height), axis_y=(0 * width, -0.007776471 * height))
-            canvas.ellipse(x + 0.6352258 * width, y + 0.6333088 * height, 0, 0, (21, 28, 22), axis_x=(0.02290323 * width, -0 * height), axis_y=(0 * width, -0.007776471 * height))
-            canvas.ellipse(x + 0.2779355 * width, y + 0.5652647 * height, 0, 0, (153, 111, 84), axis_x=(0.03664516 * width, -0 * height), axis_y=(0 * width, -0.02916176 * height))
-            canvas.path([
-                ('M', x + 0.3145806 * width, y + 0.5263824 * height),
-                ('L', x + 0.1954839 * width, y + 0.5361029 * height),
-                ('M', x + 0.3329032 * width, y + 0.4972206 * height),
-                ('L', x + 0.2046452 * width, y + 0.4777794 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009436797 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3970323 * width, y + 0.4097353 * height),
-                ('Q', x + 0.3145806 * width, y + 0.3028088 * height, x + 0.3970323 * width, y + 0.2153235 * height),
-                ('M', x + 0.6077419 * width, y + 0.4097353 * height),
-                ('Q', x + 0.6810323 * width, y + 0.3028088 * height, x + 0.5985806 * width, y + 0.1958824 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04718398 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3145806 * width, y + 0.09867647 * height),
-                ('L', x + 0.2962581 * width, y + 0.04035294 * height),
-                ('L', x + 0.4336774 * width, y + 0.04035294 * height),
-                ('M', x + 0.5710968 * width, y + 0.09867647 * height),
-                ('L', x + 0.5619355 * width, y + 0.04035294 * height),
-                ('L', x + 0.6901935 * width, y + 0.04035294 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03774719 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6443871, 0.2444853), ('C', 0.8550968, -0.02769118, 0.9100645, 0.1861618, 0.7818065, 0.2153235)], (105, 77, 54), fill=False, stroke_width=0.03774719)
+            art.path([('M', 0.387871, 0.6235882), ('Q', 0.2596129, 0.4972206, 0.2412903, 0.1667206), ('Q', 0.3787097, 0.02091176, 0.6535484, 0.07923529), ('Q', 0.7726452, 0.1958824, 0.6627097, 0.4194559), ('L', 0.5527742, 0.6138676), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01887359)
+            art.path([('M', 0.4611613, 0.5263824), ('Q', 0.3237419, 0.4000147, 0.3787097, 0.1472794), ('Q', 0.4794839, 0.05979412, 0.6169032, 0.1472794), ('L', 0.6077419, 0.4972206), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2596129, 0.6624706), ('Q', 0.232129, 0.8374412, 0.3512258, 0.7985588), ('Q', 0.452, 0.8763235, 0.5710968, 0.7791176), ('Q', 0.7268387, 0.8277206, 0.6993548, 0.6624706), ('L', 0.7818065, 0.5555441), ('L', 0.6443871, 0.4486176), ('L', 0.4336774, 0.4875), ('L', 0.2504516, 0.5749853), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01887359)
+            art.ellipse(0.3237419, 0.7888382, 0.0916129, 0.09720588, (118, 83, 58))
+            art.ellipse(0.6352258, 0.7791176, 0.0916129, 0.09720588, (121, 85, 60))
+            art.ellipse(0.3237419, 0.7888382, 0.06412903, 0.06804412, (175, 121, 98))
+            art.ellipse(0.6352258, 0.7791176, 0.06412903, 0.06804412, (175, 121, 98))
+            art.ellipse(0.4245161, 0.6333088, 0.02290323, 0.007776471, (21, 28, 22))
+            art.ellipse(0.6352258, 0.6333088, 0.02290323, 0.007776471, (21, 28, 22))
+            art.ellipse(0.2779355, 0.5652647, 0.03664516, 0.02916176, (153, 111, 84))
+            art.path([('M', 0.3145806, 0.5263824), ('L', 0.1954839, 0.5361029), ('M', 0.3329032, 0.4972206), ('L', 0.2046452, 0.4777794)], (175, 147, 110), fill=False, stroke_width=0.009436797)
+            art.path([('M', 0.3970323, 0.4097353), ('Q', 0.3145806, 0.3028088, 0.3970323, 0.2153235), ('M', 0.6077419, 0.4097353), ('Q', 0.6810323, 0.3028088, 0.5985806, 0.1958824)], (91, 65, 42), fill=False, stroke_width=0.04718398)
+            art.path([('M', 0.3145806, 0.09867647), ('L', 0.2962581, 0.04035294), ('L', 0.4336774, 0.04035294), ('M', 0.5710968, 0.09867647), ('L', 0.5619355, 0.04035294), ('L', 0.6901935, 0.04035294)], (148, 117, 74), fill=False, stroke_width=0.03774719)
         elif name == 'sleep' and index % 2 == 1:
-            canvas.path([
-                ('M', x + 0.6452683 * width, y + 0.2522059 * height),
-                ('C', x + 0.8719024 * width, y - 0.02697059 * height, x + 0.9310244 * width, y + 0.1923824 * height, x + 0.7930732 * width, y + 0.2222941 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.0396478 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3693659 * width, y + 0.6410588 * height),
-                ('Q', x + 0.2314146 * width, y + 0.5114412 * height, x + 0.2117073 * width, y + 0.1724412 * height),
-                ('Q', x + 0.3595122 * width, y + 0.02288235 * height, x + 0.655122 * width, y + 0.08270588 * height),
-                ('Q', x + 0.7832195 * width, y + 0.2023529 * height, x + 0.6649756 * width, y + 0.4316765 * height),
-                ('L', x + 0.5467317 * width, y + 0.6310882 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3693659 * width, y + 0.6410588 * height),
-                ('Q', x + 0.2314146 * width, y + 0.5114412 * height, x + 0.2117073 * width, y + 0.1724412 * height),
-                ('Q', x + 0.3595122 * width, y + 0.02288235 * height, x + 0.655122 * width, y + 0.08270588 * height),
-                ('Q', x + 0.7832195 * width, y + 0.2023529 * height, x + 0.6649756 * width, y + 0.4316765 * height),
-                ('L', x + 0.5467317 * width, y + 0.6310882 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.0198239 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4481951 * width, y + 0.5413529 * height),
-                ('Q', x + 0.3003902 * width, y + 0.4117353 * height, x + 0.3595122 * width, y + 0.1525 * height),
-                ('Q', x + 0.4679024 * width, y + 0.06276471 * height, x + 0.6157073 * width, y + 0.1525 * height),
-                ('L', x + 0.6058537 * width, y + 0.5114412 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2314146 * width, y + 0.6809412 * height),
-                ('Q', x + 0.2018537 * width, y + 0.8604118 * height, x + 0.3299512 * width, y + 0.8205294 * height),
-                ('Q', x + 0.4383415 * width, y + 0.9002941 * height, x + 0.566439 * width, y + 0.8005882 * height),
-                ('Q', x + 0.7339512 * width, y + 0.8504412 * height, x + 0.7043902 * width, y + 0.6809412 * height),
-                ('L', x + 0.7930732 * width, y + 0.5712647 * height),
-                ('L', x + 0.6452683 * width, y + 0.4615882 * height),
-                ('L', x + 0.4186341 * width, y + 0.5014706 * height),
-                ('L', x + 0.221561 * width, y + 0.5912059 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2314146 * width, y + 0.6809412 * height),
-                ('Q', x + 0.2018537 * width, y + 0.8604118 * height, x + 0.3299512 * width, y + 0.8205294 * height),
-                ('Q', x + 0.4383415 * width, y + 0.9002941 * height, x + 0.566439 * width, y + 0.8005882 * height),
-                ('Q', x + 0.7339512 * width, y + 0.8504412 * height, x + 0.7043902 * width, y + 0.6809412 * height),
-                ('L', x + 0.7930732 * width, y + 0.5712647 * height),
-                ('L', x + 0.6452683 * width, y + 0.4615882 * height),
-                ('L', x + 0.4186341 * width, y + 0.5014706 * height),
-                ('L', x + 0.221561 * width, y + 0.5912059 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.0198239 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3003902 * width, y + 0.8105588 * height, 0, 0, (118, 83, 58), axis_x=(0.09853659 * width, -0 * height), axis_y=(0 * width, -0.09970588 * height))
-            canvas.ellipse(x + 0.6354146 * width, y + 0.8005882 * height, 0, 0, (121, 85, 60), axis_x=(0.09853659 * width, -0 * height), axis_y=(0 * width, -0.09970588 * height))
-            canvas.ellipse(x + 0.3003902 * width, y + 0.8105588 * height, 0, 0, (175, 121, 98), axis_x=(0.06897561 * width, -0 * height), axis_y=(0 * width, -0.06979412 * height))
-            canvas.ellipse(x + 0.6354146 * width, y + 0.8005882 * height, 0, 0, (175, 121, 98), axis_x=(0.06897561 * width, -0 * height), axis_y=(0 * width, -0.06979412 * height))
-            canvas.ellipse(x + 0.4087805 * width, y + 0.6510294 * height, 0, 0, (21, 28, 22), axis_x=(0.02463415 * width, -0 * height), axis_y=(0 * width, -0.007976471 * height))
-            canvas.ellipse(x + 0.6354146 * width, y + 0.6510294 * height, 0, 0, (21, 28, 22), axis_x=(0.02463415 * width, -0 * height), axis_y=(0 * width, -0.007976471 * height))
-            canvas.ellipse(x + 0.251122 * width, y + 0.5812353 * height, 0, 0, (153, 111, 84), axis_x=(0.03941463 * width, -0 * height), axis_y=(0 * width, -0.02991176 * height))
-            canvas.path([
-                ('M', x + 0.2905366 * width, y + 0.5413529 * height),
-                ('L', x + 0.162439 * width, y + 0.5513235 * height),
-                ('M', x + 0.3102439 * width, y + 0.5114412 * height),
-                ('L', x + 0.1722927 * width, y + 0.4915 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009911951 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3792195 * width, y + 0.4217059 * height),
-                ('Q', x + 0.2905366 * width, y + 0.3120294 * height, x + 0.3792195 * width, y + 0.2222941 * height),
-                ('M', x + 0.6058537 * width, y + 0.4217059 * height),
-                ('Q', x + 0.6846829 * width, y + 0.3120294 * height, x + 0.596 * width, y + 0.2023529 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04955975 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.2905366 * width, y + 0.1026471 * height),
-                ('L', x + 0.2708293 * width, y + 0.04282353 * height),
-                ('L', x + 0.4186341 * width, y + 0.04282353 * height),
-                ('M', x + 0.566439 * width, y + 0.1026471 * height),
-                ('L', x + 0.5565854 * width, y + 0.04282353 * height),
-                ('L', x + 0.6945366 * width, y + 0.04282353 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.0396478 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6452683, 0.2522059), ('C', 0.8719024, -0.02697059, 0.9310244, 0.1923824, 0.7930732, 0.2222941)], (105, 77, 54), fill=False, stroke_width=0.0396478)
+            art.path([('M', 0.3693659, 0.6410588), ('Q', 0.2314146, 0.5114412, 0.2117073, 0.1724412), ('Q', 0.3595122, 0.02288235, 0.655122, 0.08270588), ('Q', 0.7832195, 0.2023529, 0.6649756, 0.4316765), ('L', 0.5467317, 0.6310882), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.0198239)
+            art.path([('M', 0.4481951, 0.5413529), ('Q', 0.3003902, 0.4117353, 0.3595122, 0.1525), ('Q', 0.4679024, 0.06276471, 0.6157073, 0.1525), ('L', 0.6058537, 0.5114412), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2314146, 0.6809412), ('Q', 0.2018537, 0.8604118, 0.3299512, 0.8205294), ('Q', 0.4383415, 0.9002941, 0.566439, 0.8005882), ('Q', 0.7339512, 0.8504412, 0.7043902, 0.6809412), ('L', 0.7930732, 0.5712647), ('L', 0.6452683, 0.4615882), ('L', 0.4186341, 0.5014706), ('L', 0.221561, 0.5912059), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.0198239)
+            art.ellipse(0.3003902, 0.8105588, 0.09853659, 0.09970588, (118, 83, 58))
+            art.ellipse(0.6354146, 0.8005882, 0.09853659, 0.09970588, (121, 85, 60))
+            art.ellipse(0.3003902, 0.8105588, 0.06897561, 0.06979412, (175, 121, 98))
+            art.ellipse(0.6354146, 0.8005882, 0.06897561, 0.06979412, (175, 121, 98))
+            art.ellipse(0.4087805, 0.6510294, 0.02463415, 0.007976471, (21, 28, 22))
+            art.ellipse(0.6354146, 0.6510294, 0.02463415, 0.007976471, (21, 28, 22))
+            art.ellipse(0.251122, 0.5812353, 0.03941463, 0.02991176, (153, 111, 84))
+            art.path([('M', 0.2905366, 0.5413529), ('L', 0.162439, 0.5513235), ('M', 0.3102439, 0.5114412), ('L', 0.1722927, 0.4915)], (175, 147, 110), fill=False, stroke_width=0.009911951)
+            art.path([('M', 0.3792195, 0.4217059), ('Q', 0.2905366, 0.3120294, 0.3792195, 0.2222941), ('M', 0.6058537, 0.4217059), ('Q', 0.6846829, 0.3120294, 0.596, 0.2023529)], (91, 65, 42), fill=False, stroke_width=0.04955975)
+            art.path([('M', 0.2905366, 0.1026471), ('L', 0.2708293, 0.04282353), ('L', 0.4186341, 0.04282353), ('M', 0.566439, 0.1026471), ('L', 0.5565854, 0.04282353), ('L', 0.6945366, 0.04282353)], (148, 117, 74), fill=False, stroke_width=0.0396478)
         elif name == 'wake' and index % 7 == 0:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2449456 * height),
-                ('C', x + 0.8780137 * width, y - 0.02939347 * height, x + 0.9343151 * width, y + 0.1861586 * height, x + 0.8029452 * width, y + 0.2155521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5290824 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4017107 * height, x + 0.3900685 * width, y + 0.1469673 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05878694 * height, x + 0.6340411 * width, y + 0.1469673 * height),
-                ('L', x + 0.6246575 * width, y + 0.499689 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007838258 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007838258 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5682737 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02939347 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5290824 * height),
-                ('L', x + 0.2023973 * width, y + 0.5388802 * height),
-                ('M', x + 0.3431507 * width, y + 0.499689 * height),
-                ('L', x + 0.2117808 * width, y + 0.4800933 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009588455 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4115086 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3037325 * height, x + 0.4088356 * width, y + 0.2155521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4115086 * height),
-                ('Q', x + 0.699726 * width, y + 0.3037325 * height, x + 0.615274 * width, y + 0.1959565 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04794228 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09797823 * height),
-                ('L', x + 0.3056164 * width, y + 0.03919129 * height),
-                ('L', x + 0.4463699 * width, y + 0.03919129 * height),
-                ('M', x + 0.5871233 * width, y + 0.09797823 * height),
-                ('L', x + 0.5777397 * width, y + 0.03919129 * height),
-                ('L', x + 0.7091096 * width, y + 0.03919129 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2449456), ('C', 0.8780137, -0.02939347, 0.9343151, 0.1861586, 0.8029452, 0.2155521)], (105, 77, 54), fill=False, stroke_width=0.03835382)
+            art.path([('M', 0.3994521, 0.6270607), ('Q', 0.2680822, 0.499689, 0.2493151, 0.166563), ('Q', 0.3900685, 0.01959565, 0.6715753, 0.07838258), ('Q', 0.7935616, 0.1959565, 0.6809589, 0.4213064), ('L', 0.5683562, 0.6172628), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01917691)
+            art.path([('M', 0.4745205, 0.5290824), ('Q', 0.3337671, 0.4017107, 0.3900685, 0.1469673), ('Q', 0.4932877, 0.05878694, 0.6340411, 0.1469673), ('L', 0.6246575, 0.499689), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6662519), ('Q', 0.2399315, 0.8426128, 0.3619178, 0.8034215), ('Q', 0.465137, 0.881804, 0.5871233, 0.7838258), ('Q', 0.7466438, 0.8328149, 0.7184932, 0.6662519), ('L', 0.8029452, 0.5584759), ('L', 0.6621918, 0.4506998), ('L', 0.4463699, 0.4898911), ('L', 0.2586986, 0.5780715), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01917691)
+            art.ellipse(0.3337671, 0.7936236, 0.09383562, 0.09797823, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7838258, 0.09383562, 0.09797823, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7936236, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7838258, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6368585, 0.0234589, 0.007838258, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6368585, 0.0234589, 0.007838258, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5682737, 0.03753425, 0.02939347, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5290824), ('L', 0.2023973, 0.5388802), ('M', 0.3431507, 0.499689), ('L', 0.2117808, 0.4800933)], (175, 147, 110), fill=False, stroke_width=0.009588455)
+            art.path([('M', 0.4088356, 0.4115086), ('Q', 0.3243836, 0.3037325, 0.4088356, 0.2155521), ('M', 0.6246575, 0.4115086), ('Q', 0.699726, 0.3037325, 0.615274, 0.1959565)], (91, 65, 42), fill=False, stroke_width=0.04794228)
+            art.path([('M', 0.3243836, 0.09797823), ('L', 0.3056164, 0.03919129), ('L', 0.4463699, 0.03919129), ('M', 0.5871233, 0.09797823), ('L', 0.5777397, 0.03919129), ('L', 0.7091096, 0.03919129)], (148, 117, 74), fill=False, stroke_width=0.03835382)
         elif name == 'wake' and index % 7 == 1:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2449456 * height),
-                ('C', x + 0.8780137 * width, y - 0.02939347 * height, x + 0.9343151 * width, y + 0.1861586 * height, x + 0.8029452 * width, y + 0.2155521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5290824 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4017107 * height, x + 0.3900685 * width, y + 0.1469673 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05878694 * height, x + 0.6340411 * width, y + 0.1469673 * height),
-                ('L', x + 0.6246575 * width, y + 0.499689 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.0274339 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.0274339 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5682737 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02939347 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5290824 * height),
-                ('L', x + 0.2023973 * width, y + 0.5388802 * height),
-                ('M', x + 0.3431507 * width, y + 0.499689 * height),
-                ('L', x + 0.2117808 * width, y + 0.4800933 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009588455 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4115086 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3037325 * height, x + 0.4088356 * width, y + 0.2155521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4115086 * height),
-                ('Q', x + 0.699726 * width, y + 0.3037325 * height, x + 0.615274 * width, y + 0.1959565 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04794228 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09797823 * height),
-                ('L', x + 0.3056164 * width, y + 0.03919129 * height),
-                ('L', x + 0.4463699 * width, y + 0.03919129 * height),
-                ('M', x + 0.5871233 * width, y + 0.09797823 * height),
-                ('L', x + 0.5777397 * width, y + 0.03919129 * height),
-                ('L', x + 0.7091096 * width, y + 0.03919129 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2449456), ('C', 0.8780137, -0.02939347, 0.9343151, 0.1861586, 0.8029452, 0.2155521)], (105, 77, 54), fill=False, stroke_width=0.03835382)
+            art.path([('M', 0.3994521, 0.6270607), ('Q', 0.2680822, 0.499689, 0.2493151, 0.166563), ('Q', 0.3900685, 0.01959565, 0.6715753, 0.07838258), ('Q', 0.7935616, 0.1959565, 0.6809589, 0.4213064), ('L', 0.5683562, 0.6172628), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01917691)
+            art.path([('M', 0.4745205, 0.5290824), ('Q', 0.3337671, 0.4017107, 0.3900685, 0.1469673), ('Q', 0.4932877, 0.05878694, 0.6340411, 0.1469673), ('L', 0.6246575, 0.499689), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6662519), ('Q', 0.2399315, 0.8426128, 0.3619178, 0.8034215), ('Q', 0.465137, 0.881804, 0.5871233, 0.7838258), ('Q', 0.7466438, 0.8328149, 0.7184932, 0.6662519), ('L', 0.8029452, 0.5584759), ('L', 0.6621918, 0.4506998), ('L', 0.4463699, 0.4898911), ('L', 0.2586986, 0.5780715), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01917691)
+            art.ellipse(0.3337671, 0.7936236, 0.09383562, 0.09797823, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7838258, 0.09383562, 0.09797823, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7936236, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7838258, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6368585, 0.0234589, 0.0274339, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6368585, 0.0234589, 0.0274339, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5682737, 0.03753425, 0.02939347, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5290824), ('L', 0.2023973, 0.5388802), ('M', 0.3431507, 0.499689), ('L', 0.2117808, 0.4800933)], (175, 147, 110), fill=False, stroke_width=0.009588455)
+            art.path([('M', 0.4088356, 0.4115086), ('Q', 0.3243836, 0.3037325, 0.4088356, 0.2155521), ('M', 0.6246575, 0.4115086), ('Q', 0.699726, 0.3037325, 0.615274, 0.1959565)], (91, 65, 42), fill=False, stroke_width=0.04794228)
+            art.path([('M', 0.3243836, 0.09797823), ('L', 0.3056164, 0.03919129), ('L', 0.4463699, 0.03919129), ('M', 0.5871233, 0.09797823), ('L', 0.5777397, 0.03919129), ('L', 0.7091096, 0.03919129)], (148, 117, 74), fill=False, stroke_width=0.03835382)
         elif name == 'wake' and index % 7 == 2:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2449456 * height),
-                ('C', x + 0.8780137 * width, y - 0.02939347 * height, x + 0.9343151 * width, y + 0.1861586 * height, x + 0.8029452 * width, y + 0.2155521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6270607 * height),
-                ('Q', x + 0.2680822 * width, y + 0.499689 * height, x + 0.2493151 * width, y + 0.166563 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01959565 * height, x + 0.6715753 * width, y + 0.07838258 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1959565 * height, x + 0.6809589 * width, y + 0.4213064 * height),
-                ('L', x + 0.5683562 * width, y + 0.6172628 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5290824 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4017107 * height, x + 0.3900685 * width, y + 0.1469673 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05878694 * height, x + 0.6340411 * width, y + 0.1469673 * height),
-                ('L', x + 0.6246575 * width, y + 0.499689 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6662519 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8426128 * height, x + 0.3619178 * width, y + 0.8034215 * height),
-                ('Q', x + 0.465137 * width, y + 0.881804 * height, x + 0.5871233 * width, y + 0.7838258 * height),
-                ('Q', x + 0.7466438 * width, y + 0.8328149 * height, x + 0.7184932 * width, y + 0.6662519 * height),
-                ('L', x + 0.8029452 * width, y + 0.5584759 * height),
-                ('L', x + 0.6621918 * width, y + 0.4506998 * height),
-                ('L', x + 0.4463699 * width, y + 0.4898911 * height),
-                ('L', x + 0.2586986 * width, y + 0.5780715 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01917691 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09797823 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7936236 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7838258 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06858476 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007838258 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6368585 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007838258 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5682737 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02939347 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5290824 * height),
-                ('L', x + 0.2023973 * width, y + 0.5388802 * height),
-                ('M', x + 0.3431507 * width, y + 0.499689 * height),
-                ('L', x + 0.2117808 * width, y + 0.4800933 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009588455 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4115086 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3037325 * height, x + 0.4088356 * width, y + 0.2155521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4115086 * height),
-                ('Q', x + 0.699726 * width, y + 0.3037325 * height, x + 0.615274 * width, y + 0.1959565 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04794228 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09797823 * height),
-                ('L', x + 0.3056164 * width, y + 0.03919129 * height),
-                ('L', x + 0.4463699 * width, y + 0.03919129 * height),
-                ('M', x + 0.5871233 * width, y + 0.09797823 * height),
-                ('L', x + 0.5777397 * width, y + 0.03919129 * height),
-                ('L', x + 0.7091096 * width, y + 0.03919129 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03835382 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2449456), ('C', 0.8780137, -0.02939347, 0.9343151, 0.1861586, 0.8029452, 0.2155521)], (105, 77, 54), fill=False, stroke_width=0.03835382)
+            art.path([('M', 0.3994521, 0.6270607), ('Q', 0.2680822, 0.499689, 0.2493151, 0.166563), ('Q', 0.3900685, 0.01959565, 0.6715753, 0.07838258), ('Q', 0.7935616, 0.1959565, 0.6809589, 0.4213064), ('L', 0.5683562, 0.6172628), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01917691)
+            art.path([('M', 0.4745205, 0.5290824), ('Q', 0.3337671, 0.4017107, 0.3900685, 0.1469673), ('Q', 0.4932877, 0.05878694, 0.6340411, 0.1469673), ('L', 0.6246575, 0.499689), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6662519), ('Q', 0.2399315, 0.8426128, 0.3619178, 0.8034215), ('Q', 0.465137, 0.881804, 0.5871233, 0.7838258), ('Q', 0.7466438, 0.8328149, 0.7184932, 0.6662519), ('L', 0.8029452, 0.5584759), ('L', 0.6621918, 0.4506998), ('L', 0.4463699, 0.4898911), ('L', 0.2586986, 0.5780715), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01917691)
+            art.ellipse(0.3337671, 0.7936236, 0.09383562, 0.09797823, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7838258, 0.09383562, 0.09797823, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7936236, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7838258, 0.06568493, 0.06858476, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6368585, 0.0234589, 0.007838258, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6368585, 0.0234589, 0.007838258, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5682737, 0.03753425, 0.02939347, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5290824), ('L', 0.2023973, 0.5388802), ('M', 0.3431507, 0.499689), ('L', 0.2117808, 0.4800933)], (175, 147, 110), fill=False, stroke_width=0.009588455)
+            art.path([('M', 0.4088356, 0.4115086), ('Q', 0.3243836, 0.3037325, 0.4088356, 0.2155521), ('M', 0.6246575, 0.4115086), ('Q', 0.699726, 0.3037325, 0.615274, 0.1959565)], (91, 65, 42), fill=False, stroke_width=0.04794228)
+            art.path([('M', 0.3243836, 0.09797823), ('L', 0.3056164, 0.03919129), ('L', 0.4463699, 0.03919129), ('M', 0.5871233, 0.09797823), ('L', 0.5777397, 0.03919129), ('L', 0.7091096, 0.03919129)], (148, 117, 74), fill=False, stroke_width=0.03835382)
         elif name == 'wake' and index % 7 == 3:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2445568 * height),
-                ('C', x + 0.8780137 * width, y - 0.02934681 * height, x + 0.9343151 * width, y + 0.1858631 * height, x + 0.8029452 * width, y + 0.21521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5282426 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4010731 * height, x + 0.3900685 * width, y + 0.1467341 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05869362 * height, x + 0.6340411 * width, y + 0.1467341 * height),
-                ('L', x + 0.6246575 * width, y + 0.4988958 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.02739036 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.02739036 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5673717 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02934681 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5282426 * height),
-                ('L', x + 0.2023973 * width, y + 0.5380249 * height),
-                ('M', x + 0.3431507 * width, y + 0.4988958 * height),
-                ('L', x + 0.2117808 * width, y + 0.4793313 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009580842 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4108554 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3032504 * height, x + 0.4088356 * width, y + 0.21521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4108554 * height),
-                ('Q', x + 0.699726 * width, y + 0.3032504 * height, x + 0.615274 * width, y + 0.1956454 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04790421 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09782271 * height),
-                ('L', x + 0.3056164 * width, y + 0.03912908 * height),
-                ('L', x + 0.4463699 * width, y + 0.03912908 * height),
-                ('M', x + 0.5871233 * width, y + 0.09782271 * height),
-                ('L', x + 0.5777397 * width, y + 0.03912908 * height),
-                ('L', x + 0.7091096 * width, y + 0.03912908 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2445568), ('C', 0.8780137, -0.02934681, 0.9343151, 0.1858631, 0.8029452, 0.21521)], (105, 77, 54), fill=False, stroke_width=0.03832337)
+            art.path([('M', 0.3994521, 0.6260653), ('Q', 0.2680822, 0.4988958, 0.2493151, 0.1662986), ('Q', 0.3900685, 0.01956454, 0.6715753, 0.07825816), ('Q', 0.7935616, 0.1956454, 0.6809589, 0.4206376), ('L', 0.5683562, 0.616283), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01916168)
+            art.path([('M', 0.4745205, 0.5282426), ('Q', 0.3337671, 0.4010731, 0.3900685, 0.1467341), ('Q', 0.4932877, 0.05869362, 0.6340411, 0.1467341), ('L', 0.6246575, 0.4988958), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6651944), ('Q', 0.2399315, 0.8412753, 0.3619178, 0.8021462), ('Q', 0.465137, 0.8804044, 0.5871233, 0.7825816), ('Q', 0.7466438, 0.831493, 0.7184932, 0.6651944), ('L', 0.8029452, 0.5575894), ('L', 0.6621918, 0.4499844), ('L', 0.4463699, 0.4891135), ('L', 0.2586986, 0.577154), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01916168)
+            art.ellipse(0.3337671, 0.7923639, 0.09383562, 0.09782271, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7825816, 0.09383562, 0.09782271, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7923639, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7825816, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6358476, 0.0234589, 0.02739036, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6358476, 0.0234589, 0.02739036, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5673717, 0.03753425, 0.02934681, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5282426), ('L', 0.2023973, 0.5380249), ('M', 0.3431507, 0.4988958), ('L', 0.2117808, 0.4793313)], (175, 147, 110), fill=False, stroke_width=0.009580842)
+            art.path([('M', 0.4088356, 0.4108554), ('Q', 0.3243836, 0.3032504, 0.4088356, 0.21521), ('M', 0.6246575, 0.4108554), ('Q', 0.699726, 0.3032504, 0.615274, 0.1956454)], (91, 65, 42), fill=False, stroke_width=0.04790421)
+            art.path([('M', 0.3243836, 0.09782271), ('L', 0.3056164, 0.03912908), ('L', 0.4463699, 0.03912908), ('M', 0.5871233, 0.09782271), ('L', 0.5777397, 0.03912908), ('L', 0.7091096, 0.03912908)], (148, 117, 74), fill=False, stroke_width=0.03832337)
         elif name == 'wake' and index % 7 == 4:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2445568 * height),
-                ('C', x + 0.8780137 * width, y - 0.02934681 * height, x + 0.9343151 * width, y + 0.1858631 * height, x + 0.8029452 * width, y + 0.21521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5282426 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4010731 * height, x + 0.3900685 * width, y + 0.1467341 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05869362 * height, x + 0.6340411 * width, y + 0.1467341 * height),
-                ('L', x + 0.6246575 * width, y + 0.4988958 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007825816 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007825816 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5673717 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02934681 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5282426 * height),
-                ('L', x + 0.2023973 * width, y + 0.5380249 * height),
-                ('M', x + 0.3431507 * width, y + 0.4988958 * height),
-                ('L', x + 0.2117808 * width, y + 0.4793313 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009580842 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4108554 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3032504 * height, x + 0.4088356 * width, y + 0.21521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4108554 * height),
-                ('Q', x + 0.699726 * width, y + 0.3032504 * height, x + 0.615274 * width, y + 0.1956454 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04790421 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09782271 * height),
-                ('L', x + 0.3056164 * width, y + 0.03912908 * height),
-                ('L', x + 0.4463699 * width, y + 0.03912908 * height),
-                ('M', x + 0.5871233 * width, y + 0.09782271 * height),
-                ('L', x + 0.5777397 * width, y + 0.03912908 * height),
-                ('L', x + 0.7091096 * width, y + 0.03912908 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2445568), ('C', 0.8780137, -0.02934681, 0.9343151, 0.1858631, 0.8029452, 0.21521)], (105, 77, 54), fill=False, stroke_width=0.03832337)
+            art.path([('M', 0.3994521, 0.6260653), ('Q', 0.2680822, 0.4988958, 0.2493151, 0.1662986), ('Q', 0.3900685, 0.01956454, 0.6715753, 0.07825816), ('Q', 0.7935616, 0.1956454, 0.6809589, 0.4206376), ('L', 0.5683562, 0.616283), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01916168)
+            art.path([('M', 0.4745205, 0.5282426), ('Q', 0.3337671, 0.4010731, 0.3900685, 0.1467341), ('Q', 0.4932877, 0.05869362, 0.6340411, 0.1467341), ('L', 0.6246575, 0.4988958), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6651944), ('Q', 0.2399315, 0.8412753, 0.3619178, 0.8021462), ('Q', 0.465137, 0.8804044, 0.5871233, 0.7825816), ('Q', 0.7466438, 0.831493, 0.7184932, 0.6651944), ('L', 0.8029452, 0.5575894), ('L', 0.6621918, 0.4499844), ('L', 0.4463699, 0.4891135), ('L', 0.2586986, 0.577154), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01916168)
+            art.ellipse(0.3337671, 0.7923639, 0.09383562, 0.09782271, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7825816, 0.09383562, 0.09782271, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7923639, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7825816, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6358476, 0.0234589, 0.007825816, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6358476, 0.0234589, 0.007825816, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5673717, 0.03753425, 0.02934681, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5282426), ('L', 0.2023973, 0.5380249), ('M', 0.3431507, 0.4988958), ('L', 0.2117808, 0.4793313)], (175, 147, 110), fill=False, stroke_width=0.009580842)
+            art.path([('M', 0.4088356, 0.4108554), ('Q', 0.3243836, 0.3032504, 0.4088356, 0.21521), ('M', 0.6246575, 0.4108554), ('Q', 0.699726, 0.3032504, 0.615274, 0.1956454)], (91, 65, 42), fill=False, stroke_width=0.04790421)
+            art.path([('M', 0.3243836, 0.09782271), ('L', 0.3056164, 0.03912908), ('L', 0.4463699, 0.03912908), ('M', 0.5871233, 0.09782271), ('L', 0.5777397, 0.03912908), ('L', 0.7091096, 0.03912908)], (148, 117, 74), fill=False, stroke_width=0.03832337)
         elif name == 'wake' and index % 7 == 5:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2445568 * height),
-                ('C', x + 0.8780137 * width, y - 0.02934681 * height, x + 0.9343151 * width, y + 0.1858631 * height, x + 0.8029452 * width, y + 0.21521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5282426 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4010731 * height, x + 0.3900685 * width, y + 0.1467341 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05869362 * height, x + 0.6340411 * width, y + 0.1467341 * height),
-                ('L', x + 0.6246575 * width, y + 0.4988958 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.02739036 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.02739036 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5673717 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02934681 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5282426 * height),
-                ('L', x + 0.2023973 * width, y + 0.5380249 * height),
-                ('M', x + 0.3431507 * width, y + 0.4988958 * height),
-                ('L', x + 0.2117808 * width, y + 0.4793313 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009580842 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4108554 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3032504 * height, x + 0.4088356 * width, y + 0.21521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4108554 * height),
-                ('Q', x + 0.699726 * width, y + 0.3032504 * height, x + 0.615274 * width, y + 0.1956454 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04790421 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09782271 * height),
-                ('L', x + 0.3056164 * width, y + 0.03912908 * height),
-                ('L', x + 0.4463699 * width, y + 0.03912908 * height),
-                ('M', x + 0.5871233 * width, y + 0.09782271 * height),
-                ('L', x + 0.5777397 * width, y + 0.03912908 * height),
-                ('L', x + 0.7091096 * width, y + 0.03912908 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2445568), ('C', 0.8780137, -0.02934681, 0.9343151, 0.1858631, 0.8029452, 0.21521)], (105, 77, 54), fill=False, stroke_width=0.03832337)
+            art.path([('M', 0.3994521, 0.6260653), ('Q', 0.2680822, 0.4988958, 0.2493151, 0.1662986), ('Q', 0.3900685, 0.01956454, 0.6715753, 0.07825816), ('Q', 0.7935616, 0.1956454, 0.6809589, 0.4206376), ('L', 0.5683562, 0.616283), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01916168)
+            art.path([('M', 0.4745205, 0.5282426), ('Q', 0.3337671, 0.4010731, 0.3900685, 0.1467341), ('Q', 0.4932877, 0.05869362, 0.6340411, 0.1467341), ('L', 0.6246575, 0.4988958), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6651944), ('Q', 0.2399315, 0.8412753, 0.3619178, 0.8021462), ('Q', 0.465137, 0.8804044, 0.5871233, 0.7825816), ('Q', 0.7466438, 0.831493, 0.7184932, 0.6651944), ('L', 0.8029452, 0.5575894), ('L', 0.6621918, 0.4499844), ('L', 0.4463699, 0.4891135), ('L', 0.2586986, 0.577154), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01916168)
+            art.ellipse(0.3337671, 0.7923639, 0.09383562, 0.09782271, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7825816, 0.09383562, 0.09782271, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7923639, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7825816, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6358476, 0.0234589, 0.02739036, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6358476, 0.0234589, 0.02739036, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5673717, 0.03753425, 0.02934681, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5282426), ('L', 0.2023973, 0.5380249), ('M', 0.3431507, 0.4988958), ('L', 0.2117808, 0.4793313)], (175, 147, 110), fill=False, stroke_width=0.009580842)
+            art.path([('M', 0.4088356, 0.4108554), ('Q', 0.3243836, 0.3032504, 0.4088356, 0.21521), ('M', 0.6246575, 0.4108554), ('Q', 0.699726, 0.3032504, 0.615274, 0.1956454)], (91, 65, 42), fill=False, stroke_width=0.04790421)
+            art.path([('M', 0.3243836, 0.09782271), ('L', 0.3056164, 0.03912908), ('L', 0.4463699, 0.03912908), ('M', 0.5871233, 0.09782271), ('L', 0.5777397, 0.03912908), ('L', 0.7091096, 0.03912908)], (148, 117, 74), fill=False, stroke_width=0.03832337)
         elif name == 'wake' and index % 7 == 6:
-            canvas.path([
-                ('M', x + 0.6621918 * width, y + 0.2445568 * height),
-                ('C', x + 0.8780137 * width, y - 0.02934681 * height, x + 0.9343151 * width, y + 0.1858631 * height, x + 0.8029452 * width, y + 0.21521 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.3994521 * width, y + 0.6260653 * height),
-                ('Q', x + 0.2680822 * width, y + 0.4988958 * height, x + 0.2493151 * width, y + 0.1662986 * height),
-                ('Q', x + 0.3900685 * width, y + 0.01956454 * height, x + 0.6715753 * width, y + 0.07825816 * height),
-                ('Q', x + 0.7935616 * width, y + 0.1956454 * height, x + 0.6809589 * width, y + 0.4206376 * height),
-                ('L', x + 0.5683562 * width, y + 0.616283 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4745205 * width, y + 0.5282426 * height),
-                ('Q', x + 0.3337671 * width, y + 0.4010731 * height, x + 0.3900685 * width, y + 0.1467341 * height),
-                ('Q', x + 0.4932877 * width, y + 0.05869362 * height, x + 0.6340411 * width, y + 0.1467341 * height),
-                ('L', x + 0.6246575 * width, y + 0.4988958 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2680822 * width, y + 0.6651944 * height),
-                ('Q', x + 0.2399315 * width, y + 0.8412753 * height, x + 0.3619178 * width, y + 0.8021462 * height),
-                ('Q', x + 0.465137 * width, y + 0.8804044 * height, x + 0.5871233 * width, y + 0.7825816 * height),
-                ('Q', x + 0.7466438 * width, y + 0.831493 * height, x + 0.7184932 * width, y + 0.6651944 * height),
-                ('L', x + 0.8029452 * width, y + 0.5575894 * height),
-                ('L', x + 0.6621918 * width, y + 0.4499844 * height),
-                ('L', x + 0.4463699 * width, y + 0.4891135 * height),
-                ('L', x + 0.2586986 * width, y + 0.577154 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01916168 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (118, 83, 58), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (121, 85, 60), axis_x=(0.09383562 * width, -0 * height), axis_y=(0 * width, -0.09782271 * height))
-            canvas.ellipse(x + 0.3337671 * width, y + 0.7923639 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.7825816 * height, 0, 0, (175, 121, 98), axis_x=(0.06568493 * width, -0 * height), axis_y=(0 * width, -0.06847589 * height))
-            canvas.ellipse(x + 0.4369863 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007825816 * height))
-            canvas.ellipse(x + 0.6528082 * width, y + 0.6358476 * height, 0, 0, (21, 28, 22), axis_x=(0.0234589 * width, -0 * height), axis_y=(0 * width, -0.007825816 * height))
-            canvas.ellipse(x + 0.2868493 * width, y + 0.5673717 * height, 0, 0, (153, 111, 84), axis_x=(0.03753425 * width, -0 * height), axis_y=(0 * width, -0.02934681 * height))
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.5282426 * height),
-                ('L', x + 0.2023973 * width, y + 0.5380249 * height),
-                ('M', x + 0.3431507 * width, y + 0.4988958 * height),
-                ('L', x + 0.2117808 * width, y + 0.4793313 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009580842 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4088356 * width, y + 0.4108554 * height),
-                ('Q', x + 0.3243836 * width, y + 0.3032504 * height, x + 0.4088356 * width, y + 0.21521 * height),
-                ('M', x + 0.6246575 * width, y + 0.4108554 * height),
-                ('Q', x + 0.699726 * width, y + 0.3032504 * height, x + 0.615274 * width, y + 0.1956454 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04790421 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3243836 * width, y + 0.09782271 * height),
-                ('L', x + 0.3056164 * width, y + 0.03912908 * height),
-                ('L', x + 0.4463699 * width, y + 0.03912908 * height),
-                ('M', x + 0.5871233 * width, y + 0.09782271 * height),
-                ('L', x + 0.5777397 * width, y + 0.03912908 * height),
-                ('L', x + 0.7091096 * width, y + 0.03912908 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03832337 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.6621918, 0.2445568), ('C', 0.8780137, -0.02934681, 0.9343151, 0.1858631, 0.8029452, 0.21521)], (105, 77, 54), fill=False, stroke_width=0.03832337)
+            art.path([('M', 0.3994521, 0.6260653), ('Q', 0.2680822, 0.4988958, 0.2493151, 0.1662986), ('Q', 0.3900685, 0.01956454, 0.6715753, 0.07825816), ('Q', 0.7935616, 0.1956454, 0.6809589, 0.4206376), ('L', 0.5683562, 0.616283), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01916168)
+            art.path([('M', 0.4745205, 0.5282426), ('Q', 0.3337671, 0.4010731, 0.3900685, 0.1467341), ('Q', 0.4932877, 0.05869362, 0.6340411, 0.1467341), ('L', 0.6246575, 0.4988958), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.2680822, 0.6651944), ('Q', 0.2399315, 0.8412753, 0.3619178, 0.8021462), ('Q', 0.465137, 0.8804044, 0.5871233, 0.7825816), ('Q', 0.7466438, 0.831493, 0.7184932, 0.6651944), ('L', 0.8029452, 0.5575894), ('L', 0.6621918, 0.4499844), ('L', 0.4463699, 0.4891135), ('L', 0.2586986, 0.577154), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01916168)
+            art.ellipse(0.3337671, 0.7923639, 0.09383562, 0.09782271, (118, 83, 58))
+            art.ellipse(0.6528082, 0.7825816, 0.09383562, 0.09782271, (121, 85, 60))
+            art.ellipse(0.3337671, 0.7923639, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.6528082, 0.7825816, 0.06568493, 0.06847589, (175, 121, 98))
+            art.ellipse(0.4369863, 0.6358476, 0.0234589, 0.007825816, (21, 28, 22))
+            art.ellipse(0.6528082, 0.6358476, 0.0234589, 0.007825816, (21, 28, 22))
+            art.ellipse(0.2868493, 0.5673717, 0.03753425, 0.02934681, (153, 111, 84))
+            art.path([('M', 0.3243836, 0.5282426), ('L', 0.2023973, 0.5380249), ('M', 0.3431507, 0.4988958), ('L', 0.2117808, 0.4793313)], (175, 147, 110), fill=False, stroke_width=0.009580842)
+            art.path([('M', 0.4088356, 0.4108554), ('Q', 0.3243836, 0.3032504, 0.4088356, 0.21521), ('M', 0.6246575, 0.4108554), ('Q', 0.699726, 0.3032504, 0.615274, 0.1956454)], (91, 65, 42), fill=False, stroke_width=0.04790421)
+            art.path([('M', 0.3243836, 0.09782271), ('L', 0.3056164, 0.03912908), ('L', 0.4463699, 0.03912908), ('M', 0.5871233, 0.09782271), ('L', 0.5777397, 0.03912908), ('L', 0.7091096, 0.03912908)], (148, 117, 74), fill=False, stroke_width=0.03832337)
         elif name == 'lever' and index % 4 == 0:
-            canvas.path([
-                ('M', x + 0.9712151 * width, y + 0.5092941 * height),
-                ('L', x + 0.990405 * width, y + 0.5288824 * height),
-                ('L', x + 0.990405 * width, y),
-                ('L', x + 0.9616201 * width, y),
-                ('Z',),
-            ], (143, 17, 32))
-            canvas.path([
-                ('M', x + 0.9808101 * width, y + 0.2056765 * height),
-                ('L', x + 0.7121508 * width, y + 0.4505294 * height),
-            ], (37, 40, 44), fill=False, stroke_width=0.04847017 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7121508 * width, y + 0.4505294 * height, 0, 0, (210, 44, 60), axis_x=(0.0355014 * width, -0 * height), axis_y=(0 * width, -0.03623824 * height))
-            canvas.path([
-                ('M', x + 0.4987587 * width, y + 0.2448529 * height),
-                ('C', x + 0.6841335 * width, y - 0.02938235 * height, x + 0.7324922 * width, y + 0.1860882 * height, x + 0.6196553 * width, y + 0.2154706 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03553891 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.2730849 * width, y + 0.6268235 * height),
-                ('Q', x + 0.160248 * width, y + 0.4995 * height, x + 0.1441285 * width, y + 0.1665 * height),
-                ('Q', x + 0.2650251 * width, y + 0.01958824 * height, x + 0.5068184 * width, y + 0.07835294 * height),
-                ('Q', x + 0.6115955 * width, y + 0.1958824 * height, x + 0.5148782 * width, y + 0.4211471 * height),
-                ('L', x + 0.4181609 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.2730849 * width, y + 0.6268235 * height),
-                ('Q', x + 0.160248 * width, y + 0.4995 * height, x + 0.1441285 * width, y + 0.1665 * height),
-                ('Q', x + 0.2650251 * width, y + 0.01958824 * height, x + 0.5068184 * width, y + 0.07835294 * height),
-                ('Q', x + 0.6115955 * width, y + 0.1958824 * height, x + 0.5148782 * width, y + 0.4211471 * height),
-                ('L', x + 0.4181609 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01776946 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.3375631 * width, y + 0.5288824 * height),
-                ('Q', x + 0.2166665 * width, y + 0.4015588 * height, x + 0.2650251 * width, y + 0.1469118 * height),
-                ('Q', x + 0.3536827 * width, y + 0.05876471 * height, x + 0.4745793 * width, y + 0.1469118 * height),
-                ('L', x + 0.4665196 * width, y + 0.4995 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.160248 * width, y + 0.666 * height),
-                ('Q', x + 0.1360687 * width, y + 0.8422941 * height, x + 0.2408458 * width, y + 0.8031176 * height),
-                ('Q', x + 0.3295034 * width, y + 0.8814706 * height, x + 0.4342804 * width, y + 0.7835294 * height),
-                ('Q', x + 0.5712966 * width, y + 0.8325 * height, x + 0.5471173 * width, y + 0.666 * height),
-                ('L', x + 0.6196553 * width, y + 0.5582647 * height),
-                ('L', x + 0.4987587 * width, y + 0.4505294 * height),
-                ('L', x + 0.3133838 * width, y + 0.4897059 * height),
-                ('L', x + 0.1521883 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.160248 * width, y + 0.666 * height),
-                ('Q', x + 0.1360687 * width, y + 0.8422941 * height, x + 0.2408458 * width, y + 0.8031176 * height),
-                ('Q', x + 0.3295034 * width, y + 0.8814706 * height, x + 0.4342804 * width, y + 0.7835294 * height),
-                ('Q', x + 0.5712966 * width, y + 0.8325 * height, x + 0.5471173 * width, y + 0.666 * height),
-                ('L', x + 0.6196553 * width, y + 0.5582647 * height),
-                ('L', x + 0.4987587 * width, y + 0.4505294 * height),
-                ('L', x + 0.3133838 * width, y + 0.4897059 * height),
-                ('L', x + 0.1521883 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01776946 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.2166665 * width, y + 0.7933235 * height, 0, 0, (118, 83, 58), axis_x=(0.06447821 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.4906989 * width, y + 0.7835294 * height, 0, 0, (121, 85, 60), axis_x=(0.06447821 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.2166665 * width, y + 0.7933235 * height, 0, 0, (175, 121, 98), axis_x=(0.04029888 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.4906989 * width, y + 0.7835294 * height, 0, 0, (175, 121, 98), axis_x=(0.04029888 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.305324 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(0.02014944 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.4906989 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(0.02014944 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.1763676 * width, y + 0.5680588 * height, 0, 0, (153, 111, 84), axis_x=(0.03223911 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
-            canvas.path([
-                ('M', x + 0.2086067 * width, y + 0.5288824 * height),
-                ('L', x + 0.1038296 * width, y + 0.5386765 * height),
-                ('M', x + 0.2247263 * width, y + 0.4995 * height),
-                ('L', x + 0.1118894 * width, y + 0.4799118 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.008884728 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.2811447 * width, y + 0.4113529 * height),
-                ('Q', x + 0.2086067 * width, y + 0.3036176 * height, x + 0.2811447 * width, y + 0.2154706 * height),
-                ('M', x + 0.4665196 * width, y + 0.4113529 * height),
-                ('Q', x + 0.5309978 * width, y + 0.3036176 * height, x + 0.4584598 * width, y + 0.1958824 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04442364 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.2086067 * width, y + 0.09794118 * height),
-                ('L', x + 0.1924872 * width, y + 0.03917647 * height),
-                ('L', x + 0.3133838 * width, y + 0.03917647 * height),
-                ('M', x + 0.4342804 * width, y + 0.09794118 * height),
-                ('L', x + 0.4262207 * width, y + 0.03917647 * height),
-                ('L', x + 0.5390575 * width, y + 0.03917647 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03553891 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.9712151, 0.5092941), ('L', 0.990405, 0.5288824), ('L', 0.990405, 0), ('L', 0.9616201, 0), ('Z',)], (143, 17, 32))
+            art.path([('M', 0.9808101, 0.2056765), ('L', 0.7121508, 0.4505294)], (37, 40, 44), fill=False, stroke_width=0.04847017)
+            art.ellipse(0.7121508, 0.4505294, 0.0355014, 0.03623824, (210, 44, 60))
+            art.path([('M', 0.4987587, 0.2448529), ('C', 0.6841335, -0.02938235, 0.7324922, 0.1860882, 0.6196553, 0.2154706)], (105, 77, 54), fill=False, stroke_width=0.03553891)
+            art.path([('M', 0.2730849, 0.6268235), ('Q', 0.160248, 0.4995, 0.1441285, 0.1665), ('Q', 0.2650251, 0.01958824, 0.5068184, 0.07835294), ('Q', 0.6115955, 0.1958824, 0.5148782, 0.4211471), ('L', 0.4181609, 0.6170294), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01776946)
+            art.path([('M', 0.3375631, 0.5288824), ('Q', 0.2166665, 0.4015588, 0.2650251, 0.1469118), ('Q', 0.3536827, 0.05876471, 0.4745793, 0.1469118), ('L', 0.4665196, 0.4995), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.160248, 0.666), ('Q', 0.1360687, 0.8422941, 0.2408458, 0.8031176), ('Q', 0.3295034, 0.8814706, 0.4342804, 0.7835294), ('Q', 0.5712966, 0.8325, 0.5471173, 0.666), ('L', 0.6196553, 0.5582647), ('L', 0.4987587, 0.4505294), ('L', 0.3133838, 0.4897059), ('L', 0.1521883, 0.5778529), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01776946)
+            art.ellipse(0.2166665, 0.7933235, 0.06447821, 0.1273235, (118, 83, 58))
+            art.ellipse(0.4906989, 0.7835294, 0.06447821, 0.1273235, (121, 85, 60))
+            art.ellipse(0.2166665, 0.7933235, 0.04029888, 0.08814706, (175, 121, 98))
+            art.ellipse(0.4906989, 0.7835294, 0.04029888, 0.08814706, (175, 121, 98))
+            art.ellipse(0.305324, 0.6366176, 0.02014944, 0.02742353, (21, 28, 22))
+            art.ellipse(0.4906989, 0.6366176, 0.02014944, 0.02742353, (21, 28, 22))
+            art.ellipse(0.1763676, 0.5680588, 0.03223911, 0.02938235, (153, 111, 84))
+            art.path([('M', 0.2086067, 0.5288824), ('L', 0.1038296, 0.5386765), ('M', 0.2247263, 0.4995), ('L', 0.1118894, 0.4799118)], (175, 147, 110), fill=False, stroke_width=0.008884728)
+            art.path([('M', 0.2811447, 0.4113529), ('Q', 0.2086067, 0.3036176, 0.2811447, 0.2154706), ('M', 0.4665196, 0.4113529), ('Q', 0.5309978, 0.3036176, 0.4584598, 0.1958824)], (91, 65, 42), fill=False, stroke_width=0.04442364)
+            art.path([('M', 0.2086067, 0.09794118), ('L', 0.1924872, 0.03917647), ('L', 0.3133838, 0.03917647), ('M', 0.4342804, 0.09794118), ('L', 0.4262207, 0.03917647), ('L', 0.5390575, 0.03917647)], (148, 117, 74), fill=False, stroke_width=0.03553891)
         elif name == 'lever' and index % 4 == 1:
-            canvas.path([
-                ('M', x + 0.97 * width, y + 0.5092941 * height),
-                ('L', x + 0.99 * width, y + 0.5288824 * height),
-                ('L', x + 0.99 * width, y),
-                ('L', x + 0.96 * width, y),
-                ('Z',),
-            ], (143, 17, 32))
-            canvas.path([
-                ('M', x + 0.98 * width, y + 0.2056765 * height),
-                ('L', x + 0.7 * width, y + 0.4505294 * height),
-            ], (37, 40, 44), fill=False, stroke_width=0.04948262 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7 * width, y + 0.4505294 * height, 0, 0, (210, 44, 60), axis_x=(0.037 * width, -0 * height), axis_y=(0 * width, -0.03623824 * height))
-            canvas.path([
-                ('M', x + 0.2424 * width, y + 0.2448529 * height),
-                ('C', x + 0.0492 * width, y - 0.02938235 * height, x - 0.0012 * width, y + 0.1860882 * height, x + 0.1164 * width, y + 0.2154706 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4104 * width, y + 0.5288824 * height),
-                ('Q', x + 0.5364 * width, y + 0.4015588 * height, x + 0.486 * width, y + 0.1469118 * height),
-                ('Q', x + 0.3936 * width, y + 0.05876471 * height, x + 0.2676 * width, y + 0.1469118 * height),
-                ('L', x + 0.276 * width, y + 0.4995 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (118, 83, 58), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (121, 85, 60), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.444 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.5784 * width, y + 0.5680588 * height, 0, 0, (153, 111, 84), axis_x=(-0.0336 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.5288824 * height),
-                ('L', x + 0.654 * width, y + 0.5386765 * height),
-                ('M', x + 0.528 * width, y + 0.4995 * height),
-                ('L', x + 0.6456 * width, y + 0.4799118 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009070314 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4692 * width, y + 0.4113529 * height),
-                ('Q', x + 0.5448 * width, y + 0.3036176 * height, x + 0.4692 * width, y + 0.2154706 * height),
-                ('M', x + 0.276 * width, y + 0.4113529 * height),
-                ('Q', x + 0.2088 * width, y + 0.3036176 * height, x + 0.2844 * width, y + 0.1958824 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04535157 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.09794118 * height),
-                ('L', x + 0.5616 * width, y + 0.03917647 * height),
-                ('L', x + 0.4356 * width, y + 0.03917647 * height),
-                ('M', x + 0.3096 * width, y + 0.09794118 * height),
-                ('L', x + 0.318 * width, y + 0.03917647 * height),
-                ('L', x + 0.2004 * width, y + 0.03917647 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.97, 0.5092941), ('L', 0.99, 0.5288824), ('L', 0.99, 0), ('L', 0.96, 0), ('Z',)], (143, 17, 32))
+            art.path([('M', 0.98, 0.2056765), ('L', 0.7, 0.4505294)], (37, 40, 44), fill=False, stroke_width=0.04948262)
+            art.ellipse(0.7, 0.4505294, 0.037, 0.03623824, (210, 44, 60))
+            art.path([('M', 0.2424, 0.2448529), ('C', 0.0492, -0.02938235, -0.0012, 0.1860882, 0.1164, 0.2154706)], (105, 77, 54), fill=False, stroke_width=0.03628125)
+            art.path([('M', 0.4776, 0.6268235), ('Q', 0.5952, 0.4995, 0.612, 0.1665), ('Q', 0.486, 0.01958824, 0.234, 0.07835294), ('Q', 0.1248, 0.1958824, 0.2256, 0.4211471), ('L', 0.3264, 0.6170294), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01814063)
+            art.path([('M', 0.4104, 0.5288824), ('Q', 0.5364, 0.4015588, 0.486, 0.1469118), ('Q', 0.3936, 0.05876471, 0.2676, 0.1469118), ('L', 0.276, 0.4995), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.5952, 0.666), ('Q', 0.6204, 0.8422941, 0.5112, 0.8031176), ('Q', 0.4188, 0.8814706, 0.3096, 0.7835294), ('Q', 0.1668, 0.8325, 0.192, 0.666), ('L', 0.1164, 0.5582647), ('L', 0.2424, 0.4505294), ('L', 0.4356, 0.4897059), ('L', 0.6036, 0.5778529), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01814063)
+            art.ellipse(0.5364, 0.7933235, 0.0672, 0.1273235, (118, 83, 58))
+            art.ellipse(0.2508, 0.7835294, 0.0672, 0.1273235, (121, 85, 60))
+            art.ellipse(0.5364, 0.7933235, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.2508, 0.7835294, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.444, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.2508, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.5784, 0.5680588, 0.0336, 0.02938235, (153, 111, 84))
+            art.path([('M', 0.5448, 0.5288824), ('L', 0.654, 0.5386765), ('M', 0.528, 0.4995), ('L', 0.6456, 0.4799118)], (175, 147, 110), fill=False, stroke_width=0.009070314)
+            art.path([('M', 0.4692, 0.4113529), ('Q', 0.5448, 0.3036176, 0.4692, 0.2154706), ('M', 0.276, 0.4113529), ('Q', 0.2088, 0.3036176, 0.2844, 0.1958824)], (91, 65, 42), fill=False, stroke_width=0.04535157)
+            art.path([('M', 0.5448, 0.09794118), ('L', 0.5616, 0.03917647), ('L', 0.4356, 0.03917647), ('M', 0.3096, 0.09794118), ('L', 0.318, 0.03917647), ('L', 0.2004, 0.03917647)], (148, 117, 74), fill=False, stroke_width=0.03628125)
         elif name == 'lever' and index % 4 == 2:
-            canvas.path([
-                ('M', x + 0.97 * width, y + 0.5092941 * height),
-                ('L', x + 0.99 * width, y + 0.5288824 * height),
-                ('L', x + 0.99 * width, y),
-                ('L', x + 0.96 * width, y),
-                ('Z',),
-            ], (143, 17, 32))
-            canvas.path([
-                ('M', x + 0.98 * width, y + 0.2056765 * height),
-                ('L', x + 0.7 * width, y + 0.4505294 * height),
-            ], (37, 40, 44), fill=False, stroke_width=0.04948262 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7 * width, y + 0.4505294 * height, 0, 0, (210, 44, 60), axis_x=(0.037 * width, -0 * height), axis_y=(0 * width, -0.03623824 * height))
-            canvas.path([
-                ('M', x + 0.2424 * width, y + 0.2448529 * height),
-                ('C', x + 0.0492 * width, y - 0.02938235 * height, x - 0.0012 * width, y + 0.1860882 * height, x + 0.1164 * width, y + 0.2154706 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4104 * width, y + 0.5288824 * height),
-                ('Q', x + 0.5364 * width, y + 0.4015588 * height, x + 0.486 * width, y + 0.1469118 * height),
-                ('Q', x + 0.3936 * width, y + 0.05876471 * height, x + 0.2676 * width, y + 0.1469118 * height),
-                ('L', x + 0.276 * width, y + 0.4995 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (118, 83, 58), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (121, 85, 60), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.444 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.5784 * width, y + 0.5680588 * height, 0, 0, (153, 111, 84), axis_x=(-0.0336 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.5288824 * height),
-                ('L', x + 0.654 * width, y + 0.5386765 * height),
-                ('M', x + 0.528 * width, y + 0.4995 * height),
-                ('L', x + 0.6456 * width, y + 0.4799118 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009070314 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4692 * width, y + 0.4113529 * height),
-                ('Q', x + 0.5448 * width, y + 0.3036176 * height, x + 0.4692 * width, y + 0.2154706 * height),
-                ('M', x + 0.276 * width, y + 0.4113529 * height),
-                ('Q', x + 0.2088 * width, y + 0.3036176 * height, x + 0.2844 * width, y + 0.1958824 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04535157 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.09794118 * height),
-                ('L', x + 0.5616 * width, y + 0.03917647 * height),
-                ('L', x + 0.4356 * width, y + 0.03917647 * height),
-                ('M', x + 0.3096 * width, y + 0.09794118 * height),
-                ('L', x + 0.318 * width, y + 0.03917647 * height),
-                ('L', x + 0.2004 * width, y + 0.03917647 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.42 * width, y + 0.4015588 * height),
-                ('Q', x + 0.54 * width, y + 0.6757941 * height, x + 0.62 * width, y + 0.4995 * height),
-                ('L', x + 0.7 * width, y + 0.4505294 * height),
-            ], (135, 103, 70), fill=False, stroke_width=0.06927566 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7 * width, y + 0.4505294 * height, 0, 0, (161, 122, 84), axis_x=(0.042 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.97, 0.5092941), ('L', 0.99, 0.5288824), ('L', 0.99, 0), ('L', 0.96, 0), ('Z',)], (143, 17, 32))
+            art.path([('M', 0.98, 0.2056765), ('L', 0.7, 0.4505294)], (37, 40, 44), fill=False, stroke_width=0.04948262)
+            art.ellipse(0.7, 0.4505294, 0.037, 0.03623824, (210, 44, 60))
+            art.path([('M', 0.2424, 0.2448529), ('C', 0.0492, -0.02938235, -0.0012, 0.1860882, 0.1164, 0.2154706)], (105, 77, 54), fill=False, stroke_width=0.03628125)
+            art.path([('M', 0.4776, 0.6268235), ('Q', 0.5952, 0.4995, 0.612, 0.1665), ('Q', 0.486, 0.01958824, 0.234, 0.07835294), ('Q', 0.1248, 0.1958824, 0.2256, 0.4211471), ('L', 0.3264, 0.6170294), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01814063)
+            art.path([('M', 0.4104, 0.5288824), ('Q', 0.5364, 0.4015588, 0.486, 0.1469118), ('Q', 0.3936, 0.05876471, 0.2676, 0.1469118), ('L', 0.276, 0.4995), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.5952, 0.666), ('Q', 0.6204, 0.8422941, 0.5112, 0.8031176), ('Q', 0.4188, 0.8814706, 0.3096, 0.7835294), ('Q', 0.1668, 0.8325, 0.192, 0.666), ('L', 0.1164, 0.5582647), ('L', 0.2424, 0.4505294), ('L', 0.4356, 0.4897059), ('L', 0.6036, 0.5778529), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01814063)
+            art.ellipse(0.5364, 0.7933235, 0.0672, 0.1273235, (118, 83, 58))
+            art.ellipse(0.2508, 0.7835294, 0.0672, 0.1273235, (121, 85, 60))
+            art.ellipse(0.5364, 0.7933235, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.2508, 0.7835294, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.444, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.2508, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.5784, 0.5680588, 0.0336, 0.02938235, (153, 111, 84))
+            art.path([('M', 0.5448, 0.5288824), ('L', 0.654, 0.5386765), ('M', 0.528, 0.4995), ('L', 0.6456, 0.4799118)], (175, 147, 110), fill=False, stroke_width=0.009070314)
+            art.path([('M', 0.4692, 0.4113529), ('Q', 0.5448, 0.3036176, 0.4692, 0.2154706), ('M', 0.276, 0.4113529), ('Q', 0.2088, 0.3036176, 0.2844, 0.1958824)], (91, 65, 42), fill=False, stroke_width=0.04535157)
+            art.path([('M', 0.5448, 0.09794118), ('L', 0.5616, 0.03917647), ('L', 0.4356, 0.03917647), ('M', 0.3096, 0.09794118), ('L', 0.318, 0.03917647), ('L', 0.2004, 0.03917647)], (148, 117, 74), fill=False, stroke_width=0.03628125)
+            art.path([('M', 0.42, 0.4015588), ('Q', 0.54, 0.6757941, 0.62, 0.4995), ('L', 0.7, 0.4505294)], (135, 103, 70), fill=False, stroke_width=0.06927566)
+            art.ellipse(0.7, 0.4505294, 0.042, 0.02938235, (161, 122, 84))
         elif name == 'lever' and index % 4 == 3:
-            canvas.path([
-                ('M', x + 0.97 * width, y + 0.5092941 * height),
-                ('L', x + 0.99 * width, y + 0.5288824 * height),
-                ('L', x + 0.99 * width, y),
-                ('L', x + 0.96 * width, y),
-                ('Z',),
-            ], (143, 17, 32))
-            canvas.path([
-                ('M', x + 0.98 * width, y + 0.2056765 * height),
-                ('L', x + 0.7 * width, y + 0.01958824 * height),
-            ], (37, 40, 44), fill=False, stroke_width=0.04948262 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7 * width, y + 0.01958824 * height, 0, 0, (210, 44, 60), axis_x=(0.037 * width, -0 * height), axis_y=(0 * width, -0.03623824 * height))
-            canvas.path([
-                ('M', x + 0.2424 * width, y + 0.2448529 * height),
-                ('C', x + 0.0492 * width, y - 0.02938235 * height, x - 0.0012 * width, y + 0.1860882 * height, x + 0.1164 * width, y + 0.2154706 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.4776 * width, y + 0.6268235 * height),
-                ('Q', x + 0.5952 * width, y + 0.4995 * height, x + 0.612 * width, y + 0.1665 * height),
-                ('Q', x + 0.486 * width, y + 0.01958824 * height, x + 0.234 * width, y + 0.07835294 * height),
-                ('Q', x + 0.1248 * width, y + 0.1958824 * height, x + 0.2256 * width, y + 0.4211471 * height),
-                ('L', x + 0.3264 * width, y + 0.6170294 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4104 * width, y + 0.5288824 * height),
-                ('Q', x + 0.5364 * width, y + 0.4015588 * height, x + 0.486 * width, y + 0.1469118 * height),
-                ('Q', x + 0.3936 * width, y + 0.05876471 * height, x + 0.2676 * width, y + 0.1469118 * height),
-                ('L', x + 0.276 * width, y + 0.4995 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.5952 * width, y + 0.666 * height),
-                ('Q', x + 0.6204 * width, y + 0.8422941 * height, x + 0.5112 * width, y + 0.8031176 * height),
-                ('Q', x + 0.4188 * width, y + 0.8814706 * height, x + 0.3096 * width, y + 0.7835294 * height),
-                ('Q', x + 0.1668 * width, y + 0.8325 * height, x + 0.192 * width, y + 0.666 * height),
-                ('L', x + 0.1164 * width, y + 0.5582647 * height),
-                ('L', x + 0.2424 * width, y + 0.4505294 * height),
-                ('L', x + 0.4356 * width, y + 0.4897059 * height),
-                ('L', x + 0.6036 * width, y + 0.5778529 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.01814063 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (118, 83, 58), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (121, 85, 60), axis_x=(-0.0672 * width, -0 * height), axis_y=(0 * width, -0.1273235 * height))
-            canvas.ellipse(x + 0.5364 * width, y + 0.7933235 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.7835294 * height, 0, 0, (175, 121, 98), axis_x=(-0.042 * width, -0 * height), axis_y=(0 * width, -0.08814706 * height))
-            canvas.ellipse(x + 0.444 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.2508 * width, y + 0.6366176 * height, 0, 0, (21, 28, 22), axis_x=(-0.021 * width, -0 * height), axis_y=(0 * width, -0.02742353 * height))
-            canvas.ellipse(x + 0.5784 * width, y + 0.5680588 * height, 0, 0, (153, 111, 84), axis_x=(-0.0336 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.5288824 * height),
-                ('L', x + 0.654 * width, y + 0.5386765 * height),
-                ('M', x + 0.528 * width, y + 0.4995 * height),
-                ('L', x + 0.6456 * width, y + 0.4799118 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.009070314 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.4692 * width, y + 0.4113529 * height),
-                ('Q', x + 0.5448 * width, y + 0.3036176 * height, x + 0.4692 * width, y + 0.2154706 * height),
-                ('M', x + 0.276 * width, y + 0.4113529 * height),
-                ('Q', x + 0.2088 * width, y + 0.3036176 * height, x + 0.2844 * width, y + 0.1958824 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.04535157 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.5448 * width, y + 0.09794118 * height),
-                ('L', x + 0.5616 * width, y + 0.03917647 * height),
-                ('L', x + 0.4356 * width, y + 0.03917647 * height),
-                ('M', x + 0.3096 * width, y + 0.09794118 * height),
-                ('L', x + 0.318 * width, y + 0.03917647 * height),
-                ('L', x + 0.2004 * width, y + 0.03917647 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.03628125 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.42 * width, y + 0.4015588 * height),
-                ('Q', x + 0.54 * width, y + 0.1958824 * height, x + 0.62 * width, y + 0.06855882 * height),
-                ('L', x + 0.7 * width, y + 0.01958824 * height),
-            ], (135, 103, 70), fill=False, stroke_width=0.06927566 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.7 * width, y + 0.01958824 * height, 0, 0, (161, 122, 84), axis_x=(0.042 * width, -0 * height), axis_y=(0 * width, -0.02938235 * height))
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.97, 0.5092941), ('L', 0.99, 0.5288824), ('L', 0.99, 0), ('L', 0.96, 0), ('Z',)], (143, 17, 32))
+            art.path([('M', 0.98, 0.2056765), ('L', 0.7, 0.01958824)], (37, 40, 44), fill=False, stroke_width=0.04948262)
+            art.ellipse(0.7, 0.01958824, 0.037, 0.03623824, (210, 44, 60))
+            art.path([('M', 0.2424, 0.2448529), ('C', 0.0492, -0.02938235, -0.0012, 0.1860882, 0.1164, 0.2154706)], (105, 77, 54), fill=False, stroke_width=0.03628125)
+            art.path([('M', 0.4776, 0.6268235), ('Q', 0.5952, 0.4995, 0.612, 0.1665), ('Q', 0.486, 0.01958824, 0.234, 0.07835294), ('Q', 0.1248, 0.1958824, 0.2256, 0.4211471), ('L', 0.3264, 0.6170294), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.01814063)
+            art.path([('M', 0.4104, 0.5288824), ('Q', 0.5364, 0.4015588, 0.486, 0.1469118), ('Q', 0.3936, 0.05876471, 0.2676, 0.1469118), ('L', 0.276, 0.4995), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.5952, 0.666), ('Q', 0.6204, 0.8422941, 0.5112, 0.8031176), ('Q', 0.4188, 0.8814706, 0.3096, 0.7835294), ('Q', 0.1668, 0.8325, 0.192, 0.666), ('L', 0.1164, 0.5582647), ('L', 0.2424, 0.4505294), ('L', 0.4356, 0.4897059), ('L', 0.6036, 0.5778529), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.01814063)
+            art.ellipse(0.5364, 0.7933235, 0.0672, 0.1273235, (118, 83, 58))
+            art.ellipse(0.2508, 0.7835294, 0.0672, 0.1273235, (121, 85, 60))
+            art.ellipse(0.5364, 0.7933235, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.2508, 0.7835294, 0.042, 0.08814706, (175, 121, 98))
+            art.ellipse(0.444, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.2508, 0.6366176, 0.021, 0.02742353, (21, 28, 22))
+            art.ellipse(0.5784, 0.5680588, 0.0336, 0.02938235, (153, 111, 84))
+            art.path([('M', 0.5448, 0.5288824), ('L', 0.654, 0.5386765), ('M', 0.528, 0.4995), ('L', 0.6456, 0.4799118)], (175, 147, 110), fill=False, stroke_width=0.009070314)
+            art.path([('M', 0.4692, 0.4113529), ('Q', 0.5448, 0.3036176, 0.4692, 0.2154706), ('M', 0.276, 0.4113529), ('Q', 0.2088, 0.3036176, 0.2844, 0.1958824)], (91, 65, 42), fill=False, stroke_width=0.04535157)
+            art.path([('M', 0.5448, 0.09794118), ('L', 0.5616, 0.03917647), ('L', 0.4356, 0.03917647), ('M', 0.3096, 0.09794118), ('L', 0.318, 0.03917647), ('L', 0.2004, 0.03917647)], (148, 117, 74), fill=False, stroke_width=0.03628125)
+            art.path([('M', 0.42, 0.4015588), ('Q', 0.54, 0.1958824, 0.62, 0.06855882), ('L', 0.7, 0.01958824)], (135, 103, 70), fill=False, stroke_width=0.06927566)
+            art.ellipse(0.7, 0.01958824, 0.042, 0.02938235, (161, 122, 84))
         elif name == 'avatar' and index % 1 == 0:
-            canvas.path([
-                ('M', x + 0.664 * width, y - 0.185 * height),
-                ('C', x + 0.917 * width, y - 0.661 * height, x + 0.983 * width, y - 0.287 * height, x + 0.829 * width, y - 0.236 * height),
-            ], (105, 77, 54), fill=False, stroke_width=0.05469918 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.356 * width, y + 0.478 * height),
-                ('Q', x + 0.202 * width, y + 0.257 * height, x + 0.18 * width, y - 0.321 * height),
-                ('Q', x + 0.345 * width, y - 0.576 * height, x + 0.675 * width, y - 0.474 * height),
-                ('Q', x + 0.818 * width, y - 0.27 * height, x + 0.686 * width, y + 0.121 * height),
-                ('L', x + 0.554 * width, y + 0.461 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.356 * width, y + 0.478 * height),
-                ('Q', x + 0.202 * width, y + 0.257 * height, x + 0.18 * width, y - 0.321 * height),
-                ('Q', x + 0.345 * width, y - 0.576 * height, x + 0.675 * width, y - 0.474 * height),
-                ('Q', x + 0.818 * width, y - 0.27 * height, x + 0.686 * width, y + 0.121 * height),
-                ('L', x + 0.554 * width, y + 0.461 * height),
-                ('Z',),
-            ], (42, 37, 30), fill=False, stroke_width=0.02734959 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.444 * width, y + 0.308 * height),
-                ('Q', x + 0.279 * width, y + 0.087 * height, x + 0.345 * width, y - 0.355 * height),
-                ('Q', x + 0.466 * width, y - 0.508 * height, x + 0.631 * width, y - 0.355 * height),
-                ('L', x + 0.62 * width, y + 0.257 * height),
-                ('Z',),
-            ], (179, 147, 95))
-            canvas.path([
-                ('M', x + 0.202 * width, y + 0.546 * height),
-                ('Q', x + 0.169 * width, y + 0.852 * height, x + 0.312 * width, y + 0.784 * height),
-                ('Q', x + 0.433 * width, y + 0.92 * height, x + 0.576 * width, y + 0.75 * height),
-                ('Q', x + 0.763 * width, y + 0.835 * height, x + 0.73 * width, y + 0.546 * height),
-                ('L', x + 0.829 * width, y + 0.359 * height),
-                ('L', x + 0.664 * width, y + 0.172 * height),
-                ('L', x + 0.411 * width, y + 0.24 * height),
-                ('L', x + 0.191 * width, y + 0.393 * height),
-                ('Z',),
-            ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-            canvas.path([
-                ('M', x + 0.202 * width, y + 0.546 * height),
-                ('Q', x + 0.169 * width, y + 0.852 * height, x + 0.312 * width, y + 0.784 * height),
-                ('Q', x + 0.433 * width, y + 0.92 * height, x + 0.576 * width, y + 0.75 * height),
-                ('Q', x + 0.763 * width, y + 0.835 * height, x + 0.73 * width, y + 0.546 * height),
-                ('L', x + 0.829 * width, y + 0.359 * height),
-                ('L', x + 0.664 * width, y + 0.172 * height),
-                ('L', x + 0.411 * width, y + 0.24 * height),
-                ('L', x + 0.191 * width, y + 0.393 * height),
-                ('Z',),
-            ], (48, 36, 28), fill=False, stroke_width=0.02734959 * (width * height) ** 0.5)
-            canvas.ellipse(x + 0.279 * width, y + 0.767 * height, 0, 0, (118, 83, 58), axis_x=(0.088 * width, -0 * height), axis_y=(0 * width, -0.221 * height))
-            canvas.ellipse(x + 0.653 * width, y + 0.75 * height, 0, 0, (121, 85, 60), axis_x=(0.088 * width, -0 * height), axis_y=(0 * width, -0.221 * height))
-            canvas.ellipse(x + 0.279 * width, y + 0.767 * height, 0, 0, (175, 121, 98), axis_x=(0.055 * width, -0 * height), axis_y=(0 * width, -0.153 * height))
-            canvas.ellipse(x + 0.653 * width, y + 0.75 * height, 0, 0, (175, 121, 98), axis_x=(0.055 * width, -0 * height), axis_y=(0 * width, -0.153 * height))
-            canvas.ellipse(x + 0.4 * width, y + 0.495 * height, 0, 0, (21, 28, 22), axis_x=(0.0275 * width, -0 * height), axis_y=(0 * width, -0.0136 * height))
-            canvas.ellipse(x + 0.653 * width, y + 0.495 * height, 0, 0, (21, 28, 22), axis_x=(0.0275 * width, -0 * height), axis_y=(0 * width, -0.0136 * height))
-            canvas.ellipse(x + 0.224 * width, y + 0.376 * height, 0, 0, (153, 111, 84), axis_x=(0.044 * width, -0 * height), axis_y=(0 * width, -0.051 * height))
-            canvas.path([
-                ('M', x + 0.268 * width, y + 0.308 * height),
-                ('L', x + 0.125 * width, y + 0.325 * height),
-                ('M', x + 0.29 * width, y + 0.257 * height),
-                ('L', x + 0.136 * width, y + 0.223 * height),
-            ], (175, 147, 110), fill=False, stroke_width=0.01367479 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.367 * width, y + 0.104 * height),
-                ('Q', x + 0.268 * width, y - 0.083 * height, x + 0.367 * width, y - 0.236 * height),
-                ('M', x + 0.62 * width, y + 0.104 * height),
-                ('Q', x + 0.708 * width, y - 0.083 * height, x + 0.609 * width, y - 0.27 * height),
-            ], (91, 65, 42), fill=False, stroke_width=0.06837397 * (width * height) ** 0.5)
-            canvas.path([
-                ('M', x + 0.268 * width, y - 0.44 * height),
-                ('L', x + 0.246 * width, y - 0.542 * height),
-                ('L', x + 0.411 * width, y - 0.542 * height),
-                ('M', x + 0.576 * width, y - 0.44 * height),
-                ('L', x + 0.565 * width, y - 0.542 * height),
-                ('L', x + 0.719 * width, y - 0.542 * height),
-            ], (148, 117, 74), fill=False, stroke_width=0.05469918 * (width * height) ** 0.5)
-            canvas.rectangle(x + 0.345 * width, y + 0.478 * height, 0.099 * width, 0.051 * height, (240, 238, 225))
-            canvas.rectangle(x + 0.598 * width, y + 0.478 * height, 0.099 * width, 0.051 * height, (240, 238, 225))
-            canvas.rectangle(x + 0.389 * width, y + 0.478 * height, 0.0275 * width, 0.051 * height, (23, 28, 22))
-            canvas.rectangle(x + 0.642 * width, y + 0.478 * height, 0.0275 * width, 0.051 * height, (23, 28, 22))
+            art = canvas.local(x, y, width, height)
+            gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+            art.path([('M', 0.664, -0.185), ('C', 0.917, -0.661, 0.983, -0.287, 0.829, -0.236)], (105, 77, 54), fill=False, stroke_width=0.05469918)
+            art.path([('M', 0.356, 0.478), ('Q', 0.202, 0.257, 0.18, -0.321), ('Q', 0.345, -0.576, 0.675, -0.474), ('Q', 0.818, -0.27, 0.686, 0.121), ('L', 0.554, 0.461), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(42, 37, 30), stroke_width=0.02734959)
+            art.path([('M', 0.444, 0.308), ('Q', 0.279, 0.087, 0.345, -0.355), ('Q', 0.466, -0.508, 0.631, -0.355), ('L', 0.62, 0.257), ('Z',)], (179, 147, 95))
+            art.path([('M', 0.202, 0.546), ('Q', 0.169, 0.852, 0.312, 0.784), ('Q', 0.433, 0.92, 0.576, 0.75), ('Q', 0.763, 0.835, 0.73, 0.546), ('L', 0.829, 0.359), ('L', 0.664, 0.172), ('L', 0.411, 0.24), ('L', 0.191, 0.393), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(48, 36, 28), stroke_width=0.02734959)
+            art.ellipse(0.279, 0.767, 0.088, 0.221, (118, 83, 58))
+            art.ellipse(0.653, 0.75, 0.088, 0.221, (121, 85, 60))
+            art.ellipse(0.279, 0.767, 0.055, 0.153, (175, 121, 98))
+            art.ellipse(0.653, 0.75, 0.055, 0.153, (175, 121, 98))
+            art.ellipse(0.4, 0.495, 0.0275, 0.0136, (21, 28, 22))
+            art.ellipse(0.653, 0.495, 0.0275, 0.0136, (21, 28, 22))
+            art.ellipse(0.224, 0.376, 0.044, 0.051, (153, 111, 84))
+            art.path([('M', 0.268, 0.308), ('L', 0.125, 0.325), ('M', 0.29, 0.257), ('L', 0.136, 0.223)], (175, 147, 110), fill=False, stroke_width=0.01367479)
+            art.path([('M', 0.367, 0.104), ('Q', 0.268, -0.083, 0.367, -0.236), ('M', 0.62, 0.104), ('Q', 0.708, -0.083, 0.609, -0.27)], (91, 65, 42), fill=False, stroke_width=0.06837397)
+            art.path([('M', 0.268, -0.44), ('L', 0.246, -0.542), ('L', 0.411, -0.542), ('M', 0.576, -0.44), ('L', 0.565, -0.542), ('L', 0.719, -0.542)], (148, 117, 74), fill=False, stroke_width=0.05469918)
+            art.rectangle(0.345, 0.478, 0.099, 0.051, (240, 238, 225))
+            art.rectangle(0.598, 0.478, 0.099, 0.051, (240, 238, 225))
+            art.rectangle(0.389, 0.478, 0.0275, 0.051, (23, 28, 22))
+            art.rectangle(0.642, 0.478, 0.0275, 0.051, (23, 28, 22))
         if frame is None and self.sleeping:
             for index in range(3):
                 phase = (game.elapsed_time * 0.6 + index / 3) % 1
                 lettering(canvas, "Z", self.x + 7 + phase * 4, self.y + 16 + phase * 6, (117, 149, 135), 0.5)
+
+
 
 
 
@@ -2542,353 +1673,38 @@ class Player(Entity):
             name, index = frame
             x, y, width, height = bounds
             if name == 'player_avatar_original':
-                canvas.path([
-                    ('M', x + 0.35 * width, y + 0.19 * height),
-                    ('Q', x + 0.09 * width, y + 0.03 * height, x + 0.23 * width, y + 0.37 * height),
-                ], (73, 58, 44), fill=False, stroke_width=0.06 * (width * height) ** 0.5)
-                canvas.path([
-                    ('M', x + 0.35 * width, y + 0.19 * height),
-                    ('Q', x + 0.09 * width, y + 0.03 * height, x + 0.23 * width, y + 0.37 * height),
-                ], (141, 116, 84), fill=False, stroke_width=0.035 * (width * height) ** 0.5)
-                canvas.path([
-                    ('M', x + 0.71 * width, y + 0.57 * height),
-                    ('Q', x + 0.81 * width, y + 0.4 * height, x + 0.76 * width, y + 0.14 * height),
-                    ('L', x + 0.8 * width, y + 0.03 * height),
-                    ('L', x + 0.6 * width, y + 0.03 * height),
-                    ('L', x + 0.52 * width, y + 0.23 * height),
-                    ('L', x + 0.43 * width, y + 0.03 * height),
-                    ('L', x + 0.22 * width, y + 0.03 * height),
-                    ('L', x + 0.28 * width, y + 0.16 * height),
-                    ('Q', x + 0.2 * width, y + 0.39 * height, x + 0.34 * width, y + 0.56 * height),
-                    ('Z',),
-                ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-                canvas.path([
-                    ('M', x + 0.71 * width, y + 0.57 * height),
-                    ('Q', x + 0.81 * width, y + 0.4 * height, x + 0.76 * width, y + 0.14 * height),
-                    ('L', x + 0.8 * width, y + 0.03 * height),
-                    ('L', x + 0.6 * width, y + 0.03 * height),
-                    ('L', x + 0.52 * width, y + 0.23 * height),
-                    ('L', x + 0.43 * width, y + 0.03 * height),
-                    ('L', x + 0.22 * width, y + 0.03 * height),
-                    ('L', x + 0.28 * width, y + 0.16 * height),
-                    ('Q', x + 0.2 * width, y + 0.39 * height, x + 0.34 * width, y + 0.56 * height),
-                    ('Z',),
-                ], (73, 58, 44), fill=False, stroke_width=0.016 * (width * height) ** 0.5)
-                canvas.path([
-                    ('M', x + 0.64 * width, y + 0.44 * height),
-                    ('Q', x + 0.59 * width, y + 0.3 * height, x + 0.63 * width, y + 0.1 * height),
-                    ('L', x + 0.49 * width, y + 0.1 * height),
-                    ('L', x + 0.41 * width, y + 0.45 * height),
-                    ('Z',),
-                ], (178, 154, 116))
-                canvas.ellipse(x + 0.34 * width, y + 0.16 * height, 0, 0, (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}, axis_x=(-0.17 * width, -0 * height), axis_y=(0 * width, -0.13 * height))
-                canvas.path([
-                    ('M', x + 0.74 * width, y + 0.31 * height),
-                    ('Q', x + 0.89 * width, y + 0.1 * height, x + 0.74 * width, y + 0.03 * height),
-                    ('L', x + 0.57 * width, y + 0.03 * height),
-                    ('L', x + 0.58 * width, y + 0.39 * height),
-                    ('M', x + 0.41 * width, y + 0.4 * height),
-                    ('L', x + 0.42 * width, y + 0.04 * height),
-                    ('L', x + 0.27 * width, y + 0.04 * height),
-                    ('L', x + 0.31 * width, y + 0.32 * height),
-                ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-                canvas.path([
-                    ('M', x + 0.74 * width, y + 0.31 * height),
-                    ('Q', x + 0.89 * width, y + 0.1 * height, x + 0.74 * width, y + 0.03 * height),
-                    ('L', x + 0.57 * width, y + 0.03 * height),
-                    ('L', x + 0.58 * width, y + 0.39 * height),
-                    ('M', x + 0.41 * width, y + 0.4 * height),
-                    ('L', x + 0.42 * width, y + 0.04 * height),
-                    ('L', x + 0.27 * width, y + 0.04 * height),
-                    ('L', x + 0.31 * width, y + 0.32 * height),
-                ], (73, 58, 44), fill=False, stroke_width=0.013 * (width * height) ** 0.5)
-                canvas.path([
-                    ('M', x + 0.83 * width, y + 0.78 * height),
-                    ('L', x + 0.83 * width, y + 0.97 * height),
-                    ('L', x + 0.69 * width, y + 0.88 * height),
-                    ('Q', x + 0.58 * width, y + 0.92 * height, x + 0.47 * width, y + 0.87 * height),
-                    ('L', x + 0.34 * width, y + 0.97 * height),
-                    ('L', x + 0.33 * width, y + 0.74 * height),
-                    ('Q', x + 0.21 * width, y + 0.64 * height, x + 0.32 * width, y + 0.51 * height),
-                    ('L', x + 0.47 * width, y + 0.45 * height),
-                    ('L', x + 0.75 * width, y + 0.48 * height),
-                    ('L', x + 0.88 * width, y + 0.58 * height),
-                    ('L', x + 0.89 * width, y + 0.7 * height),
-                    ('Z',),
-                ], (104, 83, 55), gradient={'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)})
-                canvas.path([
-                    ('M', x + 0.83 * width, y + 0.78 * height),
-                    ('L', x + 0.83 * width, y + 0.97 * height),
-                    ('L', x + 0.69 * width, y + 0.88 * height),
-                    ('Q', x + 0.58 * width, y + 0.92 * height, x + 0.47 * width, y + 0.87 * height),
-                    ('L', x + 0.34 * width, y + 0.97 * height),
-                    ('L', x + 0.33 * width, y + 0.74 * height),
-                    ('Q', x + 0.21 * width, y + 0.64 * height, x + 0.32 * width, y + 0.51 * height),
-                    ('L', x + 0.47 * width, y + 0.45 * height),
-                    ('L', x + 0.75 * width, y + 0.48 * height),
-                    ('L', x + 0.88 * width, y + 0.58 * height),
-                    ('L', x + 0.89 * width, y + 0.7 * height),
-                    ('Z',),
-                ], (73, 58, 44), fill=False, stroke_width=0.016 * (width * height) ** 0.5)
-                canvas.path([
-                    ('M', x + 0.79 * width, y + 0.91 * height),
-                    ('L', x + 0.78 * width, y + 0.76 * height),
-                    ('L', x + 0.71 * width, y + 0.84 * height),
-                    ('Z',),
-                    ('M', x + 0.38 * width, y + 0.9 * height),
-                    ('L', x + 0.45 * width, y + 0.8 * height),
-                    ('L', x + 0.37 * width, y + 0.76 * height),
-                    ('Z',),
-                ], (177, 124, 101))
-                canvas.path([
-                    ('M', x + 0.86 * width, y + 0.66 * height),
-                    ('Q', x + 0.66 * width, y + 0.72 * height, x + 0.32 * width, y + 0.66 * height),
-                    ('L', x + 0.33 * width, y + 0.55 * height),
-                    ('Q', x + 0.57 * width, y + 0.44 * height, x + 0.81 * width, y + 0.54 * height),
-                    ('Z',),
-                ], (174, 146, 106))
-                canvas.ellipse(x + 0.73 * width, y + 0.65 * height, 0, 0, (39, 43, 35), axis_x=(-0.02 * width, -0 * height), axis_y=(0 * width, -0.03 * height))
-                canvas.ellipse(x + 0.45 * width, y + 0.65 * height, 0, 0, (39, 43, 35), axis_x=(-0.02 * width, -0 * height), axis_y=(0 * width, -0.03 * height))
-                canvas.path([
-                    ('M', x + 0.63 * width, y + 0.58 * height),
-                    ('L', x + 0.57 * width, y + 0.59 * height),
-                    ('L', x + 0.55 * width, y + 0.56 * height),
-                    ('L', x + 0.59 * width, y + 0.53 * height),
-                    ('Z',),
-                ], (149, 103, 80))
-                canvas.path([
-                    ('M', x + 0.68 * width, y + 0.87 * height),
-                    ('L', x + 0.66 * width, y + 0.74 * height),
-                    ('L', x + 0.61 * width, y + 0.86 * height),
-                    ('L', x + 0.58 * width, y + 0.75 * height),
-                    ('L', x + 0.54 * width, y + 0.86 * height),
-                    ('M', x + 0.84 * width, y + 0.43 * height),
-                    ('L', x + 0.74 * width, y + 0.38 * height),
-                    ('L', x + 0.83 * width, y + 0.34 * height),
-                    ('M', x + 0.44 * width, y + 0.31 * height),
-                    ('L', x + 0.34 * width, y + 0.28 * height),
-                    ('L', x + 0.41 * width, y + 0.23 * height),
-                ], (104, 80, 55))
+                art = canvas.local(x, y, width, height)
+                gradient_1 = {'stops': [(0.0, [145, 117, 77]), (0.55, [104, 83, 55]), (1.0, [60, 51, 39])], 'axis': (0.0, 0.0, 0.8, 1.0)}
+                art.path([('M', 0.35, 0.19), ('Q', 0.09, 0.03, 0.23, 0.37)], (73, 58, 44), fill=False, stroke_width=0.06)
+                art.path([('M', 0.35, 0.19), ('Q', 0.09, 0.03, 0.23, 0.37)], (141, 116, 84), fill=False, stroke_width=0.035)
+                art.path([('M', 0.71, 0.57), ('Q', 0.81, 0.4, 0.76, 0.14), ('L', 0.8, 0.03), ('L', 0.6, 0.03), ('L', 0.52, 0.23), ('L', 0.43, 0.03), ('L', 0.22, 0.03), ('L', 0.28, 0.16), ('Q', 0.2, 0.39, 0.34, 0.56), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(73, 58, 44), stroke_width=0.016)
+                art.path([('M', 0.64, 0.44), ('Q', 0.59, 0.3, 0.63, 0.1), ('L', 0.49, 0.1), ('L', 0.41, 0.45), ('Z',)], (178, 154, 116))
+                art.ellipse(0.34, 0.16, 0.17, 0.13, (104, 83, 55), gradient=gradient_1)
+                art.path([('M', 0.74, 0.31), ('Q', 0.89, 0.1, 0.74, 0.03), ('L', 0.57, 0.03), ('L', 0.58, 0.39), ('M', 0.41, 0.4), ('L', 0.42, 0.04), ('L', 0.27, 0.04), ('L', 0.31, 0.32)], (104, 83, 55), gradient=gradient_1, stroke=(73, 58, 44), stroke_width=0.013)
+                art.path([('M', 0.83, 0.78), ('L', 0.83, 0.97), ('L', 0.69, 0.88), ('Q', 0.58, 0.92, 0.47, 0.87), ('L', 0.34, 0.97), ('L', 0.33, 0.74), ('Q', 0.21, 0.64, 0.32, 0.51), ('L', 0.47, 0.45), ('L', 0.75, 0.48), ('L', 0.88, 0.58), ('L', 0.89, 0.7), ('Z',)], (104, 83, 55), gradient=gradient_1, stroke=(73, 58, 44), stroke_width=0.016)
+                art.path([('M', 0.79, 0.91), ('L', 0.78, 0.76), ('L', 0.71, 0.84), ('Z',), ('M', 0.38, 0.9), ('L', 0.45, 0.8), ('L', 0.37, 0.76), ('Z',)], (177, 124, 101))
+                art.path([('M', 0.86, 0.66), ('Q', 0.66, 0.72, 0.32, 0.66), ('L', 0.33, 0.55), ('Q', 0.57, 0.44, 0.81, 0.54), ('Z',)], (174, 146, 106))
+                art.ellipse(0.73, 0.65, 0.02, 0.03, (39, 43, 35))
+                art.ellipse(0.45, 0.65, 0.02, 0.03, (39, 43, 35))
+                art.path([('M', 0.63, 0.58), ('L', 0.57, 0.59), ('L', 0.55, 0.56), ('L', 0.59, 0.53), ('Z',)], (149, 103, 80))
+                art.path([('M', 0.68, 0.87), ('L', 0.66, 0.74), ('L', 0.61, 0.86), ('L', 0.58, 0.75), ('L', 0.54, 0.86), ('M', 0.84, 0.43), ('L', 0.74, 0.38), ('L', 0.83, 0.34), ('M', 0.44, 0.31), ('L', 0.34, 0.28), ('L', 0.41, 0.23)], (104, 80, 55))
             elif name == 'player_avatar':
-                canvas.path([
-                    ('M', x + 0.0625 * width, y + 0.9375 * height),
-                    ('L', x + 0.375 * width, y + 0.78125 * height),
-                    ('L', x + 0.625 * width, y + 0.78125 * height),
-                    ('L', x + 0.9375 * width, y + 0.9375 * height),
-                    ('L', x + 0.90625 * width, y + 0.5625 * height),
-                    ('L', x + 0.96875 * width, y + 0.40625 * height),
-                    ('L', x + 0.96875 * width, y + 0.1875 * height),
-                    ('L', x + 0.8125 * width, y + 0.0625 * height),
-                    ('L', x + 0.1875 * width, y + 0.0625 * height),
-                    ('L', x + 0.03125 * width, y + 0.1875 * height),
-                    ('L', x + 0.03125 * width, y + 0.40625 * height),
-                    ('L', x + 0.09375 * width, y + 0.5625 * height),
-                    ('Z',),
-                ], (64, 49, 41))
-                canvas.path([
-                    ('M', x + 0.125 * width, y + 0.84375 * height),
-                    ('L', x + 0.375 * width, y + 0.6875 * height),
-                    ('L', x + 0.625 * width, y + 0.6875 * height),
-                    ('L', x + 0.875 * width, y + 0.84375 * height),
-                    ('L', x + 0.84375 * width, y + 0.53125 * height),
-                    ('L', x + 0.90625 * width, y + 0.375 * height),
-                    ('L', x + 0.90625 * width, y + 0.21875 * height),
-                    ('L', x + 0.78125 * width, y + 0.125 * height),
-                    ('L', x + 0.21875 * width, y + 0.125 * height),
-                    ('L', x + 0.09375 * width, y + 0.21875 * height),
-                    ('L', x + 0.09375 * width, y + 0.375 * height),
-                    ('L', x + 0.15625 * width, y + 0.53125 * height),
-                    ('Z',),
-                ], (194, 125, 73))
-                canvas.path([
-                    ('M', x + 0.21875 * width, y + 0.625 * height),
-                    ('L', x + 0.375 * width, y + 0.6875 * height),
-                    ('L', x + 0.625 * width, y + 0.6875 * height),
-                    ('L', x + 0.8125 * width, y + 0.59375 * height),
-                    ('L', x + 0.8125 * width, y + 0.3125 * height),
-                    ('L', x + 0.71875 * width, y + 0.1875 * height),
-                    ('L', x + 0.25 * width, y + 0.1875 * height),
-                    ('L', x + 0.15625 * width, y + 0.28125 * height),
-                    ('L', x + 0.15625 * width, y + 0.46875 * height),
-                    ('Z',),
-                ], (228, 161, 98))
-                canvas.path([
-                    ('M', x + 0.8125 * width, y + 0.59375 * height),
-                    ('L', x + 0.84375 * width, y + 0.46875 * height),
-                    ('L', x + 0.90625 * width, y + 0.375 * height),
-                    ('L', x + 0.90625 * width, y + 0.21875 * height),
-                    ('L', x + 0.78125 * width, y + 0.125 * height),
-                    ('L', x + 0.59375 * width, y + 0.125 * height),
-                    ('L', x + 0.71875 * width, y + 0.21875 * height),
-                    ('L', x + 0.78125 * width, y + 0.375 * height),
-                    ('Z',),
-                ], (177, 106, 59))
-                canvas.path([
-                    ('M', x + 0.1875 * width, y + 0.75 * height),
-                    ('L', x + 0.3125 * width, y + 0.65625 * height),
-                    ('L', x + 0.1875 * width, y + 0.59375 * height),
-                    ('Z',),
-                    ('M', x + 0.8125 * width, y + 0.75 * height),
-                    ('L', x + 0.6875 * width, y + 0.65625 * height),
-                    ('L', x + 0.8125 * width, y + 0.59375 * height),
-                    ('Z',),
-                ], (216, 149, 131))
-                canvas.path([
-                    ('M', x + 0.34375 * width, y + 0.6875 * height),
-                    ('L', x + 0.4375 * width, y + 0.6875 * height),
-                    ('L', x + 0.4375 * width, y + 0.5625 * height),
-                    ('L', x + 0.40625 * width, y + 0.5625 * height),
-                    ('Z',),
-                    ('M', x + 0.5 * width, y + 0.6875 * height),
-                    ('L', x + 0.5625 * width, y + 0.6875 * height),
-                    ('L', x + 0.53125 * width, y + 0.53125 * height),
-                    ('L', x + 0.5 * width, y + 0.53125 * height),
-                    ('Z',),
-                    ('M', x + 0.625 * width, y + 0.6875 * height),
-                    ('L', x + 0.71875 * width, y + 0.6875 * height),
-                    ('L', x + 0.65625 * width, y + 0.5625 * height),
-                    ('L', x + 0.625 * width, y + 0.5625 * height),
-                    ('Z',),
-                ], (146, 85, 49))
-                canvas.path([
-                    ('M', x + 0.21875 * width, y + 0.53125 * height),
-                    ('L', x + 0.375 * width, y + 0.53125 * height),
-                    ('L', x + 0.375 * width, y + 0.5 * height),
-                    ('L', x + 0.21875 * width, y + 0.5 * height),
-                    ('Z',),
-                    ('M', x + 0.625 * width, y + 0.59375 * height),
-                    ('L', x + 0.78125 * width, y + 0.59375 * height),
-                    ('L', x + 0.78125 * width, y + 0.5625 * height),
-                    ('L', x + 0.625 * width, y + 0.5625 * height),
-                    ('Z',),
-                ], (240, 199, 139))
-                canvas.path([
-                    ('M', x + 0.21875 * width, y + 0.46875 * height),
-                    ('L', x + 0.375 * width, y + 0.46875 * height),
-                    ('L', x + 0.375 * width, y + 0.34375 * height),
-                    ('L', x + 0.21875 * width, y + 0.34375 * height),
-                    ('Z',),
-                    ('M', x + 0.625 * width, y + 0.5 * height),
-                    ('L', x + 0.78125 * width, y + 0.5 * height),
-                    ('L', x + 0.78125 * width, y + 0.34375 * height),
-                    ('L', x + 0.625 * width, y + 0.34375 * height),
-                    ('Z',),
-                ], (90, 60, 44))
-                canvas.path([
-                    ('M', x + 0.25 * width, y + 0.46875 * height),
-                    ('L', x + 0.34375 * width, y + 0.46875 * height),
-                    ('L', x + 0.34375 * width, y + 0.375 * height),
-                    ('L', x + 0.25 * width, y + 0.375 * height),
-                    ('Z',),
-                    ('M', x + 0.65625 * width, y + 0.5 * height),
-                    ('L', x + 0.75 * width, y + 0.5 * height),
-                    ('L', x + 0.75 * width, y + 0.375 * height),
-                    ('L', x + 0.65625 * width, y + 0.375 * height),
-                    ('Z',),
-                ], (229, 190, 118))
-                canvas.path([
-                    ('M', x + 0.28125 * width, y + 0.46875 * height),
-                    ('L', x + 0.3125 * width, y + 0.46875 * height),
-                    ('L', x + 0.3125 * width, y + 0.375 * height),
-                    ('L', x + 0.28125 * width, y + 0.375 * height),
-                    ('Z',),
-                    ('M', x + 0.6875 * width, y + 0.5 * height),
-                    ('L', x + 0.71875 * width, y + 0.5 * height),
-                    ('L', x + 0.71875 * width, y + 0.375 * height),
-                    ('L', x + 0.6875 * width, y + 0.375 * height),
-                    ('Z',),
-                ], (38, 53, 45))
-                canvas.path([
-                    ('M', x + 0.25 * width, y + 0.46875 * height),
-                    ('L', x + 0.28125 * width, y + 0.46875 * height),
-                    ('L', x + 0.28125 * width, y + 0.4375 * height),
-                    ('L', x + 0.25 * width, y + 0.4375 * height),
-                    ('Z',),
-                    ('M', x + 0.65625 * width, y + 0.5 * height),
-                    ('L', x + 0.6875 * width, y + 0.5 * height),
-                    ('L', x + 0.6875 * width, y + 0.46875 * height),
-                    ('L', x + 0.65625 * width, y + 0.46875 * height),
-                    ('Z',),
-                ], (255, 240, 200))
-                canvas.path([
-                    ('M', x + 0.25 * width, y + 0.34375 * height),
-                    ('L', x + 0.4375 * width, y + 0.34375 * height),
-                    ('L', x + 0.4375 * width, y + 0.375 * height),
-                    ('L', x + 0.59375 * width, y + 0.375 * height),
-                    ('L', x + 0.59375 * width, y + 0.34375 * height),
-                    ('L', x + 0.75 * width, y + 0.34375 * height),
-                    ('L', x + 0.75 * width, y + 0.21875 * height),
-                    ('L', x + 0.65625 * width, y + 0.21875 * height),
-                    ('L', x + 0.65625 * width, y + 0.15625 * height),
-                    ('L', x + 0.34375 * width, y + 0.15625 * height),
-                    ('L', x + 0.34375 * width, y + 0.1875 * height),
-                    ('L', x + 0.25 * width, y + 0.1875 * height),
-                    ('Z',),
-                ], (238, 209, 162))
-                canvas.path([
-                    ('M', x + 0.4375 * width, y + 0.34375 * height),
-                    ('L', x + 0.5625 * width, y + 0.34375 * height),
-                    ('L', x + 0.5625 * width, y + 0.28125 * height),
-                    ('L', x + 0.53125 * width, y + 0.28125 * height),
-                    ('L', x + 0.53125 * width, y + 0.25 * height),
-                    ('L', x + 0.46875 * width, y + 0.25 * height),
-                    ('L', x + 0.46875 * width, y + 0.28125 * height),
-                    ('L', x + 0.4375 * width, y + 0.28125 * height),
-                    ('Z',),
-                ], (183, 118, 98))
-                canvas.path([
-                    ('M', x + 0.46875 * width, y + 0.25 * height),
-                    ('L', x + 0.53125 * width, y + 0.25 * height),
-                    ('L', x + 0.53125 * width, y + 0.21875 * height),
-                    ('L', x + 0.59375 * width, y + 0.21875 * height),
-                    ('L', x + 0.59375 * width, y + 0.1875 * height),
-                    ('L', x + 0.53125 * width, y + 0.1875 * height),
-                    ('L', x + 0.53125 * width, y + 0.21875 * height),
-                    ('L', x + 0.46875 * width, y + 0.21875 * height),
-                    ('L', x + 0.46875 * width, y + 0.1875 * height),
-                    ('L', x + 0.40625 * width, y + 0.1875 * height),
-                    ('L', x + 0.40625 * width, y + 0.21875 * height),
-                    ('L', x + 0.46875 * width, y + 0.21875 * height),
-                    ('Z',),
-                ], (109, 72, 55))
-                canvas.path([
-                    ('M', x, y + 0.375 * height),
-                    ('L', x + 0.09375 * width, y + 0.375 * height),
-                    ('L', x + 0.09375 * width, y + 0.34375 * height),
-                    ('L', x + 0.21875 * width, y + 0.34375 * height),
-                    ('L', x + 0.21875 * width, y + 0.3125 * height),
-                    ('L', x + 0.09375 * width, y + 0.3125 * height),
-                    ('L', x + 0.09375 * width, y + 0.34375 * height),
-                    ('L', x, y + 0.34375 * height),
-                    ('Z',),
-                    ('M', x + 0.03125 * width, y + 0.21875 * height),
-                    ('L', x + 0.125 * width, y + 0.21875 * height),
-                    ('L', x + 0.125 * width, y + 0.25 * height),
-                    ('L', x + 0.21875 * width, y + 0.25 * height),
-                    ('L', x + 0.21875 * width, y + 0.21875 * height),
-                    ('L', x + 0.125 * width, y + 0.21875 * height),
-                    ('L', x + 0.125 * width, y + 0.1875 * height),
-                    ('L', x + 0.03125 * width, y + 0.1875 * height),
-                    ('Z',),
-                    ('M', x + 0.78125 * width, y + 0.34375 * height),
-                    ('L', x + 0.90625 * width, y + 0.34375 * height),
-                    ('L', x + 0.90625 * width, y + 0.375 * height),
-                    ('L', x + 1 * width, y + 0.375 * height),
-                    ('L', x + 1 * width, y + 0.34375 * height),
-                    ('L', x + 0.90625 * width, y + 0.34375 * height),
-                    ('L', x + 0.90625 * width, y + 0.3125 * height),
-                    ('L', x + 0.78125 * width, y + 0.3125 * height),
-                    ('Z',),
-                    ('M', x + 0.78125 * width, y + 0.25 * height),
-                    ('L', x + 0.90625 * width, y + 0.25 * height),
-                    ('L', x + 0.90625 * width, y + 0.21875 * height),
-                    ('L', x + 0.96875 * width, y + 0.21875 * height),
-                    ('L', x + 0.96875 * width, y + 0.1875 * height),
-                    ('L', x + 0.875 * width, y + 0.1875 * height),
-                    ('L', x + 0.875 * width, y + 0.21875 * height),
-                    ('L', x + 0.78125 * width, y + 0.21875 * height),
-                    ('Z',),
-                ], (243, 212, 163))
+                art = canvas.local(x, y, width, height)
+                art.path([('M', 0.0625, 0.9375), ('L', 0.375, 0.78125), ('L', 0.625, 0.78125), ('L', 0.9375, 0.9375), ('L', 0.90625, 0.5625), ('L', 0.96875, 0.40625), ('L', 0.96875, 0.1875), ('L', 0.8125, 0.0625), ('L', 0.1875, 0.0625), ('L', 0.03125, 0.1875), ('L', 0.03125, 0.40625), ('L', 0.09375, 0.5625), ('Z',)], (64, 49, 41))
+                art.path([('M', 0.125, 0.84375), ('L', 0.375, 0.6875), ('L', 0.625, 0.6875), ('L', 0.875, 0.84375), ('L', 0.84375, 0.53125), ('L', 0.90625, 0.375), ('L', 0.90625, 0.21875), ('L', 0.78125, 0.125), ('L', 0.21875, 0.125), ('L', 0.09375, 0.21875), ('L', 0.09375, 0.375), ('L', 0.15625, 0.53125), ('Z',)], (194, 125, 73))
+                art.path([('M', 0.21875, 0.625), ('L', 0.375, 0.6875), ('L', 0.625, 0.6875), ('L', 0.8125, 0.59375), ('L', 0.8125, 0.3125), ('L', 0.71875, 0.1875), ('L', 0.25, 0.1875), ('L', 0.15625, 0.28125), ('L', 0.15625, 0.46875), ('Z',)], (228, 161, 98))
+                art.path([('M', 0.8125, 0.59375), ('L', 0.84375, 0.46875), ('L', 0.90625, 0.375), ('L', 0.90625, 0.21875), ('L', 0.78125, 0.125), ('L', 0.59375, 0.125), ('L', 0.71875, 0.21875), ('L', 0.78125, 0.375), ('Z',)], (177, 106, 59))
+                art.path([('M', 0.1875, 0.75), ('L', 0.3125, 0.65625), ('L', 0.1875, 0.59375), ('Z',), ('M', 0.8125, 0.75), ('L', 0.6875, 0.65625), ('L', 0.8125, 0.59375), ('Z',)], (216, 149, 131))
+                art.path([('M', 0.34375, 0.6875), ('L', 0.4375, 0.6875), ('L', 0.4375, 0.5625), ('L', 0.40625, 0.5625), ('Z',), ('M', 0.5, 0.6875), ('L', 0.5625, 0.6875), ('L', 0.53125, 0.53125), ('L', 0.5, 0.53125), ('Z',), ('M', 0.625, 0.6875), ('L', 0.71875, 0.6875), ('L', 0.65625, 0.5625), ('L', 0.625, 0.5625), ('Z',)], (146, 85, 49))
+                art.path([('M', 0.21875, 0.53125), ('L', 0.375, 0.53125), ('L', 0.375, 0.5), ('L', 0.21875, 0.5), ('Z',), ('M', 0.625, 0.59375), ('L', 0.78125, 0.59375), ('L', 0.78125, 0.5625), ('L', 0.625, 0.5625), ('Z',)], (240, 199, 139))
+                art.path([('M', 0.21875, 0.46875), ('L', 0.375, 0.46875), ('L', 0.375, 0.34375), ('L', 0.21875, 0.34375), ('Z',), ('M', 0.625, 0.5), ('L', 0.78125, 0.5), ('L', 0.78125, 0.34375), ('L', 0.625, 0.34375), ('Z',)], (90, 60, 44))
+                art.path([('M', 0.25, 0.46875), ('L', 0.34375, 0.46875), ('L', 0.34375, 0.375), ('L', 0.25, 0.375), ('Z',), ('M', 0.65625, 0.5), ('L', 0.75, 0.5), ('L', 0.75, 0.375), ('L', 0.65625, 0.375), ('Z',)], (229, 190, 118))
+                art.path([('M', 0.28125, 0.46875), ('L', 0.3125, 0.46875), ('L', 0.3125, 0.375), ('L', 0.28125, 0.375), ('Z',), ('M', 0.6875, 0.5), ('L', 0.71875, 0.5), ('L', 0.71875, 0.375), ('L', 0.6875, 0.375), ('Z',)], (38, 53, 45))
+                art.path([('M', 0.25, 0.46875), ('L', 0.28125, 0.46875), ('L', 0.28125, 0.4375), ('L', 0.25, 0.4375), ('Z',), ('M', 0.65625, 0.5), ('L', 0.6875, 0.5), ('L', 0.6875, 0.46875), ('L', 0.65625, 0.46875), ('Z',)], (255, 240, 200))
+                art.path([('M', 0.25, 0.34375), ('L', 0.4375, 0.34375), ('L', 0.4375, 0.375), ('L', 0.59375, 0.375), ('L', 0.59375, 0.34375), ('L', 0.75, 0.34375), ('L', 0.75, 0.21875), ('L', 0.65625, 0.21875), ('L', 0.65625, 0.15625), ('L', 0.34375, 0.15625), ('L', 0.34375, 0.1875), ('L', 0.25, 0.1875), ('Z',)], (238, 209, 162))
+                art.path([('M', 0.4375, 0.34375), ('L', 0.5625, 0.34375), ('L', 0.5625, 0.28125), ('L', 0.53125, 0.28125), ('L', 0.53125, 0.25), ('L', 0.46875, 0.25), ('L', 0.46875, 0.28125), ('L', 0.4375, 0.28125), ('Z',)], (183, 118, 98))
+                art.path([('M', 0.46875, 0.25), ('L', 0.53125, 0.25), ('L', 0.53125, 0.21875), ('L', 0.59375, 0.21875), ('L', 0.59375, 0.1875), ('L', 0.53125, 0.1875), ('L', 0.53125, 0.21875), ('L', 0.46875, 0.21875), ('L', 0.46875, 0.1875), ('L', 0.40625, 0.1875), ('L', 0.40625, 0.21875), ('L', 0.46875, 0.21875), ('Z',)], (109, 72, 55))
+                art.path([('M', 0, 0.375), ('L', 0.09375, 0.375), ('L', 0.09375, 0.34375), ('L', 0.21875, 0.34375), ('L', 0.21875, 0.3125), ('L', 0.09375, 0.3125), ('L', 0.09375, 0.34375), ('L', 0, 0.34375), ('Z',), ('M', 0.03125, 0.21875), ('L', 0.125, 0.21875), ('L', 0.125, 0.25), ('L', 0.21875, 0.25), ('L', 0.21875, 0.21875), ('L', 0.125, 0.21875), ('L', 0.125, 0.1875), ('L', 0.03125, 0.1875), ('Z',), ('M', 0.78125, 0.34375), ('L', 0.90625, 0.34375), ('L', 0.90625, 0.375), ('L', 1, 0.375), ('L', 1, 0.34375), ('L', 0.90625, 0.34375), ('L', 0.90625, 0.3125), ('L', 0.78125, 0.3125), ('Z',), ('M', 0.78125, 0.25), ('L', 0.90625, 0.25), ('L', 0.90625, 0.21875), ('L', 0.96875, 0.21875), ('L', 0.96875, 0.1875), ('L', 0.875, 0.1875), ('L', 0.875, 0.21875), ('L', 0.78125, 0.21875), ('Z',)], (243, 212, 163))
             return
         moving = self.grounded and abs(self.velocity_x) > 2
         cadence = 22 if self.sprinting else 16
@@ -2972,6 +1788,8 @@ class Player(Entity):
                 0.6 + 0.3 * math.sin(game.elapsed_time * 15),
                 (223, 155, 94),
             )
+
+
 
 
 

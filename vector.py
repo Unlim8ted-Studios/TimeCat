@@ -47,13 +47,17 @@ def flatten_path(commands, tolerance):
 
 
 class VectorCommands:
+    def local(self, x, y, width, height):
+        """Use normalized artwork coordinates without repeating affine expressions."""
+        return LocalCanvas(self, x, y, width, height)
+
     def curve(self, points, color, alpha=1, stroke_width=1):
         """Draw one quadratic (3 points) or cubic (4 points) Bezier curve."""
         if len(points) not in (3, 4): raise ValueError("A curve needs 3 or 4 control points.")
         kind = "Q" if len(points) == 3 else "C"
         self.path((("M", *points[0]), (kind, *(v for p in points[1:] for v in p))), color, alpha, fill=False, stroke_width=stroke_width)
 
-    def ellipse(self, x, y, radius_x, radius_y, color, alpha=1, fill=True, stroke_width=1, axis_x=None, axis_y=None, gradient=None):
+    def ellipse(self, x, y, radius_x, radius_y, color, alpha=1, fill=True, stroke_width=1, axis_x=None, axis_y=None, gradient=None, stroke=None, stroke_alpha=1):
         """Draw an ellipse, optionally using affine axis vectors for SVG transforms."""
         u, v = axis_x or (radius_x, 0), axis_y or (0, radius_y)
         k = 0.5522847498307936
@@ -62,7 +66,7 @@ class VectorCommands:
         for a,b,c in [((1,k),(k,1),(0,1)),((-k,1),(-1,k),(-1,0)),((-1,-k),(-k,-1),(0,-1)),((k,-1),(1,-k),(1,0))]:
             commands.append(("C", *p(*a), *p(*b), *p(*c)))
         commands.append(("Z",))
-        self.path(commands, color, alpha, fill, stroke_width, gradient=gradient)
+        self.path(commands, color, alpha, fill, stroke_width, gradient=gradient, stroke=stroke, stroke_alpha=stroke_alpha)
 
     def compound_polygon(self, contours, color, alpha=1, fill_rule="nonzero"):
         contours = [points for points in contours if len(points) >= 3]
@@ -94,7 +98,7 @@ class VectorCommands:
                         wx,wy=self.world_position(left,row)
                         self.rectangle(wx,wy,(right-left)*self.world_units_per_pixel,self.world_units_per_pixel,color,alpha)
 
-    def path(self, commands, color, alpha=1, fill=True, stroke_width=1, fill_rule="nonzero", gradient=None):
+    def path(self, commands, color, alpha=1, fill=True, stroke_width=1, fill_rule="nonzero", gradient=None, stroke=None, stroke_alpha=1):
         """Draw connected M/L/Q/C/Z commands; cache tessellation across camera moves."""
         unit = getattr(self, "world_units_per_pixel", 0.1)
         tolerance = max(0.00001, float(unit) * 0.3)
@@ -125,6 +129,8 @@ class VectorCommands:
                             if not length:continue
                             nx,ny = -dy/length*stroke_width/2,dx/length*stroke_width/2
                             self.polygon([(a[0]+nx,a[1]+ny),(b[0]+nx,b[1]+ny),(b[0]-nx,b[1]-ny),(a[0]-nx,a[1]-ny)],color,alpha)
+        if stroke is not None:
+            self.path(commands, stroke, stroke_alpha, fill=False, stroke_width=stroke_width)
 
 
 @lru_cache(maxsize=512)
@@ -176,3 +182,30 @@ def gradient_polygons(contours, stops, axis, radial):
                 if band<15:polygon=clip(polygon,lambda p:high-project(p))
                 if len(polygon)>=3:out.append((tuple(polygon),paint((band+.5)/16)))
     return tuple(out)
+
+
+class LocalCanvas(VectorCommands):
+    """Affine adapter for compact, editable per-entity drawing commands."""
+    def __init__(self, canvas, x, y, width, height):
+        self.canvas, self.x, self.y = canvas, x, y
+        self.width, self.height = width, height
+
+    def point(self, x, y):
+        return self.x + x * self.width, self.y + y * self.height
+
+    def rectangle(self, x, y, width, height, color, alpha=1):
+        self.canvas.rectangle(*self.point(x, y), width * self.width, height * self.height, color, alpha)
+
+    def line(self, x, y, end_x, end_y, color, alpha=1):
+        self.canvas.line(*self.point(x,y), *self.point(end_x,end_y), color, alpha)
+
+    def polygon(self, points, color, alpha=1):
+        self.canvas.polygon([self.point(x,y) for x,y in points], color, alpha)
+
+    def path(self, commands, color, alpha=1, fill=True, stroke_width=1, **options):
+        transformed = [(c[0], *(v for i in range(1,len(c),2) for v in self.point(c[i],c[i+1]))) for c in commands]
+        self.canvas.path(transformed, color, alpha, fill, stroke_width * math.sqrt(abs(self.width*self.height)), **options)
+
+    def ellipse(self, x, y, radius_x, radius_y, color, alpha=1, fill=True, stroke_width=1, axis_x=None, axis_y=None, **options):
+        u,v = axis_x or (radius_x,0), axis_y or (0,radius_y)
+        self.canvas.ellipse(*self.point(x,y), 0, 0, color, alpha, fill, stroke_width * math.sqrt(abs(self.width*self.height)), axis_x=(u[0]*self.width,u[1]*self.height), axis_y=(v[0]*self.width,v[1]*self.height), **options)

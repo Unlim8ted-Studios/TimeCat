@@ -26,68 +26,70 @@ def term(origin, value, dimension):
 def function_source(name, shapes):
     if not name.isidentifier():
         raise ValueError("Choose a valid Python artwork name.")
-    lines = [f"def {name}(canvas, x, y, width, height):"]
+    # Each draw remains ordinary primitive calls. Coordinates are transformed once
+    # by a canvas adapter, rather than repeating x + value * width at every point.
+    lines = [f"def {name}(canvas, x, y, width, height):", "    art = canvas.local(x, y, width, height)"]
+    gradients = {}
     for shape in shapes:
-        points = shape.get("points", [])
+        gradient = shape.get("gradient")
+        if gradient is not None and repr(gradient) not in gradients:
+            key = "gradient_" + str(len(gradients) + 1)
+            gradients[repr(gradient)] = key
+            lines.append("    " + key + " = " + repr(gradient))
+
+    def values(items):
+        return ", ".join(number(value) for value in items)
+
+    def geometry(shape):
+        return {key: shape[key] for key in ("kind", "commands", "center", "axis_x", "axis_y") if key in shape}
+
+    index = 0
+    while index < len(shapes):
+        shape = shapes[index]
+        index += 1
+        combined = None
+        if shape["kind"] in ("path", "ellipse") and shape.get("fill", True) and index < len(shapes):
+            following = shapes[index]
+            if not following.get("fill", True) and geometry(shape) == geometry(following) and not following.get("gradient"):
+                combined = following
+                index += 1
         color = repr(tuple(shape["color"]))
-        alpha = shape.get("opacity", 1)
-        suffix = ", " + number(alpha) if alpha != 1 else ""
-        if shape["kind"] in ("path", "ellipse"):
-            options = suffix
-            if shape.get("gradient"):options += ", gradient=" + repr(shape["gradient"])
-            if not shape.get("fill", True):options += ", fill=False, stroke_width=" + number(shape["stroke_width"]) + " * (width * height) ** 0.5"
-            if shape["kind"] == "path":
-                lines.append("    canvas.path([")
-                for command in shape["commands"]:
-                    values=[repr(command[0])]+[term("x" if i%2 else "y",v if i%2 else 1-v,"width" if i%2 else "height") for i,v in enumerate(command[1:],1)]
-                    lines.append("        ("+", ".join(values)+("," if len(values)==1 else "")+"),")
-                if shape.get("fill_rule") == "evenodd":options += ", fill_rule='evenodd'"
-                lines.append("    ], "+color+options+")")
+        options = ", " + number(shape["opacity"]) if shape.get("opacity", 1) != 1 else ""
+        if shape.get("gradient"):
+            options += ", gradient=" + gradients[repr(shape["gradient"])]
+        if not shape.get("fill", True):
+            options += ", fill=False, stroke_width=" + number(shape["stroke_width"])
+        if combined:
+            options += ", stroke=" + repr(tuple(combined["color"])) + ", stroke_width=" + number(combined["stroke_width"])
+            if combined.get("opacity", 1) != 1: options += ", stroke_alpha=" + number(combined["opacity"])
+        if shape.get("fill_rule") == "evenodd": options += ", fill_rule='evenodd'"
+        kind = shape["kind"]
+        if kind == "path":
+            commands=[]
+            for command in shape["commands"]:
+                coords=[v if i%2 else 1-v for i,v in enumerate(command[1:],1)]
+                commands.append("(" + repr(command[0]) + (", " + values(coords) if coords else ",") + ")")
+            lines.append("    art.path([" + ", ".join(commands) + "], " + color + options + ")")
+        elif kind == "ellipse":
+            cx,cy=shape["center"];ux,uy=shape["axis_x"];vx,vy=shape["axis_y"]
+            if abs(uy) < 1e-12 and abs(vx) < 1e-12:
+                lines.append("    art.ellipse("+values((cx,1-cy,abs(ux),abs(vy)))+", "+color+options+")")
             else:
-                cx,cy=shape["center"];ux,uy=shape["axis_x"];vx,vy=shape["axis_y"]
-                lines.append("    canvas.ellipse("+", ".join((term("x",cx,"width"),term("y",1-cy,"height"),"0", "0",color))+options+", axis_x=("+number(ux)+" * width, "+number(-uy)+" * height), axis_y=("+number(vx)+" * width, "+number(-vy)+" * height))")
-        elif shape["kind"] == "polygon":
-            unique = list(
-                dict.fromkeys((round(px, 8), round(py, 8)) for px, py in points)
-            )
-            xs = sorted(set(px for px, py in unique))
-            ys = sorted(set(py for px, py in unique))
-            if len(unique) == 4 and len(xs) == 2 and len(ys) == 2:
-                lines.append(
-                    "    canvas.rectangle("
-                    + ", ".join(
-                        (
-                            term("x", xs[0], "width"),
-                            term("y", 1 - ys[1], "height"),
-                            number(xs[1] - xs[0]) + " * width",
-                            number(ys[1] - ys[0]) + " * height",
-                            color,
-                        )
-                    )
-                    + suffix
-                    + ")"
-                )
-            elif len(points) >= 3:
-                lines.append("    canvas.polygon([")
-                lines.extend(
-                    "        ("
-                    + term("x", px, "width")
-                    + ", "
-                    + term("y", 1 - py, "height")
-                    + "),"
-                    for px, py in points
-                )
-                lines.append("    ], " + color + suffix + ")")
-        elif len(points) == 2:
-            first,last = points
-            lines.append("    canvas.line("+", ".join((term("x",first[0],"width"),term("y",1-first[1],"height"),term("x",last[0],"width"),term("y",1-last[1],"height"),color))+suffix+")")
+                lines.append("    art.ellipse("+values((cx,1-cy,0,0))+", "+color+options+", axis_x=("+values((ux,-uy))+"), axis_y=("+values((vx,-vy))+"))")
         else:
-            lines.append("    canvas.path([")
-            for index, (px,py) in enumerate(points):
-                lines.append("        ("+repr("M" if index==0 else "L")+", "+term("x",px,"width")+", "+term("y",1-py,"height")+"),")
-            lines.append("    ], "+color+suffix+", fill=False)")
-    if len(lines) == 1:
-        lines.append("    pass")
+            points=shape["points"]
+            if kind == "polygon":
+                unique=list(dict.fromkeys((round(px,8),round(py,8)) for px,py in points))
+                xs=sorted({px for px,py in unique});ys=sorted({py for px,py in unique})
+                if len(unique)==4 and len(xs)==2 and len(ys)==2:
+                    lines.append("    art.rectangle("+values((xs[0],1-ys[-1],xs[-1]-xs[0],ys[-1]-ys[0]))+", "+color+options+")")
+                elif len(points)>=3:
+                    lines.append("    art.polygon(["+", ".join("("+values((px,1-py))+")" for px,py in points)+"], "+color+options+")")
+            elif len(points)==2:
+                lines.append("    art.line("+values((points[0][0],1-points[0][1],points[1][0],1-points[1][1]))+", "+color+options+")")
+            else:
+                commands=["("+repr("M" if i==0 else "L")+", "+values((px,1-py))+")" for i,(px,py) in enumerate(points)]
+                lines.append("    art.path(["+", ".join(commands)+"], "+color+options+", fill=False)")
     source = "\n".join(lines) + "\n"
     ast.parse(source)
     return source
