@@ -1,3 +1,5 @@
+import { openArtEditor } from "./art_editor.js";
+import {thumbnail,clearThumbnails} from "./palette_preview.js";
 import {
   sectionBounds,
   fitWorld,
@@ -28,6 +30,12 @@ import {
   moveLinks,
   request,
   bounds,
+  resizeObject,
+  resizeHandles,
+  terrainPoints,
+  terrainBottom,
+  syncTerrain,
+  translateTerrain,
   visible,
   disconnectWire,
 } from "./state.js";
@@ -40,6 +48,7 @@ import {
   world,
   panes,
   hit,
+  hits,
   nearestSegment,
   art,
 } from "./scene.js";
@@ -81,21 +90,31 @@ function openWorld() {
       floor: level().floor,
     });
   S.view = "world";
+  S.activePoint = null;
+  fitWorld(canvas);
   S.mapSelection = new Set([level().id]);
   refresh();
   draw();
   notify("Drag sections to move game geometry. Double-click or Enter to edit.");
 }
 function palette() {
+  clearThumbnails();
   const query = $("toolSearch").value.toLowerCase();
   $("tools").replaceChildren();
+  const thumbnails=localStorage.getItem("asciicat.paletteView")!=="list";
+  $("tools").classList.toggle("thumbnails",thumbnails);
+  $("paletteThumbnails").classList.toggle("active",thumbnails);
+  $("paletteList").classList.toggle("active",!thumbnails);
   for (const [index, entry] of S.catalog.entries()) {
     if (!(entry.label + " " + entry.class).toLowerCase().includes(query))
       continue;
     const button = document.createElement("button");
-    button.textContent = entry.label;
+    const label=document.createElement("span");label.textContent=entry.label;
+    if(thumbnails)button.append(thumbnail(entry));button.append(label);
+    button.title=entry.label+" — click, then click the level to place";
     button.classList.toggle("active", S.tool === index);
     button.onclick = () => {
+      if(S.view==="world")openSection(S.current);
       S.tool = entry.kind === "wire" ? "wire" : index;
       wireStart = null;
       palette();
@@ -111,9 +130,9 @@ function palette() {
 function list() {
   $("objects").replaceChildren();
   if (S.view === "world") {
-    S.doc.levels.forEach((section, index) => {
+    S.doc.levels.map((section,index)=>({section,index})).sort((a,b)=>(a.section.scene === "origin" ? -1 : 0)-(b.section.scene === "origin" ? -1 : 0)).forEach(({section,index}) => {
       const button = document.createElement("button");
-      button.textContent = index + 1 + ". " + section.name;
+      button.textContent = (section.scene === "origin" ? 1 : index + 2) + ". " + section.name.replace(/^Level 1 \/ /, "");
       button.classList.toggle("active", S.mapSelection.has(section.id));
       button.onclick = (e) => {
         if (!e.shiftKey) S.mapSelection.clear();
@@ -210,13 +229,6 @@ async function reload() {
     S.doc = await request("/api/level");
     const meta = await request("/api/meta");
     S.revision = meta.revision;
-    for (const name of new Set(
-      S.doc.levels
-        .flatMap((level) => level.objects.map((object) => object.artwork))
-        .filter(Boolean),
-    )) {
-      art.set(name, await request("/api/art?name=" + encodeURIComponent(name)));
-    }
     S.catalog = meta.catalog;
     S.catalog.splice(2, 0, {
       kind: "box",
@@ -234,12 +246,22 @@ async function reload() {
     fit();
     $("source").textContent = meta.source;
     notify("Loaded Python level builders");
+    const names=[...new Set(S.doc.levels.flatMap(section=>section.objects.map(object=>object.artwork)).filter(Boolean))];
+    const results=await Promise.allSettled(names.map(async name=>art.set(name,await request("/api/art?name="+encodeURIComponent(name)))));
+    draw();
+    const missing=results.filter(result=>result.status==="rejected").length;
+    if(missing)notify(`Loaded levels. ${missing} artwork previews unavailable; objects can still be added.`,true);
   } catch (error) {
     notify(error.message, true);
   }
 }
 function remove() {
   const objects = selected();
+  if (objects.length===1 && terrainPoints(objects[0]) && S.terrainPoint!==null) {
+    const points=terrainPoints(objects[0]);
+    if (points.length>2) {remember();points.splice(S.terrainPoint,1);S.terrainPoint=null;syncTerrain(objects[0]);changed();}
+    return;
+  }
   if (
     objects.length === 1 &&
     objects[0].type === "wire" &&
@@ -302,6 +324,7 @@ function paste() {
     o.id = ids.get(o.id);
     o.x += 4;
     o.y += 2;
+    translateTerrain(o,4,2);
     if (o.type === "piston") o.floor += 2;
     if (names.has(o.name)) o.name = names.get(o.name);
     if (names.has(o.source)) o.source = names.get(o.source);
@@ -487,6 +510,12 @@ canvas.onpointerdown = (e) => {
     return;
   }
   for (const o of selected()) {
+    if (terrainPoints(o) && visible(o,p.pane.timeline)) {
+      const index=terrainPoints(o).findIndex(([x,y])=>Math.hypot(x-p.x,y-p.y)<8/S.zoom);
+      if (index>=0) {
+        remember();S.terrainPoint=index;drag={mode:"terrain",object:o,index,pane:p.pane};draw();return;
+      }
+    }
     if (o.type === "wire" && visible(o, p.pane.timeline)) {
       const index = (o.route || []).findIndex(
         (q) => Math.hypot(q[0] - p.x, q[1] - p.y) < 7 / S.zoom,
@@ -500,19 +529,34 @@ canvas.onpointerdown = (e) => {
       }
     }
     if (
-      ["block", "tunnel", "decoration"].includes(o.type) &&
-      selected().length === 1
+      !["wire", "particles"].includes(o.type) &&
+      selected().length === 1 && visible(o,p.pane.timeline) && !terrainPoints(o)
     ) {
       const b = bounds(o);
-      if (Math.hypot(p.x - o.x - b.w, p.y - o.y - b.h) < 7 / S.zoom) {
+      const handle=resizeHandles(o).find(h=>Math.hypot(p.x-h.x,p.y-h.y)<7/S.zoom);
+      if (handle) {
         remember();
-        drag = { mode: "resize", object: o, pane: p.pane };
+        drag = { mode: "resize", object: o, original:copy(o), side:handle.side, bounds: b, pane: p.pane };
         return;
       }
     }
   }
-  const object = hit(p.x, p.y, p.pane.timeline);
+  const edge=["left","right"].find(side=>Math.abs(p.x-level()[side])*S.zoom<7);
+  if(edge){remember();drag={mode:"bounds",side:edge,pane:p.pane};notify(`Drag the ${edge} movement boundary`);return;}
+  const candidates=hits(p.x,p.y,p.pane.timeline);
+  const signature=level().id+":"+p.pane.timeline+":"+candidates.map(object=>object.id).join(",");
+  const now=performance.now();
+  const repeat=!e.shiftKey && clickCycle && clickCycle.signature===signature && now-clickCycle.time<1800 && Math.hypot(e.clientX-clickCycle.x,e.clientY-clickCycle.y)<6;
+  const cycleIndex=repeat?(clickCycle.index+1)%Math.max(1,candidates.length):0;
+  const clickObject=candidates[cycleIndex];
+  const selectedUnderPointer=!e.shiftKey && candidates.find(item=>S.selection.has(item.id));
+  const object=selectedUnderPointer || clickObject;
+  const doubleTargetId=repeat && now-clickCycle.time<350 ? (clickCycle.selectedBeforeId || clickCycle.id) : object?.id;
+  const selectedBeforeId=selected().find(item=>candidates.includes(item))?.id;
+  clickCycle={signature,index:cycleIndex,id:object?.id,doubleTargetId,selectedBeforeId,time:now,x:e.clientX,y:e.clientY};
+  if(object && candidates.length>1)notify(`Selected ${object.entity_class||object.type} (${cycleIndex+1}/${candidates.length}). Click again to select underneath.`);
   if (object) {
+    if (!S.selection.has(object.id)) S.terrainPoint=null;
     if (e.shiftKey) {
       S.selection.has(object.id)
         ? S.selection.delete(object.id)
@@ -520,9 +564,11 @@ canvas.onpointerdown = (e) => {
     } else if (!S.selection.has(object.id)) {
       S.selection = new Set([object.id]);
     }
-    remember();
     drag = {
       mode: "move",
+      pendingSelection: selectedUnderPointer ? clickObject?.id : null,
+      recorded: false,
+      moved: false,
       start: p,
       pane: p.pane,
       objects: selected().map((o) => ({ object: o, start: copy(o) })),
@@ -561,14 +607,37 @@ canvas.onpointermove = (e) => {
     draw();
     return;
   }
+  if (drag.mode === "terrain") {
+    const points=terrainPoints(drag.object), index=drag.index;
+    const left=index?points[index-1][0]+.1:-Infinity, right=index+1<points.length?points[index+1][0]-.1:Infinity;
+    points[index]=[Math.max(left,Math.min(right,snap(p.x))),Math.max(terrainBottom(drag.object)+.25,snap(p.y))];
+    syncTerrain(drag.object);S.dirty=true;draw();return;
+  }
   if (drag.mode === "resize") {
-    drag.object.width = Math.max(1, snap(p.x - drag.object.x));
-    drag.object.height = Math.max(1, snap(p.y - drag.object.y));
+    const b=drag.bounds,side=drag.side;
+    const left=side.includes("left")?Math.min(snap(p.x),b.x+b.w-.25):b.x;
+    const right=side.includes("right")?Math.max(snap(p.x),b.x+.25):b.x+b.w;
+    const bottom=side.includes("bottom")?Math.min(snap(p.y),b.y+b.h-.25):b.y;
+    const top=side.includes("top")?Math.max(snap(p.y),b.y+.25):b.y+b.h;
+    const previous={x:drag.object.x,y:drag.object.y};
+    Object.assign(drag.object,copy(drag.original));
+    resizeObject(drag.object,right-left,top-bottom);
+    const resized=bounds(drag.object),dx=left-resized.x,dy=bottom-resized.y;
+    drag.object.x+=dx;drag.object.y+=dy;
+    if(drag.object.type==="piston")drag.object.floor=drag.original.floor+drag.object.y-drag.original.y;
+    moveLinks(drag.object,drag.object.x-previous.x,drag.object.y-previous.y);
     S.dirty = true;
     draw();
     return;
   }
+  if(drag.mode==="bounds"){
+    const l=level();l[drag.side]=drag.side==="left"?Math.min(snap(p.x),l.right-1):Math.max(snap(p.x),l.left+1);
+    S.dirty=true;draw();return;
+  }
   if (drag.mode === "move") {
+    if(Math.hypot(p.x-drag.start.x,p.y-drag.start.y)*S.zoom<.5 && !drag.moved)return;
+    if(!drag.recorded){remember();drag.recorded=true;}
+    drag.moved=true;clickCycle=null;
     for (const { object: o, start } of drag.objects) {
       const x = snap(start.x + p.x - drag.start.x),
         y = snap(start.y + p.y - drag.start.y),
@@ -576,6 +645,7 @@ canvas.onpointermove = (e) => {
         dy = y - o.y;
       o.x = x;
       o.y = y;
+      translateTerrain(o,dx,dy);
       if (o.type === "wire")
         o.route = start.route?.map(([a, b]) => [
           a + x - start.x,
@@ -621,7 +691,8 @@ canvas.onpointerup = () => {
         S.selection.add(o.id);
     }
   }
-  const edited = drag && ["move", "wire", "resize"].includes(drag.mode);
+  if(drag?.mode === "move" && !drag.moved && drag.pendingSelection){S.selection=new Set([drag.pendingSelection]);const chosen=selected()[0];if(chosen)notify(`Selected ${chosen.entity_class||chosen.type}. Click again to select underneath; double-click edits artwork.`);}
+  const edited = drag && (drag.mode === "move" ? drag.moved : ["wire", "resize", "terrain", "bounds"].includes(drag.mode));
   drag = null;
   edited ? changed() : refresh();
 };
@@ -633,7 +704,15 @@ canvas.ondblclick = (e) => {
     return;
   }
   const p = point(e),
-    o = hit(p.x, p.y, p.pane.timeline);
+    o = hits(p.x,p.y,p.pane.timeline).find(object=>object.id===clickCycle?.doubleTargetId) || selected().find(object=>hits(p.x,p.y,p.pane.timeline).includes(object)) || hit(p.x, p.y, p.pane.timeline);
+  const terrain=selected().find(item=>terrainPoints(item));
+  if (terrain) {
+    const segment=nearestSegment(terrainPoints(terrain),p.x,p.y);
+    if (Math.hypot(segment.point[0]-p.x,segment.point[1]-p.y)<10/S.zoom) {
+      if (terrainPoints(terrain).some(([x,y])=>Math.hypot(x-segment.point[0],y-segment.point[1])<.1)) return;
+      remember();terrainPoints(terrain).splice(segment.index,0,[segment.point[0],segment.point[1]]);S.terrainPoint=segment.index;syncTerrain(terrain);changed();return;
+    }
+  }
   if (o?.type === "wire") {
     remember();
     const segment = nearestSegment(o.route, p.x, p.y);
@@ -645,6 +724,7 @@ canvas.ondblclick = (e) => {
     S.wirePoint = segment.index;
     changed();
   }
+  if(o && o.type!=="wire" && !terrainPoints(o)){S.selection=new Set([o.id]);refresh();openArtEditor(o,p.pane.timeline);}
 };
 canvas.onwheel = (e) => {
   if (S.view === "world") {
@@ -685,6 +765,9 @@ $("wireTool").onclick = () => {
   notify("Click a pressure plate, then its target.");
 };
 $("toolSearch").oninput = palette;
+$("paletteThumbnails").onclick=()=>{localStorage.setItem("asciicat.paletteView","thumbnails");palette();};
+$("paletteList").onclick=()=>{localStorage.setItem("asciicat.paletteView","list");palette();};
+$("addObjects").onclick=()=>{$("toolSearch").value="";palette();$("toolSearch").scrollIntoView({block:"nearest"});$("toolSearch").focus();notify("Choose an object, then click the level to place it.");};
 $("search").oninput = list;
 $("snap").onchange = () => (S.snap = Math.max(0.05, Number($("snap").value)));
 $("timeline").onchange = () => {
@@ -718,11 +801,16 @@ $("levelSettings").onclick = () => {
     null,
     2,
   );
+  $("boundLeft").value = l.left;
+  $("boundRight").value = l.right;
   dialog.showModal();
 };
 $("applySettings").onclick = () => {
   try {
     const data = JSON.parse($("settingsJSON").value);
+    data.left = Number($("boundLeft").value);
+    data.right = Number($("boundRight").value);
+    if (!Number.isFinite(data.left) || !Number.isFinite(data.right) || data.left >= data.right) throw Error("Left edge must be before right edge");
     if (data.id !== level().id) throw Error("Keep the story level ID.");
     remember();
     const objects = level().objects;
@@ -756,6 +844,7 @@ $("play").onclick = async () => {
   }
 };
 window.onkeydown = (e) => {
+  if($("artDialog").open)return;
   if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
   if (S.view === "world" && e.key === "Enter") {
     openSection(S.current);
@@ -770,7 +859,7 @@ window.onkeydown = (e) => {
   const modifier = e.ctrlKey || e.metaKey;
   if (
     S.view === "world" &&
-    !(modifier && ["s", "z"].includes(e.key.toLowerCase()))
+    !(modifier && ["s", "z", "y"].includes(e.key.toLowerCase()))
   ) {
     if (modifier && e.key.toLowerCase() === "a") {
       S.mapSelection = new Set(S.doc.levels.map((level) => level.id));
@@ -791,9 +880,9 @@ window.onkeydown = (e) => {
   if (modifier && e.key.toLowerCase() === "s") {
     e.preventDefault();
     save();
-  } else if (modifier && e.key.toLowerCase() === "z") {
+  } else if (modifier && ["z","y"].includes(e.key.toLowerCase())) {
     e.preventDefault();
-    undo(e.shiftKey);
+    undo(e.shiftKey||e.key.toLowerCase()==="y");
   } else if (modifier && e.key.toLowerCase() === "c") {
     S.clipboard = copy(selected());
     e.preventDefault();
@@ -843,6 +932,7 @@ for (const name of ["sleep", "wake"])
       draw();
     })
     .catch((error) => notify(error.message, true));
+let clickCycle=null;
 let last = 0;
 function animate(time) {
   if (time - last > 90 && !drag) {
@@ -906,3 +996,37 @@ $("stopPlay").onclick = async () => {
     notify(error.message, true);
   }
 };
+
+// Watch saved Python sources without overwriting unsaved editor work.
+let pollingSource = false;
+setInterval(async () => {
+  if (pollingSource || !S.doc) return;
+  pollingSource = true;
+  try {
+    const status = await request("/api/revision");
+    if (status.revision !== S.revision) {
+      if (S.dirty) notify("Python level changed outside the editor. Save or reload to resolve the changes.", true);
+      else {
+        const currentId = level().id;
+        S.doc = await request("/api/level");
+        S.current = Math.max(0, S.doc.levels.findIndex(section => section.id === currentId));
+        S.revision = status.revision;
+        S.selection.clear();
+        refresh();
+        if (S.view === "world") { fitWorld(canvas); draw(); }
+        notify("World map updated from Python level changes.");
+      }
+    }
+  } catch (error) { /* A temporary connection failure must not discard edits. */ }
+  finally { pollingSource = false; }
+}, 1500);
+
+$("gameView").onchange=()=>{S.gameView=$("gameView").checked;draw();};
+$("terrainTool").onclick=()=>{
+  const terrain=selected().find(item=>terrainPoints(item)) || level().objects.find(item=>terrainPoints(item));
+  if (!terrain) {notify("Choose Terrain / editable ground from the palette to add ground.");return;}
+  S.tool="select";S.selection=new Set([terrain.id]);S.terrainPoint=null;refresh();
+  notify("Drag terrain nodes. Double-click a surface segment to add a node; Delete removes the selected node.");
+};
+
+S.callbacks.editArtwork=object=>openArtEditor(object,S.activePoint?.pane?.timeline || panes()[0].timeline);

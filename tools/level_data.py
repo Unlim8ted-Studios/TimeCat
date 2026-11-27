@@ -12,6 +12,9 @@ from entities import Decoration, Rat, Collapse
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "levels"
 TYPES = {
+    "color_block",
+    "terrain",
+    "collision",
     "block",
     "box",
     "plate",
@@ -79,14 +82,33 @@ def validate_document(document):
                 _number(item.get(field), field)
             if any(t not in BOTH for t in item.get("timelines", BOTH)):
                 raise ValueError("Unknown object timeline.")
-            if item["type"] in ("block", "collapse", "tunnel"):
+            if item["type"] == "terrain" or item["type"] == "actor" and item.get("entity_class") == "Terrain":
+                points = item.get("points") if item["type"] == "terrain" else item.get("settings",{}).get("points")
+                if not isinstance(points,list) or len(points)<2:raise ValueError("Terrain needs at least two points.")
+                for point in points:_point(point,"Terrain point")
+                if any(a[0]>=b[0] for a,b in zip(points,points[1:])):raise ValueError("Terrain points must run left to right.")
+                bottom=item.get("bottom") if item["type"] == "terrain" else -item.get("settings",{}).get("depth",100)
+                _number(bottom,"Terrain bottom")
+                if bottom>=min(y for x,y in points):raise ValueError("Terrain bottom must be below its surface.")
+            if item["type"] in ("block", "collapse", "tunnel", "collision", "color_block"):
                 for field in ("width", "height"):
                     _number(item.get(field), field)
                     if item[field] <= 0:
                         raise ValueError("Block dimensions must be positive.")
+            if item["type"] == "color_block":
+                color=item.get("color",[161,126,87])
+                if not isinstance(color,(list,tuple)) or len(color)!=3 or any(type(channel) is not int or not 0<=channel<=255 for channel in color):raise ValueError("Color needs three RGB integers from 0 to 255.")
+                opacity=item.get("opacity",1)
+                _number(opacity,"Opacity")
+                if not 0<=opacity<=1:raise ValueError("Opacity must be between 0 and 1.")
             for field in ("layer", "art_width", "art_height"):
                 if field in item:
                     _number(item[field], field)
+            for field in ("scale_x", "scale_y"):
+                if field in item:
+                    _number(item[field], field)
+                    if not .01 <= item[field] <= 100:
+                        raise ValueError("Scale must be between 0.01 and 100.")
             if item["type"] == "plate":
                 if (
                     not isinstance(item.get("name"), str)
@@ -253,7 +275,17 @@ def load_level(world, document, level_id):
         timelines = data.get("timelines", BOTH)
         if kind == "wire":
             continue
-        if kind == "block":
+        if kind == "color_block":
+            from entities import ColorBlock
+            item=world.game.add(ColorBlock(world,x,y,data["width"],data["height"],data.get("color",[161,126,87]),data.get("opacity",1),data.get("layer",1),timelines))
+        elif kind == "terrain":
+            from entities import Terrain
+            item=world.game.add(Terrain(data["points"],depth=-data["bottom"],roughness=data.get("roughness",0)))
+            world.game.terrain.append(item)
+        elif kind == "collision":
+            from entities import CollisionObject
+            item = world.add(CollisionObject(world,x,y,data["width"],data["height"],timelines))
+        elif kind == "block":
             item = world.block(x, y, data["width"], data["height"], timelines)
         elif kind == "tunnel":
             from helpers import build_burrow
@@ -428,6 +460,16 @@ def load_level(world, document, level_id):
             item.normally_open = data.get("normally_open", False)
             item.broken = data.get("broken", False)
             item.latch_inputs = tuple(data.get("latch_inputs", []))
+    for data in level["objects"]:
+        item=objects.get(data["id"])
+        if item is not None and data["type"] != "particles":
+            item.scale_x,item.scale_y=data.get("scale_x",1),data.get("scale_y",1)
+            item.width*=item.scale_x
+            item.height*=item.scale_y
+            if data["type"] == "piston":item.x,item.y=item.target_pose()
+            if data.get("snap_to_ground",data["type"]=="actor" and data.get("entity_class") in ("Tree","Grass","Rock","LightBeam")):
+                ground=world.game.surface(item.x)
+                if ground is not None:item.y=ground+data.get("ground_offset",0)
     world.level_objects.update(objects)
     for data in level["objects"]:
         if data["type"] == "wire":

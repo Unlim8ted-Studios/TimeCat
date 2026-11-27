@@ -73,7 +73,7 @@ class PygameInput:
 def create_game(keyboard, width, height, scene):
     game = Game(keyboard, width, height)
     game.start_scene(scene)
-    if game.dungeon is not None and os.environ.get("ASCIICAT_EDITOR_LEVEL"):
+    if os.environ.get("ASCIICAT_EDITOR_LEVEL"):
         from tools.playtest import apply_editor_checkpoint
         apply_editor_checkpoint(game)
     return game
@@ -234,7 +234,7 @@ class PygameRenderer:
         title = f"ASCIICat | TEST PREVIEW | {game.stage.upper()} | {fps:.0f} FPS"
         self.screen.blit(self.font.render(title, True, (198, 248, 132)), (12, 7))
         controls = (
-            "F1 forest   F2 eruption   F3 dungeon   P pause   . step   Esc/X exit"
+            "F1 house   F2 collapse   F3 dungeon   P pause   . step   Esc/X exit"
         )
         self.screen.blit(
             self.small_font.render(controls, True, (167, 187, 181)), (12, 31)
@@ -320,7 +320,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8):
                     elif event.key in (pygame.K_F1, pygame.K_F2, pygame.K_F3):
                         next_scene = {
                             pygame.K_F1: "forest",
-                            pygame.K_F2: "eruption",
+                            pygame.K_F2: "collapse",
                             pygame.K_F3: "dungeon",
                         }[event.key]
                         game = create_game(keyboard, width, height, next_scene)

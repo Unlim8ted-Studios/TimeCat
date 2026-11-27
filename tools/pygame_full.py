@@ -791,7 +791,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None)
                             game.camera.viewport_height,
                             {
                                 pygame.K_F1: "forest",
-                                pygame.K_F2: "eruption",
+                                pygame.K_F2: "collapse",
                                 pygame.K_F3: "dungeon",
                             }[event.key],
                         )
@@ -852,7 +852,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None)
             )
             screen.blit(
                 renderer.small_font.render(
-                    "F1 forest   F2 eruption   F3 dungeon   P pause   . step   Esc/X exit",
+                    "F1 house   F2 collapse   F3 dungeon   P pause   . step   Esc/X exit",
                     True,
                     (167, 187, 181),
                 ),
@@ -884,6 +884,7 @@ def main():
         "--scene",
         choices=(
             "forest",
+            "collapse",
             "eruption",
             "dungeon",
             "restoration",

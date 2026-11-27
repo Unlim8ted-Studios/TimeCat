@@ -9,19 +9,22 @@ import {
   refresh,
   snap,
 } from "./state.js";
+const mapOffset = section => section.scene === "origin" ? 180 : 0;
 export function sectionBounds(section) {
-  let bottom = section.floor - 12,
+  let left = section.left, right = section.right, bottom = section.floor - 12,
     top = section.floor + 36;
   for (const object of section.objects) {
     const b = bounds(object);
+    left = Math.min(left, b.x);
+    right = Math.max(right, b.x+b.w);
     bottom = Math.min(bottom, b.y);
     top = Math.max(top, b.y + b.h);
     if (object.type === "piston") bottom = Math.min(bottom, object.floor - 20);
   }
   return {
-    x: section.left,
-    y: bottom,
-    w: section.right - section.left,
+    x: left,
+    y: bottom + mapOffset(section),
+    w: right - left,
     h: top - bottom,
   };
 }
@@ -36,6 +39,8 @@ export function moveSections(ids, dx, dy) {
       ),
     );
   for (const section of moving) {
+    if ("origin_x" in section) section.origin_x += dx;
+    if ("origin_y" in section) section.origin_y += dy;
     section.left += dx;
     section.right += dx;
     section.floor += dy;
@@ -47,7 +52,9 @@ export function moveSections(ids, dx, dy) {
     for (const object of section.objects) {
       object.x += dx;
       object.y += dy;
+      if (object.type === "terrain") {object.points=object.points.map(([x,y])=>[x+dx,y+dy]);object.bottom+=dy;}
       if (typeof object.floor === "number") object.floor += dy;
+      if (object.entity_class === "HouseFurniture") object.settings.floor = (object.settings.floor ?? section.floor-dy)+dy;
       if (typeof object.trigger_x === "number") object.trigger_x += dx;
       if (object.checkpoint)
         object.checkpoint = [
@@ -67,10 +74,9 @@ export function moveSections(ids, dx, dy) {
         object.entity_class === "Terrain" &&
         object.settings?.points
       )
-        object.settings.points = object.settings.points.map(([x, y]) => [
-          x + dx,
-          y + dy,
-        ]);
+        { object.settings.points = object.settings.points.map(([x, y]) => [x + dx,y + dy]);
+          if ("depth" in object.settings) object.settings.depth -= dy;
+        }
     }
   }
   for (const section of S.doc.levels)
@@ -168,6 +174,7 @@ export function drawWorld(ctx, canvas) {
     ctx.stroke();
   }
   for (const [index, section] of S.doc.levels.entries()) {
+    const offset = mapOffset(section);
     const b = sectionBounds(section),
       [x, y] = mapScreen(canvas, b.x, b.y + b.h),
       width = b.w * S.mapZoom,
@@ -185,8 +192,8 @@ export function drawWorld(ctx, canvas) {
         ctx.beginPath();
         route.forEach(([px, py], i) =>
           i
-            ? ctx.lineTo(...mapScreen(canvas, px, py))
-            : ctx.moveTo(...mapScreen(canvas, px, py)),
+            ? ctx.lineTo(...mapScreen(canvas, px, py + offset))
+            : ctx.moveTo(...mapScreen(canvas, px, py + offset)),
         );
         ctx.strokeStyle = "#77a99b";
         ctx.lineWidth = 1;
@@ -194,7 +201,7 @@ export function drawWorld(ctx, canvas) {
         continue;
       }
       const a = bounds(object),
-        [px, py] = mapScreen(canvas, a.x, a.y + a.h);
+        [px, py] = mapScreen(canvas, a.x, a.y + a.h + offset);
       const both = !object.timelines || object.timelines.length === 2;
       ctx.fillStyle =
         object.type === "block"
@@ -220,7 +227,7 @@ export function drawWorld(ctx, canvas) {
     ctx.fillStyle = selected ? "#d3eab2" : "#b4d0cb";
     ctx.font = "bold 12px Segoe UI";
     ctx.fillText(
-      index + 1 + ". " + section.name,
+      (section.scene === "origin" ? 1 : index + 2) + ". " + section.name.replace(/^Level 1 \/ /, ""),
       x + 3,
       y - 7,
       Math.max(75, width),
@@ -234,7 +241,7 @@ export function drawWorld(ctx, canvas) {
         width - 8,
       );
     }
-    const [sx, sy] = mapScreen(canvas, ...section.checkpoint);
+    const [sx, sy] = mapScreen(canvas, section.checkpoint[0], section.checkpoint[1] + offset);
     ctx.fillStyle = "#f4c788";
     ctx.beginPath();
     ctx.arc(sx, sy, 3, 0, Math.PI * 2);
@@ -354,6 +361,21 @@ export function sectionInspector(open) {
     };
     wrap.append(input);
     $("fields").append(wrap);
+  }
+  if (sections.length === 1) {
+    for (const [label,key] of [["Left movement edge","left"],["Right movement edge","right"]]) {
+      const wrap=document.createElement("label"), input=document.createElement("input");
+      wrap.textContent=label; input.type="number"; input.value=first[key];
+      input.onchange=()=>{
+        const value=Number(input.value);
+        if (!Number.isFinite(value) || (key==="left" ? value>=first.right : value<=first.left)) { notify("Left edge must be before right edge",true);return; }
+        remember(); first[key]=value; changed();
+      };
+      wrap.append(input); $("fields").append(wrap);
+    }
+    const help=document.createElement("p"); help.className="muted";
+    help.textContent="Edges change the section bounds without moving geometry. The outermost left and right edges set the game's invisible movement walls.";
+    $("fields").append(help);
   }
   const text = document.createElement("p");
   text.className = "muted";

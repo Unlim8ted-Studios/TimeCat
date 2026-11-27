@@ -190,6 +190,12 @@ class LocalCanvas(VectorCommands):
         self.canvas, self.x, self.y = canvas, x, y
         self.width, self.height = width, height
 
+    def circle(self,x,y,radius,color,alpha=1):
+        self.ellipse(x,y,radius,radius,color,alpha)
+
+    def pixel(self,x,y,color,alpha=1):
+        self.canvas.pixel(*self.point(x,y),color,alpha)
+
     def point(self, x, y):
         return self.x + x * self.width, self.y + y * self.height
 

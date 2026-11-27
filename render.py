@@ -757,3 +757,112 @@ def draw_artwork(canvas, name, index, x, y, width, height):
     from entities import Rat, Player
     actor = object.__new__(Player if name.startswith("player_avatar") else Rat)
     actor.draw(None, canvas, frame=(name, index), bounds=(x, y, width, height))
+
+
+class ScaledCanvas(VectorCommands):
+    """Scale an entity's drawing around its origin while retaining canvas queries."""
+    def __init__(self, canvas, x, y, scale_x, scale_y):
+        self.canvas=canvas
+        self.origin_x,self.origin_y=x,y
+        self.scale_x,self.scale_y=scale_x,scale_y
+        self.adapter=canvas.local(x*(1-scale_x),y*(1-scale_y),scale_x,scale_y)
+        self.width,self.height=canvas.width,canvas.height
+        self.world_units_per_pixel=canvas.world_units_per_pixel/max(scale_x,scale_y)
+        self.x=x+(canvas.x-x)/scale_x
+        self.y=y+(canvas.y-y)/scale_y
+        self.world_width=canvas.world_width/scale_x
+        self.world_height=canvas.world_height/scale_y
+
+    def screen_position(self,x,y):return self.canvas.screen_position(*self.adapter.point(x,y))
+    def world_position(self,x,y):
+        a,b=self.canvas.world_position(x,y)
+        return self.origin_x+(a-self.origin_x)/self.scale_x,self.origin_y+(b-self.origin_y)/self.scale_y
+    def screen_pixel(self,x,y,color,alpha=1):self.canvas.screen_pixel(x,y,color,alpha)
+    def pixel(self,x,y,color,alpha=1):self.canvas.pixel(*self.adapter.point(x,y),color,alpha)
+    def line(self,*args):self.adapter.line(*args)
+    def rectangle(self,*args):self.adapter.rectangle(*args)
+    def polygon(self,*args):self.adapter.polygon(*args)
+    def path(self,*args,**kwargs):self.adapter.path(*args,**kwargs)
+    def ellipse(self,*args,**kwargs):self.adapter.ellipse(*args,**kwargs)
+    def circle(self,x,y,radius,color,alpha=1):self.adapter.ellipse(x,y,radius,radius,color,alpha)
+
+
+def draw_entity(game, entity, canvas):
+    """Apply authored transforms without changing collision dimensions during play."""
+    sx,sy=getattr(entity,"scale_x",1),getattr(entity,"scale_y",1)
+    width,height=entity.width,entity.height
+    try:
+        if sx!=1 or sy!=1:
+            canvas=ScaledCanvas(canvas,entity.x,entity.y,sx,sy)
+            entity.width,entity.height=width/sx,height/sy
+        angle=getattr(entity,"art_rotation",0)
+        if angle:
+            pivot=getattr(entity,"art_rotation_pivot",(entity.x+entity.width/2,entity.y+entity.height/2))
+            canvas=RotatedCanvas(canvas,*pivot,angle)
+        entity.draw(game,canvas)
+    finally:
+        entity.width,entity.height=width,height
+
+
+class TerminalOutput:
+    """Write only changed complete rows, with periodic full refreshes as repair."""
+    def __init__(self, stream=None):
+        import re
+        self.stream=stream if stream is not None else sys.stdout
+        self.row_pattern=re.compile(r"\x1b\[(\d+);1f")
+        self.previous={}
+        self.last_full=0
+        self.force_full=True
+        self.console_state=None
+        self._enable_vt()
+
+    def _enable_vt(self):
+        import os
+        if os.name!="nt" or self.stream is not sys.stdout or not self.stream.isatty():return
+        import ctypes
+        from ctypes import wintypes
+        kernel=ctypes.WinDLL("kernel32",use_last_error=True)
+        kernel.GetStdHandle.argtypes=[wintypes.DWORD]
+        kernel.GetStdHandle.restype=wintypes.HANDLE
+        kernel.GetConsoleMode.argtypes=[wintypes.HANDLE,ctypes.POINTER(wintypes.DWORD)]
+        kernel.SetConsoleMode.argtypes=[wintypes.HANDLE,wintypes.DWORD]
+        handle=kernel.GetStdHandle(-11 & 0xffffffff)
+        mode=wintypes.DWORD()
+        if kernel.GetConsoleMode(handle,ctypes.byref(mode)):
+            if kernel.SetConsoleMode(handle,mode.value|0x0004|0x0008) or kernel.SetConsoleMode(handle,mode.value|0x0004):
+                self.console_state=(kernel,handle,mode.value)
+
+    def invalidate(self):
+        self.force_full=True
+        self.previous={}
+
+    def write(self,frame):
+        prefix="\x1b[?2026h\x1b[?7l\x1b[H"
+        suffix="\x1b[0m\x1b[?7h\x1b[?2026l"
+        if not frame.startswith(prefix) or not frame.endswith(suffix):
+            self.stream.write(frame);self.stream.flush();self.invalidate();return
+        payload=frame[len(prefix):-len(suffix)]
+        matches=list(self.row_pattern.finditer(payload))
+        now=time.monotonic()
+        full=self.force_full or now-self.last_full>=1.5
+        rows={}
+        output=["\x1b[?2026h\x1b[?7l"]
+        for index,match in enumerate(matches):
+            row=int(match.group(1))
+            text=payload[match.end():matches[index+1].start() if index+1<len(matches) else len(payload)]
+            rows[row]=text
+            if full or self.previous.get(row)!=text:
+                output.append(f"\x1b[{row};1f\x1b[0m"+text)
+        output.append(suffix)
+        if len(output)>2:
+            self.stream.write("".join(output))
+            self.stream.flush()
+        self.previous=rows
+        self.force_full=False
+        if full:self.last_full=now
+
+    def close(self):
+        if self.console_state is not None:
+            kernel,handle,mode=self.console_state
+            kernel.SetConsoleMode(handle,mode)
+            self.console_state=None

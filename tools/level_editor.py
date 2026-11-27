@@ -47,6 +47,8 @@ class EditorHandler(BaseHTTPRequestHandler):
         try:
             if self.path in ("/", "/level_editor.html"):
                 self.reply(200, HTML_PATH.read_text(encoding="utf-8"), "text/html")
+            elif self.path == "/api/revision":
+                self.reply(200, {"revision": revision(self.server.data_path)})
             elif self.path == "/api/level":
                 self.reply(200, read_document(self.server.data_path))
             elif self.path.startswith("/api/art?"):
@@ -166,6 +168,16 @@ class EditorHandler(BaseHTTPRequestHandler):
                         process.kill()
                 self.server.playtest = None
                 return self.reply(200, {"stopped": True})
+            if self.path == "/api/object-art":
+                from tools.object_art import capture_object
+                return self.reply(200,capture_object(self.server.renderer,data,self.server.pending_art))
+            if self.path == "/api/edit-art":
+                from tools.object_art import compile_art
+                result=compile_art(data)
+                self.server.pending_art[result["name"]]=result
+                return self.reply(200,result)
+            if self.path == "/api/render":
+                return self.reply(200, self.server.renderer.render(data,self.server.pending_art))
             if self.path == "/api/svg":
                 from tools.convert_svg import convert
                 import uuid
@@ -190,7 +202,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             timeline = data.get("timeline", "moss")
             if timeline not in ("lab", "moss"):
                 raise ValueError("Choose one timeline for playtesting.")
-            mode = data.get("mode", "native")
+            mode = data.get("mode", "preview")
             if mode not in ("native", "preview", "terminal"):
                 raise ValueError("Unknown playtest renderer.")
             env = os.environ.copy()
@@ -211,10 +223,10 @@ class EditorHandler(BaseHTTPRequestHandler):
                 str(interpreter) if interpreter.exists() else sys.executable,
                 str(PROJECT_ROOT / "main.py"),
                 "--scene",
-                "dungeon",
+                "forest" if level.get("scene") == "origin" else "dungeon",
             ]
             if mode != "terminal":
-                command.append("--pygame-full" if mode == "native" else "--pygame")
+                command.append("--pygame")
             flags = (
                 (
                     subprocess.CREATE_NEW_CONSOLE
@@ -243,6 +255,8 @@ def make_server(port=8765, data_path=DATA_PATH):
     server = ThreadingHTTPServer(("127.0.0.1", port), EditorHandler)
     server.data_path = Path(data_path)
     server.playtest = None
+    from tools.editor_render import EditorRenderer
+    server.renderer = EditorRenderer()
     server.pending_art = {}
     server.art_path = (
         PROJECT_ROOT / "entities.py"

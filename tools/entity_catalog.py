@@ -1,6 +1,9 @@
 """Editor/runtime entity catalog. Add an entry here to expose another actor."""
 
 CATALOG = {
+    "color_block": {"label": "Colored block (no collision)", "class": "ColorBlock", "color": "#c59768"},
+    "terrain": {"label": "Terrain / editable ground", "class": "Terrain", "color": "#a68557"},
+    "collision": {"label": "Invisible collision", "class": "CollisionObject", "color": "#ef8fb6"},
     "block": {"label": "Solid geometry", "class": "TimelineBlock", "color": "#a3b9bc"},
     "box": {"label": "Wooden box", "class": "Box", "color": "#c79153"},
     "plate": {"label": "Pressure plate", "class": "PressurePlate", "color": "#dc9e70"},
@@ -32,6 +35,14 @@ CATALOG = {
     "particles": {"label": "Particle system", "class": "Particle", "color": "#e6b8da"},
 }
 ACTORS = (
+    "Calendar",
+    "SludgeStain",
+    "WoodFloor",
+    "HangingLamp",
+    "WarmHouse",
+    "HouseFurniture",
+    "HouseProp",
+    "FallingEarth",
     "Branch",
     "Grass",
     "Tree",

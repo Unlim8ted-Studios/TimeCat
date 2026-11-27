@@ -255,9 +255,6 @@ details {
   }
 }
 
-body.world-view #entityHeading,
-body.world-view #toolSearch,
-body.world-view #tools,
 body.world-view #search,
 body.world-view #raw,
 body.world-view #applyRaw {
@@ -275,3 +272,10 @@ body.world-view .hint {
 body.world-view aside:last-child > .buttons {
   display: none;
 }
+.tools.thumbnails {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;}
+.tools.thumbnails button {display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;overflow-wrap:anywhere;}
+.tools img {width:72px;height:54px;object-fit:contain;image-rendering:pixelated;}
+.tools:not(.thumbnails) img {display:none;}
+#paletteViews {gap:3px;}
+#paletteViews button {font-size:11px;padding:5px;}
+#toolSearch {width:100%;}

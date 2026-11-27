@@ -32,7 +32,7 @@ pygame.display.init()
 pygame.font.init()
 pygame.display.set_mode((800, 400))
 artwork = ArtworkCache(pygame)
-for scene in ("forest", "dungeon", "restoration", "timebox", "archive", "boss"):
+for scene in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss"):
     game = create_game(Input(), 100, 50, scene)
     canvas = NativeCanvas(pygame, pygame.Surface((800, 400)), game.camera, artwork)
     result, hint = game.render_frame(canvas)
@@ -57,7 +57,7 @@ print("Native export OK")
                 cwd=directory, capture_output=True, text=True, timeout=60,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("Bundle OK: 7 scenes; 7 authored sections.", result.stdout)
+            self.assertIn("Bundle OK: 7 scenes; 8 authored sections.", result.stdout)
             self.assertEqual([path.name for path in Path(directory).iterdir()], ["game.py"])
 
     def test_includes_native_preview_but_no_editor_or_tests(self):

@@ -20,6 +20,8 @@ export const S = {
   future: [],
   activePoint: null,
   wirePoint: null,
+  terrainPoint: null,
+  gameView: true,
   clipboard: [],
   callbacks: {},
 };
@@ -56,6 +58,7 @@ export function undo(redo = false) {
   const value = source.pop();
   S.doc = value.doc;
   S.selection = new Set(value.ids);
+  S.terrainPoint = null;
   S.dirty = true;
   refresh();
 }
@@ -64,7 +67,40 @@ export function visible(object, timeline) {
     ? object.timeline === timeline
     : !object.timelines || object.timelines.includes(timeline);
 }
-export function bounds(object) {
+export const terrainPoints = object => object.type === "terrain" ? object.points : object.type === "actor" && object.entity_class === "Terrain" ? object.settings?.points : null;
+export const terrainBottom = object => object.type === "terrain" ? object.bottom : -(object.settings?.depth ?? 100);
+export function translateTerrain(object, dx, dy) {
+  const points=terrainPoints(object);if (!points)return;
+  const moved=points.map(([x,y])=>[x+dx,y+dy]);
+  if (object.type==="terrain") {object.points=moved;object.bottom+=dy;}
+  else {object.settings.points=moved;object.settings.depth=(object.settings.depth??100)-dy;}
+  syncTerrain(object);
+}
+export function snapGroundObjects(section = level()) {
+  const profiles=section.objects.filter(object=>terrainPoints(object));
+  for (const object of section.objects) {
+    if (object.type!=="actor" || !["Tree","Grass","Rock","LightBeam"].includes(object.entity_class) || object.snap_to_ground===false)continue;
+    let floor=-Infinity;
+    for (const terrain of profiles) {
+      const points=terrainPoints(terrain);
+      for (let i=1;i<points.length;i++) if(points[i-1][0]<=object.x && object.x<=points[i][0]) {
+        const a=points[i-1],b=points[i];floor=Math.max(floor,a[1]+(b[1]-a[1])*(object.x-a[0])/(b[0]-a[0]));
+      }
+    }
+    if(Number.isFinite(floor))object.y=floor+(object.ground_offset||0);
+  }
+}
+export function syncTerrain(object) {
+  const points=terrainPoints(object); if (!points) return;
+  object.x=Math.min(...points.map(p=>p[0])); object.y=terrainBottom(object);
+  object.width=Math.max(...points.map(p=>p[0]))-object.x;
+  object.height=Math.max(...points.map(p=>p[1]))-object.y;
+  if(S.doc)snapGroundObjects();
+}
+export function baseBounds(object) {
+  if (object.type === "terrain" && object.points?.length) {
+    return {x:Math.min(...object.points.map(p=>p[0])),y:object.bottom,w:Math.max(...object.points.map(p=>p[0]))-Math.min(...object.points.map(p=>p[0])),h:Math.max(...object.points.map(p=>p[1]))-object.bottom};
+  }
   if (object.type === "wire" && object.route?.length) {
     const xs = object.route.map((p) => p[0]),
       ys = object.route.map((p) => p[1]);
@@ -90,6 +126,11 @@ export function bounds(object) {
       h,
     };
   }
+  if (object.type === "actor" && object.entity_class === "Terrain" && object.settings?.points?.length) {
+    const xs=object.settings.points.map(p=>p[0]), ys=object.settings.points.map(p=>p[1]);
+    const y=-(object.settings.depth ?? 100);
+    return {x:Math.min(...xs),y,w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-y};
+  }
   const defaults = {
     plate: [9, 2],
     door: [5, 7],
@@ -106,20 +147,57 @@ export function bounds(object) {
   return {
     x: object.x,
     y: object.y,
-    w: object.width ?? width,
-    h: object.height ?? height,
+    w: object.width ?? object.settings?.width ?? width,
+    h: object.height ?? object.settings?.height ?? height,
   };
+}
+export function bounds(object) {
+  const b = baseBounds(object), sx = object.scale_x ?? 1, sy = object.scale_y ?? 1;
+  if (object.type === "piston") {
+    b.x -= b.w * (sx - 1) / 2;
+    b.y -= b.h * (sy - 1) / 2;
+  }
+  return {...b, w: b.w * sx, h: b.h * sy};
+}
+export function resizeObject(object, width, height) {
+  if (![width, height].every(value => Number.isFinite(value) && value > 0)) throw Error("Dimensions must be positive");
+  const b = baseBounds(object);
+  if (object.type === "terrain") {
+    object.points=object.points.map(([x,y])=>[b.x+(x-b.x)*width/b.w,b.y+(y-b.y)*height/b.h]);
+    syncTerrain(object);
+  } else if (object.type === "actor" && object.entity_class === "Terrain" && object.settings?.points) {
+    object.settings.points = object.settings.points.map(([x,y])=>[b.x+(x-b.x)*width/b.w,b.y+(y-b.y)*height/b.h]);
+  } else if (["block", "color_block", "collision", "tunnel", "collapse"].includes(object.type)) {
+    object.width = width; object.height = height;
+    delete object.scale_x; delete object.scale_y;
+  } else if (object.type === "wire") {
+    object.route = object.route.map(([x,y]) => [b.x + (x-b.x)*width/(b.w || 1), b.y+(y-b.y)*height/(b.h || 1)]);
+  } else {
+    object.scale_x = width / (b.w || 1);
+    object.scale_y = height / (b.h || 1);
+  }
+}
+export function resizeHandles(object) {
+  const b=bounds(object),left=b.x,right=b.x+b.w,bottom=b.y,top=b.y+b.h;
+  return [["left bottom",left,bottom],["right bottom",right,bottom],["left top",left,top],["right top",right,top],
+    ["left",left,(bottom+top)/2],["right",right,(bottom+top)/2],["bottom",(left+right)/2,bottom],["top",(left+right)/2,top]]
+    .map(([side,x,y])=>({side,x,y}));
 }
 export function makeObject(entry, x, y, timeline) {
   const type = entry.kind,
     object = { id: uid(type), type, x: snap(x), y: snap(y) };
-  if (type === "block" || type === "python_art")
+  if (type === "terrain") {
+    object.points=[[object.x,object.y],[object.x+8,object.y+1],[object.x+16,object.y-1],[object.x+24,object.y]];
+    object.bottom=object.y-12;object.roughness=0;syncTerrain(object);
+  }
+  if (type === "block" || type === "color_block" || type === "collision" || type === "python_art")
     Object.assign(object, { width: 12, height: 8 });
   if (type === "python_art") {
     object.type = "decoration";
     object.kind = "art";
   }
   if (type === "block") object.material = "slab";
+  if (type === "color_block") Object.assign(object,{color:[161,126,87],opacity:1,layer:1});
   if (type === "box")
     Object.assign(object, {
       timebox: !!entry.timebox,

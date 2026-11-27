@@ -188,3 +188,26 @@ def spider_impact_system(x, y, sparks=False):
             "color": (255, 192, 92) if sparks else (116, 131, 117),
         },
     )
+
+
+def sludge_wash_system(player):
+    from entities import SludgeDrop, Tail
+    emission_index = 0
+    def position(game):
+        nonlocal emission_index
+        index = emission_index % 8
+        emission_index += 1
+        if index == 7:
+            tail=next((entity for entity in game.entities if isinstance(entity,Tail) and entity.player is player),None)
+            if tail is not None and tail.nodes:
+                node=tail.nodes[1+emission_index%(len(tail.nodes)-1)]
+                return node[0],node[1]
+        anchors=((-1.7,1.6),(-.5,.6),(.8,1.5),(2.2,2.3),(1.4,3.5),(-1.4,-.5),(1.5,-.5),(0,2))
+        x,y=anchors[index]
+        return player.transform_point(x+random.uniform(-.35,.35),y+random.uniform(-.3,.3))
+    return ParticleSystem(
+        name="rain_washed_sludge", particle_type=SludgeDrop, position=position,
+        rate=48, burst=16, duration=1.7, max_particles=90,
+        particle_settings={"player":player,"velocity_x":(-.25,.25),
+                           "velocity_y":(-1.5,-.5),"gravity":22,"lifetime":(.6,1),
+                           "color":(5,9,12),"layer":8,"fade":False,"collides":True})

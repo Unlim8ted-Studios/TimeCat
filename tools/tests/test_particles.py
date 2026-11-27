@@ -17,7 +17,7 @@ class Keyboard:
 
 class ParticleSystemTests(unittest.TestCase):
     def setUp(self):
-        self.game = Game(Keyboard())
+        self.game = Game(Keyboard(), level_builder=lambda game: None)
 
     def test_rates_are_independent_of_update_frequency(self):
         for steps in (1, 10, 120):

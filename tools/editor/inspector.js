@@ -10,6 +10,12 @@ import {
   connect,
   moveLinks,
   rewire,
+  bounds,
+  resizeObject,
+  terrainPoints,
+  terrainBottom,
+  syncTerrain,
+  translateTerrain,
   setInputs,
 } from "./state.js";
 function heading(text) {
@@ -120,6 +126,7 @@ export function inspect() {
         const delta = value - object[key];
         for (const o of objects) {
           o[key] += delta;
+          translateTerrain(o,key === "x" ? delta : 0,key === "y" ? delta : 0);
           moveLinks(o, key === "x" ? delta : 0, key === "y" ? delta : 0);
           if (o.type === "wire")
             o.route = o.route?.map((p) =>
@@ -157,10 +164,25 @@ export function inspect() {
       ],
     },
   );
+  heading("Size / scale");
+  input("Resize selection (%)", 100, value => {
+    if (!(value > 0)) throw Error("Scale must be positive");
+    for (const item of objects) {
+      if (item.type === "particles") continue;
+      const b = bounds(item);
+      resizeObject(item, b.w * value / 100, b.h * value / 100);
+    }
+  }, {type: "number"});
+  if (objects.length === 1 && object.type !== "particles") {
+    const b = bounds(object);
+    input("Width", b.w, value => resizeObject(object, value, bounds(object).h), {type: "number"});
+    input("Height", b.h, value => resizeObject(object, bounds(object).w, value), {type: "number"});
+  }
+  if (objects.length === 1 && !["wire","particles","terrain"].includes(object.type) && !terrainPoints(object)) {
+    const edit=document.createElement("button");edit.textContent="Edit artwork?";edit.onclick=()=>S.callbacks.editArtwork?.(object);$("fields").append(edit);
+  }
   if (objects.length > 1) return;
   for (const key of [
-    "width",
-    "height",
     "art_width",
     "art_height",
     "floor",
@@ -172,6 +194,25 @@ export function inspect() {
       input(key, object[key], (value) => (object[key] = value), {
         type: "number",
       });
+  if (object.type === "color_block") {
+    heading("Block appearance");
+    const hex="#"+(object.color||[161,126,87]).map(value=>value.toString(16).padStart(2,"0")).join("");
+    input("Color",hex,value=>object.color=[1,3,5].map(index=>parseInt(value.slice(index,index+2),16)),{type:"color"});
+    input("Opacity",object.opacity??1,value=>object.opacity=Math.max(0,Math.min(1,value)),{type:"number"});
+  }
+  if (terrainPoints(object)) {
+    heading("Terrain profile");
+    input("Bottom",terrainBottom(object),value=>{
+      if (value>=Math.min(...terrainPoints(object).map(p=>p[1]))) throw Error("Bottom must be below the surface");
+      if (object.type==="terrain")object.bottom=value;else object.settings.depth=-value;
+      syncTerrain(object);
+    },{type:"number"});
+    jsonField("Surface points [[x, y], ...]",terrainPoints(object),value=>{
+      if (!Array.isArray(value)||value.length<2||value.some((p,i)=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||(i&&p[0]<=value[i-1][0])))throw Error("Use two or more points ordered left to right");
+      if (object.type==="terrain")object.points=value;else object.settings.points=value;
+      syncTerrain(object);
+    });
+  }
   if (object.type === "block")
     input(
       "Material",

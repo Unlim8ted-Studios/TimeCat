@@ -15,6 +15,17 @@ def apply_editor_checkpoint(game):
     identifier = os.environ.get("ASCIICAT_EDITOR_LEVEL")
     if not identifier:
         return
+    if identifier == "origin":
+        point = json.loads(os.environ.get("ASCIICAT_EDITOR_SPAWN", "null"))
+        if point is not None:
+            game.cutscene = None
+            game.player.sleep_amount = 0
+            game.enter_stage("hike")
+            game.player.x,game.player.y = point
+            game.player.velocity_x = game.player.velocity_y = 0
+        game.camera.x = game.player.x-game.camera.visible_width*.36
+        game.camera.y = game.player.y-game.camera.visible_height*.2
+        return
     scene = game.dungeon
     scene.button_eaten = scene.button.eaten = scene.time_unlocked = scene.gap_seen = (
         scene.power_hint_shown

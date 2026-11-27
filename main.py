@@ -11,6 +11,7 @@ def main(arguments=None):
         "--scene",
         choices=(
             "forest",
+            "collapse",
             "eruption",
             "dungeon",
             "restoration",
@@ -66,8 +67,10 @@ def main(arguments=None):
         run_preview(options.scene, options.width, options.height, options.scale)
         return
     keyboard = KeyboardInput()
+    from render import TerminalOutput
+    terminal_output = TerminalOutput()
     try:
-        sys.stdout.write("\x1b[2J\x1b[?25l")
+        sys.stdout.write("\x1b[?1049h\x1b[2J\x1b[?25l")
         sys.stdout.flush()
         viewport_size = choose_viewport_size(keyboard)
         if viewport_size is None:
@@ -77,7 +80,7 @@ def main(arguments=None):
         game.start_scene(options.scene)
         import os
 
-        if game.dungeon is not None and os.environ.get("ASCIICAT_EDITOR_LEVEL"):
+        if os.environ.get("ASCIICAT_EDITOR_LEVEL"):
             from tools.playtest import apply_editor_checkpoint
 
             apply_editor_checkpoint(game)
@@ -114,14 +117,15 @@ def main(arguments=None):
                         game.camera.viewport_height, limit_rows * 2
                     )
                     sys.stdout.write("\x1b[2J")
-                sys.stdout.write(game.draw())
-                sys.stdout.flush()
-                next_frame_time = now + 1 / 25
+                    terminal_output.invalidate()
+                terminal_output.write(game.draw())
+                next_frame_time = time.monotonic() + 1 / 25
             time.sleep(0.002)
     finally:
         keyboard.close()
-        sys.stdout.write("\x1b[?2026l\x1b[0m\x1b[?7h\x1b[?25h\r\n")
+        sys.stdout.write("\x1b[?2026l\x1b[0m\x1b[?7h\x1b[?25h\x1b[?1049l\r\n")
         sys.stdout.flush()
+        terminal_output.close()
 
 
 if __name__ == "__main__":

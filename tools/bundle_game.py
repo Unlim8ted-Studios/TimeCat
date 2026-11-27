@@ -234,7 +234,7 @@ def main():
     print("Exported: %s (%s bytes)" % (result, format(result.stat().st_size, ",")))
 
 
-CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "eruption", "dungeon", "restoration", "timebox", "archive", "boss"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
+CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
 
 if __name__ == "__main__":
     main()

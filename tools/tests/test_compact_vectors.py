@@ -16,6 +16,22 @@ from vector import flatten_path
 
 
 class VectorTests(unittest.TestCase):
+    def test_local_coordinates_and_combined_outline_match_world_drawing(self):
+        source = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10 C20 90 80 90 90 10 Z" fill="#dd9966" stroke="#443322" stroke-width="2"/><ellipse cx="50" cy="50" rx="12" ry="8" fill="red"/></svg>'
+        result = convert(source, "draw_test")
+        self.assertEqual(result["code"].count("'C'"), 1)
+        self.assertIn("stroke=", result["code"])
+        generated = Canvas(100, 60, 0, 0, (0, 0, 0))
+        reference = Canvas(100, 60, 0, 0, (0, 0, 0))
+        namespace = {}
+        exec(result["code"], namespace)
+        namespace["draw_test"](generated, 7, 9, 80, 30)
+        commands = [("M", 15, 36), ("C", 23, 12, 71, 12, 79, 36), ("Z",)]
+        reference.path(commands, (221, 153, 102))
+        reference.path(commands, (68, 51, 34), fill=False, stroke_width=0.02 * (80 * 30) ** 0.5)
+        reference.ellipse(47, 24, 9.6, 2.4, (255, 0, 0))
+        self.assertEqual(generated.pixels, reference.pixels)
+
     def test_svg_keeps_ellipse_and_bezier_commands(self):
         result = convert('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="20"/><path d="M0 0 C10 50 80 10 100 100" fill="none" stroke="red"/></svg>', "draw_test")
         self.assertIn("art.ellipse(", result["code"])

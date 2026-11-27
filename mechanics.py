@@ -721,7 +721,7 @@ from entities import Collapse, Decoration
 
 
 class LevelSession:
-    def __init__(self, game, handlers):
+    def __init__(self, game, handlers, document=None):
         self.chamber_number, self.chamber = 1, None
         self.room_time = 0
         self.popup = False
@@ -737,8 +737,8 @@ class LevelSession:
         self.puzzles = PuzzleWorld(self, game)
         from tools.level_data import read_document
 
-        document = read_document()
-        self.layout = document["levels"]
+        document = read_document() if document is None else document
+        self.layout = [section for section in document["levels"] if section.get("scene") != "origin"]
         self.handlers = handlers
         self.chambers = {}
         self.levels = []

@@ -219,10 +219,10 @@ def build_archive(level):
     level.configure(
         id="archive",
         name="Unlim8ted archives",
-        left=1345,
-        right=1920,
+        left=1089,
+        right=1664,
         floor=-48,
-        checkpoint=[1350, -48],
+        checkpoint=[1094, -48],
         exit_timeline="moss",
         exit_y=-60,
         refs={
@@ -235,16 +235,16 @@ def build_archive(level):
     )
     level.block(
         "archive_floor_left",
-        x=1345,
+        x=1084,
         y=-52,
-        width=145,
+        width=150,
         height=4,
         timelines=["lab", "moss"],
         material="slab",
     )
     level.block(
         "archive_floor_right",
-        x=1504,
+        x=1248,
         y=-52,
         width=26,
         height=4,
@@ -253,7 +253,7 @@ def build_archive(level):
     )
     level.block(
         "archive_future_shaft_cap",
-        x=1490,
+        x=1234,
         y=-52,
         width=14,
         height=4,
@@ -262,7 +262,7 @@ def build_archive(level):
     )
     level.block(
         "archive_roof",
-        x=1345,
+        x=1089,
         y=-19,
         width=185,
         height=5,
@@ -271,7 +271,7 @@ def build_archive(level):
     )
     level.block(
         "archive_past_partition",
-        x=1383,
+        x=1127,
         y=-48,
         width=7,
         height=29,
@@ -280,7 +280,7 @@ def build_archive(level):
     )
     level.block(
         "archive_lower_floor",
-        x=1478,
+        x=1222,
         y=-80,
         width=52,
         height=12,
@@ -289,7 +289,7 @@ def build_archive(level):
     )
     level.block(
         "archive_lower_left",
-        x=1474,
+        x=1218,
         y=-80,
         width=4,
         height=28,
@@ -298,7 +298,7 @@ def build_archive(level):
     )
     level.block(
         "archive_past_unexcavated",
-        x=1530,
+        x=1274,
         y=-80,
         width=295,
         height=68,
@@ -307,7 +307,7 @@ def build_archive(level):
     )
     level.block(
         "archive_past_lower_wall",
-        x=1525,
+        x=1269,
         y=-68,
         width=5,
         height=16,
@@ -316,7 +316,7 @@ def build_archive(level):
     )
     level.block(
         "archive_lower_lintel",
-        x=1525,
+        x=1269,
         y=-61,
         width=5,
         height=9,
@@ -325,16 +325,16 @@ def build_archive(level):
     )
     level.block(
         "archive_rat_floor",
-        x=1825,
+        x=1569,
         y=-80,
-        width=95,
+        width=100,
         height=12,
         timelines=["lab", "moss"],
         material="slab",
     )
     level.block(
         "archive_rat_ceiling",
-        x=1825,
+        x=1569,
         y=-36,
         width=95,
         height=5,
@@ -343,19 +343,19 @@ def build_archive(level):
     )
     level.block(
         "archive_end_wall",
-        x=1915,
+        x=1664,
         y=-61,
         width=5,
-        height=25,
+        height=30,
         timelines=["lab", "moss"],
         material="slab",
     )
     level.plate(
-        "archive_plate", name="archive_release", x=1363, y=-48, timelines=["lab"]
+        "archive_plate", name="archive_release", x=1107, y=-48, timelines=["lab"]
     )
     level.piston(
         "archive_piston",
-        x=1490,
+        x=1234,
         y=-50,
         floor=-48,
         axis="horizontal",
@@ -364,30 +364,30 @@ def build_archive(level):
     )
     level.wire(
         "archive_piston_wire",
-        x=1363,
+        x=1107,
         y=-54,
         source="archive_release",
         target="archive_piston",
         timelines=["lab"],
-        route=[[1367, -48], [1367, -54], [1497, -54], [1497, -50]],
+        route=[[1111, -48], [1111, -54], [1241, -54], [1241, -50]],
     )
     level.box(
         "archive_timebox",
-        x=1510,
+        x=1254,
         y=-48,
         timebox=True,
         timeline="moss",
         trapped_region=None,
     )
     level.collapse(
-        "archive_entry_collapse", x=1341, y=-48, width=4, height=12, trigger_x=1353
+        "archive_entry_collapse", x=1085, y=-48, width=4, height=12, trigger_x=1097
     )
     level.collapse(
-        "archive_tunnel_collapse", x=1526, y=-68, width=4, height=8, trigger_x=1542
+        "archive_tunnel_collapse", x=1270, y=-68, width=4, height=8, trigger_x=1286
     )
     level.door(
         "archive_broken_door",
-        x=1525,
+        x=1269,
         y=-68,
         inputs=[],
         normally_open=True,
@@ -395,76 +395,76 @@ def build_archive(level):
         latch=False,
         broken=True,
     )
-    level.decoration("archive_sign", kind="sign", x=1349, y=-35, timelines=["lab"])
+    level.decoration("archive_sign", kind="sign", x=1093, y=-35, timelines=["lab"])
     level.decoration(
-        "archive_broken_sign", kind="broken_sign", x=1355, y=-48, timelines=["moss"]
+        "archive_broken_sign", kind="broken_sign", x=1099, y=-48, timelines=["moss"]
     )
     level.decoration(
         "archive_blood",
         kind="blood",
         text="On Rus Him",
-        x=1490,
+        x=1234,
         y=-57,
         timelines=["moss"],
     )
     level.decoration(
-        "archive_flashlight", kind="flashlight", x=1625, y=-68, timelines=["moss"]
+        "archive_flashlight", kind="flashlight", x=1369, y=-68, timelines=["moss"]
     )
-    level.rat("rat_return", x=1860, y=-68, sleeping=False, timelines=["moss"])
+    level.rat("rat_return", x=1604, y=-68, sleeping=False, timelines=["moss"])
     level.decoration(
-        "archive_monitor_0", kind="monitor", x=1396, y=-45, timelines=["moss"], seed=1
-    )
-    level.decoration(
-        "archive_monitor_1", kind="monitor", x=1421, y=-39, timelines=["moss"], seed=2
+        "archive_monitor_0", kind="monitor", x=1140, y=-45, timelines=["moss"], seed=1
     )
     level.decoration(
-        "archive_monitor_2", kind="monitor", x=1458, y=-45, timelines=["moss"], seed=3
+        "archive_monitor_1", kind="monitor", x=1165, y=-39, timelines=["moss"], seed=2
     )
     level.decoration(
-        "archive_monitor_3", kind="monitor", x=1507, y=-39, timelines=["moss"], seed=4
+        "archive_monitor_2", kind="monitor", x=1202, y=-45, timelines=["moss"], seed=3
     )
     level.decoration(
-        "archive_lower_tv_0", kind="monitor", x=1481, y=-67, timelines=["moss"], seed=2
+        "archive_monitor_3", kind="monitor", x=1251, y=-39, timelines=["moss"], seed=4
     )
     level.decoration(
-        "archive_lower_tv_1", kind="monitor", x=1508, y=-67, timelines=["moss"], seed=4
+        "archive_lower_tv_0", kind="monitor", x=1225, y=-67, timelines=["moss"], seed=2
     )
     level.decoration(
-        "archive_web_0", kind="web", x=1372, y=-48, timelines=["moss"], seed=0
+        "archive_lower_tv_1", kind="monitor", x=1252, y=-67, timelines=["moss"], seed=4
     )
     level.decoration(
-        "archive_web_1", kind="web", x=1408, y=-48, timelines=["moss"], seed=1
+        "archive_web_0", kind="web", x=1116, y=-48, timelines=["moss"], seed=0
     )
     level.decoration(
-        "archive_web_2", kind="web", x=1444, y=-48, timelines=["moss"], seed=2
+        "archive_web_1", kind="web", x=1152, y=-48, timelines=["moss"], seed=1
     )
     level.decoration(
-        "archive_web_3", kind="web", x=1470, y=-48, timelines=["moss"], seed=3
+        "archive_web_2", kind="web", x=1188, y=-48, timelines=["moss"], seed=2
     )
     level.decoration(
-        "archive_web_4", kind="web", x=1504, y=-48, timelines=["moss"], seed=4
+        "archive_web_3", kind="web", x=1214, y=-48, timelines=["moss"], seed=3
     )
     level.decoration(
-        "tunnel_roots_0", kind="roots", x=1560, y=-68, timelines=["moss"], seed=0
+        "archive_web_4", kind="web", x=1248, y=-48, timelines=["moss"], seed=4
     )
     level.decoration(
-        "tunnel_roots_1", kind="roots", x=1589, y=-68, timelines=["moss"], seed=1
+        "tunnel_roots_0", kind="roots", x=1304, y=-68, timelines=["moss"], seed=0
     )
     level.decoration(
-        "tunnel_roots_2", kind="roots", x=1660, y=-68, timelines=["moss"], seed=2
+        "tunnel_roots_1", kind="roots", x=1333, y=-68, timelines=["moss"], seed=1
     )
     level.decoration(
-        "tunnel_roots_3", kind="roots", x=1690, y=-68, timelines=["moss"], seed=3
+        "tunnel_roots_2", kind="roots", x=1404, y=-68, timelines=["moss"], seed=2
     )
     level.decoration(
-        "tunnel_roots_4", kind="roots", x=1745, y=-68, timelines=["moss"], seed=4
+        "tunnel_roots_3", kind="roots", x=1434, y=-68, timelines=["moss"], seed=3
     )
     level.decoration(
-        "tunnel_roots_5", kind="roots", x=1780, y=-68, timelines=["moss"], seed=5
+        "tunnel_roots_4", kind="roots", x=1489, y=-68, timelines=["moss"], seed=4
+    )
+    level.decoration(
+        "tunnel_roots_5", kind="roots", x=1524, y=-68, timelines=["moss"], seed=5
     )
     level.door(
         "archive_slam_door",
-        x=1340,
+        x=1084,
         y=-48,
         inputs=["archive_entry_open"],
         timelines=["lab", "moss"],
@@ -472,24 +472,24 @@ def build_archive(level):
     )
     level.block(
         "archive_slam_lintel",
-        x=1340,
+        x=1084,
         y=-41,
         width=5,
         height=25,
         timelines=["lab", "moss"],
     )
     level.decoration(
-        "archive_rocks_0", kind="rocks", x=1479, y=-68, timelines=["moss"], seed=0
+        "archive_rocks_0", kind="rocks", x=1223, y=-68, timelines=["moss"], seed=0
     )
     level.decoration(
-        "archive_rocks_1", kind="rocks", x=1508, y=-68, timelines=["moss"], seed=1
+        "archive_rocks_1", kind="rocks", x=1252, y=-68, timelines=["moss"], seed=1
     )
     level.decoration(
-        "archive_rocks_2", kind="rocks", x=1517, y=-68, timelines=["moss"], seed=2
+        "archive_rocks_2", kind="rocks", x=1261, y=-68, timelines=["moss"], seed=2
     )
     level.tunnel(
         "archive_burrow",
-        x=1530,
+        x=1274,
         y=-68,
         width=295,
         height=8,
@@ -498,69 +498,66 @@ def build_archive(level):
         timelines=["moss"],
     )
     level.decoration(
-        "tunnel_pebbles_0", kind="rocks", x=1565, y=-68, timelines=["moss"], seed=0
+        "tunnel_pebbles_0", kind="rocks", x=1309, y=-68, timelines=["moss"], seed=0
     )
     level.decoration(
-        "tunnel_pebbles_1", kind="rocks", x=1608, y=-68, timelines=["moss"], seed=1
+        "tunnel_pebbles_1", kind="rocks", x=1352, y=-68, timelines=["moss"], seed=1
     )
     level.decoration(
-        "tunnel_pebbles_2", kind="rocks", x=1694, y=-68, timelines=["moss"], seed=2
+        "tunnel_pebbles_2", kind="rocks", x=1438, y=-68, timelines=["moss"], seed=2
     )
     level.decoration(
-        "tunnel_pebbles_3", kind="rocks", x=1720, y=-68, timelines=["moss"], seed=3
+        "tunnel_pebbles_3", kind="rocks", x=1464, y=-68, timelines=["moss"], seed=3
     )
     level.decoration(
-        "tunnel_pebbles_4", kind="rocks", x=1770, y=-68, timelines=["moss"], seed=4
+        "tunnel_pebbles_4", kind="rocks", x=1514, y=-68, timelines=["moss"], seed=4
     )
     level.decoration(
-        "tunnel_pebbles_5", kind="rocks", x=1810, y=-68, timelines=["moss"], seed=5
+        "tunnel_pebbles_5", kind="rocks", x=1554, y=-68, timelines=["moss"], seed=5
     )
     level.block(
         "archive_past_rat_wall",
-        x=1825,
+        x=1569,
         y=-80,
         width=95,
         height=54,
         timelines=["lab"],
         material="slab",
     )
-    level.door(
-        "archive_rat_exit", x=1915, y=-68, inputs=["rat_exit_open"], timelines=["moss"]
+    level.decoration(
+        "archive_strand_0", kind="strand", x=1140.5, y=-48, seed=0, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_0", kind="strand", x=1396.5, y=-48, seed=0, timelines=["moss"]
+        "archive_strand_1", kind="strand", x=1142.84, y=-48, seed=1, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_1", kind="strand", x=1398.84, y=-48, seed=1, timelines=["moss"]
+        "archive_strand_2", kind="strand", x=1146.28, y=-48, seed=2, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_2", kind="strand", x=1402.28, y=-48, seed=2, timelines=["moss"]
+        "archive_strand_3", kind="strand", x=1143.64, y=-48, seed=3, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_3", kind="strand", x=1399.64, y=-48, seed=3, timelines=["moss"]
+        "archive_strand_4", kind="strand", x=1159.65, y=-48, seed=4, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_4", kind="strand", x=1415.65, y=-48, seed=4, timelines=["moss"]
+        "archive_strand_5", kind="strand", x=1156.47, y=-48, seed=5, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_5", kind="strand", x=1412.47, y=-48, seed=5, timelines=["moss"]
+        "archive_strand_6", kind="strand", x=1156.32, y=-48, seed=6, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_6", kind="strand", x=1412.32, y=-48, seed=6, timelines=["moss"]
+        "archive_strand_7", kind="strand", x=1157.2, y=-48, seed=7, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_7", kind="strand", x=1413.2, y=-48, seed=7, timelines=["moss"]
+        "archive_strand_8", kind="strand", x=1160.62, y=-48, seed=8, timelines=["moss"]
     )
     level.decoration(
-        "archive_strand_8", kind="strand", x=1416.62, y=-48, seed=8, timelines=["moss"]
-    )
-    level.decoration(
-        "archive_strand_9", kind="strand", x=1420.13, y=-48, seed=9, timelines=["moss"]
+        "archive_strand_9", kind="strand", x=1164.13, y=-48, seed=9, timelines=["moss"]
     )
     level.decoration(
         "archive_strand_10",
         kind="strand",
-        x=1412.95,
+        x=1156.95,
         y=-48,
         seed=10,
         timelines=["moss"],
@@ -568,7 +565,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_11",
         kind="strand",
-        x=1448.66,
+        x=1192.66,
         y=-48,
         seed=11,
         timelines=["moss"],
@@ -576,7 +573,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_12",
         kind="strand",
-        x=1448.75,
+        x=1192.75,
         y=-48,
         seed=12,
         timelines=["moss"],
@@ -584,7 +581,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_13",
         kind="strand",
-        x=1447.58,
+        x=1191.58,
         y=-48,
         seed=13,
         timelines=["moss"],
@@ -592,7 +589,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_14",
         kind="strand",
-        x=1473.55,
+        x=1217.55,
         y=-48,
         seed=14,
         timelines=["moss"],
@@ -600,7 +597,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_15",
         kind="strand",
-        x=1477.54,
+        x=1221.54,
         y=-48,
         seed=15,
         timelines=["moss"],
@@ -608,7 +605,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_16",
         kind="strand",
-        x=1482.09,
+        x=1226.09,
         y=-48,
         seed=16,
         timelines=["moss"],
@@ -616,7 +613,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_17",
         kind="strand",
-        x=1480.99,
+        x=1224.99,
         y=-48,
         seed=17,
         timelines=["moss"],
@@ -624,7 +621,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_18",
         kind="strand",
-        x=1478.94,
+        x=1222.94,
         y=-48,
         seed=18,
         timelines=["moss"],
@@ -632,7 +629,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_19",
         kind="strand",
-        x=1478.29,
+        x=1222.29,
         y=-48,
         seed=19,
         timelines=["moss"],
@@ -640,7 +637,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_20",
         kind="strand",
-        x=1507.33,
+        x=1251.33,
         y=-48,
         seed=20,
         timelines=["moss"],
@@ -648,7 +645,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_21",
         kind="strand",
-        x=1506.24,
+        x=1250.24,
         y=-48,
         seed=21,
         timelines=["moss"],
@@ -656,7 +653,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_22",
         kind="strand",
-        x=1509.09,
+        x=1253.09,
         y=-48,
         seed=22,
         timelines=["moss"],
@@ -664,7 +661,7 @@ def build_archive(level):
     level.decoration(
         "archive_strand_23",
         kind="strand",
-        x=1506.52,
+        x=1250.52,
         y=-48,
         seed=23,
         timelines=["moss"],
@@ -672,11 +669,12 @@ def build_archive(level):
     level.decoration(
         "archive_strand_24",
         kind="strand",
-        x=1510.06,
+        x=1254.06,
         y=-48,
         seed=24,
         timelines=["moss"],
     )
+    level.block('block_1126968a', x=1274, y=-51, width=6, height=37, material='slab', timelines=['moss'])
 
 
 

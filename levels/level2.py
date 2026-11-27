@@ -217,8 +217,10 @@ def draw_overlay(scene, game, canvas):
 
 
 class DungeonArrival:
-    def __init__(self, game, x=12, floor=0):
+    def __init__(self, game, x=12, floor=0, delay=0):
         self.x, self.floor = x, floor
+        self.delay = delay
+        self.debris_spawned = False
         self.time = 0.0
         self.impact_time = math.sqrt(2 * 48 / 80)
         self.landed = False
@@ -231,21 +233,28 @@ class DungeonArrival:
         previous = self.time
         self.time += delta_time
         player = game.player
+        if self.time < self.delay:
+            return
+        if not self.debris_spawned and self.delay > 0:
+            self.debris_spawned = True
+            from entities import FallingEarth
+            for index in range(7):
+                game.add(FallingEarth(self.x-5+index*1.7,self.floor+36+index%3*4,1.2+index%3*.5,index+470,grass=False))
         if not self.landed:
-            falling_time = min(self.time, self.impact_time)
+            falling_time = min(self.time-self.delay, self.impact_time)
             target_y = self.floor + 48 - 40 * falling_time * falling_time
             player.move(0, target_y - player.y)
             player.tilt = math.sin(self.time * 6) * 0.12
-            if self.time >= self.impact_time:
+            if self.time-self.delay >= self.impact_time:
                 self.landed = True
                 player.y = self.floor
                 player.velocity_y = player.tilt = 0
                 player.grounded = True
-                game.camera.shake_time = 0.3
+                game.camera.shake_time = 0.7 if self.delay else 0.3
                 from effects import dust_system
 
-                game.add(dust_system(player.x + 2, self.floor, count=9))
-        if self.landed and self.time - self.impact_time >= 0.45:
+                game.add(dust_system(player.x + 2, self.floor, count=22 if self.delay else 9))
+        if self.landed and self.time - self.delay - self.impact_time >= 0.55:
             self.finished = True
             game.enter_stage("dungeon")
 
@@ -289,7 +298,7 @@ def build_dungeon_intro(level):
     level.configure(
         id="dungeon_intro",
         name="Dungeon Intro",
-        left=0,
+        left=-4,
         right=280,
         floor=0,
         checkpoint=[12, 0],
@@ -306,12 +315,12 @@ def build_dungeon_intro(level):
     level.door("object_001", x=228, y=0, inputs=[], timelines=["lab"], latch=False)
     level.block("object_002", x=228, y=7, width=5, height=20, timelines=["lab", "moss"])
     level.block(
-        "object_003", x=-4, y=-33, width=152, height=33, timelines=["lab", "moss"]
+        "object_003", x=-46, y=-33, width=194, height=33, timelines=["lab", "moss"]
     )
     level.block(
-        "object_004", x=199, y=-34, width=84, height=34, timelines=["lab", "moss"]
+        "object_004", x=198, y=-34, width=85, height=34, timelines=["lab", "moss"]
     )
-    level.block("object_005", x=-4, y=0, width=4, height=32, timelines=["lab", "moss"])
+    level.block("object_005", x=-46, y=0, width=42, height=33, timelines=["lab", "moss"])
     level.block("object_006", x=-4, y=27, width=14, height=6, timelines=["lab", "moss"])
     level.block(
         "object_007", x=43, y=27, width=237, height=6, timelines=["lab", "moss"]
@@ -324,14 +333,7 @@ def build_dungeon_intro(level):
     level.prop("object_014", x=219, y=0, seed=4)
     level.prop("object_015", x=256, y=0, seed=5)
     level.block("block_mxpwscf", x=280, y=20, width=6, height=13, timelines=["lab"])
-    level.block("block_oezdzfx", x=480, y=6, width=6, height=14, timelines=["lab"])
-    level.block("block_w8fec29", x=988, y=6, width=12, height=2, timelines=["lab"])
     level.block("block_gj2medx", x=280, y=20, width=7, height=13, timelines=["moss"])
-    level.block("block_zcspyo7", x=480, y=6, width=6, height=14, timelines=["moss"])
-    level.block("block_p4cnc58", x=988, y=6, width=12, height=2, timelines=["moss"])
-    level.block("block_cs1rbvw", x=1185, y=-21, width=39, height=7, timelines=["moss"])
-    level.block("block_xtrwj7l", x=1171, y=-14, width=53, height=18, timelines=["moss"])
-    level.block("block_gkonyxb", x=1085, y=-14, width=19, height=2, timelines=["moss"])
     level.rat("rat", x=102, y=0, sleeping=True, hidden_until_button=True)
     level.decoration("rat_lever", kind="lever", x=114, y=0)
     level.door(
@@ -371,9 +373,6 @@ def build_dungeon_intro(level):
         text="E = MC2",
     )
     level.decoration(
-        "dungeon_intro_fern_3", kind="plant", x=153, y=0, timelines=["moss"], seed=9
-    )
-    level.decoration(
         "dungeon_intro_fern_4", kind="plant", x=199, y=0, timelines=["moss"], seed=12
     )
     level.decoration(
@@ -384,10 +383,11 @@ def build_dungeon_intro(level):
     )
     level.decoration("cheese_trail_0", kind="cheese", x=39, y=0)
     level.decoration("cheese_trail_1", kind="cheese", x=43, y=0)
+    level.decoration('decoration_4cf3b4e9', kind='plant', x=142, y=0, timelines=['moss'], seed=12)
 
 
 
-def enter(game):
+def enter(game, arrival_delay=0, document=None):
     from entities import Tail
     from levels import create_session
     for system in game.particle_systems:
@@ -403,13 +403,15 @@ def enter(game):
     game.water_level = -100
     game.player.x, game.player.y = 8, 0
     game.player.velocity_x = game.player.velocity_y = game.player.tilt = 0
+    game.player.set_black_coating(0)
+    game.player.sleep_amount = game.player.eating_time = 0
     game.player.grounded = True
-    game.dungeon = create_session(game)
+    game.dungeon = create_session(game, document=document)
     from levels.level2 import DungeonArrival
 
     spawn_x = game.dungeon.layout[0]["checkpoint"][0]
     game.dungeon.arrival = DungeonArrival(
-        game, spawn_x, game.dungeon.layout[0]["floor"]
+        game, spawn_x, game.dungeon.layout[0]["floor"], delay=arrival_delay
     )
     game.enter_stage("awakening")
     game.camera.zoom = 1

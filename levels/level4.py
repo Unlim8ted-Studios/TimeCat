@@ -19,7 +19,7 @@ def build_past_gate(level):
         checkpoint=[492, -14],
     )
     level.block(
-        "object_026", x=479, y=-63, width=200, height=35, timelines=["lab", "moss"]
+        "object_026", x=480, y=-63, width=200, height=35, timelines=["lab", "moss"]
     )
     level.block(
         "object_027", x=480, y=1, width=200, height=5, timelines=["lab", "moss"]

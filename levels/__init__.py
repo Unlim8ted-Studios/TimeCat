@@ -4,13 +4,13 @@ def level_handlers():
     from levels import level2, level3, level4, level5, level6, level7, level8
     return dict(zip(("dungeon_intro", "collapsed_light", "past_gate", "restoration", "timebox", "archive", "boss"), (level2, level3, level4, level5, level6, level7, level8)))
 
-def create_session(game):
+def create_session(game, document=None):
     from mechanics import LevelSession
     from levels.level2 import IntroLevel
     from levels.level7 import ArchiveLevel
     class Session(LevelSession, IntroLevel, ArchiveLevel):
         pass
-    return Session(game, level_handlers())
+    return Session(game, level_handlers(), document=document)
 
 def current_level(game):
     from levels import level1
@@ -19,7 +19,7 @@ def current_level(game):
 
 def start_scene(game, name):
     from levels import level1, level2
-    if name in ("forest", "origin", "hike", "eruption"):
+    if name in ("forest", "house", "origin", "hike", "eruption", "collapse"):
         level1.start(game, name)
     else:
         level2.enter(game)

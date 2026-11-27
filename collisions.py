@@ -179,6 +179,6 @@ def move_on_terrain(game, entity, delta_x, delta_y, follow_ground=False):
             and entity.velocity_y <= 0
         )
     entity.x = max(
-        getattr(game, "world_left", 0), min(getattr(game, "world_right", 865), entity.x)
+        getattr(game, "world_left", 0), min(getattr(game, "world_right", 865)-entity.width, entity.x)
     )
     return result

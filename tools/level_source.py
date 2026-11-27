@@ -266,6 +266,7 @@ def read_repository(path):
             if str(error)=='No Python level builders found.':continue
             raise
         levels.extend(document['levels'])
+    levels.sort(key=lambda section: section.get('scene') == 'origin')
     return {'version':1,'levels':levels}
 
 

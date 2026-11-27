@@ -1,5 +1,6 @@
+import { updateRender, drawRender } from "./live_render.js";
 import { drawWorld, fitWorld } from "./world_map.js";
-import { S, $, level, visible, bounds, selected } from "./state.js";
+import { S, $, level, visible, bounds, selected, terrainPoints, terrainBottom, resizeHandles } from "./state.js";
 export const canvas = $("canvas"),
   ctx = canvas.getContext("2d");
 export const art = new Map();
@@ -73,11 +74,33 @@ function vector(shapes, x, y, w, h, pane, rotation = 0) {
   }
   ctx.globalAlpha = 1;
 }
-function drawObject(o, pane) {
+function drawObject(o, pane, scaled = false) {
+  if (!scaled && ((o.scale_x ?? 1) !== 1 || (o.scale_y ?? 1) !== 1)) {
+    const sx = o.scale_x ?? 1, sy = o.scale_y ?? 1;
+    const actual = bounds(o), [x,y] = screen(actual.x, actual.y, pane);
+    const original = {...o, scale_x: 1, scale_y: 1};
+    const base = bounds(original), [bx,by] = screen(base.x,base.y,pane);
+    ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy); ctx.translate(-bx,-by);
+    drawObject(original,pane,true);
+    ctx.restore(); return;
+  }
   const b = bounds(o),
     past = pane.timeline === "lab",
     entry = S.catalog.find((e) => e.kind === o.type),
     color = entry?.color || "#9aaebb";
+  if (terrainPoints(o)) {
+    const points=terrainPoints(o), bottom=terrainBottom(o);
+    ctx.beginPath(); [[points[0][0],bottom],...points,[points.at(-1)[0],bottom]].forEach((p,i)=>i?ctx.lineTo(...screen(...p,pane)):ctx.moveTo(...screen(...p,pane)));
+    ctx.closePath();ctx.fillStyle="#59452e";ctx.fill();line(points,"#91af69",pane,2);return;
+  }
+  if (o.type === "color_block") {
+    ctx.save();ctx.globalAlpha=o.opacity??1;rect(o.x,o.y,b.w,b.h,`rgb(${(o.color||[161,126,87]).join(",")})`,null,pane);ctx.restore();return;
+  }
+  if (o.type === "collision") {
+    ctx.save();ctx.setLineDash([5,3]);
+    rect(o.x,o.y,b.w,b.h,"#ef8fb622","#ef8fb6",pane);
+    ctx.restore();return;
+  }
   if (o.type === "wire") {
     line(o.route || [], S.selection.has(o.id) ? "#fff2ac" : "#8fc5b2", pane, 2);
     return;
@@ -301,14 +324,33 @@ export function draw() {
         "#a0b9b911",
         pane,
       );
-    const objects = level().objects.filter((o) => visible(o, pane.timeline));
+    const hasRender = S.gameView && drawRender(ctx,pane,screen);
+    const objects = level().objects.filter((o) => visible(o, pane.timeline)).sort((a,b)=>objectLayer(a)-objectLayer(b));
     for (const o of objects) {
       const b = bounds(o);
       if (o.type !== "wire" && (b.x + b.w < left - 20 || b.x > right + 20))
         continue;
-      drawObject(o, pane);
+      if (!hasRender || o.type === "collision") drawObject(o, pane);
     }
+    ctx.save(); ctx.setLineDash([6,4]);
+    for (const [label,edge] of [["Left",level().left],["Right",level().right]]) {
+      line([[edge,S.camera.y],[edge,S.camera.y+pane.h/S.zoom]],"#dcae65",pane,2);
+      const [x]=screen(edge,S.camera.y,pane);
+      ctx.fillStyle="#f0c77b";ctx.fillRect(x-5,pane.y+pane.h/2-12,10,24);
+      ctx.font="12px sans-serif";ctx.fillText(`${label} bound: ${edge} (drag)`,x+8,pane.y+22);
+    }
+    ctx.restore();
     const [spawnX, spawnY] = level().checkpoint;
+    if(level().scene==="origin"){
+      const fallX=(level().origin_x||0)+432;
+      const fallY=(level().origin_y||0)+22;
+      ctx.save();ctx.setLineDash([5,4]);
+      rect(fallX-17,fallY-18,42,32,"#e9aa3822","#f2bd66",pane);
+      line([[fallX,bottom],[fallX,top]],"#f2bd66",pane,2);
+      ctx.restore();
+      const [x,y]=screen(fallX,Math.min(top-3,fallY+17),pane);
+      ctx.fillStyle="#ffe2a1";ctx.font="12px sans-serif";ctx.fillText("Ground collapse trigger / falling area",x+6,y);
+    }
     line(
       [
         [spawnX - 1, spawnY],
@@ -322,10 +364,16 @@ export function draw() {
     for (const o of selected().filter((o) => visible(o, pane.timeline))) {
       const b = bounds(o);
       rect(b.x, b.y, b.w, b.h, "#ffffff08", "#e9e3a7", pane);
-      if (["block", "tunnel", "decoration"].includes(o.type)) {
-        const [hx, hy] = screen(o.x + b.w, o.y + b.h, pane);
+      if (!["wire", "particles"].includes(o.type) && !terrainPoints(o) && selected().length===1) for(const handle of resizeHandles(o)) {
+        const [hx, hy] = screen(handle.x,handle.y,pane);
         ctx.fillStyle = "#e9e3a7";
         ctx.fillRect(hx - 3, hy - 3, 6, 6);
+      }
+      if (terrainPoints(o)) {
+        line(terrainPoints(o),"#f1d58b",pane,2);
+        terrainPoints(o).forEach(([x,y],index)=>{
+          const [sx,sy]=screen(x,y,pane);ctx.beginPath();ctx.arc(sx,sy,index===S.terrainPoint?5:4,0,Math.PI*2);ctx.fillStyle=index===S.terrainPoint?"#ffb16c":"#f1d58b";ctx.fill();
+        });
       }
       if (o.type === "wire")
         for (const [index, point] of (o.route || []).entries()) {
@@ -349,6 +397,7 @@ export function draw() {
     ctx.strokeStyle = "#58766f";
     ctx.strokeRect(0, pane.y, pane.w, pane.h);
   }
+  updateRender(panes(),draw);
   $("zoomLabel").textContent = S.zoom.toFixed(1) + "×";
 }
 export function fit() {
@@ -368,14 +417,12 @@ export function fit() {
   S.camera = { x: l.left - 20 / S.zoom, y: low - 15 / S.zoom };
   draw();
 }
-export function hit(x, y, timeline) {
-  const objects = level().objects.filter((o) => visible(o, timeline));
-  objects.sort(
-    (a, b) =>
-      (S.selection.has(a.id) ? -1 : a.type === "block" ? 2 : 0) -
-      (S.selection.has(b.id) ? -1 : b.type === "block" ? 2 : 0),
-  );
-  return objects.find((o) => {
+export function objectLayer(o) {
+  const entry=S.catalog.find(entry=>entry.kind===o.type && (o.type!=="actor" || entry.entity_class===o.entity_class));
+  return o.layer ?? o.settings?.layer ?? entry?.defaults?.layer ?? ({WarmHouse:-3,HouseFurniture:2,HouseProp:5,WoodFloor:2,HangingLamp:3,Grass:4,Terrain:0}[o.entity_class]) ?? ({block:2,color_block:1,box:5,plate:7,door:2,rat:6,decoration:3,wire:1}[o.type]??3);
+}
+export function hits(x,y,timeline) {
+  return level().objects.map((o,index)=>({o,index})).filter(({o})=>visible(o,timeline)).sort((a,b)=>objectLayer(b.o)-objectLayer(a.o)||b.index-a.index).map(({o})=>o).filter(o=>{
     if (o.type === "wire")
       return nearestSegment(o.route || [], x, y).distance < 5 / S.zoom;
     const b = bounds(o),
@@ -387,6 +434,7 @@ export function hit(x, y, timeline) {
     return Math.abs(px) <= b.w / 2 && Math.abs(py) <= b.h / 2;
   });
 }
+export function hit(x,y,timeline) {return hits(x,y,timeline)[0];}
 export function nearestSegment(points, x, y) {
   let result = { distance: Infinity, index: 1, point: [x, y] };
   for (let i = 1; i < points.length; i++) {

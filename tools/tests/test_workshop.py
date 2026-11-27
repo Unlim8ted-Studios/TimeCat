@@ -268,7 +268,8 @@ class WorkshopTests(unittest.TestCase):
             )
         self.assertEqual(status, 200)
         arguments = launch.call_args
-        self.assertIn("--pygame-full", arguments.args[0])
+        self.assertIn("--pygame", arguments.args[0])
+        self.assertNotIn("--pygame-full", arguments.args[0])
         self.assertEqual(arguments.kwargs["env"]["ASCIICAT_EDITOR_TIMELINE"], "lab")
         self.assertEqual(
             arguments.kwargs["env"]["ASCIICAT_LEVEL_SOURCE"], str(self.path)

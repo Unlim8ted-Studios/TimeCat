@@ -101,7 +101,7 @@ class UI:
             canvas = self.camera.create_canvas(background)
         elif hasattr(canvas, "clear"):
             canvas.clear(background)
-        if self.cutscene is not None and hasattr(canvas, "eruption"):
+        if self.cutscene is not None and getattr(self.cutscene, "renders_scene", False) and hasattr(canvas, "eruption"):
             self.cutscene.draw(self, canvas)
             return canvas, ""
         if self.dungeon is not None:
@@ -132,11 +132,8 @@ class UI:
                 darkness = max(0, 0.35 - self.stage_time / 1.2)
                 canvas.tint((2, 5, 3), darkness)
         else:
-            hint = (
-                "A/D move | W/SPACE up | S down | X exit"
-                if self.player.swimming
-                else "A/D move | SHIFT sprint | SPACE jump | X exit"
-            )
+            from levels.level1 import hint as level_hint
+            hint = level_hint(self)
             if self.elapsed_time < 1:
                 canvas.rectangle(
                     canvas.x,

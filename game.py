@@ -151,7 +151,7 @@ class Game(UI):
         if hasattr(handler, "update_effects"):
             handler.update_effects(self, delta_time)
         for system in self.particle_systems[:]:
-            system.update(self, delta_time)
+            system.update(self, delta_time * getattr(self.cutscene, "simulation_speed", 1))
         self.particle_systems = [
             system for system in self.particle_systems if not system.dead
         ]
@@ -183,19 +183,5 @@ class Game(UI):
             ):
                 continue
             if entity.x + entity.width >= camera_left and entity.x <= camera_right:
-                if getattr(entity, "art_rotation", 0):
-                    from render import RotatedCanvas
-
-                    entity.draw(
-                        self,
-                        RotatedCanvas(
-                            canvas,
-                            entity.x + entity.width / 2,
-                            entity.y + entity.height / 2,
-                            entity.art_rotation,
-                        ),
-                    )
-                else:
-                    entity.draw(self, canvas)
-
-
+                from render import draw_entity
+                draw_entity(self, entity, canvas)

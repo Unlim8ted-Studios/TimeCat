@@ -68,6 +68,24 @@ def build_collapsed_light(level):
     level.decoration(
         "collapsed_light_fern_3", kind="plant", x=433, y=-14, timelines=["moss"], seed=9
     )
+    level.actor(
+        'actor_0bd38153',
+        x=375,
+        y=-10,
+        entity_class='Calendar',
+        settings={'width': 8, 'height': 10, 'layer': 1},
+        timelines=['lab'],
+    )
+    level.actor(
+        'actor_3801dcd5',
+        x=375,
+        y=-14,
+        entity_class='Calendar',
+        settings={'width': 8, 'height': 10, 'layer': 1},
+        timelines=['moss'],
+        rotation=0,
+        layer=4,
+    )
 
 
 

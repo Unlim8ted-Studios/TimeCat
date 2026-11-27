@@ -749,34 +749,34 @@ def build_boss(level):
     level.configure(
         id="boss",
         name="Mechanical Spider",
-        left=1920,
-        right=2260,
+        left=1669,
+        right=2009,
         floor=-68,
-        checkpoint=[1932, -68],
+        checkpoint=[1681, -68],
         refs={},
         signals=["boss_entry_open"],
     )
-    level.block("boss_entry_floor", x=1920, y=-80, width=30, height=12)
-    level.block("boss_ceiling", x=1920, y=12, width=270, height=8)
-    level.block("boss_exit_floor", x=2160, y=-80, width=100, height=12)
-    level.block("boss_far_wall", x=2255, y=-68, width=5, height=55)
-    level.block("boss_island_0", x=1950, y=-80, width=28, height=12)
-    level.block("boss_island_1", x=1980, y=-80, width=28, height=12)
-    level.block("boss_island_2", x=2010, y=-80, width=28, height=12)
-    level.block("boss_island_3", x=2040, y=-80, width=28, height=12)
-    level.block("boss_island_4", x=2070, y=-80, width=28, height=12)
-    level.block("boss_island_5", x=2100, y=-80, width=28, height=12)
-    level.block("boss_island_6", x=2130, y=-80, width=28, height=12)
-    level.block("boss_perch_0", x=1955, y=-64, width=14, height=2)
-    level.block("boss_perch_1", x=1987, y=-59, width=14, height=2)
-    level.block("boss_perch_2", x=2019, y=-64, width=14, height=2)
-    level.block("boss_perch_3", x=2051, y=-59, width=14, height=2)
-    level.block("boss_perch_4", x=2083, y=-64, width=14, height=2)
-    level.block("boss_perch_5", x=2115, y=-59, width=14, height=2)
-    level.block("boss_escape_wall", x=2180, y=-68, width=7, height=80)
-    level.block("boss_safe_roof", x=2187, y=-40, width=68, height=5)
-    level.door("boss_entrance", x=1923, y=-68, inputs=["boss_entry_open"])
-    level.block("boss_entry_lintel", x=1923, y=-61, width=5, height=73)
+    level.block("boss_entry_floor", x=1669, y=-80, width=30, height=12)
+    level.block("boss_ceiling", x=1669, y=12, width=267, height=8)
+    level.block("boss_exit_floor", x=1909, y=-80, width=100, height=12)
+    level.block("boss_far_wall", x=2004, y=-68, width=5, height=33)
+    level.block("boss_island_0", x=1699, y=-80, width=28, height=12)
+    level.block("boss_island_1", x=1729, y=-80, width=28, height=12)
+    level.block("boss_island_2", x=1759, y=-80, width=28, height=12)
+    level.block("boss_island_3", x=1789, y=-80, width=28, height=12)
+    level.block("boss_island_4", x=1819, y=-80, width=28, height=12)
+    level.block("boss_island_5", x=1849, y=-80, width=28, height=12)
+    level.block("boss_island_6", x=1879, y=-80, width=28, height=12)
+    level.block("boss_perch_0", x=1704, y=-64, width=14, height=2)
+    level.block("boss_perch_1", x=1736, y=-59, width=14, height=2)
+    level.block("boss_perch_2", x=1768, y=-64, width=14, height=2)
+    level.block("boss_perch_3", x=1800, y=-59, width=14, height=2)
+    level.block("boss_perch_4", x=1832, y=-64, width=14, height=2)
+    level.block("boss_perch_5", x=1864, y=-59, width=14, height=2)
+    level.block("boss_escape_wall", x=1929, y=-68, width=7, height=80)
+    level.block("boss_safe_roof", x=1936, y=-40, width=68, height=5)
+    level.door("boss_entrance", x=1669, y=-68, inputs=["boss_entry_open"])
+    level.block("boss_entry_lintel", x=1669, y=-61, width=5, height=73)
 
 
 
