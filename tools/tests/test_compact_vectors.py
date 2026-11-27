@@ -18,7 +18,7 @@ from vector import flatten_path
 class VectorTests(unittest.TestCase):
     def test_svg_keeps_ellipse_and_bezier_commands(self):
         result = convert('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="20"/><path d="M0 0 C10 50 80 10 100 100" fill="none" stroke="red"/></svg>', "draw_test")
-        self.assertIn("canvas.ellipse(", result["code"])
+        self.assertIn("art.ellipse(", result["code"])
         self.assertIn("('C',", result["code"])
         self.assertLess(len(result["code"]), 700)
         namespace = {}
@@ -55,7 +55,8 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(len(frames(SOURCE / "Environment/gate/gate opening spritsheet.png.svg")), 4)
         self.assertEqual(entities.Rat.frame_counts["wake"], 7)
         library = entries()
-        self.assertGreater(len(library), 400)
+        self.assertGreater(len(library), 300)
+        self.assertFalse(any(name.startswith("ArtBoss") for name in library))
         self.assertFalse(any("PlayerSprites" in name for name in library))
         self.assertEqual(library["ArtEnvironmentGateGateOpeningSpritsheet"][0]["frames"], 4)
         self.assertIn("ArtEnvironmentCheeseAssetsPart01", library)

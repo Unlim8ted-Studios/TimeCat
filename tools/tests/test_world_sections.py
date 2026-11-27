@@ -89,7 +89,7 @@ class WorldSectionTests(unittest.TestCase):
 
     def test_svg_converter_emits_direct_drawing_code(self):
         result=convert('<svg viewBox="0 0 10 10"><rect x="1" y="2" width="6" height="3" fill="#223344"/><line x1="0" y1="0" x2="10" y2="10" stroke="red"/></svg>','draw_test')
-        self.assertIn('canvas.rectangle(',result['code']);self.assertIn('canvas.line(',result['code'])
+        self.assertIn('art.rectangle(',result['code']);self.assertIn('art.line(',result['code'])
         self.assertNotIn('shapes',result['code'])
         namespace={};exec(result['code'],namespace)
         namespace['draw_test'](Canvas(20,20,0,0,(0,0,0)),0,0,10,10)

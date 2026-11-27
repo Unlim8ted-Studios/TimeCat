@@ -63,7 +63,7 @@ def load_class(name, path=LIBRARY):
     entry = entries(path).get(name)
     if entry is None:
         raise ValueError("Unknown artwork entity: " + str(name))
-    namespace = {"Entity": entities.Entity}
+    namespace = {"Entity": entities.Entity, "ArtworkEntity": entities.ArtworkEntity}
     exec(compile(ast.Module(body=[entry[1]], type_ignores=[]), str(path), "exec"), namespace)
     return namespace[name]
 
