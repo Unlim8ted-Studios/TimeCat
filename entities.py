@@ -1070,20 +1070,22 @@ class Decoration(Entity):
             for i in range(5):
                 canvas.line(x + i * 4, y, x + i * 4 + 0.3, y - 1 - i % 3, (86, 25, 28))
         elif self.kind == "plant":
+            age = getattr(self, "timelapse_age", 0)
+            stem_color = mix((73, 115, 69), (83, 65, 40), age)
+            leaf_color = mix((91, 137, 73), (117, 84, 43), age)
             for stem in range(3):
-                height = 3 + (self.seed + stem * 3) % 6
-                sway = math.sin(t * 1.5 + self.seed + stem) * 0.7
-                canvas.line(x + stem, y, x + stem + sway, y + height, (73, 115, 69))
-                for leaf in range(2, height, 2):
+                height = (3 + (self.seed + stem * 3) % 6) * (1 - age * .65)
+                sway = math.sin(t * 1.5 + self.seed + stem) * .7 * (1 - age)
+                droop = age * (stem - 1) * 1.8
+                canvas.line(x + stem, y, x + stem + sway + droop, y + height, stem_color)
+                for leaf in range(2, 8, 2):
+                    if leaf > height + age * 2:
+                        continue
                     side = 1 if leaf % 4 else -1
-                    canvas.polygon(
-                        [
-                            (x + stem, y + leaf),
-                            (x + stem + side * 2 + sway, y + leaf + 1),
-                            (x + stem + sway, y + leaf + 1.2),
-                        ],
-                        (91, 137, 73),
-                    )
+                    leaf_y = max(0, leaf * (1 - age) - age * (stem + leaf % 3))
+                    canvas.polygon([(x + stem, y + leaf_y),
+                                    (x + stem + side * 2 + sway, y + leaf_y + 1 - age * 2),
+                                    (x + stem + sway, y + leaf_y + 1.2 - age)], leaf_color)
         elif self.kind == "roots":
             color = (102, 82, 57)
             height = 3 + self.seed % 4
@@ -1793,7 +1795,8 @@ class Player(Entity):
                     if self.wall_contact > 0
                     else self.x - 0.05
                 )
-                foot = (wall_x, self.y + 1 + index * 2)
+                scratch = math.sin(game.elapsed_time * 24 + index * math.pi) * .7 * getattr(self, "scratch_amount", 0)
+                foot = (wall_x, self.y + 1 + index * 2 + scratch)
                 knee = (
                     (hip[0] + wall_x) * 0.5 - self.wall_contact * 0.5,
                     (hip[1] + foot[1]) * 0.5 + 0.4,
@@ -2191,7 +2194,7 @@ class MechanicalSpider(Entity):
 
     def draw(self, game, canvas):
         encounter = self.encounter
-        if encounter.state in ("waiting", "aftermath"):
+        if encounter.state in ("waiting", "rat_arrival", "aftermath"):
             return
         self.x = self.center_x - 90
         past = encounter.scene.timeline == PAST

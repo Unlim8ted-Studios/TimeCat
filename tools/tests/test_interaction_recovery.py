@@ -98,6 +98,58 @@ class InteractionRecoveryTests(unittest.TestCase):
         self.game.update(1.2)
         self.assertIsNone(self.game.recovery)
 
+    def make_closed_pocket(self, timelines=("lab", "moss")):
+        self.player.x, self.player.y = 745, 100
+        self.world.block(738, 96, 32, 4)
+        self.world.block(738, 124, 32, 4)
+        self.world.block(738, 100, 4, 24, timelines)
+        self.world.block(766, 100, 4, 24, timelines)
+        self.world.refresh()
+
+    def test_enclosed_pocket_recovers_even_while_walking_with_time_power(self):
+        self.make_closed_pocket()
+        watch = SoftlockWatch()
+        for index in range(18):
+            self.player.x = 745 + index % 8
+            watch.update(self.game, .25)
+        self.assertIsNotNone(self.game.recovery)
+        self.assertTrue(self.game.recovery.softlock)
+        self.assertIn("closed barriers", self.game.recovery.detail)
+
+    def test_closed_doors_with_switch_outside_trigger_timelapse(self):
+        self.player.x, self.player.y = 750, 100
+        self.world.block(738, 96, 38, 4)
+        self.world.block(738, 124, 38, 4)
+        self.world.plate("outside_pocket", 738, 100)
+        for x in (742, 766):
+            self.world.door(x, 100, inputs=["outside_pocket"])
+            self.world.block(x, 107, 5, 17)
+        self.world.refresh()
+        watch = SoftlockWatch()
+        for _ in range(18):
+            watch.update(self.game, .25)
+        self.assertIsNotNone(self.game.recovery)
+        self.assertTrue(self.game.recovery.softlock)
+        self.game.update(2)
+        self.assertFalse(self.game.recovery.restored)
+        self.game.update(1.7)
+        self.assertTrue(self.game.recovery.restored)
+
+    def test_pocket_with_open_alternate_timeline_does_not_recover(self):
+        self.make_closed_pocket((self.scene.timeline,))
+        watch = SoftlockWatch()
+        for _ in range(18):
+            watch.update(self.game, .25)
+        self.assertIsNone(self.game.recovery)
+
+    def test_accessible_plate_inside_pocket_is_still_a_puzzle(self):
+        self.make_closed_pocket()
+        self.world.plate("pocket_exit", 753, 100)
+        watch = SoftlockWatch()
+        for _ in range(18):
+            watch.update(self.game, .25)
+        self.assertIsNone(self.game.recovery)
+
     def test_acid_is_visible_above_floor_and_health_is_text(self):
         self.scene.preview_level(self.game,'boss')
         self.player.x=2000

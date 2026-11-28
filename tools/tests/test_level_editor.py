@@ -51,7 +51,7 @@ class EditorTests(unittest.TestCase):
         self.assertIn(b"Level workshop", html)
         status, data = self.request("GET", "/api/level")
         self.assertEqual(status, 200)
-        self.assertEqual(len(json.loads(data)["levels"]), 8)
+        self.assertEqual(len(json.loads(data)["levels"]), len(read_document()["levels"]))
 
     def test_save_is_atomic_keeps_backup_and_game_uses_edited_geometry(self):
         document = read_document(self.path)

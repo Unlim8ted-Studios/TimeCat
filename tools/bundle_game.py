@@ -23,6 +23,8 @@ FILES = (
     "editor/level_data.py", "mechanics.py", "levels/__init__.py",
     "levels/level1.py", "levels/level2.py", "levels/level3.py", "levels/level4.py",
     "levels/level5.py", "levels/level6.py", "levels/level7.py", "levels/level8.py",
+    "scene_audio.py", "levels/level9.py", "levels/level10.py", "levels/level11.py",
+    "levels/level12.py", "levels/level13.py", "levels/level14.py",
     "game.py", "editor/playtest.py", "tools/tests/__init__.py",
     "tools/tests/pygame_preview.py", "tools/pygame_full.py", "main.py",
 )
@@ -234,7 +236,7 @@ def main():
     print("Exported: %s (%s bytes)" % (result, format(result.stat().st_size, ",")))
 
 
-CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
+CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss", "final_boss"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
 
 if __name__ == "__main__":
     main()

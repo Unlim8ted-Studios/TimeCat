@@ -1,7 +1,7 @@
 """Continuous chamber geometry; shared encounter logic lives in mechanics."""
 
 from editor.level_data import load_level
-from mechanics import PuzzleLevel
+from mechanics import PuzzleLevel, Dialogue
 import math
 from helpers import PAST, PRESENT, BOTH
 
@@ -57,7 +57,7 @@ class SpiderBossEncounter:
             target_zoom = max(
                 0.8, 110 / camera.viewport_width, 42 / camera.viewport_height
             )
-        if self.state == "aftermath":
+        if self.state in ("rat_arrival", "aftermath"):
             target_zoom = max(1, 90 / camera.viewport_width)
         camera.zoom += (target_zoom - camera.zoom) * min(1, delta_time * 2)
         if abs(camera.zoom - target_zoom) < 0.001:
@@ -68,7 +68,7 @@ class SpiderBossEncounter:
         )
         if self.phase in (2, 3):
             focus = game.player.x * 0.65 + self.actor.center_x * 0.35
-        if self.state == "aftermath":
+        if self.state in ("rat_arrival", "aftermath"):
             focus = game.player.x + 15
         camera.x += (focus - camera.visible_width * 0.5 - camera.x) * min(
             1, delta_time * 4
@@ -79,6 +79,8 @@ class SpiderBossEncounter:
         return
 
     def hint(self):
+        if self.state == "aftermath":
+            return "A/D move | SPACE jump | Continue deeper into the laboratory"
         health = (
             f"CORE {self.core_health}/{self.max_health}"
             if self.phase == 3
@@ -87,6 +89,10 @@ class SpiderBossEncounter:
         return f"CAT {self.player_health}/5 | {health} | J claw | Q/F time | SPACE jump | R retry"
 
     def reset(self):
+        if getattr(self, "aftermath_rat", None) is not None:
+            self.aftermath_rat.dead = True
+        self.aftermath_rat = None
+        self.rat_conversation_done = False
         self.state, self.phase = "waiting", 1
         self.time = self.state_time = 0
         self.leg_health = [2] * 8
@@ -123,7 +129,7 @@ class SpiderBossEncounter:
 
     @property
     def locked(self):
-        return self.active and self.state in ("intro", "curl", "unfold", "escape")
+        return self.active and self.state in ("intro", "curl", "unfold", "escape", "rat_arrival")
 
     @property
     def temporal_lock(self):
@@ -403,12 +409,42 @@ class SpiderBossEncounter:
                 self.wall.enabled = False
                 self.wall.timelines = ()
                 self.scene.puzzles.external_signals["boss_entry_open"] = True
-                self.change_state("aftermath")
+                self.change_state("rat_arrival")
+                from entities import Rat
+                self.aftermath_rat = game.add(Rat(self.scene.puzzles, game.player.x - 38, game.player.y, sleeping=False))
+                game.player.velocity_x = game.player.velocity_y = 0
                 self.sound("wall_collapse")
+            return
+        if self.state == "rat_arrival":
+            self.acid = max(0, self.acid - delta_time * 0.3)
+            rat = self.aftermath_rat
+            target = game.player.x - 12
+            rat.x = min(target, rat.x + 14 * delta_time)
+            if rat.x >= target:
+                def finish():
+                    self.rat_conversation_done = True
+                    self.change_state("aftermath")
+                self.scene.dialogue = Dialogue([
+                    ("Rat", "So that's where it's been hiding."),
+                    ("Cat", "It broke straight through the wall."),
+                    ("Rat", "It used to maintain this place. Climbing the walls, carrying parts, fixing machinery."),
+                    ("Rat", "Then the catastrophe happened. I've seen it tearing through the equipment ever since."),
+                    ("Rat", "Something important went missing that night. A component from the experimental machinery."),
+                    ("Cat", "You think it has it?"),
+                    ("Rat", "I think so. It keeps disappearing into places I can't reach. There must be a reason."),
+                    ("Rat", "That opening leads deeper into the facility. We might finally find out."),
+                ], finish)
+                self.scene.popup = True
             return
         if self.state == "aftermath":
             self.acid = max(0, self.acid - delta_time * 0.3)
-            if game.player.x > self.world_x(2220):
+            continuation = any(data["id"] == "deep_lab_1" for data in self.scene.layout)
+            if continuation:
+                barrier = self.scene.puzzles.level_objects.get("boss_far_wall")
+                if barrier is not None:
+                    barrier.enabled = False
+                    barrier.timelines = ()
+            elif game.player.x > self.world_x(2220):
                 self.scene.completed = True
             self.update_islands(delta_time)
             return
@@ -555,7 +591,7 @@ class SpiderBossEncounter:
             (110, 140, 139),
             0.7,
         )
-        if self.state == "aftermath":
+        if self.state in ("rat_arrival", "aftermath"):
             canvas.rectangle(self.world_x(2187), self.world_y(-68), 68, 28, (6, 15, 13))
             for index in range(16):
                 x = self.world_x(2190) + index * 4
@@ -694,7 +730,7 @@ class SpiderBossEncounter:
             )
         if self.state == "escape":
             canvas.distort_rows(math.sin(self.state_time * 40) * 0.5)
-        if self.state not in ("waiting", "intro", "aftermath", "escape"):
+        if self.state not in ("waiting", "intro", "aftermath", "escape", "rat_arrival"):
             width = canvas.world_width * 0.5
             height = max(canvas.world_height * 0.025, canvas.world_units_per_pixel)
             left = canvas.x + (canvas.world_width - width) / 2

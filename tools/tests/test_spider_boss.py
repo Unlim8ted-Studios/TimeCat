@@ -22,6 +22,26 @@ class SpiderBossTests(unittest.TestCase):
         for _ in range(round(seconds / 0.02)):
             self.game.update(0.02)
 
+    def test_escape_rat_enters_then_discusses_missing_component(self):
+        self.boss.change_state("escape")
+        self.boss.update(3.7)
+        self.assertEqual(self.boss.state, "rat_arrival")
+        self.assertFalse(self.boss.wall.enabled)
+        self.assertTrue(self.boss.locked)
+        start = self.boss.aftermath_rat.x
+        self.boss.update(.5)
+        self.assertGreater(self.boss.aftermath_rat.x, start)
+        self.boss.update(2)
+        dialogue = self.scene.dialogue
+        self.assertEqual(dialogue.lines[0], ("Rat", "So that's where it's been hiding."))
+        self.assertTrue(self.scene.popup)
+        dialogue.on_finish()
+        self.scene.dialogue = None
+        self.scene.popup = False
+        self.assertEqual(self.boss.state, "aftermath")
+        self.assertTrue(self.boss.rat_conversation_done)
+        self.assertFalse(self.boss.locked)
+
     def start_fight(self):
         self.tick(4.2)
         self.assertEqual(self.boss.state, "combat")
@@ -103,15 +123,22 @@ class SpiderBossTests(unittest.TestCase):
         self.assertEqual(self.boss.state, "escape")
         self.assertFalse(self.scene.completed)
         self.tick(4)
+        self.assertEqual(self.boss.state, "rat_arrival")
+        self.tick(2)
+        self.assertIsNotNone(self.scene.dialogue)
+        # Advance the actual dialogue controls before checking the exit.
+        for _ in range(len(self.scene.dialogue.lines) * 2):
+            self.game.update(.2, {"enter"})
         self.assertEqual(self.boss.state, "aftermath")
         self.assertFalse(self.boss.wall.enabled)
         self.assertFalse(self.boss.actor.dead)
         self.assertFalse(self.scene.completed)
-        self.game.player.x, self.game.player.y = 2175, -68
+        self.game.player.x, self.game.player.y = self.boss.world_x(2175), self.boss.floor
         self.game.keyboard.held = {"d"}
         self.tick(3.6)
-        self.assertGreater(self.game.player.x, 2220)
-        self.assertTrue(self.scene.completed)
+        self.assertGreater(self.game.player.x, self.boss.world_x(2220))
+        self.assertFalse(self.scene.completed)
+        self.assertFalse(self.scene.puzzles.level_objects["boss_far_wall"].enabled)
 
     def test_stab_warns_tracks_locked_target_and_can_be_dodged(self):
         self.start_fight()

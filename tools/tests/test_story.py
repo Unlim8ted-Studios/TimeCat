@@ -206,9 +206,27 @@ class StoryTests(unittest.TestCase):
         for _ in range(21):
             world.update(self.game, 0.1)
         self.assertTrue(world.crashed)
+        self.assertEqual(world.timeline, "moss")
+        self.assertFalse(world.bridge.enabled)
+        self.assertIn("November 12", self.game.render_frame()[1])
         self.assertFalse(world.popup)
         self.assertFalse(world.time_unlocked)
         self.assertAlmostEqual(self.game.player.y, 0)
+
+    def test_arrival_is_pristine_and_restart_restores_november_11(self):
+        world = self.dungeon()
+        self.assertEqual(world.timeline, "lab")
+        self.assertTrue(world.bridge.enabled)
+        self.assertIn("November 11", self.game.render_frame()[1])
+        self.game.player.x = 23
+        world.update(self.game, 0)
+        world.update(self.game, 4)
+        self.assertEqual(world.timeline, "moss")
+        world.reset_current_level(self.game)
+        self.assertEqual(world.timeline, "lab")
+        self.assertTrue(world.bridge.enabled)
+        self.assertFalse(world.button.eaten)
+        self.assertFalse(world.time_unlocked)
 
     def test_eating_is_automatic_in_reach(self):
         world = self.dungeon()
@@ -219,6 +237,7 @@ class StoryTests(unittest.TestCase):
 
     def test_time_switch_is_locked_until_rat_exit_has_collapsed(self):
         world = self.dungeon()
+        world.puzzles.reset_level(world.layout[0], "moss")
         world.button_eaten = True
         self.game.player.x = (
             world.puzzles.level_objects[world.layout[0]["refs"]["collapse"]].trigger_x
@@ -237,6 +256,7 @@ class StoryTests(unittest.TestCase):
 
     def test_popup_dismissal_before_the_rat_does_not_swap(self):
         world = self.dungeon()
+        world.puzzles.reset_level(world.layout[0], "moss")
         world.button_eaten = world.popup = True
         self.game.player.x = 23
         self.game.update(0, {"f"})
@@ -261,6 +281,7 @@ class StoryTests(unittest.TestCase):
 
     def test_switch_cannot_materialize_door_inside_player(self):
         world = self.dungeon()
+        world.puzzles.reset_level(world.layout[0], "moss")
         self.game.player.x = world.gate.x
         self.assertFalse(world.switch_timeline(self.game))
         self.assertEqual(world.timeline, "moss")
@@ -281,6 +302,7 @@ class StoryTests(unittest.TestCase):
 
     def test_lab_bridge_crosses_gap_but_door_requires_moss(self):
         world = self.dungeon()
+        world.puzzles.reset_level(world.layout[0], "moss")
         player = self.game.player
         self.assertIsNone(support_height(self.game, world.bridge.x + 10, 4, 1))
         world.gap_seen = world.time_unlocked = world.rat_spoken = (

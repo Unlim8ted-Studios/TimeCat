@@ -143,10 +143,13 @@ class UI:
                     (12, 17, 23),
                     1 - self.elapsed_time,
                 )
+        if self.dungeon is not None:
+            date = "November 11" if self.dungeon.timeline == "lab" else "November 12"
+            hint = date + (" | " + hint if hint else "")
         if self.recovery is not None:
             self.recovery.draw(self, canvas)
             hint = (
-                ("SOFTLOCK: fast-forwarding time; resetting checkpoint "+str(min(100,int(self.recovery.time/self.recovery.cover_at*100)))+"% | "+self.recovery.detail)
+                ""
                 if self.recovery.softlock
                 else "Returning to the checkpoint..."
             )

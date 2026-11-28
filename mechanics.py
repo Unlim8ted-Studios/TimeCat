@@ -491,6 +491,69 @@ class SoftlockWatch:
         self.context = None
         self.reason = ""
 
+    def enclosed_pocket(self, game):
+        """Prove a small enclosure even when the cat can walk around inside it.
+
+        Search freely in both axes (including impossible jumps), so ordinary
+        pits and climbable walls are deliberately treated as escapable.
+        Explore both dates when time travel is available, without mutating
+        puzzle history or triggering any switches.
+        """
+        from collections import deque
+
+        scene, player = game.dungeon, game.player
+        travel = scene.time_unlocked and scene.gap_seen and scene.can_time_travel()
+        phases = BOTH if travel else (scene.timeline,)
+        barriers = {}
+        for phase in phases:
+            solids = []
+            for solid in game.solids:
+                if solid.dead or isinstance(solid, Box):
+                    continue
+                timelines = getattr(solid, "timelines", (scene.timeline,))
+                if phase not in timelines:
+                    continue
+                if isinstance(solid, Door):
+                    # An already open or latched door remains a possible escape.
+                    if solid.powered or solid.normally_open or solid.latched.get(phase, False):
+                        continue
+                elif not solid.enabled and phase == scene.timeline:
+                    continue
+                if abs(solid.x - player.x) < 100 or solid.x <= player.x <= solid.x + solid.width:
+                    solids.append(solid)
+            barriers[phase] = solids
+
+        def blocked(x, y, phase):
+            return any(x + player.width > b.x + .02 and x < b.x + b.width - .02
+                       and y + player.height > b.y + .02 and y < b.y + b.height - .02
+                       for b in barriers[phase])
+
+        origin = (0, 0, scene.timeline)
+        queue, seen = deque([origin]), {origin}
+        while queue:
+            dx, dy, phase = queue.popleft()
+            if abs(dx) >= 32 or abs(dy) >= 48:
+                return False
+            neighbors = [(dx + sx, dy + sy, phase)
+                         for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+            if travel:
+                neighbors.append((dx, dy, PRESENT if phase == PAST else PAST))
+            for point in neighbors:
+                if point not in seen and not blocked(player.x + point[0], player.y + point[1], point[2]):
+                    seen.add(point)
+                    queue.append(point)
+        # An accessible switch or movable object means this can still be a puzzle.
+        for item in [*scene.puzzles.plates.values(), *scene.puzzles.boxes]:
+            if isinstance(item, Box) and ((not item.enabled and not travel) or item.trapped):
+                continue
+            if any(player.x + dx + player.width > item.x
+                   and player.x + dx < item.x + item.width
+                   and abs(player.y + dy - item.y) < (6 if isinstance(item, Box) else 1)
+                   for dx, dy, phase in seen
+                   if phase in getattr(item, "timelines", BOTH)):
+                return False
+        return True
+
     def update(self, game, delta_time):
         self.sample_time += delta_time
         if self.sample_time < 0.25:
@@ -556,6 +619,10 @@ class SoftlockWatch:
             recoverable=not box.timebox and scene.can_time_travel() and past_position[1]>=lowest-10 and data["left"]-5<=past_position[0]<=data["right"]+5
             if lost and not recoverable:
                 trapped=True;self.reason="A required box is out of reach"
+        if not trapped and all(math.isfinite(value) for value in position):
+            trapped = self.enclosed_pocket(game)
+            if trapped:
+                self.reason = "Trapped between closed barriers"
         self.blocked_time = self.blocked_time + elapsed if trapped else 0
         if self.blocked_time > 3:
             self.blocked_time = 0
@@ -581,14 +648,21 @@ class RecoverySequence:
             game.player.x,game.player.y=self.origin
         self.softlock = reason == "softlock"
         self.detail=getattr(game,"recovery_detail","No physical way forward")
-        self.cover_at = 3.6 if self.softlock else 1.15
+        self.timelapse = None
+        if self.softlock:
+            from timelapse import TrappedTimelapse
+            self.timelapse = TrappedTimelapse(game)
+        self.cover_at = self.timelapse.duration if self.softlock else 1.15
         self.duration = self.cover_at + 1.15
         game.player.velocity_x = game.player.velocity_y = 0
         game.dungeon.puzzles.drop_box()
 
     def update(self, game, delta_time):
         self.time += delta_time
-        game.elapsed_time += delta_time * (22 if self.softlock else 1)
+        if self.softlock and not self.restored:
+            self.timelapse.update(game, delta_time, min(1, self.time / self.cover_at))
+        else:
+            game.elapsed_time += delta_time
         if not self.restored:
             player = game.player
             t = min(self.time, 0.9)
@@ -602,6 +676,8 @@ class RecoverySequence:
             elif self.reason == "acid":
                 player.tilt = math.sin(t * 25) * 0.3
             if self.time >= self.cover_at:
+                if self.timelapse is not None:
+                    self.timelapse.restore(game)
                 self.restore()
                 self.restored = True
                 game.player.tilt = 0
@@ -617,49 +693,7 @@ class RecoverySequence:
     def draw(self, game, canvas):
         t = self.time
         if self.softlock and not self.restored:
-            pulse = 0.12 + 0.10 * math.sin(t * 11)
-            canvas.rectangle(
-                canvas.x,
-                canvas.y,
-                canvas.world_width,
-                canvas.world_height,
-                (108, 71, 153),
-                pulse,
-            )
-            for i in range(7):
-                y = canvas.y + (t * 18 + i * 9) % canvas.world_height
-                canvas.line(
-                    canvas.x, y, canvas.x + canvas.world_width, y, (180, 161, 212), 0.17
-                )
-            x, y = self.origin
-            for i in range(5):
-                phase = t * 4 + i
-                canvas.line(
-                    x - i * 2,
-                    y + math.sin(phase) * 2,
-                    x - i * 2 + 3,
-                    y + 4,
-                    (180, 158, 209),
-                    0.15,
-                )
-            # A rapidly turning clock and filling bar make the time skip explicit.
-            cx=canvas.x+canvas.world_width/2
-            cy=canvas.y+canvas.world_height*.72
-            radius=min(5,canvas.world_height*.12)
-            canvas.circle(cx,cy,radius,(227,210,255),.5)
-            for i in range(12):
-                angle=i*math.tau/12
-                canvas.pixel(cx+math.cos(angle)*radius,cy+math.sin(angle)*radius,(255,235,255))
-            canvas.line(cx,cy,cx+math.cos(t*18)*radius*.8,cy+math.sin(t*18)*radius*.8,(255,255,236))
-            canvas.rectangle(cx-12,cy-radius-3,24,1,(37,23,49))
-            canvas.rectangle(cx-12,cy-radius-3,24*min(1,t/self.cover_at),1,(210,158,255))
-            from render import lettering
-            label="TIME SKIP" if canvas.width>=38 else "RESET"
-            unit=canvas.world_units_per_pixel
-            text_width=(len(label)*4-1)*unit
-            label_y=canvas.y+canvas.world_height-7*unit
-            canvas.rectangle(cx-text_width/2-unit,label_y-unit,text_width+2*unit,7*unit,(22,12,33),.85)
-            lettering(canvas,label,cx-text_width/2,label_y,(255,234,255),unit)
+            self.timelapse.draw(game, canvas, min(1, t / self.cover_at))
         elif not self.restored and self.reason == "acid":
             x, y = self.origin
             for i in range(16):
@@ -1034,6 +1068,9 @@ class LevelSession:
             return ""
         if self.completed:
             return "END OF CURRENT PROTOTYPE | R: return to the forest"
+        handler = self.handlers.get(self.active_data["id"])
+        if handler and hasattr(handler, "hint"):
+            return handler.hint(self)
         if self.boss.active:
             return self.boss.hint()
         if not self.can_time_travel():

@@ -42,6 +42,9 @@ class ButtonEating:
             prop.visible = not (
                 0.8 < time < 2.8 and (int(time * 22) + prop.seed) % 7 == 0
             )
+        # The first jump is involuntary; the cat has not discovered the control yet.
+        if time >= 2.8 and self.timeline == "lab":
+            self.puzzles.switch()
         if time >= 3.3 and not self.crashed:
             self.crashed = True
             game.camera.shake_time = 0.8
@@ -151,6 +154,7 @@ class IntroLevel(ButtonEating):
             game.player.facing_direction = 1
 
     def reset_intro(self, game):
+        self.puzzles.reset_level(self.layout[0], "lab")
         self.button_eaten = self.button.eaten = False
         self.pickup_time = self.pickup_origin = None
         self.crashed = self.rat_spoken = self.time_unlocked = self.power_hint_shown = (
@@ -202,7 +206,7 @@ def popup(scene, game):
 
 def popup_text(scene):
     return [
-        "Hmm... I wonder if I can still press the button inside me.",
+        "That button is still inside me... What happens if I squeeze my stomach?",
         "Press F to clench your abdominal muscles and switch time.",
         "Enter: keep exploring.",
     ]
@@ -261,26 +265,14 @@ class DungeonArrival:
 
 INTRO_DIALOGUE = [
     ("Cat", "Sorry, I didn't mean to wake you."),
-    ("Rat", "No its fine, I haven't seen another in ages."),
-    (
-        "Rat",
-        "By chance did you see a button out there? I may have been supposed to guard one...",
-    ),
-    ("Cat", "Oh, umm, I may have eaten it. Was it important?"),
-    (
-        "Rat",
-        "What?? Why would you eat it???? That button allowed traveling through time.",
-    ),
-    (
-        "Rat",
-        "Maybe its still usable? Only time will tell. How did you get here anyway?",
-    ),
-    ("Cat", "Its kind of a long story. Is there any way out of here?"),
-    (
-        "Rat",
-        "Here let me open up the door to the lower levels. There might be an exit further on in the laboratory.",
-    ),
-    ("Cat", "Thanks!"),
+    ("Rat", "Oh! A visitor. Are you all right?"),
+    ("Cat", "I fell in from the forest. This place looked completely different a moment ago."),
+    ("Rat", "Something went wrong with the experiments here. I've been trying to work out what happened."),
+    ("Cat", "The display said November 11. Now it says November 12."),
+    ("Rat", "That's when it happened. Whatever they were working on didn't last the night."),
+    ("Cat", "Do you know a way out?"),
+    ("Rat", "Let's try the lower levels. I'll open this door for you."),
+    ("Cat", "Thanks."),
 ]
 
 
@@ -407,6 +399,9 @@ def enter(game, arrival_delay=0, document=None):
     game.player.sleep_amount = game.player.eating_time = 0
     game.player.grounded = True
     game.dungeon = create_session(game, document=document)
+    # Arrival predates the catastrophe, including on a fresh checkpoint replay.
+    game.dungeon.puzzles.reset_level(game.dungeon.layout[0], "lab")
+    game.dungeon.level_entries[game.dungeon.layout[0]["id"]] = "lab"
     from levels.level2 import DungeonArrival
 
     spawn_x = game.dungeon.layout[0]["checkpoint"][0]
