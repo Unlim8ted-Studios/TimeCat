@@ -18,12 +18,12 @@ if __package__ in (None, ""):
 # Dependency order for definitions needed when classes and defaults are evaluated.
 FILES = (
     "helpers.py", "vector.py", "collisions.py", "render.py", "entities.py",
-    "particles.py", "effects.py", "keyboard.py", "UI.py",
-    "tools/__init__.py", "tools/art_library.py", "tools/entity_catalog.py",
-    "tools/level_data.py", "mechanics.py", "levels/__init__.py",
+    "particles.py", "effects.py", "keyboard.py", "UI.py", "title_screen.py",
+    "tools/__init__.py", "editor/__init__.py", "editor/art_library.py", "editor/entity_catalog.py",
+    "editor/level_data.py", "mechanics.py", "levels/__init__.py",
     "levels/level1.py", "levels/level2.py", "levels/level3.py", "levels/level4.py",
     "levels/level5.py", "levels/level6.py", "levels/level7.py", "levels/level8.py",
-    "game.py", "tools/playtest.py", "tools/tests/__init__.py",
+    "game.py", "editor/playtest.py", "tools/tests/__init__.py",
     "tools/tests/pygame_preview.py", "tools/pygame_full.py", "main.py",
 )
 
@@ -169,12 +169,12 @@ class FlattenModule(ast.NodeTransformer):
 def runtime_sources():
     sources = {module_name(file): (ROOT / file).read_text(encoding="utf-8-sig") for file in FILES}
     # Editing and filesystem discovery do not belong in the playable export.
-    sources["tools.art_library"] = """
+    sources["editor.art_library"] = """
 def active_assets():
     import entities
     return {name: cls._asset_entry for name, cls in vars(entities).items() if isinstance(cls, type) and hasattr(cls, '_asset_entry')}
 def known_actor(name):
-    from tools.entity_catalog import ACTORS
+    from editor.entity_catalog import ACTORS
     return name in ACTORS or name in active_assets()
 def asset_catalog():
     return []
@@ -182,17 +182,17 @@ def load_class(name):
     import entities
     return getattr(entities, name)
 """
-    sources["tools.playtest"] = "def apply_editor_checkpoint(game):\n    pass\n"
-    source = sources["tools.level_data"]
+    sources["editor.playtest"] = "def apply_editor_checkpoint(game):\n    pass\n"
+    source = sources["editor.level_data"]
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "read_document")
     lines = source.splitlines(keepends=True)
     lines[node.lineno - 1:node.end_lineno] = ["def read_document(path=DATA_PATH):\n    from copy import deepcopy\n    return validate_document(deepcopy(_BUNDLED_LEVEL_DOCUMENT))\n"]
-    sources["tools.level_data"] = "".join(lines)
+    sources["editor.level_data"] = "".join(lines)
     return sources
 
 
 def build(output=ROOT / "dist/asciicat_single.py"):
-    from tools.level_data import read_document
+    from editor.level_data import read_document
     output = Path(output).resolve()
     if output == Path(__file__).resolve() or output in {(ROOT / file).resolve() for file in FILES}:
         raise ValueError("Choose an export path outside the source modules.")
@@ -217,7 +217,7 @@ def build(output=ROOT / "dist/asciicat_single.py"):
         if "." in module:
             parent, name = module.rsplit(".", 1)
             chunks.append("_file_" + prefix(parent) + "." + name + " = _file_" + prefix(module) + "\n")
-    chunks.append("\nGame = game_Game\nmain = main_main\nread_document = tools_level_data_read_document\nNativeCanvas = tools_pygame_full_NativeCanvas\nArtworkCache = tools_pygame_full_ArtworkCache\ncreate_game = tools_tests_pygame_preview_create_game\n")
+    chunks.append("\nGame = game_Game\nmain = main_main\nread_document = editor_level_data_read_document\nNativeCanvas = tools_pygame_full_NativeCanvas\nArtworkCache = tools_pygame_full_ArtworkCache\ncreate_game = tools_tests_pygame_preview_create_game\n")
     chunks.append(CHECK_SOURCE)
     chunks.append('\nif __name__ == "__main__":\n    import sys\n    if "--bundle-check" in sys.argv:\n        _bundle_check()\n    else:\n        main()\n')
     text = "".join(chunks)

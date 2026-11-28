@@ -4,7 +4,7 @@ import unittest
 from game import Game
 from tools.tests.test_story import Keyboard
 from helpers import PAST, PRESENT, overlaps
-from tools.level_data import read_document
+from editor.level_data import read_document
 from collisions import support_height
 
 

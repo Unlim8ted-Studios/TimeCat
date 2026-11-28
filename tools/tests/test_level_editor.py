@@ -9,8 +9,8 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch
-from tools.level_editor import make_server
-from tools.level_data import DATA_PATH, read_document, validate_document
+from editor.server import make_server
+from editor.level_data import DATA_PATH, read_document, validate_document
 from game import Game
 from tools.tests.test_story import Keyboard
 
@@ -19,7 +19,7 @@ class EditorTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.path = Path(self.directory.name) / "levels.py"
-        from tools.level_source import generate_builders
+        from editor.level_source import generate_builders
         self.path.write_text(generate_builders(read_document()), encoding="utf-8")
         self.server = make_server(0, self.path)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -65,7 +65,7 @@ class EditorTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(self.path.with_suffix(".py.bak").exists())
         edited = read_document(self.path)
-        with patch("tools.level_data.read_document", return_value=edited):
+        with patch("editor.level_data.read_document", return_value=edited):
             game = Game(Keyboard())
             game.enter_dungeon()
         self.assertEqual(game.dungeon.bridge.x, bridge["x"])

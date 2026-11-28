@@ -167,7 +167,7 @@ def validate_document(document):
         if "rotation" in item:
             _number(item["rotation"], "rotation")
         if item["type"] == "actor":
-            from tools.art_library import known_actor
+            from editor.art_library import known_actor
 
             if not known_actor(item.get("entity_class")):
                 raise ValueError("Unknown actor class.")
@@ -257,7 +257,7 @@ def _point(value, label):
 
 
 def read_document(path=DATA_PATH):
-    from tools.level_source import read_source
+    from editor.level_source import read_source
     import os
 
     if Path(path) == DATA_PATH:
@@ -367,7 +367,7 @@ def load_level(world, document, level_id):
                 )
             )
         elif kind == "actor":
-            from tools.entity_catalog import create_actor
+            from editor.entity_catalog import create_actor
 
             item = create_actor(world, data)
         elif kind == "rat":
@@ -419,12 +419,10 @@ def load_level(world, document, level_id):
             item.x, item.y, item.width, item.height = x, y, 1, 1
         elif "layer" in data:
             item.layer = data["layer"]
-        if kind != "particles" and data.get("artwork"):
-            item.artwork=data["artwork"]
-            import entities
-            drawing = getattr(entities, data["artwork"], None)
-            if drawing is not None and getattr(drawing, "_editor_art", False):
-                item.__class__ = type(data["artwork"] + type(item).__name__, (type(item),), {"draw": drawing.draw})
+        if kind != "particles":
+            item.editor_base_class=type(item).__name__
+            for key in ("artwork","artwork_past","artwork_present"):
+                if data.get(key):setattr(item,key,data[key])
             item.art_width=data.get("art_width",data.get("width",item.width))
             item.art_height=data.get("art_height",data.get("height",item.height))
         if kind == "actor":

@@ -799,7 +799,15 @@ def draw_entity(game, entity, canvas):
         if angle:
             pivot=getattr(entity,"art_rotation_pivot",(entity.x+entity.width/2,entity.y+entity.height/2))
             canvas=RotatedCanvas(canvas,*pivot,angle)
-        entity.draw(game,canvas)
+        timeline=getattr(getattr(entity,"world",None),"timeline",getattr(getattr(game,"dungeon",None),"timeline","moss"))
+        name=getattr(entity,"artwork_past" if timeline=="lab" else "artwork_present",None) or getattr(entity,"artwork",None)
+        if name:
+            import entities
+            drawing=getattr(entities,name,None)
+            if drawing is not None and getattr(drawing,"_editor_art",False):
+                drawing.draw(entity,game,canvas)
+            else:entity.draw(game,canvas)
+        else:entity.draw(game,canvas)
     finally:
         entity.width,entity.height=width,height
 

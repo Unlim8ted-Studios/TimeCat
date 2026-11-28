@@ -1,6 +1,6 @@
 """Continuous chamber geometry; shared encounter logic lives in mechanics."""
 
-from tools.level_data import load_level
+from editor.level_data import load_level
 from mechanics import PuzzleLevel
 import math
 from helpers import PAST, PRESENT, BOTH

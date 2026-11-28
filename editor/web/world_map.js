@@ -248,6 +248,10 @@ export function drawWorld(ctx, canvas) {
     ctx.fill();
   }
   $("zoomLabel").textContent = "World · " + S.mapZoom.toFixed(2) + "×";
+  if(drag?.mode==="marquee"){
+    const [x,y]=mapScreen(canvas,drag.point.x,drag.point.y),[a,b]=mapScreen(canvas,drag.end.x,drag.end.y);
+    ctx.fillStyle="#b9d49b22";ctx.strokeStyle="#c8e8a4";ctx.fillRect(x,y,a-x,b-y);ctx.strokeRect(x,y,a-x,b-y);
+  }
 }
 let drag = null;
 export function worldDown(canvas, event, space) {
@@ -265,6 +269,7 @@ export function worldDown(canvas, event, space) {
   const found = hitSection(point);
   if (!found) {
     if (!event.shiftKey) S.mapSelection.clear();
+    drag={mode:"marquee",point,end:point,initial:new Set(S.mapSelection)};
     refresh();
     return;
   }
@@ -289,6 +294,12 @@ export function worldMove(canvas, event) {
   $("coordinates").textContent =
     `WORLD / ${point.x.toFixed(0)}, ${point.y.toFixed(0)}`;
   if (!drag) return;
+  if(drag.mode==="marquee"){
+    drag.end=point;S.mapSelection=new Set(drag.initial);
+    const left=Math.min(point.x,drag.point.x),right=Math.max(point.x,drag.point.x),bottom=Math.min(point.y,drag.point.y),top=Math.max(point.y,drag.point.y);
+    for(const section of S.doc.levels){const b=sectionBounds(section);if(b.x>=left&&b.x+b.w<=right&&b.y>=bottom&&b.y+b.h<=top)S.mapSelection.add(section.id);}
+    return;
+  }
   if (drag.mode === "pan") {
     S.mapCamera.x =
       drag.camera.x - (event.clientX - drag.client[0]) / S.mapZoom;
@@ -332,7 +343,6 @@ export function sectionInspector(open) {
     sections.length > 1
       ? sections.length + " sections"
       : sections[0]?.name || "World overview";
-  $("raw").value = "";
   if (!sections.length) {
     $("fields").textContent =
       "Select a section to move it. Double-click to edit its objects.";

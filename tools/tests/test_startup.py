@@ -68,7 +68,7 @@ class StartupTests(unittest.TestCase):
         ), patch("main.Game") as game, patch(
             "main.sys.stdout", new_callable=io.StringIO
         ):
-            main.main([])
+            main.main(["--scene","forest"])
         game.assert_called_once_with(keyboard, 45, 28)
         self.assertTrue(keyboard.closed)
 
@@ -91,7 +91,7 @@ class StartupTests(unittest.TestCase):
             )
         keyboard.assert_not_called()
         setup.assert_not_called()
-        preview.assert_called_once_with("dungeon", 80, 36, 6)
+        preview.assert_called_once_with("dungeon", 80, 36, 6,show_title=False)
 
     def test_instructions_are_centered_inside_the_selected_dimensions(self):
         for width, rows in ((100, 21), (40, 12), (20, 6)):

@@ -19,7 +19,7 @@ def main(arguments=None):
             "archive",
             "boss",
         ),
-        default="forest",
+        default=None,
         help="Start at a scene for previewing.",
     )
     parser.add_argument(
@@ -55,7 +55,7 @@ def main(arguments=None):
             parser.error("Full-resolution windows must be at least 640 x 360.")
         from tools.pygame_full import run
 
-        run(options.scene, options.window_width, options.window_height)
+        run(options.scene or "forest", options.window_width, options.window_height, show_title=options.scene is None)
         return
     if options.pygame:
         if options.width < 20 or options.height < 12 or not 1 <= options.scale <= 32:
@@ -64,7 +64,7 @@ def main(arguments=None):
             )
         from tools.tests.pygame_preview import run_preview
 
-        run_preview(options.scene, options.width, options.height, options.scale)
+        run_preview(options.scene or "forest", options.width, options.height, options.scale, show_title=options.scene is None)
         return
     keyboard = KeyboardInput()
     from render import TerminalOutput
@@ -72,16 +72,21 @@ def main(arguments=None):
     try:
         sys.stdout.write("\x1b[?1049h\x1b[2J\x1b[?25l")
         sys.stdout.flush()
+        from title_screen import terminal_title,configure_game
+        choice=terminal_title(keyboard) if options.scene is None else None
+        if options.scene is None and choice is None:return
+        sys.stdout.write("\x1b[2J")
         viewport_size = choose_viewport_size(keyboard)
         if viewport_size is None:
             return
         width, height = viewport_size
         game = Game(keyboard, width, height)
-        game.start_scene(options.scene)
+        game.start_scene(options.scene or "forest")
+        configure_game(game,choice)
         import os
 
         if os.environ.get("ASCIICAT_EDITOR_LEVEL"):
-            from tools.playtest import apply_editor_checkpoint
+            from editor.playtest import apply_editor_checkpoint
 
             apply_editor_checkpoint(game)
         previous_time = time.monotonic()
@@ -119,7 +124,7 @@ def main(arguments=None):
                     sys.stdout.write("\x1b[2J")
                     terminal_output.invalidate()
                 terminal_output.write(game.draw())
-                next_frame_time = time.monotonic() + 1 / 25
+                next_frame_time = time.monotonic() + 1 / getattr(game,"preferences",{}).get("fps",25)
             time.sleep(0.002)
     finally:
         keyboard.close()

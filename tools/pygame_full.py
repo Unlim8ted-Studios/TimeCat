@@ -722,7 +722,7 @@ class NativeCanvas(VectorCommands):
         self.tint((2, 5, 3), smoothstep((sequence.time - 17.6) / 0.9))
 
 
-def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None):
+def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None, show_title=False):
     os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
     try:
         import pygame
@@ -742,6 +742,10 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None)
         renderer.art_surfaces = {
             name: artwork.get(name, 0, 64) for name in ("avatar", "player_avatar")
         }
+        from title_screen import pygame_title,configure_game
+        choice=pygame_title(pygame,screen) if show_title and max_frames is None else None
+        if show_title and max_frames is None and choice is None:return
+        screen=pygame.display.get_surface();renderer.screen=screen
         keyboard = PygameInput(pygame)
         viewport_height = max(
             1, height - renderer.HEADER_HEIGHT - renderer.FOOTER_HEIGHT
@@ -749,6 +753,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None)
         game = create_game(
             keyboard, view_width, view_width * viewport_height / width, scene
         )
+        configure_game(game,choice)
         clock = pygame.time.Clock()
         accumulator = 0
         pending = set()
@@ -757,7 +762,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None)
         frames = 0
         frame_surface = None
         while running:
-            elapsed = min(0.15, clock.tick(60) / 1000)
+            elapsed = min(0.15, clock.tick(getattr(game,"preferences",{}).get("fps",60)) / 1000)
             events = pygame.event.get()
             step = False
             for event in events:
@@ -892,7 +897,7 @@ def main():
             "archive",
             "boss",
         ),
-        default="forest",
+        default=None,
     )
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--height", type=int, default=720)
@@ -900,7 +905,7 @@ def main():
     options = parser.parse_args()
     if options.width < 640 or options.height < 360 or options.view_width <= 0:
         parser.error("Use a window at least 640 x 360 and a positive view width.")
-    run(options.scene, options.width, options.height, options.view_width)
+    run(options.scene or "forest", options.width, options.height, options.view_width,show_title=options.scene is None)
 
 
 if __name__ == "__main__":

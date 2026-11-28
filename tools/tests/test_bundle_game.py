@@ -70,7 +70,7 @@ print("Native export OK")
             self.assertNotIn("_SOURCES =", source)
             self.assertNotIn("MetaPathFinder", source)
             self.assertNotIn("sys.meta_path", source)
-            self.assertNotIn("# tools/level_editor.py", source)
+            self.assertNotIn("# editor/server.py", source)
             definitions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
             self.assertIn("game_Game", definitions)
             self.assertIn("Player", definitions)

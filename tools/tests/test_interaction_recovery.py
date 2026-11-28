@@ -50,11 +50,12 @@ class InteractionRecoveryTests(unittest.TestCase):
         self.assertAlmostEqual(upper.y,lower.y+lower.height,delta=.05)
         self.assertFalse(overlaps(lower,upper))
 
-    def test_mouse_aim_rotates_player_without_changing_hitbox(self):
+    def test_mouse_aim_does_not_rotate_or_turn_player(self):
         self.player.x,self.player.y=745,-28
         self.keyboard.mouse_world=(755,-15)
         for _ in range(20):self.player.update(self.game,.02)
-        self.assertGreater(self.player.tilt,.2)
+        self.assertAlmostEqual(self.player.tilt,0,delta=.05)
+        self.assertEqual(self.player.facing_direction,1)
         self.assertEqual((self.player.width,self.player.height),(4,4))
 
     def test_checkpoint_restore_is_hidden_until_fade(self):

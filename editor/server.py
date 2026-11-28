@@ -12,17 +12,17 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if __package__ in (None, ""):
     sys.path.insert(0, str(PROJECT_ROOT))
-from tools.level_source import save_source, revision
-from tools.entity_catalog import catalog
+from editor.level_source import save_source, revision
+from editor.entity_catalog import catalog
 from tools.svg_shapes import compile_svg
 import json
 import os
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from tools.level_data import DATA_PATH, read_document, validate_document
+from editor.level_data import DATA_PATH, read_document, validate_document
 
-HTML_PATH = Path(__file__).with_name("level_editor.html")
+HTML_PATH = Path(__file__).with_name("index.html")
 
 
 class EditorHandler(BaseHTTPRequestHandler):
@@ -52,7 +52,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             elif self.path == "/api/level":
                 self.reply(200, read_document(self.server.data_path))
             elif self.path.startswith("/api/art?"):
-                from tools.python_artwork import preview
+                from editor.python_artwork import preview
                 from entities import Rat, Player
 
                 name = parse_qs(urlsplit(self.path).query).get("name", ["wake"])[0]
@@ -61,10 +61,18 @@ class EditorHandler(BaseHTTPRequestHandler):
                     self.reply(
                         200, {"aspect": result["aspect"], "shapes": result["shapes"]}
                     )
+                elif getattr(__import__("entities"),name,None) is not None and getattr(getattr(__import__("entities"),name),"_editor_art",False):
+                    from types import SimpleNamespace
+                    from editor.python_artwork import DrawingPreview
+                    drawing=getattr(__import__("entities"),name)
+                    aspect=getattr(drawing,"_editor_aspect",1)
+                    canvas=DrawingPreview(aspect)
+                    drawing.draw(SimpleNamespace(x=0,y=0,width=aspect,height=1,art_width=aspect,art_height=1),None,canvas)
+                    self.reply(200,{"aspect":aspect,"shapes":canvas.shapes})
                 elif name in {**Rat.frame_counts, **Player.frame_counts}:
                     self.reply(200, preview(name, 0 if name == "sleep" else 1))
                 else:
-                    from tools.art_library import preview as asset_preview
+                    from editor.art_library import preview as asset_preview
                     try:
                         self.reply(200, asset_preview(name, int(parse_qs(urlsplit(self.path).query).get("frame", ["0"])[0]), self.server.library_path))
                     except ValueError:
@@ -88,9 +96,9 @@ class EditorHandler(BaseHTTPRequestHandler):
                 )
             elif self.path.startswith("/editor/"):
                 relative = urlsplit(self.path).path.removeprefix("/editor/")
-                path = (HTML_PATH.parent / "editor" / relative).resolve()
+                path = (HTML_PATH.parent / "web" / relative).resolve()
                 if not path.is_relative_to(
-                    (HTML_PATH.parent / "editor").resolve()
+                    (HTML_PATH.parent / "web").resolve()
                 ) or path.suffix not in (".js", ".css"):
                     return self.reply(404, {"error": "Not found"})
                 self.reply(
@@ -123,24 +131,32 @@ class EditorHandler(BaseHTTPRequestHandler):
                 raise FileExistsError(
                     "The Python level file changed. Reload before saving."
                 )
-            from tools.python_artwork import save_artwork
+            from editor.python_artwork import save_artwork
 
             referenced = {
-                item.get("artwork")
+                item.get(key)
                 for level in document["levels"]
                 for item in level["objects"]
+                for key in ("artwork","artwork_past","artwork_present")
             }
             pending = {
                 name: result
                 for name, result in self.server.pending_art.items()
                 if name in referenced
             }
-            save_artwork(pending, self.server.art_path)
-            from tools.art_library import promote
+            from editor.python_artwork import replace_class_artwork
+            replacements={name:result for name,result in pending.items() if result.get("replace_class")}
+            replace_class_artwork(replacements,self.server.art_path)
+            save_artwork({name:result for name,result in pending.items() if name not in replacements}, self.server.art_path)
+            for section in document["levels"]:
+                for item in section["objects"]:
+                    for key in ("artwork","artwork_past","artwork_present"):
+                        if item.get(key) in replacements:del item[key]
+            from editor.art_library import promote
             selected_assets = {item.get("entity_class") for level in document["levels"] for item in level["objects"] if item.get("type") == "actor"}
             promoted = promote(selected_assets, self.server.art_path, self.server.library_path)
             updated = save_source(path, document, self.headers.get("If-Match"))
-            self.reply(200, {"saved": True, "revision": updated, "source": str(path)})
+            self.reply(200, {"saved": True, "revision": updated, "source": str(path), "document":document})
         except FileExistsError as error:
             self.reply(409, {"error": str(error)})
         except (ValueError, TypeError, KeyError, OSError) as error:
@@ -169,10 +185,10 @@ class EditorHandler(BaseHTTPRequestHandler):
                 self.server.playtest = None
                 return self.reply(200, {"stopped": True})
             if self.path == "/api/object-art":
-                from tools.object_art import capture_object
+                from editor.object_art import capture_object
                 return self.reply(200,capture_object(self.server.renderer,data,self.server.pending_art))
             if self.path == "/api/edit-art":
-                from tools.object_art import compile_art
+                from editor.object_art import compile_art
                 result=compile_art(data)
                 self.server.pending_art[result["name"]]=result
                 return self.reply(200,result)
@@ -255,7 +271,7 @@ def make_server(port=8765, data_path=DATA_PATH):
     server = ThreadingHTTPServer(("127.0.0.1", port), EditorHandler)
     server.data_path = Path(data_path)
     server.playtest = None
-    from tools.editor_render import EditorRenderer
+    from editor.rendering import EditorRenderer
     server.renderer = EditorRenderer()
     server.pending_art = {}
     server.art_path = (
@@ -300,7 +316,7 @@ def main():
             except KeyboardInterrupt:
                 pass
         else:
-            from tools.editor_window import run_window
+            from editor.window import run_window
 
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()

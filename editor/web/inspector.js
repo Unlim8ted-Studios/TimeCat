@@ -93,8 +93,6 @@ const sources = () => [
 export function inspect() {
   const objects = selected();
   $("fields").replaceChildren();
-  $("raw").value =
-    objects.length === 1 ? JSON.stringify(objects[0], null, 2) : "";
   $("selectedType").textContent =
     objects.length > 1
       ? objects.length + " objects"
@@ -454,8 +452,8 @@ export function inspect() {
       object.duration ?? "",
       (value) => (object.duration = value === "" ? null : Number(value)),
     );
-    jsonField(
-      "Particle settings (numbers or [min, max])",
+    option(
+      "Particle settings",
       object.particle_settings || {},
       (value) => (object.particle_settings = value),
     );
@@ -466,12 +464,12 @@ export function inspect() {
     b.textContent = "Replace SVG…";
     b.onclick = () => S.callbacks.importSVG?.(object);
     $("fields").append(b);
-    if (object.artwork) {
+    if (object.artwork||object.artwork_past||object.artwork_present) {
       const remove = document.createElement("button");
       remove.textContent = "Use original artwork";
       remove.onclick = () => {
         remember();
-        for (const key of ["artwork", "art_width", "art_height"])
+        for (const key of ["artwork", "artwork_past", "artwork_present", "art_width", "art_height"])
           delete object[key];
         changed();
       };
@@ -494,12 +492,6 @@ export function inspect() {
     input("Starting frame", object.settings.frame ?? 0, value => object.settings.frame = Math.max(0, Math.min(assetEntry.frames - 1, Math.floor(value))), {type: "number"});
     input("Loop animation", object.settings.loop ?? true, value => object.settings.loop = value, {type: "checkbox"});
   }
-  if (object.type === "actor")
-    jsonField(
-      "Constructor settings",
-      object.settings || {},
-      (value) => (object.settings = value),
-    );
   if (object.type === "rat")
     input(
       "Sleeping",
@@ -507,4 +499,27 @@ export function inspect() {
       (value) => (object.sleeping = value),
       { type: "checkbox" },
     );
+  const handled=new Set(["id","type","entity_class","x","y","width","height","scale_x","scale_y","rotation","layer","timelines","artwork","artwork_past","artwork_present","art_width","art_height","floor","trigger_x","seed","roughness"]);
+  const special={color_block:["color","opacity"],terrain:["points","bottom"],block:["material"],decoration:["kind","text"],box:["timebox","timeline","trapped_region"],plate:["name","weight_mode"],door:["inputs","source","normally_open","latch","broken"],piston:["inputs","source","axis","starts_extended","travel","speed","signal_mode","active_timelines"],wire:["source","target","route"],particles:["source","rate","burst","max_particles","particle_class","duration","particle_settings"],rat:["sleeping"]};
+  for(const key of special[object.type]||[])handled.add(key);
+  function option(label,value,apply){
+    if(Array.isArray(value)){
+      const section=document.createElement("div");section.className="option-array";$("fields").append(section);
+      value.forEach((entry,i)=>option(`${label} ${i+1}`,entry,next=>{const result=structuredClone(value);result[i]=next;apply(result);}));
+      const buttons=document.createElement("div");buttons.className="buttons";
+      for(const [name,action] of [["+ Add "+label,()=>apply([...value,value.length?structuredClone(value.at(-1)):""])],["Remove last "+label,()=>apply(value.slice(0,-1))]]){const button=document.createElement("button");button.textContent=name;button.onclick=()=>{remember();action();changed();};buttons.append(button);}$("fields").append(buttons);
+    }else if(value&&typeof value==="object")for(const [key,entry] of Object.entries(value))option(label+" / "+key.replaceAll("_"," "),entry,next=>apply({...value,[key]:next}));
+    else input(label,value??"",next=>apply(value===null&&next===""?null:next),{type:typeof value==="boolean"?"checkbox":typeof value==="number"?"number":"text"});
+  }
+  const options=Object.entries(object).filter(([key])=>!handled.has(key)&&key!=="settings");
+  if(options.length)heading("Object options");
+  for(const [key,value] of options)option(key.replaceAll("_"," "),value,next=>object[key]=next);
+  if(object.type==="actor"){
+    const entry=S.catalog.find(item=>item.kind==="actor"&&item.entity_class===object.entity_class);
+    const settings={...(entry?.defaults||{}),...(object.settings||{})};
+    const skip=new Set(["width","height","layer",...(terrainPoints(object)?["points","depth"]:[]),...(assetEntry?.frames>1?["fps","frame","loop"]:[])]);
+    heading("Constructor options");
+    for(const [key,value] of Object.entries(settings))if(!skip.has(key))option(key.replaceAll("_"," "),value,next=>{object.settings||={};object.settings[key]=next;});
+  }
+
 }

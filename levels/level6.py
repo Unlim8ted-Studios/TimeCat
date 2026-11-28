@@ -1,6 +1,6 @@
 """Timebox puzzle layout, edited through the Python level builders."""
 
-from tools.level_data import load_level
+from editor.level_data import load_level
 from mechanics import PuzzleLevel
 
 
@@ -61,7 +61,7 @@ def build_timebox(level):
         inputs=["piston_entry", "piston_return"],
         timelines=["lab", "moss"],
         latch=False,
-        latch_inputs=["piston_return"],
+        latch_inputs=[],
     )
     level.block(
         "object_062", x=894, y=-21, width=5, height=25, timelines=["lab", "moss"]

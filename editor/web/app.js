@@ -213,6 +213,7 @@ async function save() {
       body: JSON.stringify(S.doc),
     });
     S.revision = result.revision;
+    if(result.document)S.doc=result.document;
     S.dirty = false;
     refresh();
     notify("Saved Python source. Timestamped backup created.");
@@ -246,7 +247,7 @@ async function reload() {
     fit();
     $("source").textContent = meta.source;
     notify("Loaded Python level builders");
-    const names=[...new Set(S.doc.levels.flatMap(section=>section.objects.map(object=>object.artwork)).filter(Boolean))];
+    const names=[...new Set(S.doc.levels.flatMap(section=>section.objects.flatMap(object=>[object.artwork,object.artwork_past,object.artwork_present])).filter(Boolean))];
     const results=await Promise.allSettled(names.map(async name=>art.set(name,await request("/api/art?name="+encodeURIComponent(name)))));
     draw();
     const missing=results.filter(result=>result.status==="rejected").length;
@@ -730,9 +731,6 @@ canvas.onwheel = (e) => {
   if (S.view === "world") {
     worldWheel(canvas, e);
     draw();
-    const hit = hitSection(mapPoint(canvas, e));
-    if (e.deltaY < 0 && hit && hit.b.w * S.mapZoom > canvas.clientWidth * 0.8)
-      openSection(hit.index);
     return;
   }
   e.preventDefault();
@@ -778,21 +776,6 @@ $("timeline").onchange = () => {
 $("level").onchange = () => openSection(Number($("level").value));
 $("worldView").onclick = openWorld;
 $("sectionView").onclick = () => openSection(S.current);
-$("applyRaw").onclick = () => {
-  try {
-    const objects = selected();
-    if (objects.length !== 1) throw Error("Select one object.");
-    const value = JSON.parse($("raw").value);
-    if (value.id !== objects[0].id)
-      throw Error("Keep the object ID; use the inspector to rename it.");
-    remember();
-    Object.keys(objects[0]).forEach((key) => delete objects[0][key]);
-    Object.assign(objects[0], value);
-    changed();
-  } catch (error) {
-    notify(error.message, true);
-  }
-};
 $("levelSettings").onclick = () => {
   const l = level(),
     dialog = $("settings");

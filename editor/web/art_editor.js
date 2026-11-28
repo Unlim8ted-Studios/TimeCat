@@ -3,6 +3,7 @@ import {art} from "./scene.js";
 
 let object, shapes=[], index=-1, aspect=1, size, undo=[], redo=[], drag=null;
 let selection=new Set();
+let activeTimeline="moss",baseClass=null;const drafts=new Map();
 const selectedIndices=()=>[...selection].filter(i=>i>=0&&i<shapes.length).sort((a,b)=>a-b);
 function select(i,add=false){if(!add)selection.clear();if(i>=0){if(add&&selection.has(i))selection.delete(i);else selection.add(i);}index=selection.has(i)?i:(selectedIndices().at(-1)??-1);}
 const snapshot=()=>({shapes:copy(shapes),selection:[...selection],index});
@@ -154,7 +155,12 @@ function refresh(){
 
 export async function openArtEditor(selected,timeline){
   try {
-    const result=await request("/api/object-art",{method:"POST",body:JSON.stringify({document:S.doc,level:level().id,object:selected.id,timeline})});
+    const captured=await request("/api/object-art",{method:"POST",body:JSON.stringify({document:S.doc,level:level().id,object:selected.id,timeline})});
+    if(object?.id!==selected.id)drafts.clear();
+    const result=drafts.get(selected.id+":"+timeline)||captured;
+    activeTimeline=timeline;baseClass=captured.entity_class||baseClass;
+    $("artTimeline").value=timeline;
+    $("artTimeline").onchange=()=>{drafts.set(object.id+":"+activeTimeline,{...captured,shapes:copy(shapes),aspect,width:size[0],height:size[1]});openArtEditor(object,$("artTimeline").value);};
     object=selected;shapes=copy(result.shapes);aspect=result.aspect;size=[result.width,result.height];select(shapes.length?0:-1);undo=[];redo=[];
     $("artTitle").textContent="Edit artwork: "+(selected.name||selected.entity_class||selected.id);
     $("artReference").src=result.reference||"";
@@ -232,8 +238,15 @@ $("artUndo").onclick=()=>{if(!undo.length)return;redo.push(snapshot());restore(u
 $("artRedo").onclick=()=>{if(!redo.length)return;undo.push(snapshot());restore(redo.pop());};
 $("artApply").onclick=async()=>{
   try {
-    const result=await request("/api/edit-art",{method:"POST",body:JSON.stringify({shapes,aspect})});
-    remember();object.artwork=result.name;object.art_width=size[0];object.art_height=size[1];art.set(result.name,result);
+    drafts.set(object.id+":"+activeTimeline,{shapes:copy(shapes),aspect,width:size[0],height:size[1]});
+    remember();
+    for(const [key,draft] of drafts){
+      const timeline=key.split(":").at(-1);
+      const result=await request("/api/edit-art",{method:"POST",body:JSON.stringify({shapes:draft.shapes,aspect:draft.aspect,timeline,replace_class:$("artSaveMode").value==="class"?baseClass:null})});
+      object[timeline==="lab"?"artwork_past":"artwork_present"]=result.name;
+      object.art_width=draft.width;object.art_height=draft.height;art.set(result.name,result);
+    }
+    drafts.clear();
     $("artDialog").close();changed();notify("Artwork applied to this object. Save Python to keep it.");
   }catch(error){notify(error.message,true);$("artError").textContent=error.message;}
 };

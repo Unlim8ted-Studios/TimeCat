@@ -322,13 +322,12 @@ export function moveLinks(object, dx, dy) {
   }
 }
 export async function request(path, options = {}) {
-  const response = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-  });
-  const value = await response.json();
-  if (!response.ok) throw Error(value.error || "Request failed");
-  return value;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+    const response=await fetch(path,{...options,signal:options.signal||controller.signal,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+    const value=await response.json();if(!response.ok)throw Error(value.error||"Request failed");return value;
+  }catch(error){if(error.name==="AbortError")throw Error("Local Python server timed out: "+path);throw error;}
+  finally{clearTimeout(timeout);}
 }
 
 export function disconnectWire(wire) {

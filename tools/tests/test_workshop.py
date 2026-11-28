@@ -10,9 +10,9 @@ import threading
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
-from tools.level_editor import make_server
-from tools.level_data import DATA_PATH, read_document, load_level, validate_document
-from tools.level_source import (
+from editor.server import make_server
+from editor.level_data import DATA_PATH, read_document, load_level, validate_document
+from editor.level_source import (
     read_source,
     update_source,
     generate_builders,
@@ -20,7 +20,7 @@ from tools.level_source import (
     revision,
 )
 from tools.svg_shapes import compile_svg
-from tools.entity_catalog import catalog, create_actor
+from editor.entity_catalog import catalog, create_actor
 from game import Game
 from tools.tests.test_story import Keyboard
 
@@ -112,7 +112,7 @@ class WorkshopTests(unittest.TestCase):
         self.path.write_text(text)
         self.assertEqual(read_document(self.path), document)
         self.assertIn("def build_custom(level):", text)
-        with patch("tools.level_data.read_document", return_value=document):
+        with patch("editor.level_data.read_document", return_value=document):
             game = Game(Keyboard())
             game.enter_dungeon()
             game.dungeon.preview_level(game, "custom")
@@ -243,7 +243,7 @@ class WorkshopTests(unittest.TestCase):
             }
         )
         validate_document(document)
-        with patch("tools.level_data.read_document", return_value=document):
+        with patch("editor.level_data.read_document", return_value=document):
             game.enter_dungeon()
         box = game.dungeon.puzzles.level_objects["custom_box"]
         self.assertTrue(box.solid)
@@ -254,7 +254,7 @@ class WorkshopTests(unittest.TestCase):
     def test_playtest_launch_passes_source_timeline_and_spawn(self):
         process = SimpleNamespace(pid=42, poll=lambda: None)
         with patch(
-            "tools.level_editor.subprocess.Popen", return_value=process
+            "editor.server.subprocess.Popen", return_value=process
         ) as launch:
             status, _ = self.api(
                 "POST",

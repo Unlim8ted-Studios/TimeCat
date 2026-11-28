@@ -74,7 +74,7 @@ def create_game(keyboard, width, height, scene):
     game = Game(keyboard, width, height)
     game.start_scene(scene)
     if os.environ.get("ASCIICAT_EDITOR_LEVEL"):
-        from tools.playtest import apply_editor_checkpoint
+        from editor.playtest import apply_editor_checkpoint
         apply_editor_checkpoint(game)
     return game
 
@@ -256,7 +256,7 @@ class PygameRenderer:
         pygame.display.flip()
 
 
-def run_preview(scene="forest", width=100, height=42, scale=8):
+def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False):
     os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
     try:
         import pygame
@@ -281,7 +281,12 @@ def run_preview(scene="forest", width=100, height=42, scale=8):
         pygame.display.set_caption("ASCIICat - testing preview")
         renderer = PygameRenderer(pygame, screen)
         keyboard = PygameInput(pygame)
+        from title_screen import pygame_title,configure_game
+        choice=pygame_title(pygame,screen) if show_title else None
+        if show_title and choice is None:return
+        screen=pygame.display.get_surface();renderer.screen=screen
         game = create_game(keyboard, width, height, scene)
+        configure_game(game,choice)
         clock = pygame.time.Clock()
         accumulator = 0
         pending_presses = set()
@@ -290,7 +295,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8):
         cached_frame = None
         timestep = 1 / 120
         while running:
-            elapsed = min(0.15, clock.tick(60) / 1000)
+            elapsed = min(0.15, clock.tick(getattr(game,"preferences",{}).get("fps",60)) / 1000)
             events = pygame.event.get()
             step = False
             switched_scene = False

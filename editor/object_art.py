@@ -56,15 +56,17 @@ class ArtCapture(VectorCommands):
 
 
 def capture_object(renderer, data, pending):
-    from tools.level_data import validate_document
+    from editor.level_data import validate_document
     from render import draw_entity
     document=validate_document(data["document"])
     section=next(section for section in document["levels"] if section["id"]==data["level"])
     record=next(item for item in section["objects"] if item["id"]==data["object"])
-    name=record.get("artwork")
+    name=record.get("artwork_past" if data.get("timeline")=="lab" else "artwork_present") or record.get("artwork")
     if name in pending:
         result=pending[name]
-        return {"shapes":copy.deepcopy(result.get("editable_shapes",result["shapes"])),"aspect":result["aspect"],"width":record["art_width"],"height":record["art_height"]}
+        from editor.entity_catalog import CATALOG
+        base_class=record.get("entity_class") or CATALOG.get(record["type"],{}).get("class")
+        return {"shapes":copy.deepcopy(result.get("editable_shapes",result["shapes"])),"aspect":result["aspect"],"width":record["art_width"],"height":record["art_height"],"entity_class":base_class}
     if record["type"] in ("terrain","particles","wire") or record.get("entity_class")=="Terrain":
         raise ValueError("Use the terrain, particle or wire controls for this object.")
     game=renderer.prepare(document,data["level"],data.get("timeline","moss"))
@@ -77,7 +79,7 @@ def capture_object(renderer, data, pending):
     # overlap it in play. Include a reference using the actual game renderer.
     import base64
     from render import Canvas
-    from tools.editor_render import png_image
+    from editor.rendering import png_image
     units=max(.25,(width+24)/360,(height+24)/260)
     reference=Canvas(min(480,math.ceil((width+24)/units)),min(320,math.ceil((height+24)/units)),entity.x-12,entity.y-12,(65,112,125),units)
     game.render_frame(reference)
@@ -85,12 +87,12 @@ def capture_object(renderer, data, pending):
             for item in game.entities if getattr(item,"editor_id",None)
             and abs(item.x-entity.x)<max(width,30)+12 and abs(item.y-entity.y)<max(height,20)+12]
     return {"shapes":canvas.shapes,"width":width,"height":height,"aspect":width/height,
-            "reference":"data:image/png;base64,"+base64.b64encode(png_image(reference)).decode(),"nearby":nearby}
+            "reference":"data:image/png;base64,"+base64.b64encode(png_image(reference)).decode(),"nearby":nearby,"entity_class":getattr(entity,"editor_base_class",type(entity).__name__)}
 
 
 def compile_art(data):
     from tools.convert_svg import function_source
-    from tools.python_artwork import DrawingPreview
+    from editor.python_artwork import DrawingPreview
     shapes=copy.deepcopy(data["shapes"])
     if not isinstance(shapes,list) or len(shapes)>5000:
         raise ValueError("Artwork must contain at most 5000 shapes.")
@@ -131,4 +133,4 @@ def compile_art(data):
     exec(compile(code,"<edited artwork>","exec"),namespace)
     preview=DrawingPreview(aspect)
     namespace[name](preview,0,0,aspect,1)
-    return {"name":name,"aspect":aspect,"code":code,"shapes":preview.shapes,"editable_shapes":shapes}
+    return {"name":name,"aspect":aspect,"code":code,"shapes":preview.shapes,"editable_shapes":shapes,"replace_class":data.get("replace_class"),"timeline":data.get("timeline")}

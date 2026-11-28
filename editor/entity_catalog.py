@@ -92,7 +92,7 @@ def catalog():
             "color": "#e5bc7b",
         }
     )
-    from tools.art_library import asset_catalog
+    from editor.art_library import asset_catalog
     result.extend(asset_catalog())
     return result
 
@@ -101,14 +101,14 @@ def create_actor(world, data):
     import entities, inspect
 
     name = data.get("entity_class")
-    from tools.art_library import known_actor
+    from editor.art_library import known_actor
     if not known_actor(name):
         raise ValueError("Unknown actor class: " + str(name))
     if name == "MechanicalSpider" and getattr(world.scene, "boss", None) is None:
         return world.game.add(entities.DeferredActor(world, data))
     cls = getattr(entities, name, None)
     if cls is None:
-        from tools.art_library import load_class
+        from editor.art_library import load_class
         cls = load_class(name)
     arguments = dict(data.get("settings", {}))
     signature = inspect.signature(cls)

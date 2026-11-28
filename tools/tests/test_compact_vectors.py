@@ -7,10 +7,10 @@ import unittest
 
 import entities
 from render import Canvas, RotatedCanvas
-from tools.art_library import entries, load_class, preview, promote
+from editor.art_library import entries, load_class, preview, promote
 from tools.convert_svg import convert
 from tools.import_art_library import SOURCE, frames
-from tools.python_artwork import DrawingPreview
+from editor.python_artwork import DrawingPreview
 from tools.svg_paths import path_commands
 from vector import flatten_path
 

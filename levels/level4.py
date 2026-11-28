@@ -1,6 +1,6 @@
 """Past gate level."""
 
-from tools.level_data import load_level
+from editor.level_data import load_level
 from mechanics import Chamber
 
 

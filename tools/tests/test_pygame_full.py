@@ -229,7 +229,7 @@ class NativeTests(unittest.TestCase):
                     "900",
                 ]
             )
-        native.assert_called_once_with("archive", 1440, 900)
+        native.assert_called_once_with("archive", 1440, 900,show_title=False)
         keyboard.assert_not_called()
 
 

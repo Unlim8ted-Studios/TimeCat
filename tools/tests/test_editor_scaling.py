@@ -8,14 +8,14 @@ from unittest.mock import patch
 from entities import Box
 from game import Game
 from render import Canvas, draw_entity
-from tools.level_data import read_document, validate_document
+from editor.level_data import read_document, validate_document
 from tools.tests.test_story import Keyboard
 
 
 class ScalingTests(unittest.TestCase):
     def test_invisible_collision_is_solid_without_drawing_and_obeys_timeline(self):
         from mechanics import PuzzleWorld
-        from tools.level_data import load_level
+        from editor.level_data import load_level
         game = Game(Keyboard(), level_builder=lambda game: None)
         world = PuzzleWorld(SimpleNamespace(timeline="moss", can_time_travel=lambda: True), game)
         data = {"levels": [{"id": "test", "objects": [{"id": "invisible", "type": "collision", "x": 10, "y": 0, "width": 3, "height": 8, "timelines": ["moss"]}]}]}
@@ -36,7 +36,7 @@ class ScalingTests(unittest.TestCase):
         origin = next(level for level in document["levels"] if level["id"] == "origin")
         self.assertGreater(len(origin["objects"]), 200)
         origin["checkpoint"] = [-105, 0]
-        with patch("tools.level_data.read_document", return_value=document):
+        with patch("editor.level_data.read_document", return_value=document):
             game = Game(Keyboard())
             self.assertEqual(game.player.x, -105)
             game.enter_dungeon()
@@ -58,7 +58,7 @@ class ScalingTests(unittest.TestCase):
         record = next(item for item in section["objects"] if item["type"] == "box")
         record.update(scale_x=2, scale_y=1.5)
         game = Game(Keyboard())
-        with patch("tools.level_data.read_document", return_value=document):
+        with patch("editor.level_data.read_document", return_value=document):
             game.enter_dungeon()
         box = game.dungeon.puzzles.level_objects[record["id"]]
         self.assertEqual((box.width, box.height), (10, 7.5))

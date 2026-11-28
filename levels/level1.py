@@ -677,7 +677,7 @@ def initialize(game, document=None):
     from types import SimpleNamespace
     from entities import HouseProp
     from mechanics import PuzzleWorld
-    from tools.level_data import read_document, load_level
+    from editor.level_data import read_document, load_level
     data=next(section for section in (read_document() if document is None else document)["levels"] if section["id"]=="origin")
     game.origin_data=data
     game.origin_x,game.origin_y=data.get("origin_x",0),data.get("origin_y",0)

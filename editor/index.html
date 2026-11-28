@@ -83,15 +83,7 @@
           ><button id="rotateRight">? 90°</button>
         </div>
         <div id="fields"></div>
-        <details>
-          <summary>Advanced object properties</summary>
-          <textarea id="raw" aria-label="Object properties"></textarea
-          ><button id="applyRaw">Apply properties</button>
-          <p class="muted">
-            This edits the selected Python builder call's arguments. Save
-            validates circuits and geometry before writing.
-          </p>
-        </details>
+
       </aside>
     </main>
     <footer>
@@ -135,10 +127,17 @@
           <div id="artShapes" style="max-height:245px;overflow:auto;display:flex;flex-direction:column;gap:3px"></div>
         </div>
       </div>
+      <label>Timeline artwork <select id="artTimeline"><option value="lab">Past</option><option value="moss">Present</option></select></label>
+      <label>Save artwork as <select id="artSaveMode"><option value="instance">This object only (new class)</option><option value="class">Replace original class drawing</option></select></label>
       <p id="artError" style="color:#eeae91"></p>
       <div class="buttons"><button id="artApply">Apply artwork</button><button onclick="document.getElementById('artDialog').close()">Cancel</button></div>
       <p>Apply updates the live game view. Save Python writes the drawing commands with a backup.</p>
     </dialog>
-    <script type="module" src="/editor/app.js"></script>
+    <script type="module">
+      const report=error=>{const status=document.getElementById("status");status.textContent="Editor startup failed: "+(error?.message||error)+". Reload the editor or restart its launcher.";status.classList.add("error");};
+      window.addEventListener("error",event=>report(event.error||event.message));
+      window.addEventListener("unhandledrejection",event=>report(event.reason));
+      import("/editor/app.js").catch(report);
+    </script>
   </body>
 </html>

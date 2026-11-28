@@ -1,6 +1,6 @@
 """Arrival, swallowed button, and the first timeline gap."""
 
-from tools.level_data import load_level
+from editor.level_data import load_level
 from entities import Door, TimelineBlock
 from entities import ButtonPedestal, LooseObject
 import math

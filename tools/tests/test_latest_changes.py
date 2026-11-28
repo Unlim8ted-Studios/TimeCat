@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 from game import Game
 from tools.tests.test_story import Keyboard
-from tools.level_data import read_document
+from editor.level_data import read_document
 from render import Canvas
 from collisions import overlap_depth
 from helpers import PAST, PRESENT

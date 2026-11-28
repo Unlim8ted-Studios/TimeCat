@@ -8,8 +8,8 @@ import unittest
 from unittest.mock import patch
 from game import Game
 from tools.tests.test_story import Keyboard
-from tools.level_data import read_document
-from tools.editor_window import find_engine,window_command
+from editor.level_data import read_document
+from editor.window import find_engine,window_command
 from tools.convert_svg import convert
 from render import Canvas
 
@@ -29,7 +29,7 @@ def translate(data,dx,dy):
 
 class WorldSectionTests(unittest.TestCase):
     def game(self,document):
-        with patch('tools.level_data.read_document',return_value=document):
+        with patch('editor.level_data.read_document',return_value=document):
             game=Game(Keyboard(),100,44);game.enter_dungeon()
         return game
 
@@ -82,8 +82,9 @@ class WorldSectionTests(unittest.TestCase):
         for index in range(1,8):self.assertTrue(Path(f'levels/level{index}.py').exists())
         self.assertTrue(Path('levels/level8.py').exists())
         self.assertFalse(Path('story/levels').exists());self.assertFalse(Path('story/cutscenes').exists())
-        for name in ('level_editor.py','level_editor.html','edit_levels.cmd','preview.cmd','pygame_full.py'):
+        for name in ('edit_levels.cmd','preview.cmd','pygame_full.py'):
             self.assertTrue((Path('tools')/name).exists());self.assertFalse(Path(name).exists())
+        self.assertTrue(Path('editor/server.py').exists());self.assertTrue(Path('editor/index.html').exists())
         boss=Path('levels/level8.py').read_text();self.assertIn('class SpiderBossEncounter',boss)
         self.assertNotIn('class SpiderBossEncounter',Path('mechanics.py').read_text())
 

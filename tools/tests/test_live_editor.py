@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 from game import Game
 from mechanics import PuzzleWorld
-from tools.editor_render import EditorRenderer
-from tools.level_data import load_level, read_document, validate_document
+from editor.rendering import EditorRenderer
+from editor.level_data import load_level, read_document, validate_document
 from tools.tests.test_story import Keyboard
 
 

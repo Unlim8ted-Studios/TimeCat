@@ -67,7 +67,7 @@ class EditorRenderer:
 
     def render(self, data, pending_art=None):
         from render import Canvas
-        from tools.level_data import validate_document
+        from editor.level_data import validate_document
 
         document = validate_document(data["document"])
         identifier, timeline = data["level"], data.get("timeline", "moss")
@@ -92,7 +92,7 @@ class EditorRenderer:
                 if pending_art:
                     from types import MethodType
                     for entity in game.entities:
-                        name=getattr(entity,"artwork",None)
+                        name=getattr(entity,"artwork_past" if timeline=="lab" else "artwork_present",None) or getattr(entity,"artwork",None)
                         if name not in pending_art:continue
                         namespace={}
                         exec(compile(pending_art[name]["code"],"<editor SVG drawing>","exec"),namespace)

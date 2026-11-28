@@ -9,10 +9,10 @@ from types import SimpleNamespace
 from game import Game
 from mechanics import PuzzleWorld
 from render import Canvas
-from tools.editor_render import EditorRenderer
-from tools.level_data import read_document, load_level, validate_document
-from tools.object_art import capture_object, compile_art
-from tools.python_artwork import save_artwork
+from editor.rendering import EditorRenderer
+from editor.level_data import read_document, load_level, validate_document
+from editor.object_art import capture_object, compile_art
+from editor.python_artwork import save_artwork
 from tools.tests.test_story import Keyboard
 
 
@@ -32,7 +32,7 @@ class ObjectArtTests(unittest.TestCase):
 
     def test_calendar_timeline_art_has_identical_paper_size_and_position(self):
         from entities import Calendar
-        from tools.object_art import ArtCapture
+        from editor.object_art import ArtCapture
         world=SimpleNamespace(timeline="lab")
         calendar=Calendar(world,12,20,width=8,height=10)
         variants=[]

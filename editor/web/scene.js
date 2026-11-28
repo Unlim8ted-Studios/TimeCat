@@ -105,8 +105,9 @@ function drawObject(o, pane, scaled = false) {
     line(o.route || [], S.selection.has(o.id) ? "#fff2ac" : "#8fc5b2", pane, 2);
     return;
   }
-  if (o.artwork && art.has(o.artwork)) {
-    const artwork = art.get(o.artwork);
+  const artworkName=o[pane.timeline==="lab"?"artwork_past":"artwork_present"]||o.artwork;
+  if (artworkName && art.has(artworkName)) {
+    const artwork = art.get(artworkName);
     const settings = o.settings || {};
     let frame = Math.floor(performance.now() / 1000 * (settings.fps ?? 6)) + (settings.frame || 0);
     if (artwork.animation) frame = settings.loop === false ? Math.max(0, Math.min(artwork.animation.length - 1, frame)) : ((frame % artwork.animation.length) + artwork.animation.length) % artwork.animation.length;

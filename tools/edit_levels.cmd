@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0.."
 if exist ".venv-preview\Scripts\pythonw.exe" (
-    start "" ".venv-preview\Scripts\pythonw.exe" -m tools.level_editor %*
+    start "" ".venv-preview\Scripts\pythonw.exe" -m editor.server %*
 ) else (
-    python -m tools.level_editor %*
+    python -m editor.server %*
 )

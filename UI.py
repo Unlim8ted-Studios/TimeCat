@@ -146,7 +146,7 @@ class UI:
         if self.recovery is not None:
             self.recovery.draw(self, canvas)
             hint = (
-                "Time slips..."
+                ("SOFTLOCK: fast-forwarding time; resetting checkpoint "+str(min(100,int(self.recovery.time/self.recovery.cover_at*100)))+"% | "+self.recovery.detail)
                 if self.recovery.softlock
                 else "Returning to the checkpoint..."
             )

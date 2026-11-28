@@ -888,8 +888,8 @@ class Piston(TimelineBlock):
             art.ellipse(0.78, 0.8253924, 0.03, 0.01781772, (87, 121, 67))
         else:
             x, y = self.x, self.y
-            width = self.art_width
-            height = self.art_height
+            width = getattr(self,"art_width",self.width)
+            height = getattr(self,"art_height",self.height)
             art = canvas.local(x, y, width, height)
             art.rectangle(0.39, -3.215126, 0.23, 3.94821, (163, 166, 158))
             art.rectangle(0.39, -5.387183, 0.23, 4.344113, (128, 134, 121))
@@ -1683,12 +1683,6 @@ class Player(Entity):
         self.wall_contact = axis if wall and axis and not self.grounded else 0
         if self.wall_contact:
             slope = self.wall_contact * 1.15
-        aim = getattr(keyboard, "mouse_world", None)
-        if aim is not None:
-            dx, dy = aim[0] - self.x - 2, aim[1] - self.y - 2
-            if abs(dx) > 0.5:
-                self.facing_direction = 1 if dx > 0 else -1
-            slope += clamp(math.atan2(dy, max(0.5, abs(dx))), -0.9, 0.9)
         self.tilt += (slope - self.tilt) * min(1, delta_time * 12)
 
     def move(self, delta_x, delta_y):
@@ -2369,7 +2363,7 @@ class DeferredActor(Entity):
     def update(self, game, delta_time):
         if getattr(self.world.scene, "boss", None) is None:
             return
-        from tools.entity_catalog import create_actor
+        from editor.entity_catalog import create_actor
 
         actor = create_actor(self.world, self.record)
         actor.editor_id = self.record["id"]
@@ -2710,8 +2704,8 @@ class draw_edited_34388c9444ea(Decoration):
     _editor_art = True
     def draw(self, game, canvas):
         x, y = self.x, self.y
-        width = self.art_width
-        height = self.art_height
+        width = getattr(self,"art_width",self.width)
+        height = getattr(self,"art_height",self.height)
         art = canvas.local(x, y, width, height)
         art.polygon([(0, 0.1242851), (0.859722, 0.1235848), (0.86342, 0.9998551), (0, 0.9858235)], (117, 72, 40))
         art.polygon([(0.02857143, 0.1384615), (0.8633489, 0.1364237), (0.8623876, 0.9204879), (0.02857143, 0.9230769)], (180, 121, 64))
@@ -2797,8 +2791,8 @@ class draw_edited_3e075284ced9(Decoration):
     _editor_art = True
     def draw(self, game, canvas):
         x, y = self.x, self.y
-        width = self.art_width
-        height = self.art_height
+        width = getattr(self,"art_width",self.width)
+        height = getattr(self,"art_height",self.height)
         art = canvas.local(x, y, width, height)
         art.polygon([(0, 0.1242851), (0.859722, 0.1235848), (0.86342, 0.9998551), (0, 0.9858235)], (117, 72, 40))
         art.polygon([(0.02857143, 0.1384615), (0.8633489, 0.1364237), (0.8623876, 0.9204879), (0.02857143, 0.9230769)], (180, 121, 64))
@@ -2885,8 +2879,8 @@ class draw_edited_fca36d9909d3(Decoration):
     _editor_art = True
     def draw(self, game, canvas):
         x, y = self.x, self.y
-        width = self.art_width
-        height = self.art_height
+        width = getattr(self,"art_width",self.width)
+        height = getattr(self,"art_height",self.height)
         art = canvas.local(x, y, width, height)
         art.polygon([(0, 0.1242851), (0.859722, 0.1235848), (0.86342, 0.9998551), (0, 0.9858235)], (117, 72, 40))
         art.polygon([(-0.01309401, 0.2081193), (0.8190628, 0.2060815), (0.8181045, 0.9901457), (-0.01309401, 0.9927347)], (180, 121, 64))
@@ -2974,8 +2968,8 @@ class draw_edited_5d311896a7b5(Decoration):
     _editor_art = True
     def draw(self, game, canvas):
         x, y = self.x, self.y
-        width = self.art_width
-        height = self.art_height
+        width = getattr(self,"art_width",self.width)
+        height = getattr(self,"art_height",self.height)
         art = canvas.local(x, y, width, height)
         art.polygon([(0, 0.1242851), (0.859722, 0.1235848), (0.86342, 0.9998551), (0, 0.9858235)], (117, 72, 40))
         art.polygon([(-0.01205865, 0.2081193), (0.8200982, 0.2060815), (0.8191399, 0.9901457), (-0.01205865, 0.9927347)], (180, 121, 64))
@@ -3124,8 +3118,8 @@ class draw_edited_4247d2a67bc5(Decoration):
     _editor_art = True
     def draw(self, game, canvas):
         x, y = self.x, self.y
-        width = self.art_width
-        height = self.art_height
+        width = getattr(self,"art_width",self.width)
+        height = getattr(self,"art_height",self.height)
         art = canvas.local(x, y, width, height)
         art.rectangle(0.39, -3.215126, 0.23, 3.94821, (163, 166, 158))
         art.rectangle(0.39, -5.387183, 0.23, 4.344113, (135, 140, 130))

@@ -457,7 +457,7 @@ class Dialogue:
     def update(self, game, delta_time):
         self.time += delta_time
         speaker, text = self.lines[self.index]
-        self.revealed = min(len(text), self.revealed + delta_time * 42)
+        self.revealed = min(len(text), self.revealed + delta_time * getattr(game,"preferences",{}).get("text_speed",42))
         if self.time > 0.18 and any(
             game.key_pressed(key) for key in ("enter", "space", "e")
         ):
@@ -488,6 +488,8 @@ class SoftlockWatch:
         self.sample_time = 0
         self.blocked_time = 0
         self.last_position = None
+        self.context = None
+        self.reason = ""
 
     def update(self, game, delta_time):
         self.sample_time += delta_time
@@ -499,6 +501,9 @@ class SoftlockWatch:
             self.blocked_time = 0
             return
         player = game.player
+        context=(scene.active_data["id"],scene.timeline)
+        if context!=self.context:
+            self.context=context;self.last_position=None;self.blocked_time=0
         position = (player.x, player.y)
         still = (
             self.last_position is not None
@@ -509,6 +514,12 @@ class SoftlockWatch:
             overlap_depth(game, player.x, player.y, player.width, player.height) > 0.8
             and still
         )
+        self.reason="Caught in solid geometry" if trapped else ""
+        if not all(math.isfinite(value) for value in position):
+            trapped=True;self.reason="Invalid player position"
+        data=scene.active_data
+        if player.x<game.world_left-20 or player.x>game.world_right+20:
+            trapped=True;self.reason="Outside the playable chamber"
         from collisions import horizontal_limit
 
         nearby_box = any(
@@ -536,11 +547,19 @@ class SoftlockWatch:
                 and not box.trapped
             ):
                 continue
-            if box.y < data["floor"] - 25:
-                trapped = True
+            supports=[solid.y for solid in game.solids if not isinstance(solid,Box) and not getattr(solid,"dead",False) and getattr(solid,"enabled",True) and solid.x+solid.width>=data["left"] and solid.x<=data["right"]]
+            lowest=min([data["floor"],*supports])
+            lost=not math.isfinite(box.y) or box.y<lowest-15
+            lost|=box.x+box.width<data["left"]-15 or box.x>data["right"]+15
+            # Ordinary present boxes can be restored by visiting the past.
+            past_position=getattr(box,"positions",{}).get(PAST,box.initial_state[:2])
+            recoverable=not box.timebox and scene.can_time_travel() and past_position[1]>=lowest-10 and data["left"]-5<=past_position[0]<=data["right"]+5
+            if lost and not recoverable:
+                trapped=True;self.reason="A required box is out of reach"
         self.blocked_time = self.blocked_time + elapsed if trapped else 0
         if self.blocked_time > 3:
             self.blocked_time = 0
+            game.recovery_detail=self.reason or "No physical way forward"
             scene.respawn(game, "softlock")
 
 
@@ -557,7 +576,11 @@ class RecoverySequence:
         self.variant = getattr(game, "recovery_count", 0) % 4
         game.recovery_count = getattr(game, "recovery_count", 0) + 1
         self.origin = (game.player.x, game.player.y)
+        if not all(math.isfinite(value) for value in self.origin):
+            self.origin=tuple(game.dungeon.active_data["checkpoint"])
+            game.player.x,game.player.y=self.origin
         self.softlock = reason == "softlock"
+        self.detail=getattr(game,"recovery_detail","No physical way forward")
         self.cover_at = 3.6 if self.softlock else 1.15
         self.duration = self.cover_at + 1.15
         game.player.velocity_x = game.player.velocity_y = 0
@@ -619,6 +642,24 @@ class RecoverySequence:
                     (180, 158, 209),
                     0.15,
                 )
+            # A rapidly turning clock and filling bar make the time skip explicit.
+            cx=canvas.x+canvas.world_width/2
+            cy=canvas.y+canvas.world_height*.72
+            radius=min(5,canvas.world_height*.12)
+            canvas.circle(cx,cy,radius,(227,210,255),.5)
+            for i in range(12):
+                angle=i*math.tau/12
+                canvas.pixel(cx+math.cos(angle)*radius,cy+math.sin(angle)*radius,(255,235,255))
+            canvas.line(cx,cy,cx+math.cos(t*18)*radius*.8,cy+math.sin(t*18)*radius*.8,(255,255,236))
+            canvas.rectangle(cx-12,cy-radius-3,24,1,(37,23,49))
+            canvas.rectangle(cx-12,cy-radius-3,24*min(1,t/self.cover_at),1,(210,158,255))
+            from render import lettering
+            label="TIME SKIP" if canvas.width>=38 else "RESET"
+            unit=canvas.world_units_per_pixel
+            text_width=(len(label)*4-1)*unit
+            label_y=canvas.y+canvas.world_height-7*unit
+            canvas.rectangle(cx-text_width/2-unit,label_y-unit,text_width+2*unit,7*unit,(22,12,33),.85)
+            lettering(canvas,label,cx-text_width/2,label_y,(255,234,255),unit)
         elif not self.restored and self.reason == "acid":
             x, y = self.origin
             for i in range(16):
@@ -735,7 +776,7 @@ class LevelSession:
         self.initialize_archive()
         self.level_entries = {}
         self.puzzles = PuzzleWorld(self, game)
-        from tools.level_data import read_document
+        from editor.level_data import read_document
 
         document = read_document() if document is None else document
         self.layout = [section for section in document["levels"] if section.get("scene") != "origin"]
@@ -750,7 +791,7 @@ class LevelSession:
                 else:
                     self.levels.append(model)
         known = set(handlers)
-        from tools.level_data import load_level
+        from editor.level_data import load_level
         from mechanics import PuzzleLevel
 
         for data in self.layout:

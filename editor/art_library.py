@@ -51,7 +51,7 @@ def asset_catalog():
 
 
 def known_actor(name):
-    from tools.entity_catalog import ACTORS
+    from editor.entity_catalog import ACTORS
     return name in ACTORS or name in active_assets() or name in entries()
 
 
@@ -69,7 +69,7 @@ def load_class(name, path=LIBRARY):
 
 
 def preview(name, frame=0, path=LIBRARY, animate=True):
-    from tools.python_artwork import DrawingPreview
+    from editor.python_artwork import DrawingPreview
     cls = load_class(name, path)
     data = cls._asset_entry
     canvas = DrawingPreview(data["aspect"])

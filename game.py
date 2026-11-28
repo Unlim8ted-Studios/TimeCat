@@ -157,6 +157,10 @@ class Game(UI):
         ]
         self.entities = [entity for entity in self.entities if not entity.dead]
         self.softlock_watch.update(self, delta_time)
+        if getattr(self,"preferences",{}).get("reduced_motion"):self.camera.shake_time=0
+        if hasattr(self,"save_slot"):
+            from title_screen import autosave_checkpoint
+            autosave_checkpoint(self)
 
     def _draw_entities(self, canvas, include_particles=True):
         drawables = list(self.entities)

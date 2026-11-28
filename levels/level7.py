@@ -1,6 +1,6 @@
 """The dark archive, sideways piston and buried tunnel."""
 
-from tools.level_data import load_level
+from editor.level_data import load_level
 from mechanics import PuzzleLevel
 from mechanics import Dialogue
 

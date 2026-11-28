@@ -281,7 +281,7 @@ def save_repository(path,document,expected_revision=None):
         subset={'version':1,'levels':[data]}
         if file is None:
             file=path/('level'+str(next_number)+'.py');next_number+=1
-            text='"""'+data['name'].replace('"','')+'"""\nfrom tools.level_data import load_level\nfrom mechanics import PuzzleLevel\n\ndef build(scene, document):\n    data,_ = load_level(scene.puzzles, document, '+repr(data['id'])+')\n    return PuzzleLevel(data["name"],data["left"],data["right"],data["floor"],tuple(data["checkpoint"]),data.get("exit_timeline","moss"))\n\n'
+            text='"""'+data['name'].replace('"','')+'"""\nfrom editor.level_data import load_level\nfrom mechanics import PuzzleLevel\n\ndef build(scene, document):\n    data,_ = load_level(scene.puzzles, document, '+repr(data['id'])+')\n    return PuzzleLevel(data["name"],data["left"],data["right"],data["floor"],tuple(data["checkpoint"]),data.get("exit_timeline","moss"))\n\n'
             generated=generate_builders(subset);text+=generated[generated.index('def build_'):]
             plans.append((file,text,None))
         else:
