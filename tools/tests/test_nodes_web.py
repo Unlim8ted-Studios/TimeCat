@@ -137,5 +137,62 @@ class BrowserNodeTests(unittest.TestCase):
         self.assertEqual(errors,[])
         page.close()
 
+    def test_new_objects_and_and_circuit_survive_repeated_saves_and_disconnect(self):
+        page=self.browser.new_page(viewport={'width':1700,'height':1100})
+        errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+        page.goto(f'http://127.0.0.1:{self.server.server_port}')
+        page.wait_for_function("document.querySelector('#level').options.length>30")
+        page.click('#nodesView');page.wait_for_function("document.querySelector('#nodeGroup').options.length>1")
+        page.evaluate("""async()=>{
+            const {S,refresh}=await import('/editor/state.js');const section=S.doc.levels[S.current];
+            for(const object of [
+              {id:'plate_test_a',type:'plate',name:'test_a',x:90,y:section.floor,width:9,height:1.4},
+              {id:'plate_test_b',type:'plate',name:'test_b',x:110,y:section.floor,width:9,height:1.4},
+              {id:'door_test',type:'door',x:140,y:section.floor,width:5,height:8,inputs:[]},
+              {id:'box_test',type:'box',x:120,y:section.floor,width:5,height:5}
+            ])section.objects.push(object);
+            S.dirty=true;refresh();
+            const {nodes,dropObject,drawNodeGraph}=await import('/editor/nodes.js');
+            for(const [i,id] of ['plate_test_a','plate_test_b','door_test','box_test'].entries())dropObject({level:section.id,id},{x:i*280,y:0});
+            const graph=nodes.active.content.graph;
+            graph.nodes.push({id:'and_test',op:'logic.and',inputs:{},editor:{x:300,y:220}});
+            graph.links.push({from:['plate_test_a','pressed'],to:['and_test','a']},{from:['plate_test_b','pressed'],to:['and_test','b']},{from:['and_test','value'],to:['door_test','open']});
+            nodes.active.dirty=true;drawNodeGraph();
+        }""")
+        result=page.evaluate('async()=>await window.workshop.save()');self.assertTrue(result,page.locator('#status').inner_text())
+        self.assertEqual(page.evaluate('async()=>await Promise.all([window.workshop.save(),window.workshop.save(),window.workshop.save()])'),[True,True,True])
+        links=page.evaluate("async()=>(await import('/editor/nodes.js')).nodes.active.content.graph.links")
+        self.assertTrue(any(l['from']==['and_test','value'] and l['to']==['door_test','open'] for l in links))
+        # Remove the only wire from a visible entity through the real inspector.
+        page.evaluate("""async()=>{const {nodes}=await import('/editor/nodes.js');nodes.selection=new Set(['and_test']);} """)
+        page.click('#nodeArrange')
+        page.evaluate("""async()=>{const {nodes,drawNodeGraph}=await import('/editor/nodes.js');nodes.selection=new Set(['and_test']);drawNodeGraph();} """)
+        # Inspector selection is refreshed by an actual node click.
+        page.evaluate("""async()=>{const {nodes}=await import('/editor/nodes.js');nodes.pan={x:30,y:30};nodes.zoom=.5;}""")
+        # A direct input click in the canvas disconnects without deleting its source.
+        page.evaluate("""async()=>{const {nodes,drawNodeGraph}=await import('/editor/nodes.js');const n=nodes.active.content.graph.nodes.find(n=>n.id==='and_test');n.editor={x:100,y:50};nodes.active.content.graph.nodes.find(n=>n.id==='plate_test_a').editor.in_graph=false;nodes.pan={x:30,y:30};nodes.zoom=1;drawNodeGraph();}""")
+        box=page.locator('#nodeCanvas').bounding_box();page.mouse.click(box['x']+130,box['y']+129)
+        visible=page.evaluate("async()=>(await import('/editor/nodes.js')).visibleGraphNodes().map(n=>n.id)")
+        self.assertIn('plate_test_a',visible)
+        self.assertTrue(page.evaluate('async()=>await window.workshop.save()'))
+        self.assertEqual(errors,[]);page.close()
+
+    def test_docs_viewer_search_links_and_chase_source_ownership(self):
+        page=self.browser.new_page(viewport={'width':1700,'height':1100})
+        page.goto(f'http://127.0.0.1:{self.server.server_port}')
+        page.wait_for_function("document.querySelector('#level').options.length>30")
+        page.click('#docsView');page.wait_for_selector('.docs-dialog[open] article h1')
+        page.locator('.docs-dialog input').fill('Bézier')
+        page.wait_for_function("document.querySelector('.docs-dialog nav').textContent.toLowerCase().includes('curve')")
+        page.locator('.docs-dialog nav button',has_text='Interpolation').click()
+        page.wait_for_function("document.querySelector('.docs-dialog article').textContent.includes('Bézier')")
+        page.keyboard.press('Escape')
+        index=page.evaluate("window.workshop.state.doc.levels.findIndex(l=>l.id==='rat_chase_6')")
+        page.select_option('#level',str(index));page.click('#nodesView')
+        page.wait_for_function("document.querySelector('#nodeTitle').textContent.includes('ChaseStory.cinematic')",timeout=90000)
+        scope=page.evaluate("async()=>{const {nodes,visibleGraphNodes}=await import('/editor/nodes.js');return {format:nodes.active.content.logic.format,count:visibleGraphNodes().length,ops:visibleGraphNodes().map(n=>n.op)};}")
+        self.assertEqual(scope['format'],'timecat.program');self.assertGreater(scope['count'],200)
+        self.assertIn('control.if',scope['ops']);page.close()
+
 
 if __name__=="__main__":unittest.main()

@@ -21,6 +21,10 @@ class Game(UI):
         from mechanics import SoftlockWatch
 
         self.recovery = None
+        self.node_globals = {}
+        self.node_input_locked=False
+        self.node_released_keys=set()
+        self._node_held_keys=set()
         self.story_iteration = 1
         self.loop_message = None
         self.first_swallow_offset = None
@@ -87,7 +91,8 @@ class Game(UI):
     @property
     def controls_locked(self):
         return (
-            self.recovery is not None
+            self.node_input_locked
+            or self.recovery is not None
             or self.cutscene is not None
             or self.stage == "awakening"
             or (
@@ -133,6 +138,8 @@ class Game(UI):
 
     def update(self, delta_time, pressed_keys=()):
         self.pressed_keys = set(pressed_keys)
+        held=set(getattr(self.keyboard,'held_keys',()))
+        self.node_released_keys=self._node_held_keys-held;self._node_held_keys=held
         if self.recovery is not None:
             sequence = self.recovery
             sequence.update(self, delta_time)

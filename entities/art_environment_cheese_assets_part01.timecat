@@ -12,2031 +12,2722 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_857b4277bd6e4db09727beeb51bcbe10",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "ArtEnvironmentCheeseAssetsPart01",
-          "bases": [
-            {
-              "node": "n1"
-            }
-          ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n7"
-            }
-          ],
-          "decorator_list": []
+        "id": "program_857b4277bd6e4db09727beeb51bcbe10",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
         },
         "editor": {
-          "x": 0,
+          "x": -320,
           "y": 0
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "ArtworkEntity",
-          "ctx": {
-            "node": "n2"
-          }
+        "id": "program_33cc3df19c364826a9456ede5eced6f3",
+        "op": "entity.define",
+        "inputs": {
+          "name": "ArtEnvironmentCheeseAssetsPart01"
         },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n4"
-            }
-          ],
-          "value": {
-            "node": "n6"
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "_asset_entry",
-          "ctx": {
-            "node": "n5"
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 288
+          "x": 0,
+          "y": 90
         },
-        "value": {
-          "$dict": [
-            [
-              "label",
-              "Environment\\cheese-assets / 1"
-            ],
-            [
-              "source",
-              "Environment/cheese-assets.png.svg"
-            ],
-            [
-              "frames",
-              1
-            ],
-            [
-              "animated",
-              false
-            ],
-            [
-              "aspect",
-              1.1653543307086613
+        "name": "ArtEnvironmentCheeseAssetsPart01",
+        "body_scope": "ArtEnvironmentCheeseAssetsPart01",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_1cc4843d1046409a8f3dd0283f5689ea",
+        "op": "variable.read",
+        "inputs": {
+          "name": "ArtworkEntity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "ArtworkEntity"
+      },
+      {
+        "id": "program_4610a58030bd4fc19a917b900b53805d",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_ac831dc0f0b2417eaecb8fada18bf770",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$dict": [
+              [
+                "label",
+                "Environment\\cheese-assets / 1"
+              ],
+              [
+                "source",
+                "Environment/cheese-assets.png.svg"
+              ],
+              [
+                "frames",
+                1
+              ],
+              [
+                "animated",
+                false
+              ],
+              [
+                "aspect",
+                1.1653543307086613
+              ]
             ]
-          ]
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n8"
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "body": [
-            {
-              "node": "n12"
-            },
-            {
-              "node": "n41"
-            },
-            {
-              "node": "n57"
-            },
-            {
-              "node": "n69"
-            },
-            {
-              "node": "n77"
-            },
-            {
-              "node": "n88"
-            },
-            {
-              "node": "n99"
-            },
-            {
-              "node": "n110"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n13"
-            }
-          ],
-          "value": {
-            "node": "n23"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n14"
-            },
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n18"
-            },
-            {
-              "node": "n20"
-            }
-          ],
-          "ctx": {
-            "node": "n22"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 624
-        }
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
       },
       {
-        "id": "n14",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n15"
+        "id": "program_5c35a9d3d71f47b6847923d1863da4c9",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "_asset_entry"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 672
-        }
+          "x": -320,
+          "y": 180
+        },
+        "name": "_asset_entry"
       },
       {
-        "id": "n15",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_f6209dbf843643e1b34c11e3897dd36d",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": 0,
+          "y": 270
+        },
+        "name": "draw",
+        "body_scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_377c5e5ce1b34746938263c6dd288340",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_28425f29b4bc48b58416e5ec8a9ad81c",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_e6ced09f5a4b4e99a2be8f75b5448a9c",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_9b138be3782c465495f21ffc9ff43dbe",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_9a72cb70f4514a6f9faa4b259d624b55",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_a3f3197c31184239afca48ee4b83f4b5",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_032bdc04fe43401fbc0113ec8533dfb3",
+        "op": "property.read",
+        "inputs": {
+          "property": "width"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_6ddfcd4fec9548cda8c55d64d7efcb2a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_6cb4b7ba228c486f971c1c364fb64ae2",
+        "op": "property.read",
+        "inputs": {
+          "property": "height"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n17"
-          }
         },
-        "editor": {
-          "x": 920,
-          "y": 768
-        }
+        "name": "height"
       },
       {
-        "id": "n17",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n19"
-          }
+        "id": "program_ab97b84669c1455e8192b6eebb81219f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
         },
-        "editor": {
-          "x": 920,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n21"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n24"
-            },
-            {
-              "node": "n28"
-            },
-            {
-              "node": "n32"
-            },
-            {
-              "node": "n36"
-            }
-          ],
-          "ctx": {
-            "node": "n40"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n25"
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n27"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n26"
-          }
+          "x": -320,
+          "y": 810
         },
-        "editor": {
-          "x": 1150,
-          "y": 1200
-        }
+        "name": "self"
       },
       {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1296
-        }
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n29"
+        "id": "program_09736dad31f943ff80f10a4d4cf78d2b",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n31"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1344
-        }
+          "x": -320,
+          "y": 900
+        },
+        "item_count": 4
       },
       {
-        "id": "n29",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n30"
+        "id": "program_a4721d060b43436abedab41bab4cde54",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1392
-        }
+          "x": -320,
+          "y": 990
+        },
+        "name": "x"
       },
       {
-        "id": "n30",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_d2909080075a4b28a9acf32fd1a5e8e5",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 1080
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_5e34e40dbef34761be2df3130078fb8d",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_59dc261e00cd48eb9d4348bf92cee423",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_d5158c53610f48e7b790310ccd96cc4d",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1350
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_6a8ffc8a625646879691d3f703b4753f",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
+        },
+        "keyword_names": [],
+        "name": "local",
+        "argument_count": 4
       },
       {
-        "id": "n31",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n33"
+        "id": "program_ae222e35e4014819b7f3ae1b29ffb9f3",
+        "op": "property.read",
+        "inputs": {
+          "property": "local"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "width",
-          "ctx": {
-            "node": "n35"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1536
-        }
-      },
-      {
-        "id": "n33",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n34"
-          }
+          "x": -320,
+          "y": 1530
         },
-        "editor": {
-          "x": 1150,
-          "y": 1584
-        }
+        "name": "local"
       },
       {
-        "id": "n34",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n37"
+        "id": "program_9141322a4eed4e42b562e76c9bd25726",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "height",
-          "ctx": {
-            "node": "n39"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n38"
-          }
+          "x": -320,
+          "y": 1620
         },
-        "editor": {
-          "x": 1150,
-          "y": 1776
-        }
+        "name": "canvas"
       },
       {
-        "id": "n38",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n42"
-            }
-          ],
-          "value": {
-            "node": "n44"
+        "id": "program_d7cbc8dd0edb484b810e7906d237f18b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n43"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n45"
-          },
-          "args": [
-            {
-              "node": "n49"
-            },
-            {
-              "node": "n51"
-            },
-            {
-              "node": "n53"
-            },
-            {
-              "node": "n55"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 1710
         },
-        "editor": {
-          "x": 690,
-          "y": 2112
-        }
+        "name": "x"
       },
       {
-        "id": "n45",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n46"
+        "id": "program_64b56dc7c9b24b15b3efe9a51dc3f49a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "local",
-          "ctx": {
-            "node": "n48"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
+          "x": -320,
+          "y": 1800
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_0bb4d915959f49f888760f3a1846eac2",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_c15b5f4c8ec54dd3a0ee5340d5cdec36",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_4bd475dfb94e4a07aba91086ee542d3b",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_b0a951648dd849af867947b688d2e385",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
           "y": 2160
         }
       },
       {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n47"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n50"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n52"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n54"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n56"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n58"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n59"
+        "id": "program_85e957a5d1314105a0885de4d2ff46ab",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any",
+            "keyword:1": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2250
+        },
+        "keyword_names": [
+          "stroke",
+          "stroke_width"
+        ],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_1a70443e20de439daf480d3a00302a25",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_c29855ef9ea34daca4872b715dccb40c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_ec7cd4abd8634f71838d89e808ee9bc9",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n63"
+              "$tuple": [
+                "M",
+                0.09810811,
+                0.6541339
+              ]
             },
             {
-              "node": "n64"
-            }
-          ],
-          "keywords": [
-            {
-              "node": "n65"
+              "$tuple": [
+                "L",
+                0.7013514,
+                0.9604724
+              ]
             },
             {
-              "node": "n67"
+              "$tuple": [
+                "L",
+                0.9348649,
+                0.7924803
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.9348649,
+                0.1402756
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.08837838,
+                0.05133858
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
           ]
         },
-        "editor": {
-          "x": 690,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n60"
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n62"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2832
-        }
+          "x": -320,
+          "y": 2520
+        },
+        "name": "Value"
       },
       {
-        "id": "n60",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n61"
+        "id": "program_1ba6710f8c8549d8a17c50c53f033e37",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              237,
+              181,
+              62
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 2610
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2edb3e45fcdd4859b60a6f69dbd5e47a",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              185,
+              126,
+              37
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_5fda4e0cfafe4d4f949e18efef833de6",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.01961103
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_b7791613d363449684161187627e31d8",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
           "y": 2880
         }
       },
       {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3024
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.09810811,
-              0.6541339
-            ]
+        "id": "program_f3086ee6a51c412baeb24e869c2df89c",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          {
-            "$tuple": [
-              "L",
-              0.7013514,
-              0.9604724
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.9348649,
-              0.7924803
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.9348649,
-              0.1402756
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.08837838,
-              0.05133858
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n64",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3072
-        },
-        "value": {
-          "$tuple": [
-            237,
-            181,
-            62
-          ]
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "stroke",
-          "value": {
-            "node": "n66"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3168
+          "x": -320,
+          "y": 2970
         },
-        "value": {
-          "$tuple": [
-            185,
-            126,
-            37
-          ]
-        }
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
       },
       {
-        "id": "n67",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "stroke_width",
-          "value": {
-            "node": "n68"
-          }
+        "id": "program_38679ab6ea6544c181e0908f178c24e8",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
         },
-        "editor": {
-          "x": 920,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3264
-        },
-        "value": 0.01961103
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n70"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n71"
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3060
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_74b724c4a5984ed698ac784de118de9c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3150
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_8ab3d9fb78e44c709deec022ee692eba",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n75"
+              "$tuple": [
+                "M",
+                0.09810811,
+                0.6541339
+              ]
             },
             {
-              "node": "n76"
+              "$tuple": [
+                "L",
+                0.7013514,
+                0.9604724
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.9348649,
+                0.7924803
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3218919,
+                0.4762598
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": []
+          ]
         },
-        "editor": {
-          "x": 690,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n72"
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n74"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3408
-        }
+          "x": -320,
+          "y": 3240
+        },
+        "name": "Value"
       },
       {
-        "id": "n72",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n73"
+        "id": "program_9d34e7765aa747f49e72114ceaab2af8",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              255,
+              212,
+              90
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3456
+          "x": -320,
+          "y": 3330
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_033d17974b694a6cb594e5208cd92b55",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3420
         }
       },
       {
-        "id": "n73",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_328df97409c44d45a00589fd4386c929",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 3504
-        }
+          "x": -320,
+          "y": 3510
+        },
+        "keyword_names": [],
+        "name": "ellipse",
+        "argument_count": 5
       },
       {
-        "id": "n74",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_0bbb4d80981546a0a55e5e50dd44eb5d",
+        "op": "property.read",
+        "inputs": {
+          "property": "ellipse"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
-          "y": 3552
-        }
-      },
-      {
-        "id": "n75",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
+          "x": -320,
           "y": 3600
         },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.09810811,
-              0.6541339
-            ]
+        "name": "ellipse"
+      },
+      {
+        "id": "program_3fc41af20a954e558b7da64682090139",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          {
-            "$tuple": [
-              "L",
-              0.7013514,
-              0.9604724
-            ]
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3690
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_04fced3c8ace469f931b2279375fab07",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.2245946
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          {
-            "$tuple": [
-              "L",
-              0.9348649,
-              0.7924803
-            ]
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3780
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_9a1364bc44b246e1b781a2d01aafca81",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.3774409
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          {
-            "$tuple": [
-              "L",
-              0.3218919,
-              0.4762598
-            ]
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3870
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2f2fbff74df24e548f190a11b6a822c7",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.04864865
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          {
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3960
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4016ad1e13d248ddad8a9f2e0be0eb85",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.07905512
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4050
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_7964315c9e3b4400a1db23f6583e8a7a",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
             "$tuple": [
-              "Z"
+              210,
+              150,
+              39
             ]
           }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c4385ad2d87d42dba4b52b6828eddea1",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 4230
+        }
+      },
+      {
+        "id": "program_c40f39093df54aaa88115cec2f6b965a",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4320
+        },
+        "keyword_names": [],
+        "name": "ellipse",
+        "argument_count": 5
+      },
+      {
+        "id": "program_88e30a851e3d4c4586e318f565ca3c53",
+        "op": "property.read",
+        "inputs": {
+          "property": "ellipse"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4410
+        },
+        "name": "ellipse"
+      },
+      {
+        "id": "program_8780a1f86703498bbb27d91223749546",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4500
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_b4a6a2fc760746d1b4607a8868cc3308",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.5554054
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4590
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c5fa778ae75c45fbba647db90b9e1abb",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.4762598
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4680
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e0ed02124b3442c4a3031b683e04cf01",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.04864865
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4770
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c1aed037437540cca37c38c4e9c3ae9a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.07905512
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4860
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2fb083bf3c3d4868be59e7284c39d99a",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              210,
+              150,
+              39
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4950
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c833aed8a5c34689b6576233af04990d",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 5040
+        }
+      },
+      {
+        "id": "program_2ba5b713a70a426fb73acc6f7fb9619f",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5130
+        },
+        "keyword_names": [],
+        "name": "ellipse",
+        "argument_count": 5
+      },
+      {
+        "id": "program_6d589fea4a7d49c9af65751a98932d38",
+        "op": "property.read",
+        "inputs": {
+          "property": "ellipse"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5220
+        },
+        "name": "ellipse"
+      },
+      {
+        "id": "program_cd5fbc9e496b43c58c22310a60214599",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5310
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_db4500b6d88f4b5fa572dc6ff5a8036e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.7791892
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5400
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e6e88d65cddd41109ff991896d2ffa2a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.3181496
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5490
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c5d8ebe835194001b1a48aca932ab5b6",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.04864865
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5580
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4fdd1815fa4d4116a8f78de33433ea99",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.07905512
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5670
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_f40cbb6b5ce14f33ae7650492b9f1ff1",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              210,
+              150,
+              39
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5760
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_212415e6f8f948e29a273173fdb5241c",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 5850
+        }
+      },
+      {
+        "id": "program_483acb0be5194b1a981045b3407b777a",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5940
+        },
+        "keyword_names": [],
+        "name": "ellipse",
+        "argument_count": 5
+      },
+      {
+        "id": "program_3b2a64c18dad41f58a31e110d0382eb5",
+        "op": "property.read",
+        "inputs": {
+          "property": "ellipse"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6030
+        },
+        "name": "ellipse"
+      },
+      {
+        "id": "program_d94e44b07cf74e6391398f6efdb364ef",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6120
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_1f0b282911da431d986d482537e712aa",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.4191892
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6210
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_d9df8bd4357f48b6bdc9f7dfb4d391a6",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.1798031
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6300
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_46e051ef43d64e46bd927c08ca3aa60f",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.04864865
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6390
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_6ba228fa7e444057ab675e9275826d65",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.07905512
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6480
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_9f3f74d68a5d46d8a51b7329c6bf9a84",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              210,
+              150,
+              39
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentCheeseAssetsPart01.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6570
+        },
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_1cc4843d1046409a8f3dd0283f5689ea",
+          "value"
+        ],
+        "to": [
+          "program_33cc3df19c364826a9456ede5eced6f3",
+          "base:0"
         ]
       },
       {
-        "id": "n76",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3648
-        },
-        "value": {
-          "$tuple": [
-            255,
-            212,
-            90
-          ]
-        }
+        "from": [
+          "program_ac831dc0f0b2417eaecb8fada18bf770",
+          "value"
+        ],
+        "to": [
+          "program_4610a58030bd4fc19a917b900b53805d",
+          "value"
+        ]
       },
       {
-        "id": "n77",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n78"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 3696
-        }
+        "from": [
+          "program_5c35a9d3d71f47b6847923d1863da4c9",
+          "value"
+        ],
+        "to": [
+          "program_4610a58030bd4fc19a917b900b53805d",
+          "target:0"
+        ]
       },
       {
-        "id": "n78",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n79"
-          },
-          "args": [
-            {
-              "node": "n83"
-            },
-            {
-              "node": "n84"
-            },
-            {
-              "node": "n85"
-            },
-            {
-              "node": "n86"
-            },
-            {
-              "node": "n87"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 3744
-        }
+        "from": [
+          "program_33cc3df19c364826a9456ede5eced6f3",
+          "body"
+        ],
+        "to": [
+          "program_4610a58030bd4fc19a917b900b53805d",
+          "exec"
+        ]
       },
       {
-        "id": "n79",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n80"
-          },
-          "attr": "ellipse",
-          "ctx": {
-            "node": "n82"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3792
-        }
+        "from": [
+          "program_9b138be3782c465495f21ffc9ff43dbe",
+          "value"
+        ],
+        "to": [
+          "program_e6ced09f5a4b4e99a2be8f75b5448a9c",
+          "object"
+        ]
       },
       {
-        "id": "n80",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n81"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3840
-        }
+        "from": [
+          "program_e6ced09f5a4b4e99a2be8f75b5448a9c",
+          "value"
+        ],
+        "to": [
+          "program_28425f29b4bc48b58416e5ec8a9ad81c",
+          "item:0"
+        ]
       },
       {
-        "id": "n81",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3888
-        }
+        "from": [
+          "program_a3f3197c31184239afca48ee4b83f4b5",
+          "value"
+        ],
+        "to": [
+          "program_9a72cb70f4514a6f9faa4b259d624b55",
+          "object"
+        ]
       },
       {
-        "id": "n82",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3936
-        }
+        "from": [
+          "program_9a72cb70f4514a6f9faa4b259d624b55",
+          "value"
+        ],
+        "to": [
+          "program_28425f29b4bc48b58416e5ec8a9ad81c",
+          "item:1"
+        ]
       },
       {
-        "id": "n83",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3984
-        },
-        "value": 0.2245946
+        "from": [
+          "program_6ddfcd4fec9548cda8c55d64d7efcb2a",
+          "value"
+        ],
+        "to": [
+          "program_032bdc04fe43401fbc0113ec8533dfb3",
+          "object"
+        ]
       },
       {
-        "id": "n84",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4032
-        },
-        "value": 0.3774409
+        "from": [
+          "program_032bdc04fe43401fbc0113ec8533dfb3",
+          "value"
+        ],
+        "to": [
+          "program_28425f29b4bc48b58416e5ec8a9ad81c",
+          "item:2"
+        ]
       },
       {
-        "id": "n85",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4080
-        },
-        "value": 0.04864865
+        "from": [
+          "program_ab97b84669c1455e8192b6eebb81219f",
+          "value"
+        ],
+        "to": [
+          "program_6cb4b7ba228c486f971c1c364fb64ae2",
+          "object"
+        ]
       },
       {
-        "id": "n86",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4128
-        },
-        "value": 0.07905512
+        "from": [
+          "program_6cb4b7ba228c486f971c1c364fb64ae2",
+          "value"
+        ],
+        "to": [
+          "program_28425f29b4bc48b58416e5ec8a9ad81c",
+          "item:3"
+        ]
       },
       {
-        "id": "n87",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4176
-        },
-        "value": {
-          "$tuple": [
-            210,
-            150,
-            39
-          ]
-        }
+        "from": [
+          "program_28425f29b4bc48b58416e5ec8a9ad81c",
+          "value"
+        ],
+        "to": [
+          "program_377c5e5ce1b34746938263c6dd288340",
+          "value"
+        ]
       },
       {
-        "id": "n88",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n89"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 4224
-        }
+        "from": [
+          "program_a4721d060b43436abedab41bab4cde54",
+          "value"
+        ],
+        "to": [
+          "program_09736dad31f943ff80f10a4d4cf78d2b",
+          "item:0"
+        ]
       },
       {
-        "id": "n89",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n90"
-          },
-          "args": [
-            {
-              "node": "n94"
-            },
-            {
-              "node": "n95"
-            },
-            {
-              "node": "n96"
-            },
-            {
-              "node": "n97"
-            },
-            {
-              "node": "n98"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 4272
-        }
+        "from": [
+          "program_d2909080075a4b28a9acf32fd1a5e8e5",
+          "value"
+        ],
+        "to": [
+          "program_09736dad31f943ff80f10a4d4cf78d2b",
+          "item:1"
+        ]
       },
       {
-        "id": "n90",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n91"
-          },
-          "attr": "ellipse",
-          "ctx": {
-            "node": "n93"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4320
-        }
+        "from": [
+          "program_5e34e40dbef34761be2df3130078fb8d",
+          "value"
+        ],
+        "to": [
+          "program_09736dad31f943ff80f10a4d4cf78d2b",
+          "item:2"
+        ]
       },
       {
-        "id": "n91",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n92"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4368
-        }
+        "from": [
+          "program_59dc261e00cd48eb9d4348bf92cee423",
+          "value"
+        ],
+        "to": [
+          "program_09736dad31f943ff80f10a4d4cf78d2b",
+          "item:3"
+        ]
       },
       {
-        "id": "n92",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4416
-        }
+        "from": [
+          "program_09736dad31f943ff80f10a4d4cf78d2b",
+          "value"
+        ],
+        "to": [
+          "program_377c5e5ce1b34746938263c6dd288340",
+          "target:0"
+        ]
       },
       {
-        "id": "n93",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4464
-        }
+        "from": [
+          "program_f6209dbf843643e1b34c11e3897dd36d",
+          "body"
+        ],
+        "to": [
+          "program_377c5e5ce1b34746938263c6dd288340",
+          "exec"
+        ]
       },
       {
-        "id": "n94",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4512
-        },
-        "value": 0.5554054
+        "from": [
+          "program_9141322a4eed4e42b562e76c9bd25726",
+          "value"
+        ],
+        "to": [
+          "program_ae222e35e4014819b7f3ae1b29ffb9f3",
+          "object"
+        ]
       },
       {
-        "id": "n95",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4560
-        },
-        "value": 0.4762598
+        "from": [
+          "program_ae222e35e4014819b7f3ae1b29ffb9f3",
+          "value"
+        ],
+        "to": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "function"
+        ]
       },
       {
-        "id": "n96",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4608
-        },
-        "value": 0.04864865
+        "from": [
+          "program_d7cbc8dd0edb484b810e7906d237f18b",
+          "value"
+        ],
+        "to": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "argument:0"
+        ]
       },
       {
-        "id": "n97",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4656
-        },
-        "value": 0.07905512
+        "from": [
+          "program_64b56dc7c9b24b15b3efe9a51dc3f49a",
+          "value"
+        ],
+        "to": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "argument:1"
+        ]
       },
       {
-        "id": "n98",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4704
-        },
-        "value": {
-          "$tuple": [
-            210,
-            150,
-            39
-          ]
-        }
+        "from": [
+          "program_0bb4d915959f49f888760f3a1846eac2",
+          "value"
+        ],
+        "to": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "argument:2"
+        ]
       },
       {
-        "id": "n99",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n100"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 4752
-        }
+        "from": [
+          "program_c15b5f4c8ec54dd3a0ee5340d5cdec36",
+          "value"
+        ],
+        "to": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "argument:3"
+        ]
       },
       {
-        "id": "n100",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n101"
-          },
-          "args": [
-            {
-              "node": "n105"
-            },
-            {
-              "node": "n106"
-            },
-            {
-              "node": "n107"
-            },
-            {
-              "node": "n108"
-            },
-            {
-              "node": "n109"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 4800
-        }
+        "from": [
+          "program_6a8ffc8a625646879691d3f703b4753f",
+          "value"
+        ],
+        "to": [
+          "program_d5158c53610f48e7b790310ccd96cc4d",
+          "value"
+        ]
       },
       {
-        "id": "n101",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n102"
-          },
-          "attr": "ellipse",
-          "ctx": {
-            "node": "n104"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4848
-        }
+        "from": [
+          "program_4bd475dfb94e4a07aba91086ee542d3b",
+          "value"
+        ],
+        "to": [
+          "program_d5158c53610f48e7b790310ccd96cc4d",
+          "target:0"
+        ]
       },
       {
-        "id": "n102",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n103"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4896
-        }
+        "from": [
+          "program_377c5e5ce1b34746938263c6dd288340",
+          "exec"
+        ],
+        "to": [
+          "program_d5158c53610f48e7b790310ccd96cc4d",
+          "exec"
+        ]
       },
       {
-        "id": "n103",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4944
-        }
+        "from": [
+          "program_c29855ef9ea34daca4872b715dccb40c",
+          "value"
+        ],
+        "to": [
+          "program_1a70443e20de439daf480d3a00302a25",
+          "object"
+        ]
       },
       {
-        "id": "n104",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4992
-        }
+        "from": [
+          "program_1a70443e20de439daf480d3a00302a25",
+          "value"
+        ],
+        "to": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "function"
+        ]
       },
       {
-        "id": "n105",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5040
-        },
-        "value": 0.7791892
+        "from": [
+          "program_ec7cd4abd8634f71838d89e808ee9bc9",
+          "value"
+        ],
+        "to": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "argument:0"
+        ]
       },
       {
-        "id": "n106",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5088
-        },
-        "value": 0.3181496
+        "from": [
+          "program_1ba6710f8c8549d8a17c50c53f033e37",
+          "value"
+        ],
+        "to": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "argument:1"
+        ]
       },
       {
-        "id": "n107",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5136
-        },
-        "value": 0.04864865
+        "from": [
+          "program_2edb3e45fcdd4859b60a6f69dbd5e47a",
+          "value"
+        ],
+        "to": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "keyword:0"
+        ]
       },
       {
-        "id": "n108",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5184
-        },
-        "value": 0.07905512
+        "from": [
+          "program_5fda4e0cfafe4d4f949e18efef833de6",
+          "value"
+        ],
+        "to": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "keyword:1"
+        ]
       },
       {
-        "id": "n109",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5232
-        },
-        "value": {
-          "$tuple": [
-            210,
-            150,
-            39
-          ]
-        }
+        "from": [
+          "program_85e957a5d1314105a0885de4d2ff46ab",
+          "value"
+        ],
+        "to": [
+          "program_b0a951648dd849af867947b688d2e385",
+          "value"
+        ]
       },
       {
-        "id": "n110",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n111"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 5280
-        }
+        "from": [
+          "program_d5158c53610f48e7b790310ccd96cc4d",
+          "exec"
+        ],
+        "to": [
+          "program_b0a951648dd849af867947b688d2e385",
+          "exec"
+        ]
       },
       {
-        "id": "n111",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n112"
-          },
-          "args": [
-            {
-              "node": "n116"
-            },
-            {
-              "node": "n117"
-            },
-            {
-              "node": "n118"
-            },
-            {
-              "node": "n119"
-            },
-            {
-              "node": "n120"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 5328
-        }
+        "from": [
+          "program_74b724c4a5984ed698ac784de118de9c",
+          "value"
+        ],
+        "to": [
+          "program_38679ab6ea6544c181e0908f178c24e8",
+          "object"
+        ]
       },
       {
-        "id": "n112",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n113"
-          },
-          "attr": "ellipse",
-          "ctx": {
-            "node": "n115"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5376
-        }
+        "from": [
+          "program_38679ab6ea6544c181e0908f178c24e8",
+          "value"
+        ],
+        "to": [
+          "program_f3086ee6a51c412baeb24e869c2df89c",
+          "function"
+        ]
       },
       {
-        "id": "n113",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n114"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 5424
-        }
+        "from": [
+          "program_8ab3d9fb78e44c709deec022ee692eba",
+          "value"
+        ],
+        "to": [
+          "program_f3086ee6a51c412baeb24e869c2df89c",
+          "argument:0"
+        ]
       },
       {
-        "id": "n114",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5472
-        }
+        "from": [
+          "program_9d34e7765aa747f49e72114ceaab2af8",
+          "value"
+        ],
+        "to": [
+          "program_f3086ee6a51c412baeb24e869c2df89c",
+          "argument:1"
+        ]
       },
       {
-        "id": "n115",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5520
-        }
+        "from": [
+          "program_f3086ee6a51c412baeb24e869c2df89c",
+          "value"
+        ],
+        "to": [
+          "program_b7791613d363449684161187627e31d8",
+          "value"
+        ]
       },
       {
-        "id": "n116",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5568
-        },
-        "value": 0.4191892
+        "from": [
+          "program_b0a951648dd849af867947b688d2e385",
+          "exec"
+        ],
+        "to": [
+          "program_b7791613d363449684161187627e31d8",
+          "exec"
+        ]
       },
       {
-        "id": "n117",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5616
-        },
-        "value": 0.1798031
+        "from": [
+          "program_3fc41af20a954e558b7da64682090139",
+          "value"
+        ],
+        "to": [
+          "program_0bbb4d80981546a0a55e5e50dd44eb5d",
+          "object"
+        ]
       },
       {
-        "id": "n118",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5664
-        },
-        "value": 0.04864865
+        "from": [
+          "program_0bbb4d80981546a0a55e5e50dd44eb5d",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "function"
+        ]
       },
       {
-        "id": "n119",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5712
-        },
-        "value": 0.07905512
+        "from": [
+          "program_04fced3c8ace469f931b2279375fab07",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "argument:0"
+        ]
       },
       {
-        "id": "n120",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5760
-        },
-        "value": {
-          "$tuple": [
-            210,
-            150,
-            39
-          ]
-        }
+        "from": [
+          "program_9a1364bc44b246e1b781a2d01aafca81",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_2f2fbff74df24e548f190a11b6a822c7",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_4016ad1e13d248ddad8a9f2e0be0eb85",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_7964315c9e3b4400a1db23f6583e8a7a",
+          "value"
+        ],
+        "to": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_328df97409c44d45a00589fd4386c929",
+          "value"
+        ],
+        "to": [
+          "program_033d17974b694a6cb594e5208cd92b55",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_b7791613d363449684161187627e31d8",
+          "exec"
+        ],
+        "to": [
+          "program_033d17974b694a6cb594e5208cd92b55",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_8780a1f86703498bbb27d91223749546",
+          "value"
+        ],
+        "to": [
+          "program_88e30a851e3d4c4586e318f565ca3c53",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_88e30a851e3d4c4586e318f565ca3c53",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_b4a6a2fc760746d1b4607a8868cc3308",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c5fa778ae75c45fbba647db90b9e1abb",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_e0ed02124b3442c4a3031b683e04cf01",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_c1aed037437540cca37c38c4e9c3ae9a",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_2fb083bf3c3d4868be59e7284c39d99a",
+          "value"
+        ],
+        "to": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_c40f39093df54aaa88115cec2f6b965a",
+          "value"
+        ],
+        "to": [
+          "program_c4385ad2d87d42dba4b52b6828eddea1",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_033d17974b694a6cb594e5208cd92b55",
+          "exec"
+        ],
+        "to": [
+          "program_c4385ad2d87d42dba4b52b6828eddea1",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_cd5fbc9e496b43c58c22310a60214599",
+          "value"
+        ],
+        "to": [
+          "program_6d589fea4a7d49c9af65751a98932d38",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_6d589fea4a7d49c9af65751a98932d38",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_db4500b6d88f4b5fa572dc6ff5a8036e",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_e6e88d65cddd41109ff991896d2ffa2a",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_c5d8ebe835194001b1a48aca932ab5b6",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_4fdd1815fa4d4116a8f78de33433ea99",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_f40cbb6b5ce14f33ae7650492b9f1ff1",
+          "value"
+        ],
+        "to": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_2ba5b713a70a426fb73acc6f7fb9619f",
+          "value"
+        ],
+        "to": [
+          "program_c833aed8a5c34689b6576233af04990d",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_c4385ad2d87d42dba4b52b6828eddea1",
+          "exec"
+        ],
+        "to": [
+          "program_c833aed8a5c34689b6576233af04990d",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_d94e44b07cf74e6391398f6efdb364ef",
+          "value"
+        ],
+        "to": [
+          "program_3b2a64c18dad41f58a31e110d0382eb5",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_3b2a64c18dad41f58a31e110d0382eb5",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_1f0b282911da431d986d482537e712aa",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d9df8bd4357f48b6bdc9f7dfb4d391a6",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_46e051ef43d64e46bd927c08ca3aa60f",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_6ba228fa7e444057ab675e9275826d65",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_9f3f74d68a5d46d8a51b7329c6bf9a84",
+          "value"
+        ],
+        "to": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_483acb0be5194b1a981045b3407b777a",
+          "value"
+        ],
+        "to": [
+          "program_212415e6f8f948e29a273173fdb5241c",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_c833aed8a5c34689b6576233af04990d",
+          "exec"
+        ],
+        "to": [
+          "program_212415e6f8f948e29a273173fdb5241c",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4610a58030bd4fc19a917b900b53805d",
+          "exec"
+        ],
+        "to": [
+          "program_f6209dbf843643e1b34c11e3897dd36d",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_857b4277bd6e4db09727beeb51bcbe10",
+          "body"
+        ],
+        "to": [
+          "program_33cc3df19c364826a9456ede5eced6f3",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "ArtEnvironmentCheeseAssetsPart01": "n0",
-      "ArtEnvironmentCheeseAssetsPart01.draw": "n7"
+      "ArtEnvironmentCheeseAssetsPart01": "program_33cc3df19c364826a9456ede5eced6f3",
+      "ArtEnvironmentCheeseAssetsPart01.draw": "program_f6209dbf843643e1b34c11e3897dd36d"
     }
   },
   "editor": {

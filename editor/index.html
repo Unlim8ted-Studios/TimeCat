@@ -6,6 +6,7 @@
     <title>ASCIICat / Level workshop</title>
     <link rel="stylesheet" href="/editor/editor.css" />
     <link rel="stylesheet" href="/editor/nodes.css" />
+    <link rel="stylesheet" href="/editor/docs.css" />
   </head>
   <body>
     <header>
@@ -15,6 +16,7 @@
       ><button class="primary" id="save">Save .timecat</button
       ><button id="play">Save & playtest</button>
       <button id="stopPlay">Stop test</button>
+      <button id="docsView">Docs · F1</button>
     </header>
     <nav>
       <button id="worldView">World map</button
@@ -73,7 +75,7 @@
           <div id="nodeResizeHandle" role="separator" aria-label="Resize node panel" aria-orientation="horizontal" tabindex="0"></div>
           <div class="node-toolbar">
             <strong id="nodeTitle">Level graph</strong><select id="nodeGroup" aria-label="Node group"></select>
-            <button id="nodeAdd">+ Node</button><button id="nodeNewEvent">+ Event</button><button id="nodeLevel">Level graph</button><button id="nodeNewEntity">+ Entity</button>
+            <button id="nodeAdd">+ Node</button><button id="nodeNewEvent">+ Event</button><button id="nodeLevel">Level graph</button><select id="nodeLibrary" aria-label="Shared story and animation libraries"><option value="">Libraries?</option></select><button id="nodeNewEntity">+ Entity</button>
             <button id="nodeUndo" title="Undo graph edit">Undo</button><button id="nodeRedo">Redo</button><button id="nodeFit">Fit</button><button id="nodeArrange">Arrange</button>
             <span id="nodeZoom">100%</span><span id="nodeSaveState">Saved .timecat</span><button id="nodeSave" class="primary">Save</button><button id="nodeClose" aria-label="Close node editor">?</button>
           </div>
@@ -110,10 +112,8 @@
     <input type="file" id="svgFile" accept=".svg,image/svg+xml" hidden />
     <dialog id="settings">
       <h2>Level bounds and metadata</h2>
-      <label>Left movement edge <input id="boundLeft" type="number" step="any" /></label>
-      <label>Right movement edge <input id="boundRight" type="number" step="any" /></label>
+        <div id="levelSettingsFields"></div>
       <p>Outermost section edges set the game?s invisible movement walls. Changing an edge does not move objects.</p>
-      <textarea id="settingsJSON" aria-label="Level metadata"></textarea>
       <div class="buttons">
         <button id="applySettings">Apply</button
         ><button onclick="this.closest('dialog').close()">Cancel</button>

@@ -1,4 +1,6 @@
 import {initNodes, saveNodeDrafts, hasNodeChanges, openNodes, reloadNodeDrafts} from "./nodes.js";
+import {initDocs} from './docs.js';
+import {showLevelSettings} from './level_settings.js';
 import { openArtEditor } from "./art_editor.js";
 import {thumbnail,clearThumbnails} from "./palette_preview.js";
 import {
@@ -214,19 +216,29 @@ S.callbacks.refresh = () => {
   else inspect();
   draw();
 };
-async function save() {
+let savePromise=null;
+function save(){
+  if(savePromise)return savePromise;
+  S.saving=true;S.saveEpoch=(S.saveEpoch||0)+1;
+  savePromise=performSave().finally(()=>{S.saving=false;S.saveEpoch++;savePromise=null;});
+  return savePromise;
+}
+async function performSave() {
   try {
+    const snapshot=JSON.stringify(S.doc);
     const result = await request("/api/level", {
       method: "PUT",
       headers: { "If-Match": S.revision },
-      body: JSON.stringify(S.doc),
+      body: snapshot,
     });
     S.revision = result.revision;
-    if(result.document)S.doc=result.document;
-    await saveNodeDrafts();
-    S.dirty = false;
+    const editedDuringSave=JSON.stringify(S.doc)!==snapshot;
+    if(result.document&&!editedDuringSave)S.doc=result.document;
+    const savedDocument=JSON.stringify(result.document||JSON.parse(snapshot));
+    if(!editedDuringSave)await saveNodeDrafts(savedDocument);
+    S.dirty = JSON.stringify(S.doc)!==savedDocument||hasNodeChanges();
     refresh();
-    notify("Saved and formatted .timecat content.");
+    notify(S.dirty?'Saved; newer edits remain unsaved.':'Saved and formatted .timecat content.');
     return true;
   } catch (error) {
     notify(error.message, true);
@@ -237,8 +249,8 @@ async function reload() {
   if (S.dirty && !confirm("Discard unsaved edits and reload  .timecat content?"))
     return;
   try {
-    S.doc = await request("/api/level");
-    const meta = await request("/api/meta");
+    const meta=await request('/api/project');
+    S.doc=meta.document;
     S.revision = meta.revision;
     S.catalog = meta.catalog;
     S.catalog.splice(2, 0, {
@@ -476,6 +488,7 @@ canvas.onpointerdown = (e) => {
     return;
   }
   if (e.button !== 0) return;
+  if(Math.hypot((p.x-level().checkpoint[0])*S.zoom,(p.y-level().checkpoint[1])*S.zoom)<12){remember();drag={mode:'checkpoint',pane:p.pane};return;}
   if (S.tool === "wire") {
     const object = hit(p.x, p.y, p.pane.timeline);
     try {
@@ -613,6 +626,7 @@ canvas.onpointermove = (e) => {
     draw();
     return;
   }
+  if(drag.mode==='checkpoint'){level().checkpoint=[snap(p.x),snap(p.y)];S.dirty=true;draw();return;}
   if (drag.mode === "wire") {
     drag.object.route[drag.index] = [snap(p.x), snap(p.y)];
     S.dirty = true;
@@ -704,7 +718,7 @@ canvas.onpointerup = () => {
     }
   }
   if(drag?.mode === "move" && !drag.moved && drag.pendingSelection){S.selection=new Set([drag.pendingSelection]);const chosen=selected()[0];if(chosen)notify(`Selected ${chosen.entity_class||chosen.type}. Click again to select underneath; double-click edits artwork.`);}
-  const edited = drag && (drag.mode === "move" ? drag.moved : ["wire", "resize", "terrain", "bounds"].includes(drag.mode));
+  const edited = drag && (drag.mode === "move" ? drag.moved : ["wire", "resize", "terrain", "bounds", "checkpoint"].includes(drag.mode));
   drag = null;
   edited ? changed() : refresh();
 };
@@ -787,34 +801,7 @@ $("timeline").onchange = () => {
 $("level").onchange = () => openSection(Number($("level").value));
 $("worldView").onclick = openWorld;
 $("sectionView").onclick = () => openSection(S.current);
-$("levelSettings").onclick = () => {
-  const l = level(),
-    dialog = $("settings");
-  $("settingsJSON").value = JSON.stringify(
-    Object.fromEntries(Object.entries(l).filter(([key]) => key !== "objects")),
-    null,
-    2,
-  );
-  $("boundLeft").value = l.left;
-  $("boundRight").value = l.right;
-  dialog.showModal();
-};
-$("applySettings").onclick = () => {
-  try {
-    const data = JSON.parse($("settingsJSON").value);
-    data.left = Number($("boundLeft").value);
-    data.right = Number($("boundRight").value);
-    if (!Number.isFinite(data.left) || !Number.isFinite(data.right) || data.left >= data.right) throw Error("Left edge must be before right edge");
-    if (data.id !== level().id) throw Error("Keep the story level ID.");
-    remember();
-    const objects = level().objects;
-    S.doc.levels[S.current] = { ...data, objects };
-    $("settings").close();
-    changed();
-  } catch (error) {
-    notify(error.message, true);
-  }
-};
+$("levelSettings").onclick = () => showLevelSettings(level());
 $("play").onclick = async () => {
   if (S.dirty && !(await save())) return;
   try {
@@ -919,6 +906,7 @@ window.onbeforeunload = (e) => {
 };
 new ResizeObserver(draw).observe(canvas);
 initNodes(save);
+initDocs();
 await reload();
 for (const name of ["sleep", "wake"])
   request("/api/art?name=" + name)
@@ -995,17 +983,21 @@ $("stopPlay").onclick = async () => {
 // Watch saved  .timecat contents without overwriting unsaved editor work.
 let pollingSource = false;
 setInterval(async () => {
-  if (pollingSource || !S.doc) return;
+  if (pollingSource || !S.doc || S.saving) return;
   pollingSource = true;
+  const epoch=S.saveEpoch||0;
   try {
     const status = await request("/api/revision");
+    if(S.saving||epoch!==(S.saveEpoch||0))return;
     if (status.revision !== S.revision) {
       if (S.dirty) notify(".timecat content changed outside the editor. Save or reload to resolve the changes.", true);
       else {
         const currentId = level().id;
-        S.doc = await request("/api/level");
+        const snapshot=await request('/api/project');
+        if(S.saving||S.dirty||epoch!==(S.saveEpoch||0))return;
+        S.doc = snapshot.document;
         S.current = Math.max(0, S.doc.levels.findIndex(section => section.id === currentId));
-        S.revision = status.revision;
+        S.revision = snapshot.revision;
         S.selection.clear();
         refresh();
         if (S.view === "world") { fitWorld(canvas); draw(); }

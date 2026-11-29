@@ -219,8 +219,15 @@ class Camera:
         self.x = 0
         self.y = -8
         self.shake_time = 0
+        self.node_locked=False
+        self.node_follow=None
 
     def update(self, game, delta_time):
+        if getattr(self,'node_locked',False):return
+        target=getattr(self,'node_follow',None)
+        if target is not None and not target.dead:
+            offset=getattr(self,'node_offset',(0,0));self.x=target.x+offset[0]-self.visible_width/2;self.y=target.y+offset[1]-self.visible_height/2
+            return
         finale = getattr(game.dungeon, "finale", None)
         if finale is not None and finale.camera(self, delta_time):
             return

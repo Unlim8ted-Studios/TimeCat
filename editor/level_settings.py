@@ -1,0 +1,25 @@
+"""Typed level properties shared by native forms and the world inspector."""
+import copy
+import math
+
+
+def values(level):
+    return {'name':level['name'],'left':level['left'],'right':level['right'],'width':level['right']-level['left'],
+            'floor':level['floor'],'checkpoint_x':level['checkpoint'][0],'checkpoint_y':level['checkpoint'][1],
+            **{'ref:'+key:value for key,value in level.get('refs',{}).items()}}
+
+
+def apply(level,changes):
+    result=copy.deepcopy(level)
+    for key,value in changes.items():
+        if key=='name':result['name']=str(value);continue
+        if key.startswith('ref:'):result.setdefault('refs',{})[key[4:]]=str(value);continue
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):raise ValueError(key+' must be a finite number')
+        if key=='width':
+            if value<=0:raise ValueError('Level width must be positive')
+            result['right']=result['left']+value
+        elif key.startswith('checkpoint_'):result['checkpoint'][0 if key.endswith('x') else 1]=value
+        elif key in ('left','right','floor'):result[key]=value
+        else:raise ValueError('Unknown level property: '+key)
+    if result['right']<=result['left']:raise ValueError('Left edge must be before right edge')
+    level.clear();level.update(result)

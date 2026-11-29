@@ -296,10 +296,10 @@ export function connect(plate, target) {
       (target.timelines || ["lab", "moss"]).includes(t),
     ),
     route: [
-      [plate.x + 4, plate.y],
-      [plate.x + 4, plate.y - 3],
-      [target.x + 2.5, plate.y - 3],
-      [target.x + 2.5, target.y + 2],
+      [bounds(plate).x + bounds(plate).w / 2, bounds(plate).y],
+      [bounds(plate).x + bounds(plate).w / 2, bounds(plate).y - 3],
+      [bounds(target).x + bounds(target).w / 2, bounds(plate).y - 3],
+      [bounds(target).x + bounds(target).w / 2, bounds(target).y],
     ],
   };
   level().objects.push(wire);
@@ -366,8 +366,8 @@ export function rewire(wire, source, targetID) {
   if (wire.route?.length && plate && target) {
     const a = bounds(plate),
       b = bounds(target);
-    wire.route[0] = [a.x + a.w / 2, a.y + a.h / 2];
-    wire.route[wire.route.length - 1] = [b.x + b.w / 2, b.y + b.h / 2];
+    wire.route[0] = [a.x + a.w / 2, a.y];
+    wire.route[wire.route.length - 1] = [b.x + b.w / 2, b.y];
   }
 }
 

@@ -46,35 +46,91 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_13703133cba343b49ab3874df7150a2e",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "ArtworkEntity",
-          "bases": [
-            {
-              "node": "n1"
-            }
-          ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n88"
-            }
-          ],
-          "decorator_list": []
+        "id": "program_13703133cba343b49ab3874df7150a2e",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_d271f9da913b4eff86b57cb50686ce9c",
+        "op": "entity.define",
+        "inputs": {
+          "name": "ArtworkEntity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "ArtworkEntity",
+        "body_scope": "ArtworkEntity",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_c0554fb96eb648f3b5246328738a3ec6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_a71ca8534331400eac95c02240db36d0",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -82,1582 +138,1684 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
-          }
+        "id": "program_2defc8bbb4584826a681f68c7b494cbf",
+        "op": "value.literal",
+        "inputs": {
+          "value": "Shared placement and animation clock; subclasses own their drawing code."
         },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n4"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 192
-        },
-        "value": "Shared placement and animation clock; subclasses own their drawing code."
-      },
-      {
-        "id": "n5",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n6"
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "string"
           },
-          "body": [
-            {
-              "node": "n22"
-            },
-            {
-              "node": "n42"
-            },
-            {
-              "node": "n59"
-            },
-            {
-              "node": "n82"
-            }
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_276f21d31cdd4003983f4adb0f0a4d51",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "default:0": "any",
+            "default:1": "any",
+            "default:2": "any",
+            "default:3": "any",
+            "default:4": "any",
+            "default:5": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 180
+        },
+        "name": "__init__",
+        "body_scope": "ArtworkEntity.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "width",
+            "height",
+            "fps",
+            "loop",
+            "frame",
+            "layer"
           ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 230,
-          "y": 240
-        }
+        "default_count": 6,
+        "keyword_default_count": 0
       },
       {
-        "id": "n6",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            },
-            {
-              "node": "n12"
-            },
-            {
-              "node": "n13"
-            },
-            {
-              "node": "n14"
-            },
-            {
-              "node": "n15"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": [
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n17"
-            },
-            {
-              "node": "n18"
-            },
-            {
-              "node": "n19"
-            },
-            {
-              "node": "n20"
-            },
-            {
-              "node": "n21"
-            }
-          ]
+        "id": "program_bb8617037826479fb3c68f399da42ef0",
+        "op": "value.literal",
+        "inputs": {
+          "value": null
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 288
-        }
+          "x": -320,
+          "y": 270
+        },
+        "name": "Value"
       },
       {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_0943250787704c56b54e3477aa3c6c14",
+        "op": "value.literal",
+        "inputs": {
+          "value": 16
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 336
-        }
+          "x": -320,
+          "y": 360
+        },
+        "name": "Value"
       },
       {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_425030cddc42448da7335ffc68754e3f",
+        "op": "value.literal",
+        "inputs": {
+          "value": 6
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 384
-        }
+          "x": -320,
+          "y": 450
+        },
+        "name": "Value"
       },
       {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_911de46a57a944d48369d79d0ee30256",
+        "op": "value.literal",
+        "inputs": {
+          "value": true
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 432
-        }
+          "x": -320,
+          "y": 540
+        },
+        "name": "Value"
       },
       {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "width",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_533e2cac3fb44745aef9377cd5a1c256",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 480
-        }
+          "x": -320,
+          "y": 630
+        },
+        "name": "Value"
       },
       {
-        "id": "n11",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "height",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_a6bb999120ce40e7a53c6d378f9b17b4",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "fps",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "loop",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 624
-        }
-      },
-      {
-        "id": "n14",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "frame",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 672
-        }
-      },
-      {
-        "id": "n15",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "layer",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
+          "x": -320,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 768
         },
-        "value": null
+        "name": "Value"
       },
       {
-        "id": "n17",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 816
-        },
-        "value": 16
-      },
-      {
-        "id": "n18",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 864
-        },
-        "value": 6
-      },
-      {
-        "id": "n19",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "boolean",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 912
-        },
-        "value": true
-      },
-      {
-        "id": "n20",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 960
-        },
-        "value": 0
-      },
-      {
-        "id": "n21",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 1008
-        },
-        "value": 3
-      },
-      {
-        "id": "n22",
-        "op": "syntax.If",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "test": {
-            "node": "n23"
+        "id": "program_fa7d23610d8d46ee90ee9215d5b35128",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
           },
-          "body": [
-            {
-              "node": "n28"
-            }
-          ],
-          "orelse": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n24"
-          },
-          "ops": [
-            {
-              "node": "n26"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n27"
-            }
-          ]
-        },
-        "editor": {
-          "x": 690,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n25"
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1152
+          "x": 0,
+          "y": 0
         }
       },
       {
-        "id": "n25",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Is",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1296
-        },
-        "value": null
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n29"
-            }
-          ],
-          "value": {
-            "node": "n31"
+        "id": "program_f3680046c53646b7bd8aff039194f083",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n30"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1392
+          "x": -320,
+          "y": 90
+        },
+        "comparisons": [
+          "is"
+        ],
+        "operand_count": 1
+      },
+      {
+        "id": "program_58b618b9fbdb431584fa276d335b5a02",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_0843fe9671b849e49d72e16c5d3a41b5",
+        "op": "value.literal",
+        "inputs": {
+          "value": null
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_41eeeaca76a849f0be7ad45fe64677f8",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 360
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_678c3630edc04e838ec0482ca6b5f755",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
         }
       },
       {
-        "id": "n30",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_a9d43e88ba2e4216b1c7faeefd36e906",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 540
+        }
+      },
+      {
+        "id": "program_1d321920800d4e38a5c4b89dab06563f",
+        "op": "property.read",
+        "inputs": {
+          "property": "_asset_entry"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": " asset entry"
+      },
+      {
+        "id": "program_b4f9187ac8284b8ca08e84306538080d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_f3a1f92be7dd4a63b12e584ba872d6cd",
+        "op": "value.literal",
+        "inputs": {
+          "value": "aspect"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_03dbfea471ed4b8b9e323391bb0ed367",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 900
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_6c752196b8dd42d7a5c6c6021a71973f",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_c11dadb5902e41bbba80e0fb17436842",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1080
+        }
+      },
+      {
+        "id": "program_1521c251c94644f5a73055f7c2acca7b",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
+      },
+      {
+        "id": "program_1bb79159a67b42c7b1685663c7a34fbc",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "  init  "
+      },
+      {
+        "id": "program_215a6093b48140a6a16805c20cfae635",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_7efa7033855f4eacb33d4b705adfe453",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
+        },
+        "name": "super"
       },
       {
-        "id": "n31",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n32"
+        "id": "program_e729dff9d13a42cc826f3de3436bd21e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n39"
-          },
-          "right": {
-            "node": "n40"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1488
-        }
+          "x": -320,
+          "y": 1530
+        },
+        "name": "x"
       },
       {
-        "id": "n32",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n33"
+        "id": "program_60934c72467b4446b2e5114984a786d1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "slice": {
-            "node": "n37"
-          },
-          "ctx": {
-            "node": "n38"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1536
-        }
+          "x": -320,
+          "y": 1620
+        },
+        "name": "y"
       },
       {
-        "id": "n33",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n34"
+        "id": "program_d43e64f2757a4f2bae95042a284d53ce",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "_asset_entry",
-          "ctx": {
-            "node": "n36"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n35"
-          }
+          "x": -320,
+          "y": 1710
         },
-        "editor": {
-          "x": 1610,
-          "y": 1632
-        }
+        "name": "width"
       },
       {
-        "id": "n35",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1776
+        "id": "program_dd78e956dbc543cd9fb98a705dbceeac",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
         },
-        "value": "aspect"
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n41"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n43"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n44"
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n49"
-            },
-            {
-              "node": "n51"
-            },
-            {
-              "node": "n53"
-            },
-            {
-              "node": "n55"
-            },
-            {
-              "node": "n57"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n45"
-          },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n48"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2112
-        }
+          "x": -320,
+          "y": 1800
+        },
+        "name": "height"
       },
       {
-        "id": "n45",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n46"
+        "id": "program_d0af12bfd73648e790b7cbb1274ceca7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "layer"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 1890
+        },
+        "name": "layer"
+      },
+      {
+        "id": "program_e59264ea326d45888d8592706f2b4d40",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1980
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_b42f4e2cbc244cbf955cd6a9316354eb",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "item_count": 3
+      },
+      {
+        "id": "program_5e246da491c14b39be6194a48a3458bc",
+        "op": "variable.read",
+        "inputs": {
+          "name": "fps"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n47"
-          }
         },
-        "editor": {
-          "x": 1380,
-          "y": 2208
-        }
+        "name": "fps"
       },
       {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n50"
-          }
+        "id": "program_9d4fc22fff2145c991f080c133f62c25",
+        "op": "variable.read",
+        "inputs": {
+          "name": "loop"
         },
-        "editor": {
-          "x": 920,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n52"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n54"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n56"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "layer",
-          "ctx": {
-            "node": "n58"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n60"
-            }
-          ],
-          "value": {
-            "node": "n74"
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n61"
-            },
-            {
-              "node": "n65"
-            },
-            {
-              "node": "n69"
-            }
-          ],
-          "ctx": {
-            "node": "n73"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 2250
+        },
+        "name": "loop"
+      },
+      {
+        "id": "program_6f60662e3c4c46948aceafe36a9427fe",
+        "op": "variable.read",
+        "inputs": {
+          "name": "frame"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "frame"
+      },
+      {
+        "id": "program_ef26add4881f46628c79395a1d2e4c80",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "item_count": 3
+      },
+      {
+        "id": "program_5d7f5ded86544b1788c157e1000ddcb4",
+        "op": "property.reference",
+        "inputs": {
+          "property": "fps"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2520
+        },
+        "name": "fps"
+      },
+      {
+        "id": "program_dacfeaaa3a1c413998fb6b1ce71433db",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_17bb25bec7d045228b9bee5371226cf1",
+        "op": "property.reference",
+        "inputs": {
+          "property": "loop"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "loop"
+      },
+      {
+        "id": "program_5007d012879d42e591f270178b9d902c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_c5f2805ebfe64f06b9d422cd20fd5d5a",
+        "op": "property.reference",
+        "inputs": {
+          "property": "frame"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2880
-        }
+        },
+        "name": "frame"
       },
       {
-        "id": "n61",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n62"
+        "id": "program_f4befaf0413b4422b7659fc91b6de87e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "fps",
-          "ctx": {
-            "node": "n64"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n63"
-          }
+          "x": -320,
+          "y": 2970
         },
-        "editor": {
-          "x": 1150,
-          "y": 2976
-        }
+        "name": "self"
       },
       {
-        "id": "n63",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3072
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n66"
+        "id": "program_b824fcd588db45ccbf8202df3338da08",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "attr": "loop",
-          "ctx": {
-            "node": "n68"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n67"
-          }
+          "x": 0,
+          "y": 3060
         },
-        "editor": {
-          "x": 1150,
-          "y": 3168
-        }
+        "target_count": 1
       },
       {
-        "id": "n67",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n70"
+        "id": "program_66915899c4e74b609d66bd3b734752ef",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "frame",
-          "ctx": {
-            "node": "n72"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3312
-        }
+          "x": -320,
+          "y": 3150
+        },
+        "name": "Value"
       },
       {
-        "id": "n70",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n71"
+        "id": "program_c65c63069ee645529276e9c0e4d6d703",
+        "op": "property.reference",
+        "inputs": {
+          "property": "animation_time"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3360
-        }
+          "x": -320,
+          "y": 3240
+        },
+        "name": "animation time"
       },
       {
-        "id": "n71",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_568996aaedd74bf0911012b10849b492",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtworkEntity.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 3408
-        }
+          "x": -320,
+          "y": 3330
+        },
+        "name": "self"
       },
       {
-        "id": "n72",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_8486f37faaf548ea9c524c07e1becf92",
+        "op": "function.define",
+        "inputs": {
+          "name": "update"
+        },
+        "scope": "ArtworkEntity",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
         "editor": {
-          "x": 1150,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n75"
-            },
-            {
-              "node": "n77"
-            },
-            {
-              "node": "n79"
-            }
+          "x": 0,
+          "y": 810
+        },
+        "name": "update",
+        "body_scope": "ArtworkEntity.update",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "delta_time"
           ],
-          "ctx": {
-            "node": "n81"
-          }
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 690,
-          "y": 3552
-        }
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n75",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "fps",
-          "ctx": {
-            "node": "n76"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3648
-        }
-      },
-      {
-        "id": "n77",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "loop",
-          "ctx": {
-            "node": "n78"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3696
-        }
-      },
-      {
-        "id": "n78",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3744
-        }
-      },
-      {
-        "id": "n79",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "frame",
-          "ctx": {
-            "node": "n80"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3792
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3840
-        }
-      },
-      {
-        "id": "n81",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3888
-        }
-      },
-      {
-        "id": "n82",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n83"
-            }
-          ],
-          "value": {
-            "node": "n87"
+        "id": "program_9130e6df25eb4a78965ddc8975ec85f5",
+        "op": "variable.modify",
+        "inputs": {},
+        "scope": "ArtworkEntity.update",
+        "interface": {
+          "inputs": {
+            "target": "any",
+            "value": "any",
+            "exec": "execution"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 3936
-        }
+          "x": 0,
+          "y": 0
+        },
+        "operator": "add"
       },
       {
-        "id": "n83",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n84"
+        "id": "program_ff86a005b6984096a200723725acee5e",
+        "op": "property.reference",
+        "inputs": {
+          "property": "animation_time"
+        },
+        "scope": "ArtworkEntity.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "animation_time",
-          "ctx": {
-            "node": "n86"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 3984
-        }
-      },
-      {
-        "id": "n84",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n85"
-          }
+          "x": -320,
+          "y": 90
         },
-        "editor": {
-          "x": 920,
-          "y": 4032
-        }
+        "name": "animation time"
       },
       {
-        "id": "n85",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4080
-        }
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4128
-        }
-      },
-      {
-        "id": "n87",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 4176
+        "id": "program_49142979fa5f430880ff700ae9ca84f9",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
         },
-        "value": 0
-      },
-      {
-        "id": "n88",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "update",
-          "args": {
-            "node": "n89"
+        "scope": "ArtworkEntity.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "body": [
-            {
-              "node": "n93"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 4224
-        }
-      },
-      {
-        "id": "n89",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n90"
-            },
-            {
-              "node": "n91"
-            },
-            {
-              "node": "n92"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
+          "x": -320,
+          "y": 180
         },
-        "editor": {
-          "x": 460,
-          "y": 4272
-        }
+        "name": "self"
       },
       {
-        "id": "n90",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_88f2cbbf5d2f4dd0a1b5659366870398",
+        "op": "variable.read",
+        "inputs": {
+          "name": "delta_time"
         },
-        "editor": {
-          "x": 690,
-          "y": 4320
-        }
-      },
-      {
-        "id": "n91",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4368
-        }
-      },
-      {
-        "id": "n92",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "delta_time",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4416
-        }
-      },
-      {
-        "id": "n93",
-        "op": "syntax.AugAssign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "target": {
-            "node": "n94"
+        "scope": "ArtworkEntity.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n98"
-          },
-          "value": {
-            "node": "n99"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 4464
-        }
-      },
-      {
-        "id": "n94",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n95"
-          },
-          "attr": "animation_time",
-          "ctx": {
-            "node": "n97"
-          }
+          "x": -320,
+          "y": 270
         },
-        "editor": {
-          "x": 690,
-          "y": 4512
-        }
+        "name": "delta_time"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_c0554fb96eb648f3b5246328738a3ec6",
+          "value"
+        ],
+        "to": [
+          "program_d271f9da913b4eff86b57cb50686ce9c",
+          "base:0"
+        ]
       },
       {
-        "id": "n95",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n96"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4560
-        }
+        "from": [
+          "program_2defc8bbb4584826a681f68c7b494cbf",
+          "value"
+        ],
+        "to": [
+          "program_a71ca8534331400eac95c02240db36d0",
+          "value"
+        ]
       },
       {
-        "id": "n96",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4608
-        }
+        "from": [
+          "program_d271f9da913b4eff86b57cb50686ce9c",
+          "body"
+        ],
+        "to": [
+          "program_a71ca8534331400eac95c02240db36d0",
+          "exec"
+        ]
       },
       {
-        "id": "n97",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4656
-        }
+        "from": [
+          "program_bb8617037826479fb3c68f399da42ef0",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:0"
+        ]
       },
       {
-        "id": "n98",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 4704
-        }
+        "from": [
+          "program_0943250787704c56b54e3477aa3c6c14",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:1"
+        ]
       },
       {
-        "id": "n99",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "delta_time",
-          "ctx": {
-            "node": "n100"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 4752
-        }
+        "from": [
+          "program_425030cddc42448da7335ffc68754e3f",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:2"
+        ]
       },
       {
-        "id": "n100",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4800
-        }
+        "from": [
+          "program_911de46a57a944d48369d79d0ee30256",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:3"
+        ]
+      },
+      {
+        "from": [
+          "program_533e2cac3fb44745aef9377cd5a1c256",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:4"
+        ]
+      },
+      {
+        "from": [
+          "program_a6bb999120ce40e7a53c6d378f9b17b4",
+          "value"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "default:5"
+        ]
+      },
+      {
+        "from": [
+          "program_58b618b9fbdb431584fa276d335b5a02",
+          "value"
+        ],
+        "to": [
+          "program_f3680046c53646b7bd8aff039194f083",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_0843fe9671b849e49d72e16c5d3a41b5",
+          "value"
+        ],
+        "to": [
+          "program_f3680046c53646b7bd8aff039194f083",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_f3680046c53646b7bd8aff039194f083",
+          "value"
+        ],
+        "to": [
+          "program_fa7d23610d8d46ee90ee9215d5b35128",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_b4f9187ac8284b8ca08e84306538080d",
+          "value"
+        ],
+        "to": [
+          "program_1d321920800d4e38a5c4b89dab06563f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_1d321920800d4e38a5c4b89dab06563f",
+          "value"
+        ],
+        "to": [
+          "program_a9d43e88ba2e4216b1c7faeefd36e906",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_f3a1f92be7dd4a63b12e584ba872d6cd",
+          "value"
+        ],
+        "to": [
+          "program_a9d43e88ba2e4216b1c7faeefd36e906",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_a9d43e88ba2e4216b1c7faeefd36e906",
+          "value"
+        ],
+        "to": [
+          "program_678c3630edc04e838ec0482ca6b5f755",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_03dbfea471ed4b8b9e323391bb0ed367",
+          "value"
+        ],
+        "to": [
+          "program_678c3630edc04e838ec0482ca6b5f755",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_678c3630edc04e838ec0482ca6b5f755",
+          "value"
+        ],
+        "to": [
+          "program_41eeeaca76a849f0be7ad45fe64677f8",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_6c752196b8dd42d7a5c6c6021a71973f",
+          "value"
+        ],
+        "to": [
+          "program_41eeeaca76a849f0be7ad45fe64677f8",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_fa7d23610d8d46ee90ee9215d5b35128",
+          "then"
+        ],
+        "to": [
+          "program_41eeeaca76a849f0be7ad45fe64677f8",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "body"
+        ],
+        "to": [
+          "program_fa7d23610d8d46ee90ee9215d5b35128",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_7efa7033855f4eacb33d4b705adfe453",
+          "value"
+        ],
+        "to": [
+          "program_215a6093b48140a6a16805c20cfae635",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_215a6093b48140a6a16805c20cfae635",
+          "value"
+        ],
+        "to": [
+          "program_1bb79159a67b42c7b1685663c7a34fbc",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_1bb79159a67b42c7b1685663c7a34fbc",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_e729dff9d13a42cc826f3de3436bd21e",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_60934c72467b4446b2e5114984a786d1",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_d43e64f2757a4f2bae95042a284d53ce",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_dd78e956dbc543cd9fb98a705dbceeac",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_d0af12bfd73648e790b7cbb1274ceca7",
+          "value"
+        ],
+        "to": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_1521c251c94644f5a73055f7c2acca7b",
+          "value"
+        ],
+        "to": [
+          "program_c11dadb5902e41bbba80e0fb17436842",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_fa7d23610d8d46ee90ee9215d5b35128",
+          "exec"
+        ],
+        "to": [
+          "program_c11dadb5902e41bbba80e0fb17436842",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5e246da491c14b39be6194a48a3458bc",
+          "value"
+        ],
+        "to": [
+          "program_b42f4e2cbc244cbf955cd6a9316354eb",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_9d4fc22fff2145c991f080c133f62c25",
+          "value"
+        ],
+        "to": [
+          "program_b42f4e2cbc244cbf955cd6a9316354eb",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_6f60662e3c4c46948aceafe36a9427fe",
+          "value"
+        ],
+        "to": [
+          "program_b42f4e2cbc244cbf955cd6a9316354eb",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_b42f4e2cbc244cbf955cd6a9316354eb",
+          "value"
+        ],
+        "to": [
+          "program_e59264ea326d45888d8592706f2b4d40",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_dacfeaaa3a1c413998fb6b1ce71433db",
+          "value"
+        ],
+        "to": [
+          "program_5d7f5ded86544b1788c157e1000ddcb4",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_5d7f5ded86544b1788c157e1000ddcb4",
+          "value"
+        ],
+        "to": [
+          "program_ef26add4881f46628c79395a1d2e4c80",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_5007d012879d42e591f270178b9d902c",
+          "value"
+        ],
+        "to": [
+          "program_17bb25bec7d045228b9bee5371226cf1",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_17bb25bec7d045228b9bee5371226cf1",
+          "value"
+        ],
+        "to": [
+          "program_ef26add4881f46628c79395a1d2e4c80",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_f4befaf0413b4422b7659fc91b6de87e",
+          "value"
+        ],
+        "to": [
+          "program_c5f2805ebfe64f06b9d422cd20fd5d5a",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c5f2805ebfe64f06b9d422cd20fd5d5a",
+          "value"
+        ],
+        "to": [
+          "program_ef26add4881f46628c79395a1d2e4c80",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_ef26add4881f46628c79395a1d2e4c80",
+          "value"
+        ],
+        "to": [
+          "program_e59264ea326d45888d8592706f2b4d40",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c11dadb5902e41bbba80e0fb17436842",
+          "exec"
+        ],
+        "to": [
+          "program_e59264ea326d45888d8592706f2b4d40",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_66915899c4e74b609d66bd3b734752ef",
+          "value"
+        ],
+        "to": [
+          "program_b824fcd588db45ccbf8202df3338da08",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_568996aaedd74bf0911012b10849b492",
+          "value"
+        ],
+        "to": [
+          "program_c65c63069ee645529276e9c0e4d6d703",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c65c63069ee645529276e9c0e4d6d703",
+          "value"
+        ],
+        "to": [
+          "program_b824fcd588db45ccbf8202df3338da08",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_e59264ea326d45888d8592706f2b4d40",
+          "exec"
+        ],
+        "to": [
+          "program_b824fcd588db45ccbf8202df3338da08",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a71ca8534331400eac95c02240db36d0",
+          "exec"
+        ],
+        "to": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_49142979fa5f430880ff700ae9ca84f9",
+          "value"
+        ],
+        "to": [
+          "program_ff86a005b6984096a200723725acee5e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_ff86a005b6984096a200723725acee5e",
+          "value"
+        ],
+        "to": [
+          "program_9130e6df25eb4a78965ddc8975ec85f5",
+          "target"
+        ]
+      },
+      {
+        "from": [
+          "program_88f2cbbf5d2f4dd0a1b5659366870398",
+          "value"
+        ],
+        "to": [
+          "program_9130e6df25eb4a78965ddc8975ec85f5",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_8486f37faaf548ea9c524c07e1becf92",
+          "body"
+        ],
+        "to": [
+          "program_9130e6df25eb4a78965ddc8975ec85f5",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_276f21d31cdd4003983f4adb0f0a4d51",
+          "exec"
+        ],
+        "to": [
+          "program_8486f37faaf548ea9c524c07e1becf92",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_13703133cba343b49ab3874df7150a2e",
+          "body"
+        ],
+        "to": [
+          "program_d271f9da913b4eff86b57cb50686ce9c",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "ArtworkEntity": "n0",
-      "ArtworkEntity.__init__": "n5",
-      "ArtworkEntity.update": "n88"
+      "ArtworkEntity": "program_d271f9da913b4eff86b57cb50686ce9c",
+      "ArtworkEntity.__init__": "program_276f21d31cdd4003983f4adb0f0a4d51",
+      "ArtworkEntity.update": "program_8486f37faaf548ea9c524c07e1becf92"
     }
   },
   "editor": {

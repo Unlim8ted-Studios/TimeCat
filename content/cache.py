@@ -12,7 +12,7 @@ from content.files import ENGINE_ROOT, user_root
 
 def compiled(paths, factory, filename, attempts=3):
     digest = hashlib.sha256(importlib.util.MAGIC_NUMBER)
-    for path in [ENGINE_ROOT / "compiler/generate.py", ENGINE_ROOT / "content/ir.py", ENGINE_ROOT / "content/graph.py"]:
+    for path in [ENGINE_ROOT / file for file in ("compiler/generate.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py")]:
         if path.exists():digest.update(path.read_bytes())
     from content.native import release_manifest
     manifest=release_manifest()

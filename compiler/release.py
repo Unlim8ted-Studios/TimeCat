@@ -81,6 +81,7 @@ def stage(destination,root=ROOT):
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
     shutil.copy2(Path(root)/"editor/index.html",source/"editor/index.html")
     shutil.copytree(Path(root)/"editor/web",source/"editor/web",dirs_exist_ok=True)
+    shutil.copytree(Path(root)/"editor/docs",source/"editor/docs",dirs_exist_ok=True)
     (source/"tools/release_smoke.py").write_text('''
 def run():
     from game import Game
@@ -102,7 +103,7 @@ def run():
     text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.server import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
     main.write_text(text,encoding="utf-8")
     manifest={"version":1,"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
-              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","content/ir.py","content/graph.py"))).hexdigest(),
+              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
               "public_entities":[read(Path(root)/"entities"/filename).get("public",{"name":read(Path(root)/"entities"/filename)["id"]}) for filename in read(Path(root)/"entities/_index.timecat")["definitions"]]}
     (work_root(destination)/"plan.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     return source,manifest
@@ -165,7 +166,7 @@ def compile_content(source,destination,manifest,workers=2):
 def compile_engine(source,destination,manifest):
     extra=["--mode=standalone","--output-filename=TimeCat.exe" if os.name=="nt" else "--output-filename=TimeCat",
            "--include-package=pygame","--include-package=pygame_gui","--include-package-data=pygame_gui","--include-package-data=i18n","--include-package=cryptography","--include-package=editor","--include-module=compiler.generate","--include-module=compiler.audio","--include-package=content",
-           "--include-data-file="+str(source/"editor/index.html")+"=editor/index.html","--include-data-dir="+str(source/"editor/web")+"=editor/web","--include-module=_release_manifest","--include-module=tools.release_smoke","--nofollow-import-to=entities_impl","--nofollow-import-to=compiler.release","--nofollow-import-to=compiler.__main__","--nofollow-import-to=nuitka","--nofollow-import-to=pygame.tests","--nofollow-import-to=pygame.examples"]
+           "--include-data-file="+str(source/"editor/index.html")+"=editor/index.html","--include-data-dir="+str(source/"editor/web")+"=editor/web","--include-data-dir="+str(source/"editor/docs")+"=editor/docs","--include-module=_release_manifest","--include-module=tools.release_smoke","--nofollow-import-to=entities_impl","--nofollow-import-to=compiler.release","--nofollow-import-to=compiler.__main__","--nofollow-import-to=nuitka","--nofollow-import-to=pygame.tests","--nofollow-import-to=pygame.examples"]
     from content.modules import LIBRARIES
     extra += ["--include-module="+name for name in LIBRARIES]
     # Dependencies imported only by .tcat modules are invisible to engine analysis.

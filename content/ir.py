@@ -96,6 +96,9 @@ def encode(tree):
 
 
 def decode(graph):
+    if graph.get('format')=='timecat.program':
+        from content.program import decode as compile_program
+        return compile_program(graph)
     if graph.get("format") != "timecat.syntax" or graph.get("version") != 1:
         raise ValueError("Unknown syntax graph format")
     records = {node["id"]: node for node in graph["nodes"]}

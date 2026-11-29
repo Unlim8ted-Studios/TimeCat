@@ -6,12 +6,12 @@
   "level": {
     "id": "independent_lab_3",
     "name": "Independent Laboratory 3 (Empty)",
-    "left": 1289,
-    "right": 1529,
-    "floor": -271,
+    "left": 5394,
+    "right": 5634,
+    "floor": -144,
     "checkpoint": [
-      1301,
-      -271
+      5406,
+      -144
     ],
     "refs": {},
     "signals": [],
@@ -19,56 +19,1238 @@
       {
         "id": "independent_lab_3_floor",
         "type": "block",
-        "x": 1289,
-        "y": -283,
+        "x": 5394,
+        "y": -156,
         "width": 240,
         "height": 12
       },
       {
         "id": "independent_lab_3_ceiling",
         "type": "block",
-        "x": 1289,
-        "y": -231,
+        "x": 5394,
+        "y": -104,
         "width": 240,
         "height": 5
       }
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_bc1f0c1913214102abab28bf31825e12",
+    "root_kind": "module",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.Module",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "body": [
-            {
-              "node": "n1"
-            },
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n87"
-            },
-            {
-              "node": "n103"
-            },
-            {
-              "node": "n120"
-            }
+        "id": "program_bc1f0c1913214102abab28bf31825e12",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_32f08792f00e493493a9ff41ab560d35",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        }
+      },
+      {
+        "id": "program_0f5c6a7dd6704086859d920f4e21a54e",
+        "op": "value.literal",
+        "inputs": {
+          "value": "Empty independent exploration section 3; build the puzzles in the editor."
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_ad924536162f4b51812f88e98cf73fba",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 270
+        },
+        "module": "editor.level_data",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "load_level",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_a6b5121e599247d6bc5492e598f33098",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 360
+        },
+        "module": "mechanics",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "PuzzleLevel",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_d000abc1e4d64a2bbcce8a841ba42ca2",
+        "op": "function.define",
+        "inputs": {
+          "name": "build"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 450
+        },
+        "name": "build",
+        "body_scope": "build",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "scene",
+            "document"
           ],
-          "type_ignores": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_d94c7d94e46b4b1fac4e791af426c073",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_b9108b83d2244d498103d65011a6212f",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "keyword_names": [],
+        "name": "load level",
+        "argument_count": 3
+      },
+      {
+        "id": "program_bf5bf584b1f24551ad9cf9a996e7d742",
+        "op": "variable.read",
+        "inputs": {
+          "name": "load_level"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "load_level"
+      },
+      {
+        "id": "program_7fa563960ff641e4b2e5a9709d1bc209",
+        "op": "property.read",
+        "inputs": {
+          "property": "puzzles"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "puzzles"
+      },
+      {
+        "id": "program_d14fdcd3d1824340a3ebbea30408b3c8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "scene"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "scene"
+      },
+      {
+        "id": "program_5b8c89864c904eb8b7d080001de1c2ed",
+        "op": "variable.read",
+        "inputs": {
+          "name": "document"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "document"
+      },
+      {
+        "id": "program_50be36b2f6b941f487276c6462e53438",
+        "op": "value.literal",
+        "inputs": {
+          "value": "independent_lab_3"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4bff45deb33447b99d589f9bc600fdb3",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_0dd9b4defabe4b5c961235cefc778a86",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_c14861314ee94014893a74a0557b803f",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "objects"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "objects"
+      },
+      {
+        "id": "program_218cdfc83085453ba35646779fbf004e",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 900
+        }
+      },
+      {
+        "id": "program_b53b64b4369246ba929e9bb846590245",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "comparisons": [
+          "contains_item"
+        ],
+        "operand_count": 1
+      },
+      {
+        "id": "program_31830f7e929447d6808764d78a1e2a48",
+        "op": "value.literal",
+        "inputs": {
+          "value": "rat"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1080
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4e0ec4c0747346cf8deb5899fa545c3e",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "keyword_names": [],
+        "name": "get",
+        "argument_count": 2
+      },
+      {
+        "id": "program_6c1fd3415f32456ea5ba15157e48e96f",
+        "op": "property.read",
+        "inputs": {
+          "property": "get"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "get"
+      },
+      {
+        "id": "program_47372f594e1f4962888c7bee9097cb60",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_b0871184fcaf414e8853e892227c1b24",
+        "op": "value.literal",
+        "inputs": {
+          "value": "refs"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1440
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c7b0681cc48b47a081bc582c544c6d89",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$dict": []
+          }
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e9b6ca0cd5374895b2b3c2de12f11feb",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1620
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_68e34c5819224fb59899c4cf232b0975",
+        "op": "value.literal",
+        "inputs": {
+          "value": true
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_eddf8772dae04986bcbea2cc52fb3645",
+        "op": "property.reference",
+        "inputs": {
+          "property": "dead"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1800
+        },
+        "name": "dead"
+      },
+      {
+        "id": "program_4c425df1e1134fdfa15de4ba55000890",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        }
+      },
+      {
+        "id": "program_19f193ce122e4a4c9475afa26ad24c54",
+        "op": "variable.read",
+        "inputs": {
+          "name": "objects"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "objects"
+      },
+      {
+        "id": "program_67366cc63268402d9233df0d4eb1ced5",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        }
+      },
+      {
+        "id": "program_e1000f1b490e4ee192d37d2a7f39673a",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2160
+        }
+      },
+      {
+        "id": "program_caceb30908da4a17a2e111bdc23e0fc4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2250
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_f9b38ac8016e4a1fbc68edb747629757",
+        "op": "value.literal",
+        "inputs": {
+          "value": "refs"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_096b3cc81a0847b5905dd512621a277b",
+        "op": "value.literal",
+        "inputs": {
+          "value": "rat"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_0a2d67295fac485fa3ba47abdc48edc0",
+        "op": "function.return",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2520
+        }
+      },
+      {
+        "id": "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "keyword_names": [],
+        "name": "PuzzleLevel",
+        "argument_count": 5
+      },
+      {
+        "id": "program_4dfbdc8354614250a90aac7fb5c79168",
+        "op": "variable.read",
+        "inputs": {
+          "name": "PuzzleLevel"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "PuzzleLevel"
+      },
+      {
+        "id": "program_a40462a8be7c4577a3f874b2882c13bc",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        }
+      },
+      {
+        "id": "program_23e125ea9e18409a9c25d478e940b3b3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2880
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_5c3501c4ec704552b766420de04ae522",
+        "op": "value.literal",
+        "inputs": {
+          "value": "name"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2970
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_a3db69fb27874e2e8b3d053bf28809d3",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3060
+        }
+      },
+      {
+        "id": "program_433d5358f7474a93a3af76de00103ad8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3150
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_15b06183d0de4a40a961b346060ae477",
+        "op": "value.literal",
+        "inputs": {
+          "value": "left"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3240
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_5ecbd96e10e446e1aeaf75c2deb700f8",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3330
+        }
+      },
+      {
+        "id": "program_9105873114914dc8afb7010bd216fb94",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_bb5cf8312e1642ff8882729c0e5b31ee",
+        "op": "value.literal",
+        "inputs": {
+          "value": "right"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3510
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_ce0229f36f144b6888cf1846c4f5e2d7",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3600
+        }
+      },
+      {
+        "id": "program_2682ad7d06db49229a59172a124be240",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3690
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_d026e8106ab94894986366f046e8e300",
+        "op": "value.literal",
+        "inputs": {
+          "value": "floor"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3780
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_25ddbdb98d99402099618093767e313a",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3870
+        },
+        "keyword_names": [],
+        "name": "tuple",
+        "argument_count": 1
+      },
+      {
+        "id": "program_cf33a32e452043d4a467d0ace09dad7b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "tuple"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3960
+        },
+        "name": "tuple"
+      },
+      {
+        "id": "program_b9eaafa3b32d495eba9c439bc930c0f0",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4050
+        }
+      },
+      {
+        "id": "program_bd68072d75e6468ab25171ac48b53239",
+        "op": "variable.read",
+        "inputs": {
+          "name": "data"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "data"
+      },
+      {
+        "id": "program_b3b89ab898314670bb4bda994e663b1c",
+        "op": "value.literal",
+        "inputs": {
+          "value": "checkpoint"
+        },
+        "scope": "build",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4230
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e8beb574a12d48d28e1085e652492da6",
+        "op": "function.define",
+        "inputs": {
+          "name": "update_game"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 540
+        },
+        "name": "update_game",
+        "body_scope": "update_game",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "game",
+            "delta_time"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_06b7cd61348c4ea08fb84885c3758314",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -76,2087 +1258,1267 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n2"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        },
-        "value": "Empty independent exploration section 3; build the puzzles in the editor."
-      },
-      {
-        "id": "n3",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "editor.level_data",
-          "names": [
-            {
-              "node": "n4"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "load_level",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "mechanics",
-          "names": [
-            {
-              "node": "n6"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 230,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "PuzzleLevel",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "build",
-          "args": {
-            "node": "n8"
+        "id": "program_cf74911d280f4f3a8b80904c5e8172aa",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          "body": [
-            {
-              "node": "n11"
-            },
-            {
-              "node": "n28"
-            },
-            {
-              "node": "n55"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
+          "x": -320,
+          "y": 90
         },
-        "editor": {
-          "x": 460,
-          "y": 384
-        }
+        "keyword_names": [],
+        "name": "update",
+        "argument_count": 2
       },
       {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "scene",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_eb304324c9cd498299a1431e898db6d8",
+        "op": "property.read",
+        "inputs": {
+          "property": "update"
         },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "document",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n12"
-            }
-          ],
-          "value": {
-            "node": "n18"
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 528
-        }
+          "x": -320,
+          "y": 180
+        },
+        "name": "update"
       },
       {
-        "id": "n12",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n13"
-            },
-            {
-              "node": "n15"
-            }
+        "id": "program_1f529e5ab31d413a9e298371532dbf6d",
+        "op": "property.read",
+        "inputs": {
+          "property": "dungeon"
+        },
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "dungeon"
+      },
+      {
+        "id": "program_777eac812c354576b0b59ba32b3ebe8d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_1dd75da3761a47848de697a4f860714c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_0c33f53abda7434a9b6715ac7965d5af",
+        "op": "variable.read",
+        "inputs": {
+          "name": "delta_time"
+        },
+        "scope": "update_game",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "delta_time"
+      },
+      {
+        "id": "program_973e116d61cb49b4acbe041f572a72b6",
+        "op": "function.define",
+        "inputs": {
+          "name": "update_camera"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 630
+        },
+        "name": "update_camera",
+        "body_scope": "update_camera",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "game",
+            "camera",
+            "delta_time"
           ],
-          "ctx": {
-            "node": "n17"
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_668f056044694346b747bfd9795a3a54",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 576
-        }
+          "x": 0,
+          "y": 0
+        },
+        "module": "helpers",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "follow_camera",
+            "alias": null
+          }
+        ]
       },
       {
-        "id": "n13",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n14"
+        "id": "program_ad4655e829a048bfb296730f6ba52891",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 624
+          "x": 0,
+          "y": 90
         }
       },
       {
-        "id": "n14",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 672
-        }
-      },
-      {
-        "id": "n15",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "objects",
-          "ctx": {
-            "node": "n16"
+        "id": "program_b74272d866f44cb4abf5ec11bb99f721",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
+          "x": -320,
+          "y": 180
+        },
+        "keyword_names": [],
+        "name": "follow camera",
+        "argument_count": 3
+      },
+      {
+        "id": "program_4b320665328e4bbd9d342c1d59604308",
+        "op": "variable.read",
+        "inputs": {
+          "name": "follow_camera"
+        },
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "follow_camera"
+      },
+      {
+        "id": "program_a2a8c554cb144d05bcc3bb0136b9125a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_0b10ed155a0f45d396d159c4516dbd11",
+        "op": "variable.read",
+        "inputs": {
+          "name": "camera"
+        },
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "camera"
+      },
+      {
+        "id": "program_fbaf80a23dbe453aa34ee99fe1ea1fd0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "delta_time"
+        },
+        "scope": "update_camera",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "delta_time"
+      },
+      {
+        "id": "program_9935500b5af74856868d444b5ef1c69b",
+        "op": "function.define",
+        "inputs": {
+          "name": "start"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 768
-        }
-      },
-      {
-        "id": "n17",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n19"
-          },
-          "args": [
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n27"
-            }
+        },
+        "name": "start",
+        "body_scope": "start",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "game"
           ],
-          "keywords": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 690,
-          "y": 864
-        }
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n19",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "load_level",
-          "ctx": {
-            "node": "n20"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n22"
+        "id": "program_eb63c6a269834cf998f40453b9165263",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
           },
-          "attr": "puzzles",
-          "ctx": {
-            "node": "n24"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "scene",
-          "ctx": {
-            "node": "n23"
+          "x": 0,
+          "y": 0
+        },
+        "module": "story_distrust",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "preview_branch",
+            "alias": null
           }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1056
-        }
+        ]
       },
       {
-        "id": "n23",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "document",
-          "ctx": {
-            "node": "n26"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1296
-        },
-        "value": "independent_lab_3"
-      },
-      {
-        "id": "n28",
-        "op": "syntax.If",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "test": {
-            "node": "n29"
+        "id": "program_fff67d6fe2824ae7a9028f3848634ab8",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "body": [
-            {
-              "node": "n39"
-            }
-          ],
-          "orelse": []
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 1344
+          "x": 0,
+          "y": 90
         }
       },
       {
-        "id": "n29",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n30"
+        "id": "program_48dd5326c1ef4a2d936e38a4dcb1e6d1",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          "ops": [
-            {
-              "node": "n31"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n32"
-            }
-          ]
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 1392
-        }
-      },
-      {
-        "id": "n30",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1440
+          "x": -320,
+          "y": 180
         },
-        "value": "rat"
+        "keyword_names": [],
+        "name": "preview branch",
+        "argument_count": 2
       },
       {
-        "id": "n31",
-        "op": "syntax.In",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n33"
+        "id": "program_cc9d6248c50d4360badf8de55b01f5ed",
+        "op": "variable.read",
+        "inputs": {
+          "name": "preview_branch"
+        },
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n37"
-            },
-            {
-              "node": "n38"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 1536
-        }
+          "x": -320,
+          "y": 270
+        },
+        "name": "preview_branch"
       },
       {
-        "id": "n33",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n34"
+        "id": "program_d639d525f9624e97bcca1458c7ba06c0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "get",
-          "ctx": {
-            "node": "n36"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n35"
-          }
+          "x": -320,
+          "y": 360
         },
-        "editor": {
-          "x": 1380,
-          "y": 1632
-        }
+        "name": "game"
       },
       {
-        "id": "n35",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1776
+        "id": "program_0ae834e0d46f4248a92dd36ee5ade978",
+        "op": "value.literal",
+        "inputs": {
+          "value": "independent_lab_3"
         },
-        "value": "refs"
-      },
-      {
-        "id": "n38",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1824
-        },
-        "value": {
-          "$dict": []
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n40"
-            }
-          ],
-          "value": {
-            "node": "n54"
+        "scope": "start",
+        "interface": {
+          "inputs": {
+            "value": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "boolean",
-        "fields": {
-          "value": {
-            "node": "n41"
-          },
-          "attr": "dead",
-          "ctx": {
-            "node": "n53"
+          "outputs": {
+            "value": "string"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n42"
-          },
-          "slice": {
-            "node": "n44"
-          },
-          "ctx": {
-            "node": "n52"
-          }
+          "x": -320,
+          "y": 450
         },
-        "editor": {
-          "x": 1150,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "objects",
-          "ctx": {
-            "node": "n43"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n45"
-          },
-          "slice": {
-            "node": "n50"
-          },
-          "ctx": {
-            "node": "n51"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n46"
-          },
-          "slice": {
-            "node": "n48"
-          },
-          "ctx": {
-            "node": "n49"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n47"
-          }
-        },
-        "editor": {
-          "x": 1840,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 2304
-        },
-        "value": "refs"
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2400
-        },
-        "value": "rat"
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "boolean",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2592
-        },
-        "value": true
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Return",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n56"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n57"
-          },
-          "args": [
-            {
-              "node": "n59"
-            },
-            {
-              "node": "n64"
-            },
-            {
-              "node": "n69"
-            },
-            {
-              "node": "n74"
-            },
-            {
-              "node": "n79"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "PuzzleLevel",
-          "ctx": {
-            "node": "n58"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n60"
-          },
-          "slice": {
-            "node": "n62"
-          },
-          "ctx": {
-            "node": "n63"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n61"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 2880
-        }
-      },
-      {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2976
-        },
-        "value": "name"
-      },
-      {
-        "id": "n63",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n65"
-          },
-          "slice": {
-            "node": "n67"
-          },
-          "ctx": {
-            "node": "n68"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3072
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n66"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3168
-        }
-      },
-      {
-        "id": "n67",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3216
-        },
-        "value": "left"
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n70"
-          },
-          "slice": {
-            "node": "n72"
-          },
-          "ctx": {
-            "node": "n73"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n71"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3456
-        },
-        "value": "right"
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n75"
-          },
-          "slice": {
-            "node": "n77"
-          },
-          "ctx": {
-            "node": "n78"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3552
-        }
-      },
-      {
-        "id": "n75",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n76"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3648
-        }
-      },
-      {
-        "id": "n77",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3696
-        },
-        "value": "floor"
-      },
-      {
-        "id": "n78",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3744
-        }
-      },
-      {
-        "id": "n79",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n80"
-          },
-          "args": [
-            {
-              "node": "n82"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 920,
-          "y": 3792
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "tuple",
-          "ctx": {
-            "node": "n81"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3840
-        }
-      },
-      {
-        "id": "n81",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3888
-        }
-      },
-      {
-        "id": "n82",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n83"
-          },
-          "slice": {
-            "node": "n85"
-          },
-          "ctx": {
-            "node": "n86"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3936
-        }
-      },
-      {
-        "id": "n83",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "data",
-          "ctx": {
-            "node": "n84"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 3984
-        }
-      },
-      {
-        "id": "n84",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4032
-        }
-      },
-      {
-        "id": "n85",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4080
-        },
-        "value": "checkpoint"
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4128
-        }
-      },
-      {
-        "id": "n87",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "update_game",
-          "args": {
-            "node": "n88"
-          },
-          "body": [
-            {
-              "node": "n91"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 4176
-        }
-      },
-      {
-        "id": "n88",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n89"
-            },
-            {
-              "node": "n90"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 4224
-        }
-      },
-      {
-        "id": "n89",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4272
-        }
-      },
-      {
-        "id": "n90",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "delta_time",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4320
-        }
-      },
-      {
-        "id": "n91",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n92"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 4368
-        }
-      },
-      {
-        "id": "n92",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n93"
-          },
-          "args": [
-            {
-              "node": "n99"
-            },
-            {
-              "node": "n101"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 4416
-        }
-      },
-      {
-        "id": "n93",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n94"
-          },
-          "attr": "update",
-          "ctx": {
-            "node": "n98"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4464
-        }
-      },
-      {
-        "id": "n94",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n95"
-          },
-          "attr": "dungeon",
-          "ctx": {
-            "node": "n97"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4512
-        }
-      },
-      {
-        "id": "n95",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "game",
-          "ctx": {
-            "node": "n96"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4560
-        }
-      },
-      {
-        "id": "n96",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4608
-        }
-      },
-      {
-        "id": "n97",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4656
-        }
-      },
-      {
-        "id": "n98",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4704
-        }
-      },
-      {
-        "id": "n99",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "game",
-          "ctx": {
-            "node": "n100"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4752
-        }
-      },
-      {
-        "id": "n100",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4800
-        }
-      },
-      {
-        "id": "n101",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "delta_time",
-          "ctx": {
-            "node": "n102"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4848
-        }
-      },
-      {
-        "id": "n102",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4896
-        }
-      },
-      {
-        "id": "n103",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "update_camera",
-          "args": {
-            "node": "n104"
-          },
-          "body": [
-            {
-              "node": "n108"
-            },
-            {
-              "node": "n110"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 4944
-        }
-      },
-      {
-        "id": "n104",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n105"
-            },
-            {
-              "node": "n106"
-            },
-            {
-              "node": "n107"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 4992
-        }
-      },
-      {
-        "id": "n105",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5040
-        }
-      },
-      {
-        "id": "n106",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "camera",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5088
-        }
-      },
-      {
-        "id": "n107",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "delta_time",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5136
-        }
-      },
-      {
-        "id": "n108",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "helpers",
-          "names": [
-            {
-              "node": "n109"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 460,
-          "y": 5184
-        }
-      },
-      {
-        "id": "n109",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "follow_camera",
-          "asname": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5232
-        }
-      },
-      {
-        "id": "n110",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n111"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 5280
-        }
-      },
-      {
-        "id": "n111",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n112"
-          },
-          "args": [
-            {
-              "node": "n114"
-            },
-            {
-              "node": "n116"
-            },
-            {
-              "node": "n118"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 5328
-        }
-      },
-      {
-        "id": "n112",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "follow_camera",
-          "ctx": {
-            "node": "n113"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5376
-        }
-      },
-      {
-        "id": "n113",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5424
-        }
-      },
-      {
-        "id": "n114",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "game",
-          "ctx": {
-            "node": "n115"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5472
-        }
-      },
-      {
-        "id": "n115",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5520
-        }
-      },
-      {
-        "id": "n116",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "camera",
-          "ctx": {
-            "node": "n117"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5568
-        }
-      },
-      {
-        "id": "n117",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5616
-        }
-      },
-      {
-        "id": "n118",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "delta_time",
-          "ctx": {
-            "node": "n119"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5664
-        }
-      },
-      {
-        "id": "n119",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5712
-        }
-      },
-      {
-        "id": "n120",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "start",
-          "args": {
-            "node": "n121"
-          },
-          "body": [
-            {
-              "node": "n123"
-            },
-            {
-              "node": "n125"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 5760
-        }
-      },
-      {
-        "id": "n121",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n122"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 5808
-        }
-      },
-      {
-        "id": "n122",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5856
-        }
-      },
-      {
-        "id": "n123",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "story_distrust",
-          "names": [
-            {
-              "node": "n124"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 460,
-          "y": 5904
-        }
-      },
-      {
-        "id": "n124",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "preview_branch",
-          "asname": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5952
-        }
-      },
-      {
-        "id": "n125",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n126"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 6000
-        }
-      },
-      {
-        "id": "n126",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n127"
-          },
-          "args": [
-            {
-              "node": "n129"
-            },
-            {
-              "node": "n131"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 6048
-        }
-      },
-      {
-        "id": "n127",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "preview_branch",
-          "ctx": {
-            "node": "n128"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 6096
-        }
-      },
-      {
-        "id": "n128",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6144
-        }
-      },
-      {
-        "id": "n129",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "game",
-          "ctx": {
-            "node": "n130"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 6192
-        }
-      },
-      {
-        "id": "n130",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6240
-        }
-      },
-      {
-        "id": "n131",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6288
-        },
-        "value": "independent_lab_3"
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_0f5c6a7dd6704086859d920f4e21a54e",
+          "value"
+        ],
+        "to": [
+          "program_32f08792f00e493493a9ff41ab560d35",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_bc1f0c1913214102abab28bf31825e12",
+          "body"
+        ],
+        "to": [
+          "program_32f08792f00e493493a9ff41ab560d35",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_32f08792f00e493493a9ff41ab560d35",
+          "exec"
+        ],
+        "to": [
+          "program_ad924536162f4b51812f88e98cf73fba",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_ad924536162f4b51812f88e98cf73fba",
+          "exec"
+        ],
+        "to": [
+          "program_a6b5121e599247d6bc5492e598f33098",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_bf5bf584b1f24551ad9cf9a996e7d742",
+          "value"
+        ],
+        "to": [
+          "program_b9108b83d2244d498103d65011a6212f",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_d14fdcd3d1824340a3ebbea30408b3c8",
+          "value"
+        ],
+        "to": [
+          "program_7fa563960ff641e4b2e5a9709d1bc209",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_7fa563960ff641e4b2e5a9709d1bc209",
+          "value"
+        ],
+        "to": [
+          "program_b9108b83d2244d498103d65011a6212f",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_5b8c89864c904eb8b7d080001de1c2ed",
+          "value"
+        ],
+        "to": [
+          "program_b9108b83d2244d498103d65011a6212f",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_50be36b2f6b941f487276c6462e53438",
+          "value"
+        ],
+        "to": [
+          "program_b9108b83d2244d498103d65011a6212f",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_b9108b83d2244d498103d65011a6212f",
+          "value"
+        ],
+        "to": [
+          "program_d94c7d94e46b4b1fac4e791af426c073",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_0dd9b4defabe4b5c961235cefc778a86",
+          "value"
+        ],
+        "to": [
+          "program_4bff45deb33447b99d589f9bc600fdb3",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c14861314ee94014893a74a0557b803f",
+          "value"
+        ],
+        "to": [
+          "program_4bff45deb33447b99d589f9bc600fdb3",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_4bff45deb33447b99d589f9bc600fdb3",
+          "value"
+        ],
+        "to": [
+          "program_d94c7d94e46b4b1fac4e791af426c073",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d000abc1e4d64a2bbcce8a841ba42ca2",
+          "body"
+        ],
+        "to": [
+          "program_d94c7d94e46b4b1fac4e791af426c073",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_31830f7e929447d6808764d78a1e2a48",
+          "value"
+        ],
+        "to": [
+          "program_b53b64b4369246ba929e9bb846590245",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_47372f594e1f4962888c7bee9097cb60",
+          "value"
+        ],
+        "to": [
+          "program_6c1fd3415f32456ea5ba15157e48e96f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_6c1fd3415f32456ea5ba15157e48e96f",
+          "value"
+        ],
+        "to": [
+          "program_4e0ec4c0747346cf8deb5899fa545c3e",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_b0871184fcaf414e8853e892227c1b24",
+          "value"
+        ],
+        "to": [
+          "program_4e0ec4c0747346cf8deb5899fa545c3e",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c7b0681cc48b47a081bc582c544c6d89",
+          "value"
+        ],
+        "to": [
+          "program_4e0ec4c0747346cf8deb5899fa545c3e",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_4e0ec4c0747346cf8deb5899fa545c3e",
+          "value"
+        ],
+        "to": [
+          "program_b53b64b4369246ba929e9bb846590245",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_b53b64b4369246ba929e9bb846590245",
+          "value"
+        ],
+        "to": [
+          "program_218cdfc83085453ba35646779fbf004e",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_68e34c5819224fb59899c4cf232b0975",
+          "value"
+        ],
+        "to": [
+          "program_e9b6ca0cd5374895b2b3c2de12f11feb",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_19f193ce122e4a4c9475afa26ad24c54",
+          "value"
+        ],
+        "to": [
+          "program_4c425df1e1134fdfa15de4ba55000890",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_caceb30908da4a17a2e111bdc23e0fc4",
+          "value"
+        ],
+        "to": [
+          "program_e1000f1b490e4ee192d37d2a7f39673a",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_f9b38ac8016e4a1fbc68edb747629757",
+          "value"
+        ],
+        "to": [
+          "program_e1000f1b490e4ee192d37d2a7f39673a",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_e1000f1b490e4ee192d37d2a7f39673a",
+          "value"
+        ],
+        "to": [
+          "program_67366cc63268402d9233df0d4eb1ced5",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_096b3cc81a0847b5905dd512621a277b",
+          "value"
+        ],
+        "to": [
+          "program_67366cc63268402d9233df0d4eb1ced5",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_67366cc63268402d9233df0d4eb1ced5",
+          "value"
+        ],
+        "to": [
+          "program_4c425df1e1134fdfa15de4ba55000890",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_4c425df1e1134fdfa15de4ba55000890",
+          "value"
+        ],
+        "to": [
+          "program_eddf8772dae04986bcbea2cc52fb3645",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_eddf8772dae04986bcbea2cc52fb3645",
+          "value"
+        ],
+        "to": [
+          "program_e9b6ca0cd5374895b2b3c2de12f11feb",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_218cdfc83085453ba35646779fbf004e",
+          "then"
+        ],
+        "to": [
+          "program_e9b6ca0cd5374895b2b3c2de12f11feb",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_d94c7d94e46b4b1fac4e791af426c073",
+          "exec"
+        ],
+        "to": [
+          "program_218cdfc83085453ba35646779fbf004e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4dfbdc8354614250a90aac7fb5c79168",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_23e125ea9e18409a9c25d478e940b3b3",
+          "value"
+        ],
+        "to": [
+          "program_a40462a8be7c4577a3f874b2882c13bc",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_5c3501c4ec704552b766420de04ae522",
+          "value"
+        ],
+        "to": [
+          "program_a40462a8be7c4577a3f874b2882c13bc",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_a40462a8be7c4577a3f874b2882c13bc",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_433d5358f7474a93a3af76de00103ad8",
+          "value"
+        ],
+        "to": [
+          "program_a3db69fb27874e2e8b3d053bf28809d3",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_15b06183d0de4a40a961b346060ae477",
+          "value"
+        ],
+        "to": [
+          "program_a3db69fb27874e2e8b3d053bf28809d3",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_a3db69fb27874e2e8b3d053bf28809d3",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_9105873114914dc8afb7010bd216fb94",
+          "value"
+        ],
+        "to": [
+          "program_5ecbd96e10e446e1aeaf75c2deb700f8",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_bb5cf8312e1642ff8882729c0e5b31ee",
+          "value"
+        ],
+        "to": [
+          "program_5ecbd96e10e446e1aeaf75c2deb700f8",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_5ecbd96e10e446e1aeaf75c2deb700f8",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_2682ad7d06db49229a59172a124be240",
+          "value"
+        ],
+        "to": [
+          "program_ce0229f36f144b6888cf1846c4f5e2d7",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_d026e8106ab94894986366f046e8e300",
+          "value"
+        ],
+        "to": [
+          "program_ce0229f36f144b6888cf1846c4f5e2d7",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_ce0229f36f144b6888cf1846c4f5e2d7",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_cf33a32e452043d4a467d0ace09dad7b",
+          "value"
+        ],
+        "to": [
+          "program_25ddbdb98d99402099618093767e313a",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_bd68072d75e6468ab25171ac48b53239",
+          "value"
+        ],
+        "to": [
+          "program_b9eaafa3b32d495eba9c439bc930c0f0",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_b3b89ab898314670bb4bda994e663b1c",
+          "value"
+        ],
+        "to": [
+          "program_b9eaafa3b32d495eba9c439bc930c0f0",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_b9eaafa3b32d495eba9c439bc930c0f0",
+          "value"
+        ],
+        "to": [
+          "program_25ddbdb98d99402099618093767e313a",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_25ddbdb98d99402099618093767e313a",
+          "value"
+        ],
+        "to": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_754e4e9b5fd84d0598cd178d21ab8a3d",
+          "value"
+        ],
+        "to": [
+          "program_0a2d67295fac485fa3ba47abdc48edc0",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_218cdfc83085453ba35646779fbf004e",
+          "exec"
+        ],
+        "to": [
+          "program_0a2d67295fac485fa3ba47abdc48edc0",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a6b5121e599247d6bc5492e598f33098",
+          "exec"
+        ],
+        "to": [
+          "program_d000abc1e4d64a2bbcce8a841ba42ca2",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_777eac812c354576b0b59ba32b3ebe8d",
+          "value"
+        ],
+        "to": [
+          "program_1f529e5ab31d413a9e298371532dbf6d",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_1f529e5ab31d413a9e298371532dbf6d",
+          "value"
+        ],
+        "to": [
+          "program_eb304324c9cd498299a1431e898db6d8",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_eb304324c9cd498299a1431e898db6d8",
+          "value"
+        ],
+        "to": [
+          "program_cf74911d280f4f3a8b80904c5e8172aa",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_1dd75da3761a47848de697a4f860714c",
+          "value"
+        ],
+        "to": [
+          "program_cf74911d280f4f3a8b80904c5e8172aa",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0c33f53abda7434a9b6715ac7965d5af",
+          "value"
+        ],
+        "to": [
+          "program_cf74911d280f4f3a8b80904c5e8172aa",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_cf74911d280f4f3a8b80904c5e8172aa",
+          "value"
+        ],
+        "to": [
+          "program_06b7cd61348c4ea08fb84885c3758314",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_e8beb574a12d48d28e1085e652492da6",
+          "body"
+        ],
+        "to": [
+          "program_06b7cd61348c4ea08fb84885c3758314",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_d000abc1e4d64a2bbcce8a841ba42ca2",
+          "exec"
+        ],
+        "to": [
+          "program_e8beb574a12d48d28e1085e652492da6",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_973e116d61cb49b4acbe041f572a72b6",
+          "body"
+        ],
+        "to": [
+          "program_668f056044694346b747bfd9795a3a54",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4b320665328e4bbd9d342c1d59604308",
+          "value"
+        ],
+        "to": [
+          "program_b74272d866f44cb4abf5ec11bb99f721",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_a2a8c554cb144d05bcc3bb0136b9125a",
+          "value"
+        ],
+        "to": [
+          "program_b74272d866f44cb4abf5ec11bb99f721",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0b10ed155a0f45d396d159c4516dbd11",
+          "value"
+        ],
+        "to": [
+          "program_b74272d866f44cb4abf5ec11bb99f721",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_fbaf80a23dbe453aa34ee99fe1ea1fd0",
+          "value"
+        ],
+        "to": [
+          "program_b74272d866f44cb4abf5ec11bb99f721",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_b74272d866f44cb4abf5ec11bb99f721",
+          "value"
+        ],
+        "to": [
+          "program_ad4655e829a048bfb296730f6ba52891",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_668f056044694346b747bfd9795a3a54",
+          "exec"
+        ],
+        "to": [
+          "program_ad4655e829a048bfb296730f6ba52891",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e8beb574a12d48d28e1085e652492da6",
+          "exec"
+        ],
+        "to": [
+          "program_973e116d61cb49b4acbe041f572a72b6",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_9935500b5af74856868d444b5ef1c69b",
+          "body"
+        ],
+        "to": [
+          "program_eb63c6a269834cf998f40453b9165263",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_cc9d6248c50d4360badf8de55b01f5ed",
+          "value"
+        ],
+        "to": [
+          "program_48dd5326c1ef4a2d936e38a4dcb1e6d1",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_d639d525f9624e97bcca1458c7ba06c0",
+          "value"
+        ],
+        "to": [
+          "program_48dd5326c1ef4a2d936e38a4dcb1e6d1",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0ae834e0d46f4248a92dd36ee5ade978",
+          "value"
+        ],
+        "to": [
+          "program_48dd5326c1ef4a2d936e38a4dcb1e6d1",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_48dd5326c1ef4a2d936e38a4dcb1e6d1",
+          "value"
+        ],
+        "to": [
+          "program_fff67d6fe2824ae7a9028f3848634ab8",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_eb63c6a269834cf998f40453b9165263",
+          "exec"
+        ],
+        "to": [
+          "program_fff67d6fe2824ae7a9028f3848634ab8",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_973e116d61cb49b4acbe041f572a72b6",
+          "exec"
+        ],
+        "to": [
+          "program_9935500b5af74856868d444b5ef1c69b",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "build": "n7",
-      "update_game": "n87",
-      "update_camera": "n103",
-      "start": "n120"
+      "build": "program_d000abc1e4d64a2bbcce8a841ba42ca2",
+      "update_game": "program_e8beb574a12d48d28e1085e652492da6",
+      "update_camera": "program_973e116d61cb49b4acbe041f572a72b6",
+      "start": "program_9935500b5af74856868d444b5ef1c69b"
     }
   },
   "graph": {

@@ -266,434 +266,322 @@
     "art_text_title_part02.timecat"
   ],
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_4295502bc8f640aa99988c96f1b61698",
+    "root_kind": "module",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.Module",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "body": [
-            {
-              "node": "n1"
-            },
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n14"
-            },
-            {
-              "node": "n18"
-            }
-          ],
-          "type_ignores": []
+        "id": "program_4295502bc8f640aa99988c96f1b61698",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
         },
         "editor": {
-          "x": 0,
+          "x": -320,
           "y": 0
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n2"
+        "id": "program_1297ccf1fd8b491da756bd585524d314",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 230,
-          "y": 48
+          "x": 0,
+          "y": 90
         }
       },
       {
-        "id": "n2",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
+        "id": "program_45f8bf65ca0d4433a4aaa08d966c73bd",
+        "op": "value.literal",
+        "inputs": {
+          "value": "World actors, scenery, puzzle objects and particle entities."
         },
-        "value": "World actors, scenery, puzzle objects and particle entities."
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Value"
       },
       {
-        "id": "n3",
-        "op": "syntax.Import",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "names": [
-            {
-              "node": "n4"
-            }
-          ]
+        "id": "program_e692893063f946219c7513ff3ba6ac21",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 144
-        }
+          "x": 0,
+          "y": 270
+        },
+        "module": null,
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "math",
+            "alias": null
+          }
+        ]
       },
       {
-        "id": "n4",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "math",
-          "asname": null
+        "id": "program_e85ca8f55769482da86e6cf46e5b0491",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 192
-        }
+          "x": 0,
+          "y": 360
+        },
+        "module": null,
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "random",
+            "alias": null
+          }
+        ]
       },
       {
-        "id": "n5",
-        "op": "syntax.Import",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "names": [
-            {
-              "node": "n6"
-            }
-          ]
+        "id": "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 240
-        }
+          "x": 0,
+          "y": 450
+        },
+        "module": "helpers",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "clamp",
+            "alias": null
+          },
+          {
+            "name": "mix",
+            "alias": null
+          },
+          {
+            "name": "PAST",
+            "alias": null
+          },
+          {
+            "name": "PRESENT",
+            "alias": null
+          },
+          {
+            "name": "BOTH",
+            "alias": null
+          },
+          {
+            "name": "overlaps",
+            "alias": null
+          }
+        ]
       },
       {
-        "id": "n6",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "random",
-          "asname": null
+        "id": "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 288
-        }
+          "x": 0,
+          "y": 540
+        },
+        "module": "collisions",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "support_height",
+            "alias": null
+          },
+          {
+            "name": "overlap_depth",
+            "alias": null
+          },
+          {
+            "name": "move_on_terrain",
+            "alias": null
+          }
+        ]
       },
       {
-        "id": "n7",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "helpers",
-          "names": [
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            },
-            {
-              "node": "n12"
-            },
-            {
-              "node": "n13"
-            }
-          ],
-          "level": 0
+        "id": "program_56577b664d1a4cdaba41e0533b3bef96",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 336
-        }
+          "x": 0,
+          "y": 630
+        },
+        "module": "render",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "draw_masonry",
+            "alias": null
+          },
+          {
+            "name": "draw_dirt",
+            "alias": null
+          },
+          {
+            "name": "draw_world",
+            "alias": null
+          },
+          {
+            "name": "lettering",
+            "alias": null
+          },
+          {
+            "name": "RoomCanvas",
+            "alias": null
+          },
+          {
+            "name": "silk_thread",
+            "alias": null
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_45f8bf65ca0d4433a4aaa08d966c73bd",
+          "value"
+        ],
+        "to": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "value"
+        ]
       },
       {
-        "id": "n8",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "clamp",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 384
-        }
+        "from": [
+          "program_4295502bc8f640aa99988c96f1b61698",
+          "body"
+        ],
+        "to": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "exec"
+        ]
       },
       {
-        "id": "n9",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "mix",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 432
-        }
+        "from": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "exec"
+        ],
+        "to": [
+          "program_e692893063f946219c7513ff3ba6ac21",
+          "exec"
+        ]
       },
       {
-        "id": "n10",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "PAST",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 480
-        }
+        "from": [
+          "program_e692893063f946219c7513ff3ba6ac21",
+          "exec"
+        ],
+        "to": [
+          "program_e85ca8f55769482da86e6cf46e5b0491",
+          "exec"
+        ]
       },
       {
-        "id": "n11",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "PRESENT",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 528
-        }
+        "from": [
+          "program_e85ca8f55769482da86e6cf46e5b0491",
+          "exec"
+        ],
+        "to": [
+          "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+          "exec"
+        ]
       },
       {
-        "id": "n12",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "BOTH",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 576
-        }
+        "from": [
+          "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+          "exec"
+        ],
+        "to": [
+          "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+          "exec"
+        ]
       },
       {
-        "id": "n13",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "overlaps",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 624
-        }
-      },
-      {
-        "id": "n14",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "collisions",
-          "names": [
-            {
-              "node": "n15"
-            },
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n17"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 230,
-          "y": 672
-        }
-      },
-      {
-        "id": "n15",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "support_height",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "overlap_depth",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 768
-        }
-      },
-      {
-        "id": "n17",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "move_on_terrain",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "render",
-          "names": [
-            {
-              "node": "n19"
-            },
-            {
-              "node": "n20"
-            },
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n22"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n24"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 230,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "draw_masonry",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "draw_dirt",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "draw_world",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "lettering",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "RoomCanvas",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "silk_thread",
-          "asname": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1152
-        }
+        "from": [
+          "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+          "exec"
+        ],
+        "to": [
+          "program_56577b664d1a4cdaba41e0533b3bef96",
+          "exec"
+        ]
       }
     ],
     "groups": {}

@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 
 from content.files import write
-from content.ir import encode, decode, unpack_literal
+from content.ir import decode, unpack_literal
+from content.program import encode
 
 
 def check(tree, graph):

@@ -15,49 +15,67 @@ const graph=()=>{
   }
   return data.kind==='entity'?(data.graphs??={})[nodes.group]:(data.graph??={nodes:[],links:[],variables:{}});
 };
-const syntax=()=>nodes.group==='logic';
+const program=()=>nodes.group==='logic'&&graph()?.format==='timecat.program';
+const syntax=()=>nodes.group==='logic'&&!program();
 const byID=()=>new Map((graph()?.nodes||[]).map(node=>[node.id,node]));
 const mark=()=>{nodes.active.dirty=true;S.dirty=true;$('nodeSaveState').textContent='Unsaved graph';$('nodeSaveState').classList.add('dirty');};
 function remember(circuits=false){nodes.history.push({content:copy(nodes.active.content),group:nodes.group,root:nodes.root,circuits:circuits?circuitSnapshot():null});nodes.history=nodes.history.slice(-60);nodes.future=[];}
 function undo(redo=false){const source=redo?nodes.future:nodes.history,target=redo?nodes.history:nodes.future;if(!source.length)return;const value=source.pop();target.push({content:copy(nodes.active.content),group:nodes.group,root:nodes.root,circuits:value.circuits?circuitSnapshot():null});nodes.active.content=value.content;if(value.circuits)restoreCircuits(value.circuits);nodes.group=value.group;nodes.root=value.root;mark();renderInspector();draw();}
 
 export function hasNodeChanges(){return [...drafts.values()].some(draft=>draft.dirty);}
-export async function saveNodeDrafts(){
+export async function saveNodeDrafts(savedDocument=JSON.stringify(S.doc)){
   for(const draft of drafts.values()){
+    if(JSON.stringify(S.doc)!==savedDocument)return;
     if(!draft.dirty)continue;
+    const snapshot=copy(draft.content);
     // The world save has already checked the repository revision and updated
     // geometry; merge graph changes into that same client's new file revision.
     const fresh=await request('/api/nodes?kind='+draft.kind+'&id='+encodeURIComponent(draft.id));
-    if(draft.kind==='entity'&&fresh.revision!==draft.revision)throw Error('This entity changed outside the node editor. Reload before saving.');
     let changes={};
-    for(const key of draft.kind==='level'?['graph','logic','editor']:['graphs','logic','properties','children','functions','editor','public'])if(draft.content[key]!==undefined)changes[key]=draft.content[key];
+    const base=copy(draft.base||fresh.content);
+    for(const key of draft.kind==='level'?['graph','logic','editor']:['graphs','logic','properties','children','functions','editor','public'])if(snapshot[key]!==undefined)changes[key]=copy(snapshot[key]);
     if(draft.kind==='level'){
       const current=new Map(fresh.content.graph.nodes.filter(n=>n.op==='entity.instance').map(n=>[n.id,n]));
       const existing=new Map(changes.graph.nodes.map(n=>[n.id,n]));
+      base.graph??={nodes:[],links:[]};
+      const known=new Set(base.graph.nodes.map(n=>n.id));
+      for(const node of current.values())if(!known.has(node.id))base.graph.nodes.push(copy(node));
       changes.graph.nodes=[...current.values()].map(node=>({...node,editor:existing.get(node.id)?.editor||node.editor})).concat(changes.graph.nodes.filter(n=>n.op!=='entity.instance'));
       const ids=new Set(changes.graph.nodes.map(n=>n.id));changes.graph.links=changes.graph.links.filter(link=>ids.has(link.from[0])&&ids.has(link.to[0]));
     }
-    const result=await request('/api/nodes',{method:'PUT',body:JSON.stringify({kind:draft.kind,id:draft.id,revision:fresh.revision,changes})});
-    draft.revision=result.revision;draft.dirty=false;S.revision=result.repository_revision;
+    const result=await request('/api/nodes',{method:'PUT',body:JSON.stringify({kind:draft.kind,id:draft.id,revision:draft.revision,base,changes})});
+    draft.revision=result.revision;draft.base=copy(result.content);draft.dirty=JSON.stringify(draft.content)!==JSON.stringify(snapshot);
+    if(!draft.dirty)draft.content=result.content;
+    S.revision=result.repository_revision;
   }
   if(nodes.active){$('nodeSaveState').textContent='Saved .timecat';$('nodeSaveState').classList.remove('dirty');}
 }
 
-export async function openNodes(kind='level',id=level().id){
+export async function openNodes(kind='level',id=level().id,followScript=true){
   try{
     const token=++loadToken;
     const key=kind+':'+id;
-    if(!drafts.has(key)||!drafts.get(key).dirty){const result=await request('/api/nodes?kind='+kind+'&id='+encodeURIComponent(id));if(token!==loadToken)return;drafts.set(key,{...result,kind,id,dirty:false});}
+    if(!drafts.has(key)||!drafts.get(key).dirty){const result=await request('/api/nodes?kind='+kind+'&id='+encodeURIComponent(id));if(token!==loadToken)return;drafts.set(key,{...result,base:copy(result.content),kind,id,dirty:false});}
     nodes.levelID=level().id;
     nodes.active=drafts.get(key);nodes.open=true;nodes.selection.clear();nodes.history=[];nodes.future=[];
+    if(kind==='level')nodes.related=nodes.active.related_graphs||[];
     nodes.group=kind==='level'?'graph':nodes.active.content.logic?'logic':'update';nodes.root=null;nodes.pan={x:30,y:30};nodes.zoom=.85;
     if(kind==='level'){synchronizeInstances();nodes.worldSignature=worldSignature();}
     document.querySelector('.stage').classList.add('nodes-open');$('nodePanel').hidden=false;$('nodesView').classList.add('active');
-    $('nodeTitle').textContent=(kind==='level'?'Level / ':'Entity / ')+id;
+    $('nodeTitle').textContent=(kind==='level'?'Level / ':kind==='library'?'Library / ':'Entity / ')+id;
+    $('nodeLibrary').replaceChildren(el('option','Libraries?'));for(const library of nodes.active.libraries||[]){const option=el('option',library.id);option.value=library.id;$('nodeLibrary').append(option);}
     $('nodeSaveState').textContent=nodes.active.dirty?'Unsaved graph':'Saved .timecat';
     groups();autoArrange(false,true);syncWorldSelection(true);renderInspector();resize();drawWorld();draw();
+    if(followScript&&kind==='level'&&id==='rat_chase_6'&&nodes.related.length){await openRelated(nodes.related[0]);return;}
     notify('Nodes: drag sockets to connect · double-click an entity to edit its definition · right-click to add');
   }catch(error){notify(error.message,true);}
+}
+
+async function openRelated(source){
+  const related=nodes.related,worldID=level().id;await openNodes(source.kind||'library',source.id||source.module,false);
+  if(level().id!==worldID||nodes.active?.id!==(source.id||source.module)||nodes.active?.kind!==(source.kind||'library'))return;
+  nodes.related=related;nodes.group='logic';nodes.root=nodes.active.content.logic.groups[source.group];nodes.selection.clear();
+  $('nodeTitle').textContent='Level / '+level().id+' / '+source.group;groups();autoArrange(false);renderInspector();draw();
 }
 
 function synchronizeInstances(){
@@ -70,7 +88,8 @@ function synchronizeInstances(){
 function groups(){
   const select=$('nodeGroup');select.replaceChildren();const data=nodes.active.content;
   const entries=data.kind==='level'?[['graph','Level graph']]:Object.keys(data.graphs||{}).map(key=>[key,key[0].toUpperCase()+key.slice(1)]);
-  if(data.logic){entries.push(['logic','Original logic / all groups']);for(const [name,id] of Object.entries(data.logic.groups||{}))entries.push(['syntax:'+id,name]);}
+  if(data.logic){entries.push(['logic','Implementation / all groups']);for(const [name,id] of Object.entries(data.logic.groups||{}))entries.push(['syntax:'+id,name]);}
+  for(const [index,source] of (nodes.related||[]).entries())entries.push(['related:'+index,'Level script / '+source.group]);
   const host=data.kind==='entity'?data:data.graph;
   for(const name of Object.keys(host?.functions||{}))entries.push(['function:'+name,'Function / '+name]);
   for(const [value,label] of entries){const option=el('option',label);option.value=value;select.append(option);}
@@ -78,6 +97,7 @@ function groups(){
 }
 
 function portTypes(node,output){
+  if(program())return node.interface?.[output?'outputs':'inputs']||{};
   if(syntax()){
     if(output)return {value:node.output_type||'any'};
     const result={};function refs(value,path){if(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===1&&value.node)result[path]='any';else if(Array.isArray(value))value.forEach((item,index)=>refs(item,path+'/'+index));}
@@ -99,6 +119,7 @@ function portTypes(node,output){
 
 function visibleNodes(){
   const all=graph()?.nodes||[];
+  if(program()){const root=all.find(n=>n.id===nodes.root),scope=root?.body_scope||'',ids=new Set(all.filter(n=>(n.scope||'')===scope||n.id===root?.id).map(n=>n.id));for(const link of graph().links)if(ids.has(link.to[0])&&link.to[1]!=='exec')ids.add(link.from[0]);return all.filter(n=>ids.has(n.id));}
   if(!syntax()){
     const linked=new Set((graph().links||[]).flatMap(link=>[link.from[0],link.to[0]]));
     return all.filter(node=>node.op!=='entity.instance'||node.editor?.in_graph===true||linked.has(node.id));
@@ -120,7 +141,7 @@ function layout(node,index){
 function point(x,y){return {x:(x-nodes.pan.x)/nodes.zoom,y:(y-nodes.pan.y)/nodes.zoom};}
 function socket(node,box,name,output){const index=Object.keys(portTypes(node,output)).indexOf(name);return {x:box.x+(output?box.w:0),y:box.y+49+index*22};}
 function connections(){if(!syntax())return graph().links||[];const result=[];for(const node of visibleNodes())for(const key of Object.keys(portTypes(node,false))){let value=node.fields;for(const part of key.split('/'))value=value[part];result.push({from:[value.node,'value'],to:[node.id,key]});}return result;}
-function nodeTitle(node){if(node.op==='entity.instance')return node.id;if(node.op==='literal')return 'Value / '+String(JSON.stringify(node.value)).slice(0,23);return (node.fields?.name||node.fields?.attr||node.fields?.id||node.op).replace('syntax.','');}
+function nodeTitle(node){if(node.op==='entity.instance')return node.id;if(node.op==='literal')return 'Value / '+String(JSON.stringify(node.value)).slice(0,23);return (node.name||node.fields?.name||node.fields?.attr||node.fields?.id||node.op).replace('syntax.','');}
 
 function draw(){
   if(!nodes.open||!nodes.active||!canvas)return;
@@ -137,12 +158,12 @@ function draw(){
   for(const [id,{node,box:b}] of records){
     ctx.fillStyle=nodes.selection.has(id)?'#293f45':'#1d2e34';ctx.strokeStyle=nodes.selection.has(id)?'#d5dca4':'#41585e';ctx.lineWidth=nodes.selection.has(id)?2:1;
     ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,7);ctx.fill();ctx.stroke();
-    const category=syntax()?node.category:node.op==='entity.instance'?node.definition:nodes.active.operations[node.op]?.category||'Entities';
+    const category=syntax()?node.category:node.op==='entity.instance'?node.definition:node.category||nodes.active.operations[node.op]?.category||node.op.split('.')[0];
     ctx.fillStyle='#87b7b0';ctx.font='10px Segoe UI';ctx.fillText(category.toUpperCase(),b.x+12,b.y+14);
     ctx.fillStyle='#e4eee7';ctx.font='bold 13px Segoe UI';ctx.fillText(nodeTitle(node).slice(0,31),b.x+12,b.y+32);
     for(const output of [false,true])for(const [name,type] of Object.entries(portTypes(node,output))){
       const p=socket(node,b,name,output);ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=colors[type]||colors.any;ctx.fill();
-      ctx.font='11px Segoe UI';ctx.fillStyle='#bdcfc8';ctx.textAlign=output?'right':'left';ctx.fillText(name.length>16?name.slice(0,15)+'…':name,p.x+(output?-11:11),p.y+4);
+      const label=node.socket_labels?.[name]||name;ctx.font='11px Segoe UI';ctx.fillStyle='#bdcfc8';ctx.textAlign=output?'right':'left';ctx.fillText(label.length>16?label.slice(0,15)+'…':label,p.x+(output?-11:11),p.y+4);
     }ctx.textAlign='left';
   }
   ctx.restore();
@@ -163,6 +184,7 @@ function connectPort(target){
     const parts=target.name.split('/');let field=target.node.fields;for(const part of parts.slice(0,-1))field=field[part];field[parts.at(-1)]={node:source.id};
   }else{
     const g=graph();g.links??=[];if(b!=='execution')for(const link of [...g.links])if(link.to[0]===target.node.id&&link.to[1]===target.name)disconnect(link);
+    if(program()&&a==='execution')for(const link of [...g.links])if(link.from[0]===from[0]&&link.from[1]===from[1])disconnect(link);
     g.links.push({from:[...from],to:[target.node.id,target.name]});
   }
   nodes.wire=null;mark();renderInspector();draw();
@@ -212,10 +234,11 @@ function renderInspector(){
 }
 
 function disconnect(link){
+  for(const id of [link.from[0],link.to[0]]){const node=graph().nodes.find(n=>n.id===id);if(node?.op==='entity.instance')(node.editor??={}).in_graph=true;}
   graph().links=graph().links.filter(item=>item!==link);
   if(link.binding==='circuit'){
     const section=S.doc.levels.find(item=>item.id===nodes.active.id),source=section?.objects.find(o=>o.id===link.from[0]),target=section?.objects.find(o=>o.id===link.to[0]);
-    if(source&&target){target.inputs=(target.inputs||[target.source]).filter(name=>name!==source.name);if(target.type==='piston'&&target.source===source.name)target.source=target.inputs[0]||'';section.objects=section.objects.filter(object=>!(object.type==='wire'&&object.source===source.name&&object.target===target.id));}
+    if(source&&target){target.inputs=(target.inputs||[target.source]).filter(name=>name!==source.name);if(target.type==='piston'&&target.source===source.name)target.source=target.inputs[0]||'';}
   }
 }
 function removeSelected(){const ids=nodes.selection;remember((graph().links||[]).some(link=>link.binding==='circuit'&&(ids.has(link.from[0])||ids.has(link.to[0]))));if(syntax()){
@@ -234,12 +257,19 @@ function showPalette(x=20,y=20){
 }
 function palette(){
   const container=$('nodeOperations');container.replaceChildren();const query=$('nodeSearch').value.toLowerCase();
-  const entries=syntax()?Object.keys(nodes.active.syntax_templates).map(name=>[name,{category:'Syntax groups'}]):Object.entries(nodes.active.operations).filter(([op])=>op!=='entity.instance');
+  const entries=program()?Object.keys(nodes.active.program_templates).map(name=>[name,{category:'Programming'}]):syntax()?Object.keys(nodes.active.syntax_templates).map(name=>[name,{category:'Syntax groups'}]):Object.entries(nodes.active.operations).filter(([op])=>op!=='entity.instance');
   let category='';for(const [op,spec] of entries.sort((a,b)=>(a[1].category+a[0]).localeCompare(b[1].category+b[0]))){if(!(op+' '+spec.category).toLowerCase().includes(query))continue;if(category!==spec.category){category=spec.category;container.append(el('h4',category));}
     const item=el('button',op.replaceAll('.',' / '));item.onclick=()=>{add(op);menu.hidden=true;};container.append(item);}
 }
 function add(operation){remember();const p=point(canvas.clientWidth*.4,canvas.clientHeight*.35),g=graph();let node;
-  if(syntax()){
+  if(program()){
+    const template=copy(nodes.active.program_templates[operation]),scope=byID().get(nodes.root)?.body_scope||'',ids=new Map(template.nodes.map(n=>[n.id,uid('node')]));
+    const first=template.links.find(l=>l.from[0]===template.root&&l.from[1]==='body')?.to[0];
+    for(const item of template.nodes){if(item.id===template.root)continue;item.id=ids.get(item.id);item.scope=scope+(item.scope?'.'+item.scope:'');if(item.body_scope&&scope)item.body_scope=scope+'.'+item.body_scope;item.editor={x:p.x+(item.editor.x||0),y:p.y+(item.editor.y||0)};g.nodes.push(item);}
+    for(const link of template.links)if(link.from[0]!==template.root)g.links.push({from:[ids.get(link.from[0]),link.from[1]],to:[ids.get(link.to[0]),link.to[1]]});
+    for(const [name,id] of Object.entries(template.groups))(g.groups??={})[(scope?scope+'.':'')+name]=ids.get(id);
+    node=g.nodes.find(n=>n.id===ids.get(first));
+  }else if(syntax()){
     const template=copy(nodes.active.syntax_templates[operation]),ids=new Map(template.nodes.map(n=>[n.id,uid('syntax')]));
     function remap(value){if(Array.isArray(value))return value.map(remap);if(value&&typeof value==='object'){if(value.node&&ids.has(value.node))return {node:ids.get(value.node)};return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,remap(item)]));}return value;}
     for(const item of template.nodes){item.id=ids.get(item.id);item.fields=remap(item.fields);item.editor={web_x:p.x,web_y:p.y};g.nodes.push(item);}
@@ -258,9 +288,9 @@ export function initNodes(save){
   $('nodesView').onclick=()=>openNodes();$('nodeClose').onclick=()=>{nodes.open=false;$('nodePanel').hidden=true;document.querySelector('.stage').classList.remove('nodes-open');$('nodesView').classList.remove('active');drawWorld();};
   $('nodeSave').onclick=()=>saveWorld();$('nodeAdd').onclick=()=>showPalette();$('nodeSearch').oninput=palette;
   $('nodeUndo').onclick=()=>undo();$('nodeRedo').onclick=()=>undo(true);$('nodeFit').onclick=fitNodes;$('nodeArrange').onclick=()=>autoArrange(true);
-  $('nodeLevel').onclick=()=>openNodes();
+  $('nodeLevel').onclick=()=>openNodes('level',level().id,false);$('nodeLibrary').onchange=()=>{if($('nodeLibrary').value)openNodes('library',$('nodeLibrary').value);};
   $('nodeNewEvent').onclick=()=>{if(nodes.active.content.kind!=='entity'){showPalette();$('nodeSearch').value='event.';palette();return;}const name=prompt('Entity entry point: initialize, update, draw, collision, death, time_travel or a custom event','update');if(!name||!/^[_a-zA-Z]\w*$/.test(name))return;remember();nodes.active.content.graphs??={};nodes.active.content.graphs[name]??={nodes:[{id:uid('entry'),op:nodes.active.operations['event.'+name]?'event.'+name:'event.custom',inputs:{name},editor:{x:0,y:0}}],links:[]};nodes.group=name;nodes.root=null;nodes.selection.clear();groups();mark();renderInspector();draw();};$('nodeNewEntity').onclick=async()=>{try{const name=prompt('New reusable entity name','CustomEntity');if(!name)return;const result=await request('/api/node-entity',{method:'POST',body:JSON.stringify({name})});drafts.set('entity:'+name,{...result,kind:'entity',id:name,dirty:false});S.catalog=(await request('/api/meta')).catalog;await openNodes('entity',name);}catch(error){notify(error.message,true);}};
-  $('nodeGroup').onchange=()=>{const value=$('nodeGroup').value;nodes.group=value.startsWith('syntax:')?'logic':value;nodes.root=value.startsWith('syntax:')?value.slice(7):null;nodes.selection.clear();nodes.pan={x:30,y:30};nodes.zoom=.8;autoArrange(false);renderInspector();draw();};
+  $('nodeGroup').onchange=()=>{const value=$('nodeGroup').value;if(value.startsWith('related:')){openRelated(nodes.related[Number(value.slice(8))]);return;}nodes.group=value.startsWith('syntax:')?'logic':value;nodes.root=value.startsWith('syntax:')?value.slice(7):null;nodes.selection.clear();nodes.pan={x:30,y:30};nodes.zoom=.8;autoArrange(false);renderInspector();draw();};
   canvas.addEventListener('contextmenu',event=>{event.preventDefault();showPalette(event.offsetX,event.offsetY);});
   canvas.addEventListener('pointerdown',event=>{
     canvas.focus();const p=point(event.offsetX,event.offsetY);menu.hidden=true;
@@ -277,7 +307,7 @@ export function initNodes(save){
     draw();
   });
   canvas.addEventListener('pointerup',event=>{if(nodes.drag?.moved)mark();nodes.drag=null;if(nodes.wire){const target=hitSocket(point(event.offsetX,event.offsetY));if(target&&!target.output){try{connectPort(target);}catch(error){notify(error.message,true);}}}});
-  canvas.addEventListener('dblclick',event=>{const node=hitNode(point(event.offsetX,event.offsetY));if(!node)return;if(node.op==='entity.instance')openDefinition(node);else if(syntax()){nodes.root=node.id;nodes.selection.clear();nodes.pan={x:30,y:30};renderInspector();draw();}});
+  canvas.addEventListener('dblclick',event=>{const node=hitNode(point(event.offsetX,event.offsetY));if(!node)return;if(node.op==='entity.instance')openDefinition(node);else if(syntax()||program()&&node.body_scope){nodes.root=node.id;nodes.selection.clear();nodes.pan={x:30,y:30};autoArrange(false);renderInspector();draw();}});
   canvas.addEventListener('wheel',event=>{event.preventDefault();const p=point(event.offsetX,event.offsetY);nodes.zoom=Math.max(.2,Math.min(1.8,nodes.zoom*Math.exp(-event.deltaY*.001)));nodes.pan={x:event.offsetX-p.x*nodes.zoom,y:event.offsetY-p.y*nodes.zoom};draw();},{passive:false});
   canvas.addEventListener('keydown',event=>{event.stopPropagation();if(['Delete','Backspace'].includes(event.key)){event.preventDefault();try{removeSelected();}catch(error){notify(error.message,true);}}if(event.key.toLowerCase()==='a'&&!event.ctrlKey)showPalette();if(event.key==='Escape'){nodes.wire=null;menu.hidden=true;draw();}if((event.ctrlKey||event.metaKey)&&event.key==='s'){event.preventDefault();saveWorld();}if((event.ctrlKey||event.metaKey)&&event.key==='z'){event.preventDefault();undo(event.shiftKey);}});
   // Spatial nodes share a draggable world boundary with their numeric socket.

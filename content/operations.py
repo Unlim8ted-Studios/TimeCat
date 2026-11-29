@@ -1,0 +1,142 @@
+"""General engine capabilities exposed as typed nodes, never authored callbacks."""
+import copy
+import math
+import random
+
+
+def spec(category,inputs,outputs=None,defaults=None):
+    fallback={'number':0,'boolean':False,'string':'','vector':[0,0],'color':[255,255,255],'array':[],'dictionary':{}}
+    values={key:copy.deepcopy(fallback[kind]) for key,kind in inputs.items() if kind in fallback}
+    values.update({key:value for key,value in (defaults or {}).items() if key in inputs})
+    return {'category':category,'inputs':inputs,'outputs':outputs or {'value':'any'},'defaults':values}
+
+
+REGISTRY={}
+for name in ('clamp','map_range'):
+    REGISTRY['math.'+name]=spec('Mathematics',{'value':'number','min':'number','max':'number',**({'out_min':'number','out_max':'number'} if name=='map_range' else {})},{'value':'number'},{'min':0,'max':1,'out_min':0,'out_max':1})
+for name in ('round','degrees','radians','normalize_angle'):
+    REGISTRY['math.'+name]=spec('Mathematics',{'value':'number'},{'value':'number'})
+REGISTRY['math.atan2']=spec('Mathematics',{'x':'number','y':'number'},{'value':'number'})
+REGISTRY['math.distance']=spec('Mathematics',{'a':'vector','b':'vector'},{'value':'number'},{'a':[0,0],'b':[0,0]})
+REGISTRY['math.random']=spec('Mathematics',{'min':'number','max':'number','seed':'number'},{'value':'number'},{'min':0,'max':1,'seed':0})
+REGISTRY['math.vector_x']=spec('Mathematics',{'vector':'vector'},{'value':'number'},{'vector':[0,0]})
+REGISTRY['math.vector_y']=copy.deepcopy(REGISTRY['math.vector_x'])
+for name in ('not_equal','contains'):
+    REGISTRY['logic.'+name]=spec('Logic',{'a':'any','b':'any'},{'value':'boolean'})
+for name in ('is_null','valid','changed'):
+    REGISTRY['logic.'+name]=spec('Logic',{'value':'any'},{'value':'boolean'})
+for name in ('length','copy','sorted'):
+    REGISTRY['collection.'+name]=spec('Variables',{'collection':'any'})
+for name in ('insert','remove','clear','assign'):
+    REGISTRY['collection.'+name]=spec('Variables',{'exec':'execution','collection':'any','index':'number','value':'any'},{'exec':'execution'})
+REGISTRY['entity.player']=spec('Entities',{}, {'value':'entity'})
+REGISTRY['entity.valid']=spec('Entities',{'entity':'entity'},{'value':'boolean'})
+REGISTRY['entity.enable']=spec('Entities',{'exec':'execution','entity':'entity','enabled':'boolean'},{'exec':'execution'},{'enabled':True})
+for name in ('damage','heal'):
+    REGISTRY['entity.'+name]=spec('Entities',{'exec':'execution','entity':'entity','amount':'number'},{'exec':'execution'},{'amount':1})
+REGISTRY['camera.position']=spec('Camera',{}, {'value':'vector'})
+REGISTRY['camera.move']=spec('Camera',{'exec':'execution','position':'vector'},{'exec':'execution'},{'position':[0,0]})
+REGISTRY['camera.zoom']=spec('Camera',{'exec':'execution','value':'number'},{'exec':'execution'},{'value':1})
+REGISTRY['camera.shake']=spec('Camera',{'exec':'execution','strength':'number'},{'exec':'execution'},{'strength':1})
+REGISTRY['camera.follow']=spec('Camera',{'exec':'execution','entity':'entity','offset':'vector'},{'exec':'execution'},{'offset':[0,0]})
+REGISTRY['camera.lock']=spec('Camera',{'exec':'execution','locked':'boolean'},{'exec':'execution'},{'locked':True})
+REGISTRY['camera.restore']=spec('Camera',{'exec':'execution'},{'exec':'execution'})
+for name in ('pressed','held','released'):
+    REGISTRY['input.'+name]=spec('Input',{'action':'string'},{'value':'boolean'},{'action':'jump'})
+REGISTRY['input.enable']=spec('Input',{'exec':'execution','enabled':'boolean'},{'exec':'execution'},{'enabled':True})
+REGISTRY['era.current']=spec('Time travel',{}, {'value':'string'})
+REGISTRY['era.change']=spec('Time travel',{'exec':'execution','era':'string'},{'exec':'execution'},{'era':'moss'})
+REGISTRY['era.enable']=spec('Time travel',{'exec':'execution','enabled':'boolean'},{'exec':'execution'},{'enabled':True})
+REGISTRY['time.elapsed']=spec('Time',{}, {'value':'number'})
+REGISTRY['time.delta']=spec('Time',{}, {'value':'number'})
+REGISTRY['timeline.control']=spec('Animation',{'exec':'execution','id':'string','command':'string','time':'number'},{'exec':'execution'},{'command':'pause','time':0})
+REGISTRY['dialogue.show']=spec('Dialogue',{'exec':'execution','speaker':'string','text':'string'},{'exec':'execution'})
+REGISTRY['dialogue.completed']=spec('Dialogue',{}, {'value':'boolean'})
+REGISTRY['dialogue.hide']=spec('Dialogue',{'exec':'execution'},{'exec':'execution'})
+REGISTRY['audio.music']=spec('Audio',{'exec':'execution','name':'string','volume':'number'},{'exec':'execution'},{'volume':.5})
+REGISTRY['audio.stop_music']=spec('Audio',{'exec':'execution'},{'exec':'execution'})
+PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['inputs']}
+
+
+def execute(ctx,key,op,args):
+    if op not in PURE:ctx.writable()
+    get=lambda name,default=None:args.get(name,default)
+    if op=='math.clamp':return max(get('min',0),min(get('max',1),get('value',0)))
+    if op=='math.map_range':
+        span=get('max',1)-get('min',0)
+        if span==0:raise ValueError('Map Range input span cannot be zero')
+        return get('out_min',0)+(get('value',0)-get('min',0))/span*(get('out_max',1)-get('out_min',0))
+    if op in ('math.round','math.degrees','math.radians'):return {'math.round':round,'math.degrees':math.degrees,'math.radians':math.radians}[op](get('value',0))
+    if op=='math.normalize_angle':return (get('value',0)+180)%360-180
+    if op=='math.atan2':return math.atan2(get('y',0),get('x',0))
+    if op=='math.distance':return math.hypot(*(a-b for a,b in zip(get('a',[0,0]),get('b',[0,0]))))
+    if op=='math.vector_x':return get('vector',[0,0])[0]
+    if op=='math.vector_y':return get('vector',[0,0])[1]
+    if op in ('math.random','logic.changed'):
+        cache=ctx.value_cache.get(key)
+        if cache is not None and cache[0]==ctx.clock:return cache[1]
+        if op=='math.random':
+            rng=ctx.randoms.setdefault(key,random.Random(get('seed',0)));value=rng.uniform(get('min',0),get('max',1))
+        else:
+            value=key in ctx.changed_values and ctx.changed_values[key]!=get('value');ctx.changed_values[key]=copy.deepcopy(get('value'))
+        ctx.value_cache[key]=(ctx.clock,value);return value
+    if op=='logic.not_equal':return get('a')!=get('b')
+    if op=='logic.contains':return get('b') in get('a',[])
+    if op=='logic.is_null':return get('value') is None
+    if op=='logic.valid':return get('value') is not None and (not isinstance(get('value'),float) or math.isfinite(get('value')))
+    if op=='collection.length':return len(get('collection',[]))
+    if op=='collection.copy':return copy.deepcopy(get('collection'))
+    if op=='collection.sorted':return sorted(get('collection',[]))
+    if op=='collection.insert':get('collection').insert(int(get('index',0)),get('value'));return
+    if op=='collection.remove':get('collection').remove(get('value'));return
+    if op=='collection.clear':get('collection').clear();return
+    if op=='collection.assign':get('collection')[int(get('index',0))]=get('value');return
+    if op=='entity.player':return ctx.game.player
+    if op=='entity.valid':return get('entity') is not None and not getattr(get('entity'),'dead',False)
+    if op=='entity.enable':ctx.set_property(get('entity'),'enabled',get('enabled',True));return
+    if op in ('entity.damage','entity.heal'):
+        entity=get('entity')
+        if entity is not None:
+            amount=max(0,get('amount',1));ctx.set_property(entity,'health',max(0,getattr(entity,'health',0)+amount*(1 if op=='entity.heal' else -1)))
+        return
+    camera=getattr(ctx.game,'camera',None)
+    if op=='camera.position':return [camera.x,camera.y]
+    if op=='camera.move':camera.x,camera.y=get('position',[0,0]);camera.node_locked=True;return
+    if op=='camera.zoom':
+        value=get('value',1)
+        if not math.isfinite(value) or value<=0:raise ValueError('Camera zoom must be finite and positive')
+        camera.zoom=value;return
+    if op=='camera.shake':camera.shake_time=max(0,get('strength',1));return
+    if op=='camera.follow':camera.node_follow=get('entity');camera.node_offset=get('offset',[0,0]);camera.node_locked=False;return
+    if op=='camera.lock':camera.node_locked=get('locked',True);return
+    if op=='camera.restore':camera.node_locked=False;camera.node_follow=None;return
+    if op.startswith('input.') and op!='input.enable':
+        action=get('action','jump');bindings=getattr(ctx.game,'node_actions',{'jump':'space','left':'a','right':'d','interact':'e','time_travel':'f'})
+        if action not in bindings:raise ValueError('Unknown input action: '+action)
+        key=bindings[action];keyboard=ctx.game.keyboard
+        if op=='input.pressed':return ctx.game.key_pressed(key)
+        if op=='input.held':return keyboard.down(key)
+        return key in getattr(ctx.game,'node_released_keys',set())
+    if op=='input.enable':ctx.game.node_input_locked=not get('enabled',True);return
+    if op=='era.current':return ctx.scene.timeline
+    if op=='era.enable':ctx.scene.node_time_locked=not get('enabled',True);return
+    if op=='era.change':
+        era=get('era','moss')
+        if era not in ('lab','moss'):raise ValueError('Unknown era')
+        if ctx.scene.timeline!=era:ctx.scene.switch_timeline(ctx.game)
+        return
+    if op=='time.elapsed':return ctx.clock
+    if op=='time.delta':return ctx.dt
+    if op=='timeline.control':
+        key=get('id') or (ctx.timeline_stack[-1] if ctx.timeline_stack else '')
+        state=ctx.timelines[key];ctx.timeline_command(key,get('command','pause'),get('time',0),state.speed,state.reverse,state.loop);return
+    if op=='dialogue.show':
+        from mechanics import Dialogue
+        ctx.scene.dialogue=Dialogue([(get('speaker',''),get('text',''))]);ctx.scene.popup=True;return
+    if op=='dialogue.hide':ctx.scene.dialogue=None;ctx.scene.popup=False;return
+    if op=='dialogue.completed':return getattr(ctx.scene,'dialogue',None) is None
+    if op=='audio.music':
+        if not getattr(ctx.game,'_timecat_preview_seeking',False):ctx.audio.music(get('name',''),get('volume',.5))
+        return
+    if op=='audio.stop_music':ctx.audio.stop_music();return
+    raise ValueError('Unimplemented operation: '+op)

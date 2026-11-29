@@ -5,12 +5,32 @@ import os
 from pathlib import Path
 import tempfile
 import threading
+import math
 
 FORMAT = "timecat"
 VERSION = 1
 ENGINE_ROOT=Path(__file__).resolve().parents[1]
 ROOT = Path(os.environ.get("TIMECAT_PROJECT_ROOT", ENGINE_ROOT)).resolve()
 WRITE_LOCK=threading.RLock()
+MAX_CONTENT_BYTES=64*1024*1024
+
+
+def _object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('Duplicate JSON key: '+key)
+        result[key]=value
+    return result
+
+
+def _invalid_number(value):
+    raise ValueError('Non-finite JSON number: '+value)
+
+
+def _float(value):
+    result=float(value)
+    if not math.isfinite(result):_invalid_number(value)
+    return result
 
 
 def install_root():
@@ -27,8 +47,11 @@ def read(path):
 
 def read_with_revision(path):
     path = Path(path)
+    if path.stat().st_size>MAX_CONTENT_BYTES:raise ValueError('Content file exceeds size limit')
     raw=path.read_bytes()
-    data = json.loads(raw.decode("utf-8"))
+    if len(raw)>MAX_CONTENT_BYTES:raise ValueError('Content file exceeds size limit')
+    data = json.loads(raw.decode("utf-8"),object_pairs_hook=_object,parse_constant=_invalid_number,parse_float=_float)
+    if not isinstance(data,dict):raise ValueError('Content document must be an object')
     if data.get("format") != FORMAT or data.get("version") != VERSION:
         raise ValueError("Unsupported .timecat file: " + str(path))
     if data.get("kind") not in ("level", "entity", "library", "entity_index"):

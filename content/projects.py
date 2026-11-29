@@ -12,7 +12,7 @@ def release_project(path=None):
     root=Path(path or user_root()/"projects/TimeCat")
     if (root/"levels").is_dir():return root
     import importlib
-    from content.ir import encode
+    from content.program import encode
     import ast
     for name in manifest["all_levels"]:
         module=importlib.import_module(name)

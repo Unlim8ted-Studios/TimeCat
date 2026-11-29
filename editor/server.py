@@ -31,7 +31,7 @@ class EditorHandler(BaseHTTPRequestHandler):
 
     def reply(self, status, payload, content_type="application/json"):
         data = (
-            payload.encode("utf-8")
+            payload if isinstance(payload,bytes) else payload.encode("utf-8")
             if isinstance(payload, str)
             else json.dumps(payload).encode("utf-8")
         )
@@ -45,9 +45,26 @@ class EditorHandler(BaseHTTPRequestHandler):
         except (ConnectionResetError,ConnectionAbortedError,BrokenPipeError):pass
 
     def do_GET(self):
+        if urlsplit(self.path).path in ('/api/project','/api/level','/api/meta','/api/revision','/api/nodes'):
+            from content.files import WRITE_LOCK
+            with WRITE_LOCK:return self._get()
+        return self._get()
+
+    def _get(self):
         try:
             if self.path in ("/", "/level_editor.html"):
                 self.reply(200, HTML_PATH.read_text(encoding="utf-8"), "text/html")
+            elif urlsplit(self.path).path=='/api/docs':
+                from editor import documentation
+                query=parse_qs(urlsplit(self.path).query)
+                self.reply(200,documentation.page(query['path'][0]) if 'path' in query else {'pages':documentation.search(query.get('q',[''])[0])})
+            elif urlsplit(self.path).path.startswith('/docs-assets/'):
+                from editor.documentation import ROOT
+                from urllib.parse import unquote
+                import mimetypes
+                asset=(ROOT/unquote(urlsplit(self.path).path[len('/docs-assets/'):])).resolve()
+                if not asset.is_relative_to(ROOT.resolve()) or asset.suffix.lower() not in ('.svg','.png','.jpg','.jpeg','.gif','.webp'):return self.reply(404,{'error':'Not found'})
+                self.reply(200,asset.read_bytes(),mimetypes.guess_type(str(asset))[0] or 'application/octet-stream')
             elif self.path.startswith("/api/nodes?"):
                 from editor.node_api import load
                 query=parse_qs(urlsplit(self.path).query)
@@ -56,6 +73,8 @@ class EditorHandler(BaseHTTPRequestHandler):
                 self.reply(200, {"revision": revision(self.server.data_path)})
             elif self.path == "/api/level":
                 self.reply(200, read_document(self.server.data_path))
+            elif self.path=='/api/project':
+                self.reply(200,{'document':read_document(self.server.data_path),'revision':revision(self.server.data_path),'catalog':catalog(),'source':str(self.server.data_path)})
             elif self.path.startswith("/api/art?"):
                 from editor.python_artwork import preview
                 from entities import Rat, Player
@@ -117,6 +136,10 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.reply(500, {"error": str(error)})
 
     def do_PUT(self):
+        from content.files import WRITE_LOCK
+        with WRITE_LOCK:return self._put()
+
+    def _put(self):
         if self.path not in ("/api/level","/api/nodes"):
             return self.reply(404, {"error": "Not found"})
         expected = "http://" + self.headers.get("Host", "")

@@ -26,32 +26,131 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_02777b509ebf4683814663dd96571815",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "LooseObject",
-          "bases": [
-            {
-              "node": "n1"
-            }
+        "id": "program_02777b509ebf4683814663dd96571815",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_d77dc6a0d65f4a2ba1653d2cce1fa7f5",
+        "op": "entity.define",
+        "inputs": {
+          "name": "LooseObject"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "LooseObject",
+        "body_scope": "LooseObject",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_b315cba0e9c04911a6da47289768f712",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_aa2ddb30fc074b319884c2162ee0f7c3",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "LooseObject",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "name": "__init__",
+        "body_scope": "LooseObject.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "seed"
           ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n53"
-            }
-          ],
-          "decorator_list": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_d16093850b794edf8f64a7c0d85a2633",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -59,2498 +158,2789 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
+        "id": "program_98709f4da0a24461beba95071e083fbb",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 230,
-          "y": 48
-        }
+          "x": -320,
+          "y": 90
+        },
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
       },
       {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n4"
+        "id": "program_a1e7c528358c44fd9109e1e167dd04a1",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "body": [
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n40"
-            },
-            {
-              "node": "n47"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n6"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "seed",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n10"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n11"
-          },
-          "args": [
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n18"
-            },
-            {
-              "node": "n20"
-            },
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n22"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 180
         },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
+        "name": "  init  "
       },
       {
-        "id": "n11",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n12"
+        "id": "program_202464abe7884ceeac08f62f568150cc",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
           },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n15"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n13"
-          },
-          "args": [],
-          "keywords": []
+          "x": -320,
+          "y": 270
         },
-        "editor": {
-          "x": 1150,
-          "y": 576
-        }
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
       },
       {
-        "id": "n13",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n14"
+        "id": "program_2876f9fc1c42445ab6fbbd98c5bbf5eb",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 624
-        }
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
       },
       {
-        "id": "n14",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_8a83edebeaf541198369af84a717cedf",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1610,
-          "y": 672
-        }
+          "x": -320,
+          "y": 450
+        },
+        "name": "x"
       },
       {
-        "id": "n15",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_51d8a0d2044040f29151d8bf4602d182",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 540
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_bfe2db350de64618833663b2e7a5db4a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_da853cb12fa24da59c81a2908fd57859",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n17"
-          }
         },
-        "editor": {
-          "x": 920,
-          "y": 768
-        }
+        "name": "Value"
       },
       {
-        "id": "n17",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n19"
-          }
+        "id": "program_e6cac3ec23ab4188a503e446e7e6b3d9",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
         },
-        "editor": {
-          "x": 920,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 960
-        },
-        "value": 4
-      },
-      {
-        "id": "n21",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1008
-        },
-        "value": 4
-      },
-      {
-        "id": "n22",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1056
-        },
-        "value": 4
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n24"
-            }
-          ],
-          "value": {
-            "node": "n34"
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n29"
-            }
-          ],
-          "ctx": {
-            "node": "n33"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1152
-        }
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
       },
       {
-        "id": "n25",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n26"
+        "id": "program_e6bf4f6615f34faeac1784b50915849f",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "attr": "base_x",
-          "ctx": {
-            "node": "n28"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n27"
-          }
+          "x": 0,
+          "y": 900
         },
-        "editor": {
-          "x": 1150,
-          "y": 1248
-        }
+        "target_count": 1
       },
       {
-        "id": "n27",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1296
-        }
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n30"
+        "id": "program_8cad7828ba144c338ba69f703f7c7d1d",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
           },
-          "attr": "base_y",
-          "ctx": {
-            "node": "n32"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1392
-        }
+          "x": -320,
+          "y": 990
+        },
+        "item_count": 2
       },
       {
-        "id": "n30",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n31"
+        "id": "program_6da740c066c243fd948356a2f788973e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 1080
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_f51bcf20587045b78f289e449b8e1916",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_b75c71d610b741cc89f667cc4c9edcdb",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_e9dd953e6fb44a6dae6361bc9b836986",
+        "op": "property.reference",
+        "inputs": {
+          "property": "base_x"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "base x"
+      },
+      {
+        "id": "program_a050790306b4431e8a9d43478462d683",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
-      },
-      {
-        "id": "n31",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1536
-        }
-      },
-      {
-        "id": "n33",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n35"
-            },
-            {
-              "node": "n37"
-            }
-          ],
-          "ctx": {
-            "node": "n39"
-          }
         },
-        "editor": {
-          "x": 690,
-          "y": 1632
-        }
+        "name": "self"
       },
       {
-        "id": "n35",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n36"
-          }
+        "id": "program_f4be8fca6b6f40a18a0b508750c70ead",
+        "op": "property.reference",
+        "inputs": {
+          "property": "base_y"
         },
-        "editor": {
-          "x": 920,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n38"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n41"
-            }
-          ],
-          "value": {
-            "node": "n45"
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 1920
-        }
+          "x": -320,
+          "y": 1530
+        },
+        "name": "base y"
       },
       {
-        "id": "n41",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n42"
+        "id": "program_38b507e5ec2b4ff39c2b51b15e9feb5d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "seed",
-          "ctx": {
-            "node": "n44"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1968
-        }
+          "x": -320,
+          "y": 1620
+        },
+        "name": "self"
       },
       {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n43"
+        "id": "program_709ab03a81db47fdba2a71e6f7122ef0",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2016
-        }
+          "x": 0,
+          "y": 1710
+        },
+        "target_count": 1
       },
       {
-        "id": "n43",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "seed",
-          "ctx": {
-            "node": "n46"
+        "id": "program_d32eee7546fc46258c8e0fb30e45f301",
+        "op": "variable.read",
+        "inputs": {
+          "name": "seed"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 1800
+        },
+        "name": "seed"
+      },
+      {
+        "id": "program_cf32fbb30db943179ee6586256ec80f4",
+        "op": "property.reference",
+        "inputs": {
+          "property": "seed"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "seed"
+      },
+      {
+        "id": "program_64436d8c1f9a438abbee668ac4637d4d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_eaa2ffabafec42aabda484540386bb22",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2070
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_0b8fd093afe04dd7bc5612dd282eb0e6",
+        "op": "value.literal",
+        "inputs": {
+          "value": true
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n48"
-            }
-          ],
-          "value": {
-            "node": "n52"
-          },
-          "type_comment": null
         },
-        "editor": {
-          "x": 460,
-          "y": 2256
-        }
+        "name": "Value"
       },
       {
-        "id": "n48",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n49"
+        "id": "program_f7cdfaee208740fca5a8eee1336d1305",
+        "op": "property.reference",
+        "inputs": {
+          "property": "visible"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "visible",
-          "ctx": {
-            "node": "n51"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 2304
-        }
+          "x": -320,
+          "y": 2250
+        },
+        "name": "visible"
       },
       {
-        "id": "n49",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n50"
+        "id": "program_78bdb0a065484efaaac517ca9d3023a3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "boolean",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 2496
+          "x": -320,
+          "y": 2340
         },
-        "value": true
+        "name": "self"
       },
       {
-        "id": "n53",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n54"
+        "id": "program_0395975f589f4e45bc3271262a036429",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "LooseObject",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
           },
-          "body": [
-            {
-              "node": "n58"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n55"
-            },
-            {
-              "node": "n56"
-            },
-            {
-              "node": "n57"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.If",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "test": {
-            "node": "n59"
-          },
-          "body": [
-            {
-              "node": "n63"
-            },
-            {
-              "node": "n127"
-            }
-          ],
-          "orelse": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n60"
-          },
-          "attr": "visible",
-          "ctx": {
-            "node": "n62"
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 2832
-        }
+          "x": 0,
+          "y": 90
+        },
+        "name": "draw",
+        "body_scope": "LooseObject.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n60",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n61"
+        "id": "program_dbb36f5247d74bcbb2d01aff0dcd98fa",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_e0a5962de02b477fac3d21829e8c8775",
+        "op": "property.read",
+        "inputs": {
+          "property": "visible"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "visible"
+      },
+      {
+        "id": "program_a50df36f953b4ddab01d68b3d1bcb565",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_4e1b3d5ca9c24828ada509fd1654a9b8",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 270
+        }
+      },
+      {
+        "id": "program_4633084f86b3460c970baded90fef9a8",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "keyword_names": [],
+        "name": "polygon",
+        "argument_count": 2
+      },
+      {
+        "id": "program_001939fb6535451d8981acc0e8336900",
+        "op": "property.read",
+        "inputs": {
+          "property": "polygon"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "polygon"
+      },
+      {
+        "id": "program_6206887e5d3a47258fedae7ef9ca27cd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_0ac89d92939f4b87a8be29236935bfbb",
+        "op": "collection.list",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_ed87083433aa46baae427a96c9cfe4b7",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_544d1a410b544cd792d7c7f31f54fd34",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_9d9b3c7d1aff48f883dcf44de790a9bd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 900
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_1c32bc96974c4195a9ed4c11af69c220",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_c57bd38f3c8e464f85cc859fa5c692ec",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1080
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_c5cb4b9db4a9471a8cc642c49e2370e4",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_f62669957d8b441088f4eb2a567d958b",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        }
+      },
+      {
+        "id": "program_3cee2ce6eaa34f91832e9c28175a35d7",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_f7a3fa930288473d8b2aa91aa110d519",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1440
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_bf54a8fba0d0402ebcd387cd7daff269",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_48d1f6eb604c452ba29c23024cba5984",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1620
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_ec3ccda9aa7549fa945c5e554332136c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_2440cd9daa8e446892ae2234d343a3f1",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1800
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_e1ef82f8094c493ab4ed9e1201c6f249",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        }
+      },
+      {
+        "id": "program_82ebc829d93b45e697091a215ffa38b0",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_493845f4e04c4a4b9e64c0c3546e8e7a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_35b81f775f5841d39fa4f694446b2dfa",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2160
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_fe261a8e54b44ead80ade8ef8ddc7f8b",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2250
+        }
+      },
+      {
+        "id": "program_a21874e0b4d74dc597259f0b049eff03",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_7734180abb514f7ebee3a8c8b5e85455",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_c7cd79364fef4db184405ad8a7074fb7",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2520
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_d4c56ce25cec4d4994f44e023c109d67",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_617505ae62d44a61aa2a4ac2d241e21b",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        }
+      },
+      {
+        "id": "program_2049bf7c9f2d491a91bd4df345e11078",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_9ddf3f27563b46679b25a080380e18c9",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2880
-        }
-      },
-      {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n64"
-          }
         },
-        "editor": {
-          "x": 690,
-          "y": 3024
-        }
+        "name": "self"
       },
       {
-        "id": "n64",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n65"
+        "id": "program_b9b2380400104c44a9f86d00f626749e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "args": [
-            {
-              "node": "n69"
-            },
-            {
-              "node": "n126"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 3072
-        }
+          "x": -320,
+          "y": 2970
+        },
+        "name": "Value"
       },
       {
-        "id": "n65",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n66"
+        "id": "program_9c36a1e656bc4514939959f86f1d90a7",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "polygon",
-          "ctx": {
-            "node": "n68"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3120
+          "x": -320,
+          "y": 3060
         }
       },
       {
-        "id": "n66",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n67"
-          }
+        "id": "program_0a8a1e5ae71f42b8a0157ac3561a5a8a",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
         },
-        "editor": {
-          "x": 1380,
-          "y": 3168
-        }
-      },
-      {
-        "id": "n67",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.List",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n70"
-            },
-            {
-              "node": "n80"
-            },
-            {
-              "node": "n93"
-            },
-            {
-              "node": "n109"
-            }
-          ],
-          "ctx": {
-            "node": "n125"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n71"
-            },
-            {
-              "node": "n75"
-            }
-          ],
-          "ctx": {
-            "node": "n79"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n72"
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n74"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n73"
-          }
+          "x": -320,
+          "y": 3150
         },
-        "editor": {
-          "x": 1840,
-          "y": 3456
-        }
+        "name": "y"
       },
       {
-        "id": "n73",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3552
-        }
-      },
-      {
-        "id": "n75",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n76"
+        "id": "program_2c4e03955aae42ce8e0200aebb6cd416",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n78"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
+          "x": -320,
+          "y": 3240
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_277dc625ccf34bc8bff6e41f49b757c5",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3330
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2b4c2803c1874262b4e03b5027b8f9d2",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              113,
+              99,
+              70
+            ]
+          }
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_911c8a38ab874bbaaede10156aa2b50d",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3510
+        }
+      },
+      {
+        "id": "program_f5c47e7b26b047d2886a8056cf684b8e",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n77"
-          }
         },
-        "editor": {
-          "x": 1840,
-          "y": 3648
-        }
+        "keyword_names": [],
+        "name": "line",
+        "argument_count": 5
       },
       {
-        "id": "n77",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 3696
-        }
-      },
-      {
-        "id": "n78",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3744
-        }
-      },
-      {
-        "id": "n79",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3792
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n81"
-            },
-            {
-              "node": "n88"
-            }
-          ],
-          "ctx": {
-            "node": "n92"
-          }
+        "id": "program_0f95418cf0ce4dd480dec64169561ce9",
+        "op": "property.read",
+        "inputs": {
+          "property": "line"
         },
-        "editor": {
-          "x": 1380,
-          "y": 3840
-        }
-      },
-      {
-        "id": "n81",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n82"
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n86"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3690
+        },
+        "name": "line"
+      },
+      {
+        "id": "program_bce749235ac941eabc4535c4e62d76cf",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n87"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 3888
-        }
+          "x": -320,
+          "y": 3780
+        },
+        "name": "canvas"
       },
       {
-        "id": "n82",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n83"
+        "id": "program_3f4e1c8eba5b4f97a5f0a055ff3bfbc4",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n85"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 3936
+          "x": -320,
+          "y": 3870
         }
       },
       {
-        "id": "n83",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n84"
-          }
+        "id": "program_a972b12e43f8439fa591d8cba790d86e",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
         },
-        "editor": {
-          "x": 2070,
-          "y": 3984
-        }
-      },
-      {
-        "id": "n84",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 4032
-        }
-      },
-      {
-        "id": "n85",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 4080
-        }
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4128
-        }
-      },
-      {
-        "id": "n87",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4176
-        },
-        "value": 4
-      },
-      {
-        "id": "n88",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n89"
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n91"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 4224
-        }
+          "x": -320,
+          "y": 3960
+        },
+        "name": "x"
       },
       {
-        "id": "n89",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n90"
+        "id": "program_76e73a9f03a94037a1eb906ed99cb47b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 4272
+          "x": -320,
+          "y": 4050
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_6e37c4a7280c45edb49e4cd760a5eb9a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_926917007257423babd592a5feccff08",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4230
         }
       },
       {
-        "id": "n90",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_84eb02e8f3d543ff83b4d5b508f4eb50",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 2070,
+          "x": -320,
           "y": 4320
-        }
-      },
-      {
-        "id": "n91",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4368
-        }
-      },
-      {
-        "id": "n92",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4416
-        }
-      },
-      {
-        "id": "n93",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n94"
-            },
-            {
-              "node": "n101"
-            }
-          ],
-          "ctx": {
-            "node": "n108"
-          }
         },
-        "editor": {
-          "x": 1380,
-          "y": 4464
-        }
+        "name": "y"
       },
       {
-        "id": "n94",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n95"
+        "id": "program_946f36381c1e4a0db7cd8e7634eaabc9",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n99"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4410
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_9b72bf24b0e44d749c60c26122e5de64",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "right": {
-            "node": "n100"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 4512
-        }
+          "x": -320,
+          "y": 4500
+        },
+        "name": "Value"
       },
       {
-        "id": "n95",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n96"
+        "id": "program_bf51862b4f354d4da225e267bee64fba",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n98"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 4560
+          "x": -320,
+          "y": 4590
         }
       },
       {
-        "id": "n96",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n97"
-          }
+        "id": "program_318eadcceae34dc0be5dec9547fe3f89",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
         },
-        "editor": {
-          "x": 2070,
-          "y": 4608
-        }
-      },
-      {
-        "id": "n97",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 4656
-        }
-      },
-      {
-        "id": "n98",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 4704
-        }
-      },
-      {
-        "id": "n99",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4752
-        }
-      },
-      {
-        "id": "n100",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4800
-        },
-        "value": 3
-      },
-      {
-        "id": "n101",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n102"
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n106"
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4680
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_0627a9e4d3b1436d81cfeae1e297e59f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n107"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 4848
-        }
+          "x": -320,
+          "y": 4770
+        },
+        "name": "self"
       },
       {
-        "id": "n102",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n103"
+        "id": "program_b9c655be7abe4ae4b8e3dbff868e99f9",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n105"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 4896
-        }
+          "x": -320,
+          "y": 4860
+        },
+        "name": "Value"
       },
       {
-        "id": "n103",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n104"
+        "id": "program_26d8d594914e44dfac11d096fb425ade",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 4944
+          "x": -320,
+          "y": 4950
         }
       },
       {
-        "id": "n104",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_933ae587ff33490fb2b8f2fcb9924963",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 2300,
-          "y": 4992
-        }
-      },
-      {
-        "id": "n105",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
+          "x": -320,
           "y": 5040
-        }
-      },
-      {
-        "id": "n106",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5088
-        }
-      },
-      {
-        "id": "n107",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5136
         },
-        "value": 3
+        "name": "y"
       },
       {
-        "id": "n108",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5184
-        }
-      },
-      {
-        "id": "n109",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n110"
-            },
-            {
-              "node": "n117"
-            }
-          ],
-          "ctx": {
-            "node": "n124"
+        "id": "program_c67bb9bcd93344b9b652c180b266d710",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 5232
-        }
+          "x": -320,
+          "y": 5130
+        },
+        "name": "self"
       },
       {
-        "id": "n110",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n111"
+        "id": "program_83fda4bbbcb44a729670cd2b068cdadc",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "op": {
-            "node": "n115"
-          },
-          "right": {
-            "node": "n116"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 5280
-        }
+          "x": -320,
+          "y": 5220
+        },
+        "name": "Value"
       },
       {
-        "id": "n111",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
+        "id": "program_c9030730d2734557a73ce0d13ed8ec10",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n112"
+            "$tuple": [
+              163,
+              141,
+              95
+            ]
+          }
+        },
+        "scope": "LooseObject.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n114"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 5328
-        }
-      },
-      {
-        "id": "n112",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n113"
-          }
+          "x": -320,
+          "y": 5310
         },
-        "editor": {
-          "x": 2070,
-          "y": 5376
-        }
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_b315cba0e9c04911a6da47289768f712",
+          "value"
+        ],
+        "to": [
+          "program_d77dc6a0d65f4a2ba1653d2cce1fa7f5",
+          "base:0"
+        ]
       },
       {
-        "id": "n113",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 5424
-        }
+        "from": [
+          "program_2876f9fc1c42445ab6fbbd98c5bbf5eb",
+          "value"
+        ],
+        "to": [
+          "program_202464abe7884ceeac08f62f568150cc",
+          "function"
+        ]
       },
       {
-        "id": "n114",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 5472
-        }
+        "from": [
+          "program_202464abe7884ceeac08f62f568150cc",
+          "value"
+        ],
+        "to": [
+          "program_a1e7c528358c44fd9109e1e167dd04a1",
+          "object"
+        ]
       },
       {
-        "id": "n115",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5520
-        }
+        "from": [
+          "program_a1e7c528358c44fd9109e1e167dd04a1",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "function"
+        ]
       },
       {
-        "id": "n116",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5568
-        },
-        "value": 1
+        "from": [
+          "program_8a83edebeaf541198369af84a717cedf",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "argument:0"
+        ]
       },
       {
-        "id": "n117",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n118"
-          },
-          "op": {
-            "node": "n122"
-          },
-          "right": {
-            "node": "n123"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 5616
-        }
+        "from": [
+          "program_51d8a0d2044040f29151d8bf4602d182",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "argument:1"
+        ]
       },
       {
-        "id": "n118",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n119"
-          },
-          "attr": "y",
-          "ctx": {
-            "node": "n121"
-          }
-        },
-        "editor": {
-          "x": 1840,
-          "y": 5664
-        }
+        "from": [
+          "program_bfe2db350de64618833663b2e7a5db4a",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "argument:2"
+        ]
       },
       {
-        "id": "n119",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n120"
-          }
-        },
-        "editor": {
-          "x": 2070,
-          "y": 5712
-        }
+        "from": [
+          "program_da853cb12fa24da59c81a2908fd57859",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "argument:3"
+        ]
       },
       {
-        "id": "n120",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 5760
-        }
+        "from": [
+          "program_e6cac3ec23ab4188a503e446e7e6b3d9",
+          "value"
+        ],
+        "to": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "argument:4"
+        ]
       },
       {
-        "id": "n121",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 5808
-        }
+        "from": [
+          "program_98709f4da0a24461beba95071e083fbb",
+          "value"
+        ],
+        "to": [
+          "program_d16093850b794edf8f64a7c0d85a2633",
+          "value"
+        ]
       },
       {
-        "id": "n122",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5856
-        }
+        "from": [
+          "program_aa2ddb30fc074b319884c2162ee0f7c3",
+          "body"
+        ],
+        "to": [
+          "program_d16093850b794edf8f64a7c0d85a2633",
+          "exec"
+        ]
       },
       {
-        "id": "n123",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5904
-        },
-        "value": 4
+        "from": [
+          "program_6da740c066c243fd948356a2f788973e",
+          "value"
+        ],
+        "to": [
+          "program_8cad7828ba144c338ba69f703f7c7d1d",
+          "item:0"
+        ]
       },
       {
-        "id": "n124",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5952
-        }
+        "from": [
+          "program_f51bcf20587045b78f289e449b8e1916",
+          "value"
+        ],
+        "to": [
+          "program_8cad7828ba144c338ba69f703f7c7d1d",
+          "item:1"
+        ]
       },
       {
-        "id": "n125",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6000
-        }
+        "from": [
+          "program_8cad7828ba144c338ba69f703f7c7d1d",
+          "value"
+        ],
+        "to": [
+          "program_e6bf4f6615f34faeac1784b50915849f",
+          "value"
+        ]
       },
       {
-        "id": "n126",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6048
-        },
-        "value": {
-          "$tuple": [
-            113,
-            99,
-            70
-          ]
-        }
+        "from": [
+          "program_a050790306b4431e8a9d43478462d683",
+          "value"
+        ],
+        "to": [
+          "program_e9dd953e6fb44a6dae6361bc9b836986",
+          "object"
+        ]
       },
       {
-        "id": "n127",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n128"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 6096
-        }
+        "from": [
+          "program_e9dd953e6fb44a6dae6361bc9b836986",
+          "value"
+        ],
+        "to": [
+          "program_b75c71d610b741cc89f667cc4c9edcdb",
+          "item:0"
+        ]
       },
       {
-        "id": "n128",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n129"
-          },
-          "args": [
-            {
-              "node": "n133"
-            },
-            {
-              "node": "n140"
-            },
-            {
-              "node": "n147"
-            },
-            {
-              "node": "n154"
-            },
-            {
-              "node": "n161"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 920,
-          "y": 6144
-        }
+        "from": [
+          "program_38b507e5ec2b4ff39c2b51b15e9feb5d",
+          "value"
+        ],
+        "to": [
+          "program_f4be8fca6b6f40a18a0b508750c70ead",
+          "object"
+        ]
       },
       {
-        "id": "n129",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n130"
-          },
-          "attr": "line",
-          "ctx": {
-            "node": "n132"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 6192
-        }
+        "from": [
+          "program_f4be8fca6b6f40a18a0b508750c70ead",
+          "value"
+        ],
+        "to": [
+          "program_b75c71d610b741cc89f667cc4c9edcdb",
+          "item:1"
+        ]
       },
       {
-        "id": "n130",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n131"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 6240
-        }
+        "from": [
+          "program_b75c71d610b741cc89f667cc4c9edcdb",
+          "value"
+        ],
+        "to": [
+          "program_e6bf4f6615f34faeac1784b50915849f",
+          "target:0"
+        ]
       },
       {
-        "id": "n131",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6288
-        }
+        "from": [
+          "program_d16093850b794edf8f64a7c0d85a2633",
+          "exec"
+        ],
+        "to": [
+          "program_e6bf4f6615f34faeac1784b50915849f",
+          "exec"
+        ]
       },
       {
-        "id": "n132",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6336
-        }
+        "from": [
+          "program_d32eee7546fc46258c8e0fb30e45f301",
+          "value"
+        ],
+        "to": [
+          "program_709ab03a81db47fdba2a71e6f7122ef0",
+          "value"
+        ]
       },
       {
-        "id": "n133",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n134"
-          },
-          "op": {
-            "node": "n138"
-          },
-          "right": {
-            "node": "n139"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 6384
-        }
+        "from": [
+          "program_64436d8c1f9a438abbee668ac4637d4d",
+          "value"
+        ],
+        "to": [
+          "program_cf32fbb30db943179ee6586256ec80f4",
+          "object"
+        ]
       },
       {
-        "id": "n134",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n135"
-          },
-          "attr": "x",
-          "ctx": {
-            "node": "n137"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 6432
-        }
+        "from": [
+          "program_cf32fbb30db943179ee6586256ec80f4",
+          "value"
+        ],
+        "to": [
+          "program_709ab03a81db47fdba2a71e6f7122ef0",
+          "target:0"
+        ]
       },
       {
-        "id": "n135",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n136"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 6480
-        }
+        "from": [
+          "program_e6bf4f6615f34faeac1784b50915849f",
+          "exec"
+        ],
+        "to": [
+          "program_709ab03a81db47fdba2a71e6f7122ef0",
+          "exec"
+        ]
       },
       {
-        "id": "n136",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 6528
-        }
+        "from": [
+          "program_0b8fd093afe04dd7bc5612dd282eb0e6",
+          "value"
+        ],
+        "to": [
+          "program_eaa2ffabafec42aabda484540386bb22",
+          "value"
+        ]
       },
       {
-        "id": "n137",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6576
-        }
+        "from": [
+          "program_78bdb0a065484efaaac517ca9d3023a3",
+          "value"
+        ],
+        "to": [
+          "program_f7cdfaee208740fca5a8eee1336d1305",
+          "object"
+        ]
       },
       {
-        "id": "n138",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6624
-        }
+        "from": [
+          "program_f7cdfaee208740fca5a8eee1336d1305",
+          "value"
+        ],
+        "to": [
+          "program_eaa2ffabafec42aabda484540386bb22",
+          "target:0"
+        ]
       },
       {
-        "id": "n139",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6672
-        },
-        "value": 1
+        "from": [
+          "program_709ab03a81db47fdba2a71e6f7122ef0",
+          "exec"
+        ],
+        "to": [
+          "program_eaa2ffabafec42aabda484540386bb22",
+          "exec"
+        ]
       },
       {
-        "id": "n140",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n141"
-          },
-          "op": {
-            "node": "n145"
-          },
-          "right": {
-            "node": "n146"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 6720
-        }
+        "from": [
+          "program_d77dc6a0d65f4a2ba1653d2cce1fa7f5",
+          "body"
+        ],
+        "to": [
+          "program_aa2ddb30fc074b319884c2162ee0f7c3",
+          "exec"
+        ]
       },
       {
-        "id": "n141",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n142"
-          },
-          "attr": "y",
-          "ctx": {
-            "node": "n144"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 6768
-        }
+        "from": [
+          "program_a50df36f953b4ddab01d68b3d1bcb565",
+          "value"
+        ],
+        "to": [
+          "program_e0a5962de02b477fac3d21829e8c8775",
+          "object"
+        ]
       },
       {
-        "id": "n142",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n143"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 6816
-        }
+        "from": [
+          "program_e0a5962de02b477fac3d21829e8c8775",
+          "value"
+        ],
+        "to": [
+          "program_dbb36f5247d74bcbb2d01aff0dcd98fa",
+          "condition"
+        ]
       },
       {
-        "id": "n143",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 6864
-        }
+        "from": [
+          "program_6206887e5d3a47258fedae7ef9ca27cd",
+          "value"
+        ],
+        "to": [
+          "program_001939fb6535451d8981acc0e8336900",
+          "object"
+        ]
       },
       {
-        "id": "n144",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6912
-        }
+        "from": [
+          "program_001939fb6535451d8981acc0e8336900",
+          "value"
+        ],
+        "to": [
+          "program_4633084f86b3460c970baded90fef9a8",
+          "function"
+        ]
       },
       {
-        "id": "n145",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6960
-        }
+        "from": [
+          "program_9d9b3c7d1aff48f883dcf44de790a9bd",
+          "value"
+        ],
+        "to": [
+          "program_544d1a410b544cd792d7c7f31f54fd34",
+          "object"
+        ]
       },
       {
-        "id": "n146",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7008
-        },
-        "value": 3
+        "from": [
+          "program_544d1a410b544cd792d7c7f31f54fd34",
+          "value"
+        ],
+        "to": [
+          "program_ed87083433aa46baae427a96c9cfe4b7",
+          "item:0"
+        ]
       },
       {
-        "id": "n147",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n148"
-          },
-          "op": {
-            "node": "n152"
-          },
-          "right": {
-            "node": "n153"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 7056
-        }
+        "from": [
+          "program_c57bd38f3c8e464f85cc859fa5c692ec",
+          "value"
+        ],
+        "to": [
+          "program_1c32bc96974c4195a9ed4c11af69c220",
+          "object"
+        ]
       },
       {
-        "id": "n148",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n149"
-          },
-          "attr": "x",
-          "ctx": {
-            "node": "n151"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 7104
-        }
+        "from": [
+          "program_1c32bc96974c4195a9ed4c11af69c220",
+          "value"
+        ],
+        "to": [
+          "program_ed87083433aa46baae427a96c9cfe4b7",
+          "item:1"
+        ]
       },
       {
-        "id": "n149",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n150"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 7152
-        }
+        "from": [
+          "program_ed87083433aa46baae427a96c9cfe4b7",
+          "value"
+        ],
+        "to": [
+          "program_0ac89d92939f4b87a8be29236935bfbb",
+          "item:0"
+        ]
       },
       {
-        "id": "n150",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 7200
-        }
+        "from": [
+          "program_f7a3fa930288473d8b2aa91aa110d519",
+          "value"
+        ],
+        "to": [
+          "program_3cee2ce6eaa34f91832e9c28175a35d7",
+          "object"
+        ]
       },
       {
-        "id": "n151",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7248
-        }
+        "from": [
+          "program_3cee2ce6eaa34f91832e9c28175a35d7",
+          "value"
+        ],
+        "to": [
+          "program_f62669957d8b441088f4eb2a567d958b",
+          "a"
+        ]
       },
       {
-        "id": "n152",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7296
-        }
+        "from": [
+          "program_bf54a8fba0d0402ebcd387cd7daff269",
+          "value"
+        ],
+        "to": [
+          "program_f62669957d8b441088f4eb2a567d958b",
+          "b"
+        ]
       },
       {
-        "id": "n153",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7344
-        },
-        "value": 3
+        "from": [
+          "program_f62669957d8b441088f4eb2a567d958b",
+          "value"
+        ],
+        "to": [
+          "program_c5cb4b9db4a9471a8cc642c49e2370e4",
+          "item:0"
+        ]
       },
       {
-        "id": "n154",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n155"
-          },
-          "op": {
-            "node": "n159"
-          },
-          "right": {
-            "node": "n160"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 7392
-        }
+        "from": [
+          "program_ec3ccda9aa7549fa945c5e554332136c",
+          "value"
+        ],
+        "to": [
+          "program_48d1f6eb604c452ba29c23024cba5984",
+          "object"
+        ]
       },
       {
-        "id": "n155",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n156"
-          },
-          "attr": "y",
-          "ctx": {
-            "node": "n158"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 7440
-        }
+        "from": [
+          "program_48d1f6eb604c452ba29c23024cba5984",
+          "value"
+        ],
+        "to": [
+          "program_c5cb4b9db4a9471a8cc642c49e2370e4",
+          "item:1"
+        ]
       },
       {
-        "id": "n156",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n157"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 7488
-        }
+        "from": [
+          "program_c5cb4b9db4a9471a8cc642c49e2370e4",
+          "value"
+        ],
+        "to": [
+          "program_0ac89d92939f4b87a8be29236935bfbb",
+          "item:1"
+        ]
       },
       {
-        "id": "n157",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 7536
-        }
+        "from": [
+          "program_493845f4e04c4a4b9e64c0c3546e8e7a",
+          "value"
+        ],
+        "to": [
+          "program_82ebc829d93b45e697091a215ffa38b0",
+          "object"
+        ]
       },
       {
-        "id": "n158",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7584
-        }
+        "from": [
+          "program_82ebc829d93b45e697091a215ffa38b0",
+          "value"
+        ],
+        "to": [
+          "program_e1ef82f8094c493ab4ed9e1201c6f249",
+          "a"
+        ]
       },
       {
-        "id": "n159",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7632
-        }
+        "from": [
+          "program_35b81f775f5841d39fa4f694446b2dfa",
+          "value"
+        ],
+        "to": [
+          "program_e1ef82f8094c493ab4ed9e1201c6f249",
+          "b"
+        ]
       },
       {
-        "id": "n160",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7680
-        },
-        "value": 3
+        "from": [
+          "program_e1ef82f8094c493ab4ed9e1201c6f249",
+          "value"
+        ],
+        "to": [
+          "program_2440cd9daa8e446892ae2234d343a3f1",
+          "item:0"
+        ]
       },
       {
-        "id": "n161",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 7728
-        },
-        "value": {
-          "$tuple": [
-            163,
-            141,
-            95
-          ]
-        }
+        "from": [
+          "program_7734180abb514f7ebee3a8c8b5e85455",
+          "value"
+        ],
+        "to": [
+          "program_a21874e0b4d74dc597259f0b049eff03",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_a21874e0b4d74dc597259f0b049eff03",
+          "value"
+        ],
+        "to": [
+          "program_fe261a8e54b44ead80ade8ef8ddc7f8b",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_c7cd79364fef4db184405ad8a7074fb7",
+          "value"
+        ],
+        "to": [
+          "program_fe261a8e54b44ead80ade8ef8ddc7f8b",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_fe261a8e54b44ead80ade8ef8ddc7f8b",
+          "value"
+        ],
+        "to": [
+          "program_2440cd9daa8e446892ae2234d343a3f1",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_2440cd9daa8e446892ae2234d343a3f1",
+          "value"
+        ],
+        "to": [
+          "program_0ac89d92939f4b87a8be29236935bfbb",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_9ddf3f27563b46679b25a080380e18c9",
+          "value"
+        ],
+        "to": [
+          "program_2049bf7c9f2d491a91bd4df345e11078",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_2049bf7c9f2d491a91bd4df345e11078",
+          "value"
+        ],
+        "to": [
+          "program_617505ae62d44a61aa2a4ac2d241e21b",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_b9b2380400104c44a9f86d00f626749e",
+          "value"
+        ],
+        "to": [
+          "program_617505ae62d44a61aa2a4ac2d241e21b",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_617505ae62d44a61aa2a4ac2d241e21b",
+          "value"
+        ],
+        "to": [
+          "program_d4c56ce25cec4d4994f44e023c109d67",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2c4e03955aae42ce8e0200aebb6cd416",
+          "value"
+        ],
+        "to": [
+          "program_0a8a1e5ae71f42b8a0157ac3561a5a8a",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_0a8a1e5ae71f42b8a0157ac3561a5a8a",
+          "value"
+        ],
+        "to": [
+          "program_9c36a1e656bc4514939959f86f1d90a7",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_277dc625ccf34bc8bff6e41f49b757c5",
+          "value"
+        ],
+        "to": [
+          "program_9c36a1e656bc4514939959f86f1d90a7",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_9c36a1e656bc4514939959f86f1d90a7",
+          "value"
+        ],
+        "to": [
+          "program_d4c56ce25cec4d4994f44e023c109d67",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_d4c56ce25cec4d4994f44e023c109d67",
+          "value"
+        ],
+        "to": [
+          "program_0ac89d92939f4b87a8be29236935bfbb",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_0ac89d92939f4b87a8be29236935bfbb",
+          "value"
+        ],
+        "to": [
+          "program_4633084f86b3460c970baded90fef9a8",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2b4c2803c1874262b4e03b5027b8f9d2",
+          "value"
+        ],
+        "to": [
+          "program_4633084f86b3460c970baded90fef9a8",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_4633084f86b3460c970baded90fef9a8",
+          "value"
+        ],
+        "to": [
+          "program_4e1b3d5ca9c24828ada509fd1654a9b8",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_dbb36f5247d74bcbb2d01aff0dcd98fa",
+          "then"
+        ],
+        "to": [
+          "program_4e1b3d5ca9c24828ada509fd1654a9b8",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_bce749235ac941eabc4535c4e62d76cf",
+          "value"
+        ],
+        "to": [
+          "program_0f95418cf0ce4dd480dec64169561ce9",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_0f95418cf0ce4dd480dec64169561ce9",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_76e73a9f03a94037a1eb906ed99cb47b",
+          "value"
+        ],
+        "to": [
+          "program_a972b12e43f8439fa591d8cba790d86e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_a972b12e43f8439fa591d8cba790d86e",
+          "value"
+        ],
+        "to": [
+          "program_3f4e1c8eba5b4f97a5f0a055ff3bfbc4",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_6e37c4a7280c45edb49e4cd760a5eb9a",
+          "value"
+        ],
+        "to": [
+          "program_3f4e1c8eba5b4f97a5f0a055ff3bfbc4",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_3f4e1c8eba5b4f97a5f0a055ff3bfbc4",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_946f36381c1e4a0db7cd8e7634eaabc9",
+          "value"
+        ],
+        "to": [
+          "program_84eb02e8f3d543ff83b4d5b508f4eb50",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_84eb02e8f3d543ff83b4d5b508f4eb50",
+          "value"
+        ],
+        "to": [
+          "program_926917007257423babd592a5feccff08",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_9b72bf24b0e44d749c60c26122e5de64",
+          "value"
+        ],
+        "to": [
+          "program_926917007257423babd592a5feccff08",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_926917007257423babd592a5feccff08",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_0627a9e4d3b1436d81cfeae1e297e59f",
+          "value"
+        ],
+        "to": [
+          "program_318eadcceae34dc0be5dec9547fe3f89",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_318eadcceae34dc0be5dec9547fe3f89",
+          "value"
+        ],
+        "to": [
+          "program_bf51862b4f354d4da225e267bee64fba",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_b9c655be7abe4ae4b8e3dbff868e99f9",
+          "value"
+        ],
+        "to": [
+          "program_bf51862b4f354d4da225e267bee64fba",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_bf51862b4f354d4da225e267bee64fba",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_c67bb9bcd93344b9b652c180b266d710",
+          "value"
+        ],
+        "to": [
+          "program_933ae587ff33490fb2b8f2fcb9924963",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_933ae587ff33490fb2b8f2fcb9924963",
+          "value"
+        ],
+        "to": [
+          "program_26d8d594914e44dfac11d096fb425ade",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_83fda4bbbcb44a729670cd2b068cdadc",
+          "value"
+        ],
+        "to": [
+          "program_26d8d594914e44dfac11d096fb425ade",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_26d8d594914e44dfac11d096fb425ade",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_c9030730d2734557a73ce0d13ed8ec10",
+          "value"
+        ],
+        "to": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_f5c47e7b26b047d2886a8056cf684b8e",
+          "value"
+        ],
+        "to": [
+          "program_911c8a38ab874bbaaede10156aa2b50d",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_4e1b3d5ca9c24828ada509fd1654a9b8",
+          "exec"
+        ],
+        "to": [
+          "program_911c8a38ab874bbaaede10156aa2b50d",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_0395975f589f4e45bc3271262a036429",
+          "body"
+        ],
+        "to": [
+          "program_dbb36f5247d74bcbb2d01aff0dcd98fa",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_aa2ddb30fc074b319884c2162ee0f7c3",
+          "exec"
+        ],
+        "to": [
+          "program_0395975f589f4e45bc3271262a036429",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_02777b509ebf4683814663dd96571815",
+          "body"
+        ],
+        "to": [
+          "program_d77dc6a0d65f4a2ba1653d2cce1fa7f5",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "LooseObject": "n0",
-      "LooseObject.__init__": "n3",
-      "LooseObject.draw": "n53"
+      "LooseObject": "program_d77dc6a0d65f4a2ba1653d2cce1fa7f5",
+      "LooseObject.__init__": "program_aa2ddb30fc074b319884c2162ee0f7c3",
+      "LooseObject.draw": "program_0395975f589f4e45bc3271262a036429"
     }
   },
   "editor": {

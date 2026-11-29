@@ -26,32 +26,131 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_10f777d81ce346c9b71c00ff71e9b85f",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "Starfish",
-          "bases": [
-            {
-              "node": "n1"
-            }
+        "id": "program_10f777d81ce346c9b71c00ff71e9b85f",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_1b08fd74e54e4a998323fbb312c9335a",
+        "op": "entity.define",
+        "inputs": {
+          "name": "Starfish"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "Starfish",
+        "body_scope": "Starfish",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_5c7aa13d016045008ee16c8ff9281d77",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_5bf557a8d235481ca51a61d3ef0c5510",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "Starfish",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "name": "__init__",
+        "body_scope": "Starfish.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "seed"
           ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n60"
-            }
-          ],
-          "decorator_list": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_2c72c6563d0e48a0884886e2334806f2",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -59,3234 +158,3713 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
+        "id": "program_cf08961902c94bf398bcbdec42947861",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 230,
-          "y": 48
-        }
+          "x": -320,
+          "y": 90
+        },
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
       },
       {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n4"
+        "id": "program_57f956cfa041454a9939172cfe5fa589",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "body": [
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n33"
-            },
-            {
-              "node": "n44"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n6"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "seed",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n10"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n11"
-          },
-          "args": [
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n18"
-            },
-            {
-              "node": "n20"
-            },
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n22"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 180
         },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
+        "name": "  init  "
       },
       {
-        "id": "n11",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n12"
+        "id": "program_fd059a12da11456d82f900399eecfa59",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
           },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n15"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n13"
-          },
-          "args": [],
-          "keywords": []
+          "x": -320,
+          "y": 270
         },
-        "editor": {
-          "x": 1150,
-          "y": 576
-        }
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
       },
       {
-        "id": "n13",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n14"
+        "id": "program_a303e48f83c44af384c06f07a11c97cd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 624
-        }
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
       },
       {
-        "id": "n14",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_e9e939e2ab5343a3b3145dd1e0f30174",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1610,
-          "y": 672
-        }
+          "x": -320,
+          "y": 450
+        },
+        "name": "x"
       },
       {
-        "id": "n15",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_cc81b1f3b9f04d26b53d348f185d9f0d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 540
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_fd5ceba70c624821bf5bcf2267b26530",
+        "op": "value.literal",
+        "inputs": {
+          "value": 5
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_ae8387b7b05d45248bfa127af251f861",
+        "op": "value.literal",
+        "inputs": {
+          "value": 5
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n17"
-          }
         },
-        "editor": {
-          "x": 920,
-          "y": 768
-        }
+        "name": "Value"
       },
       {
-        "id": "n17",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n19"
-          }
+        "id": "program_2bc2346a6c1448eca6da21269646d6dc",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4
         },
-        "editor": {
-          "x": 920,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 960
-        },
-        "value": 5
-      },
-      {
-        "id": "n21",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1008
-        },
-        "value": 5
-      },
-      {
-        "id": "n22",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1056
-        },
-        "value": 4
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n24"
-            }
-          ],
-          "value": {
-            "node": "n26"
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "random_generator",
-          "ctx": {
-            "node": "n25"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1152
-        }
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
       },
       {
-        "id": "n25",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n27"
+        "id": "program_1bf28840eff644a3b6dfd0f52e5f188b",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "args": [
-            {
-              "node": "n31"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 1248
-        }
+          "x": 0,
+          "y": 900
+        },
+        "target_count": 1
       },
       {
-        "id": "n27",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n28"
+        "id": "program_710b426f91ab472db01068deae574030",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "attr": "Random",
-          "ctx": {
-            "node": "n30"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1296
-        }
+          "x": -320,
+          "y": 990
+        },
+        "keyword_names": [],
+        "name": "Random",
+        "argument_count": 1
       },
       {
-        "id": "n28",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "random",
-          "ctx": {
-            "node": "n29"
+        "id": "program_34d0bbf97b6b478289c63da0b2407809",
+        "op": "property.read",
+        "inputs": {
+          "property": "Random"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1344
-        }
+          "x": -320,
+          "y": 1080
+        },
+        "name": "Random"
       },
       {
-        "id": "n29",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_936528a351e34a6b9ec5d18bee4856d1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "random"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 1392
-        }
+          "x": -320,
+          "y": 1170
+        },
+        "name": "random"
       },
       {
-        "id": "n30",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_0411b142dfb94f9c8b38fb48cf57c2b8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "seed"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 1260
+        },
+        "name": "seed"
+      },
+      {
+        "id": "program_62c7443d3abb4a4fbc4faf7232874cbd",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "random_generator"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "random_generator"
+      },
+      {
+        "id": "program_32d8f0265a0d4a13b4f45c4d8a3a5fb8",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
           "y": 1440
-        }
+        },
+        "target_count": 1
       },
       {
-        "id": "n31",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "seed",
-          "ctx": {
-            "node": "n32"
+        "id": "program_d93cb966e4a3486f9744d82d2f319acb",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1488
-        }
+          "x": -320,
+          "y": 1530
+        },
+        "keyword_names": [],
+        "name": "choice",
+        "argument_count": 1
       },
       {
-        "id": "n32",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_93bf3fe1b20d40338d8d79111cb780db",
+        "op": "property.read",
+        "inputs": {
+          "property": "choice"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
-          "y": 1536
-        }
+          "x": -320,
+          "y": 1620
+        },
+        "name": "choice"
       },
       {
-        "id": "n33",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
+        "id": "program_ab9a3d44db2f4d07b250db3bf9e58513",
+        "op": "variable.read",
+        "inputs": {
+          "name": "random_generator"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "random_generator"
+      },
+      {
+        "id": "program_be0f59be5e4d4d948d0624d2ce6a2b55",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n34"
-            }
-          ],
-          "value": {
-            "node": "n38"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "color",
-        "fields": {
-          "value": {
-            "node": "n35"
-          },
-          "attr": "color",
-          "ctx": {
-            "node": "n37"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n36"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n39"
-          },
-          "args": [
+              "$tuple": [
+                235,
+                115,
+                83
+              ]
+            },
             {
-              "node": "n43"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n40"
-          },
-          "attr": "choice",
-          "ctx": {
-            "node": "n42"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "random_generator",
-          "ctx": {
-            "node": "n41"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2064
-        },
-        "value": [
-          {
-            "$tuple": [
-              235,
-              115,
-              83
-            ]
-          },
-          {
-            "$tuple": [
-              245,
-              183,
-              94
-            ]
-          },
-          {
-            "$tuple": [
-              197,
-              104,
-              157
-            ]
-          },
-          {
-            "$tuple": [
-              255,
-              210,
-              145
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
+              "$tuple": [
+                245,
+                183,
+                94
+              ]
+            },
             {
-              "node": "n45"
+              "$tuple": [
+                197,
+                104,
+                157
+              ]
+            },
+            {
+              "$tuple": [
+                255,
+                210,
+                145
+              ]
             }
-          ],
-          "value": {
-            "node": "n49"
-          },
-          "type_comment": null
+          ]
         },
-        "editor": {
-          "x": 460,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n46"
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "angle",
-          "ctx": {
-            "node": "n48"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 1800
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_d6b472e55a2d4bfeb6bf8c336d1207f5",
+        "op": "property.reference",
+        "inputs": {
+          "property": "color"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "color"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "color"
+      },
+      {
+        "id": "program_976b1c82fbcf4809bef74831bd8e5d75",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_8d69110bf1f84d61a6bc1a76ee724463",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2070
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_da6d396272c143adbad2036e2f6028ea",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
         }
       },
       {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n47"
+        "id": "program_ad498d6da1144af695c16dd11f5e8806",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2208
-        }
+          "x": -320,
+          "y": 2250
+        },
+        "keyword_names": [],
+        "name": "random",
+        "argument_count": 0
       },
       {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n50"
+        "id": "program_7231b0b937ab4659b9650be368673098",
+        "op": "property.read",
+        "inputs": {
+          "property": "random"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n55"
-          },
-          "right": {
-            "node": "n56"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n51"
-          },
-          "args": [],
-          "keywords": []
+          "x": -320,
+          "y": 2340
         },
-        "editor": {
-          "x": 920,
-          "y": 2400
-        }
+        "name": "random"
       },
       {
-        "id": "n51",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n52"
+        "id": "program_f9c1516875ec4d5ab785e05c8d8c3594",
+        "op": "variable.read",
+        "inputs": {
+          "name": "random_generator"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "random",
-          "ctx": {
-            "node": "n54"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "random_generator",
-          "ctx": {
-            "node": "n53"
-          }
+          "x": -320,
+          "y": 2430
         },
-        "editor": {
-          "x": 1380,
-          "y": 2496
-        }
+        "name": "random_generator"
       },
       {
-        "id": "n53",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n57"
+        "id": "program_2306ed79f35d424098f5274383efd770",
+        "op": "property.read",
+        "inputs": {
+          "property": "tau"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "tau",
-          "ctx": {
-            "node": "n59"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n58"
-          }
+          "x": -320,
+          "y": 2520
         },
-        "editor": {
-          "x": 1150,
-          "y": 2736
-        }
+        "name": "tau"
       },
       {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n61"
+        "id": "program_05b081b87ff14049bef5d7ced0013008",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "body": [
-            {
-              "node": "n65"
-            },
-            {
-              "node": "n82"
-            },
-            {
-              "node": "n86"
-            },
-            {
-              "node": "n185"
-            },
-            {
-              "node": "n197"
-            }
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "name": "math"
+      },
+      {
+        "id": "program_79b2efb748cd4d6cb4160974b17f8b8c",
+        "op": "property.reference",
+        "inputs": {
+          "property": "angle"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "angle"
+      },
+      {
+        "id": "program_55ef51d5e65d49bf8714b61cb67631d4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_6aa9b47008bf4fb8a9e45fa79123312b",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "Starfish",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "draw",
+        "body_scope": "Starfish.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
           ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_dcaee0734b434c8ea29ca3c05f0611cd",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 230,
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_e3922567ca97415e941a7a8447cb5a11",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_b113f7ae1d8048a89eda4171db7ec89c",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_d192a7a01c7b49198cda7d47ef957a47",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_de87841360fc4c7786c060d92b52f0f0",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_aaaebd657206444ca95cd61f572eb4d0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_f86f03c66d86498eb078472762341590",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_cb7187288c46409f8d9d247364b8d218",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_02265df6e1de403eab7a7e67d87ed9bc",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_a7e2cc14c221427f8ca3d77d1dfcc1d0",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 810
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_3c6018ffaeff4cdd8f97da7d1294cd41",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2.2
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 900
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2df2212b06414d8dad68e80683a3c277",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "radius"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "name": "radius"
+      },
+      {
+        "id": "program_9d86c148577d411cb0abb6372d70ea30",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1080
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_23faf2bafa6c4821affc5c690f15d991",
+        "op": "collection.comprehension",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "source:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "collection_kind": "list",
+        "generators": [
+          {
+            "filters": 0,
+            "async": false
+          }
+        ]
+      },
+      {
+        "id": "program_454b328be14f41dcb7dde119f1777456",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_51fb8a39db9c47a7ad6f2fa3eb26439f",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        }
+      },
+      {
+        "id": "program_792b1f992aa74f55957247ca719cfbe0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1440
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_830c7c6a5c28411eb9de788fd94f55b1",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        }
+      },
+      {
+        "id": "program_de47f90710344c9fb9bd56ed10ce8fd2",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1620
+        }
+      },
+      {
+        "id": "program_8667b6a678784261910158db80bccc09",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "keyword_names": [],
+        "name": "cos",
+        "argument_count": 1
+      },
+      {
+        "id": "program_cb2ada58db84424584b309f63bbd6fd1",
+        "op": "property.read",
+        "inputs": {
+          "property": "cos"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1800
+        },
+        "name": "cos"
+      },
+      {
+        "id": "program_a57bff84f09345a3b73657b88c9beae3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "math"
+      },
+      {
+        "id": "program_b6dbef12302f448881d9141c1f7a6a3c",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        }
+      },
+      {
+        "id": "program_fe05e7bd1dda4f689886978d0735d102",
+        "op": "property.read",
+        "inputs": {
+          "property": "angle"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "angle"
+      },
+      {
+        "id": "program_0187abfa369a42b3897c66ec50e90374",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2160
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_be0c5016d9954ea090eba3fbaa03c589",
+        "op": "math.divide",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2250
+        }
+      },
+      {
+        "id": "program_00ed05aab06d49fa9921a6f06c9cfdeb",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        }
+      },
+      {
+        "id": "program_d5f6c907d1154c379acd943a9d0cb4d6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "name": "index"
+      },
+      {
+        "id": "program_38cd7f5e8b38475ca5238eb80603685d",
+        "op": "property.read",
+        "inputs": {
+          "property": "pi"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2520
+        },
+        "name": "pi"
+      },
+      {
+        "id": "program_98b2ec176aff450487e613995c754457",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "name": "math"
+      },
+      {
+        "id": "program_c3a32a78e78d44f481b192577bf1b16e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 5
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_1f563f6cacdc4d11bcaffd086e4fc401",
+        "op": "variable.read",
+        "inputs": {
+          "name": "radius"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "radius"
+      },
+      {
+        "id": "program_6c3754d214a04740914df725e7fe4588",
+        "op": "logic.select",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "true": "any",
+            "false": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2880
         }
       },
       {
-        "id": "n61",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n62"
-            },
-            {
-              "node": "n63"
-            },
-            {
-              "node": "n64"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 3072
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n66"
-            }
-          ],
-          "value": {
-            "node": "n72"
+        "id": "program_5ce22d9784f44fedbed64ddb1d0e3b17",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n67"
-            },
-            {
-              "node": "n69"
-            }
-          ],
-          "ctx": {
-            "node": "n71"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 3168
-        }
-      },
-      {
-        "id": "n67",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n68"
-          }
+          "x": -320,
+          "y": 2970
         },
-        "editor": {
-          "x": 920,
-          "y": 3216
-        }
+        "comparisons": [
+          "equal"
+        ],
+        "operand_count": 1
       },
       {
-        "id": "n68",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n70"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n73"
-            },
-            {
-              "node": "n77"
-            }
-          ],
-          "ctx": {
-            "node": "n81"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n74"
+        "id": "program_0e070ef63ac3493e94acde8d685be027",
+        "op": "math.modulo",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n76"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3504
+          "x": -320,
+          "y": 3060
         }
       },
       {
-        "id": "n74",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n75"
+        "id": "program_3fb938755c264d08ae08ab1eaf16742b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3552
-        }
+          "x": -320,
+          "y": 3150
+        },
+        "name": "index"
       },
       {
-        "id": "n75",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_bed9b0e500af4775b1f3ab3019fdf93f",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 3240
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_06ef47f80af943ffa8134edf26e1662e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3330
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_68301670666e42cc983f386c6f3c3462",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_df88f0ed0e9a449899fe06b2bdaf83eb",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.42
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3510
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2d077024f1ab45cab037fde8714fa1ed",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 3600
         }
       },
       {
-        "id": "n76",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3648
-        }
-      },
-      {
-        "id": "n77",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n78"
+        "id": "program_ebaa2a0fc7104f0ea5a85a6107ab4ad4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n80"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3696
-        }
-      },
-      {
-        "id": "n78",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n79"
-          }
+          "x": -320,
+          "y": 3690
         },
-        "editor": {
-          "x": 1150,
-          "y": 3744
-        }
+        "name": "y"
       },
       {
-        "id": "n79",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3792
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3840
-        }
-      },
-      {
-        "id": "n81",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3888
-        }
-      },
-      {
-        "id": "n82",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n83"
-            }
-          ],
-          "value": {
-            "node": "n85"
+        "id": "program_4342232b09f64932aa8494e33a9faf4e",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 3936
-        }
-      },
-      {
-        "id": "n83",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "radius",
-          "ctx": {
-            "node": "n84"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 3984
+          "x": -320,
+          "y": 3780
         }
       },
       {
-        "id": "n84",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4032
-        }
-      },
-      {
-        "id": "n85",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 4080
-        },
-        "value": 2.2
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n87"
-            }
-          ],
-          "value": {
-            "node": "n89"
+        "id": "program_3b623ddfd5cc40b185b8f74a7fa7c88e",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 4128
-        }
-      },
-      {
-        "id": "n87",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "points",
-          "ctx": {
-            "node": "n88"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 4176
+          "x": -320,
+          "y": 3870
         }
       },
       {
-        "id": "n88",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4224
-        }
-      },
-      {
-        "id": "n89",
-        "op": "syntax.ListComp",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elt": {
-            "node": "n90"
+        "id": "program_92376e8f9bd34552ba97cba8d7e0e7ab",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "generators": [
-            {
-              "node": "n178"
-            }
-          ]
-        },
-        "editor": {
-          "x": 690,
-          "y": 4272
-        }
-      },
-      {
-        "id": "n90",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n91"
-            },
-            {
-              "node": "n134"
-            }
-          ],
-          "ctx": {
-            "node": "n177"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
+          "x": -320,
+          "y": 3960
+        },
+        "keyword_names": [],
+        "name": "sin",
+        "argument_count": 1
+      },
+      {
+        "id": "program_33acdace43294f4fba2e9ef291ce2f24",
+        "op": "property.read",
+        "inputs": {
+          "property": "sin"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4050
+        },
+        "name": "sin"
+      },
+      {
+        "id": "program_7ccac7f13f1c457e9d3e5e64fd2fc540",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "math"
+      },
+      {
+        "id": "program_bd2172486201404c880c43e94d707594",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4230
+        }
+      },
+      {
+        "id": "program_e7aa892aa566446dbf59296afb8d1607",
+        "op": "property.read",
+        "inputs": {
+          "property": "angle"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 4320
-        }
+        },
+        "name": "angle"
       },
       {
-        "id": "n91",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n92"
+        "id": "program_a42dda5a0d164f2ca5f2647eb46d9259",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n94"
-          },
-          "right": {
-            "node": "n95"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 4368
-        }
+          "x": -320,
+          "y": 4410
+        },
+        "name": "self"
       },
       {
-        "id": "n92",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n93"
+        "id": "program_34624d9f1bf94897a9f29785d2d3761b",
+        "op": "math.divide",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 4416
+          "x": -320,
+          "y": 4500
         }
       },
       {
-        "id": "n93",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4464
-        }
-      },
-      {
-        "id": "n94",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4512
-        }
-      },
-      {
-        "id": "n95",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n96"
+        "id": "program_3380807f17904d60a6fc552ce2e34226",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "op": {
-            "node": "n122"
-          },
-          "right": {
-            "node": "n123"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 4560
+          "x": -320,
+          "y": 4590
         }
       },
       {
-        "id": "n96",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n97"
+        "id": "program_481f09daf06248ceb21a982dcd0cdc33",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n119"
-          },
-          "right": {
-            "node": "n120"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 4608
-        }
-      },
-      {
-        "id": "n97",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n98"
-          },
-          "args": [
-            {
-              "node": "n102"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 4680
         },
-        "editor": {
-          "x": 1840,
-          "y": 4656
-        }
+        "name": "index"
       },
       {
-        "id": "n98",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n99"
+        "id": "program_5aa60a4d69ab405c9cf2576de7eea379",
+        "op": "property.read",
+        "inputs": {
+          "property": "pi"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "cos",
-          "ctx": {
-            "node": "n101"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 4704
-        }
-      },
-      {
-        "id": "n99",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n100"
-          }
+          "x": -320,
+          "y": 4770
         },
-        "editor": {
-          "x": 2300,
-          "y": 4752
-        }
+        "name": "pi"
       },
       {
-        "id": "n100",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 4800
-        }
-      },
-      {
-        "id": "n101",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 4848
-        }
-      },
-      {
-        "id": "n102",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n103"
+        "id": "program_3c23fdb744254db5b29204bb43b9f25d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n107"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4860
+        },
+        "name": "math"
+      },
+      {
+        "id": "program_40d9fe7c1a594915975414488faf70a9",
+        "op": "value.literal",
+        "inputs": {
+          "value": 5
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "right": {
-            "node": "n108"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 4896
-        }
+          "x": -320,
+          "y": 4950
+        },
+        "name": "Value"
       },
       {
-        "id": "n103",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n104"
+        "id": "program_bfd7a7a834d84154b1a97f4dc5d382be",
+        "op": "variable.read",
+        "inputs": {
+          "name": "radius"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "angle",
-          "ctx": {
-            "node": "n106"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2300,
-          "y": 4944
-        }
-      },
-      {
-        "id": "n104",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n105"
-          }
-        },
-        "editor": {
-          "x": 2530,
-          "y": 4992
-        }
-      },
-      {
-        "id": "n105",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2760,
+          "x": -320,
           "y": 5040
-        }
+        },
+        "name": "radius"
       },
       {
-        "id": "n106",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 5088
-        }
-      },
-      {
-        "id": "n107",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 5136
-        }
-      },
-      {
-        "id": "n108",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n109"
+        "id": "program_4a4a9356bd2840d49d20e133c06fb9df",
+        "op": "logic.select",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "true": "any",
+            "false": "any"
           },
-          "op": {
-            "node": "n117"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5130
+        }
+      },
+      {
+        "id": "program_c8907690d4224d66a9e7b4da3087fb3d",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
           },
-          "right": {
-            "node": "n118"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 2300,
-          "y": 5184
-        }
+          "x": -320,
+          "y": 5220
+        },
+        "comparisons": [
+          "equal"
+        ],
+        "operand_count": 1
       },
       {
-        "id": "n109",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n110"
+        "id": "program_341a7789c47f45a6a43f37cac8e2bb01",
+        "op": "math.modulo",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "op": {
-            "node": "n112"
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5310
+        }
+      },
+      {
+        "id": "program_b517052e208c4410866bb3d8868caf9a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n113"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2530,
-          "y": 5232
-        }
-      },
-      {
-        "id": "n110",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n111"
-          }
+          "x": -320,
+          "y": 5400
         },
-        "editor": {
-          "x": 2760,
-          "y": 5280
-        }
+        "name": "index"
       },
       {
-        "id": "n111",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2990,
-          "y": 5328
-        }
-      },
-      {
-        "id": "n112",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2760,
-          "y": 5376
-        }
-      },
-      {
-        "id": "n113",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n114"
+        "id": "program_1f38609e92034ab0931720de28393955",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "pi",
-          "ctx": {
-            "node": "n116"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2760,
-          "y": 5424
-        }
+          "x": -320,
+          "y": 5490
+        },
+        "name": "Value"
       },
       {
-        "id": "n114",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n115"
+        "id": "program_54a02e09eb7f4151b379b6502c9f1635",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2990,
-          "y": 5472
-        }
-      },
-      {
-        "id": "n115",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 3220,
-          "y": 5520
-        }
-      },
-      {
-        "id": "n116",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2990,
-          "y": 5568
-        }
-      },
-      {
-        "id": "n117",
-        "op": "syntax.Div",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 5616
-        }
-      },
-      {
-        "id": "n118",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 5664
+          "x": -320,
+          "y": 5580
         },
-        "value": 5
+        "name": "Value"
       },
       {
-        "id": "n119",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5712
-        }
-      },
-      {
-        "id": "n120",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "radius",
-          "ctx": {
-            "node": "n121"
+        "id": "program_abd9d147f9484dcab88e460120feb01a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
+          "x": -320,
+          "y": 5670
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_45fda9cf335d4ca98b39db7a55fa3a7e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.42
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 5760
-        }
+        },
+        "name": "Value"
       },
       {
-        "id": "n121",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 5808
-        }
-      },
-      {
-        "id": "n122",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5856
-        }
-      },
-      {
-        "id": "n123",
-        "op": "syntax.IfExp",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "test": {
-            "node": "n124"
+        "id": "program_45a13843528b4bdc8805e25262cff4a2",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "body": {
-            "node": "n132"
-          },
-          "orelse": {
-            "node": "n133"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 5904
-        }
-      },
-      {
-        "id": "n124",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n125"
-          },
-          "ops": [
-            {
-              "node": "n130"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n131"
-            }
-          ]
+          "x": -320,
+          "y": 5850
         },
-        "editor": {
-          "x": 1840,
-          "y": 5952
-        }
+        "name": "index"
       },
       {
-        "id": "n125",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n126"
+        "id": "program_6d3bc934825a47f5be5843215fc71ec9",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "op": {
-            "node": "n128"
-          },
-          "right": {
-            "node": "n129"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 6000
-        }
-      },
-      {
-        "id": "n126",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n127"
-          }
+          "x": -320,
+          "y": 5940
         },
-        "editor": {
-          "x": 2300,
-          "y": 6048
-        }
+        "keyword_names": [],
+        "name": "range",
+        "argument_count": 1
       },
       {
-        "id": "n127",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 6096
-        }
-      },
-      {
-        "id": "n128",
-        "op": "syntax.Mod",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6144
-        }
-      },
-      {
-        "id": "n129",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6192
+        "id": "program_85b69b5ec8324227bffe584207673c04",
+        "op": "variable.read",
+        "inputs": {
+          "name": "range"
         },
-        "value": 2
-      },
-      {
-        "id": "n130",
-        "op": "syntax.Eq",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 6240
-        }
-      },
-      {
-        "id": "n131",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 6288
-        },
-        "value": 0
-      },
-      {
-        "id": "n132",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 6336
-        },
-        "value": 1
-      },
-      {
-        "id": "n133",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 6384
-        },
-        "value": 0.42
-      },
-      {
-        "id": "n134",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n135"
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n137"
-          },
-          "right": {
-            "node": "n138"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 6432
+          "x": -320,
+          "y": 6030
+        },
+        "name": "range"
+      },
+      {
+        "id": "program_0c75177dbe894dd48f21d9a8d967823a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 10
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6120
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e1f927751ce8411abb9338317b523886",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "points"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6210
+        },
+        "name": "points"
+      },
+      {
+        "id": "program_aaec3dd86f8b4ab4bbca1487796a5bea",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 6300
         }
       },
       {
-        "id": "n135",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n136"
+        "id": "program_8ed995c19a474f48ba7304b02ae8b63c",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 6390
+        },
+        "keyword_names": [],
+        "name": "polygon",
+        "argument_count": 2
+      },
+      {
+        "id": "program_9957eaa10b4e46588862eface955a82e",
+        "op": "property.read",
+        "inputs": {
+          "property": "polygon"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 6480
-        }
+        },
+        "name": "polygon"
       },
       {
-        "id": "n136",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6528
-        }
-      },
-      {
-        "id": "n137",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6576
-        }
-      },
-      {
-        "id": "n138",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n139"
+        "id": "program_682d933fbbfa46278792a357df24b514",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n165"
-          },
-          "right": {
-            "node": "n166"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 6624
-        }
+          "x": -320,
+          "y": 6570
+        },
+        "name": "canvas"
       },
       {
-        "id": "n139",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n140"
+        "id": "program_1e302e884e6940868acb45c055b9f142",
+        "op": "variable.read",
+        "inputs": {
+          "name": "points"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n162"
-          },
-          "right": {
-            "node": "n163"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 6672
-        }
-      },
-      {
-        "id": "n140",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n141"
-          },
-          "args": [
-            {
-              "node": "n145"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 6660
         },
-        "editor": {
-          "x": 1840,
-          "y": 6720
-        }
+        "name": "points"
       },
       {
-        "id": "n141",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n142"
+        "id": "program_c9692e6e46b5494d838cedbd2943f49e",
+        "op": "property.read",
+        "inputs": {
+          "property": "color"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "sin",
-          "ctx": {
-            "node": "n144"
+          "outputs": {
+            "value": "color"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 6768
-        }
-      },
-      {
-        "id": "n142",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n143"
-          }
+          "x": -320,
+          "y": 6750
         },
-        "editor": {
-          "x": 2300,
-          "y": 6816
-        }
+        "name": "color"
       },
       {
-        "id": "n143",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 6864
-        }
-      },
-      {
-        "id": "n144",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6912
-        }
-      },
-      {
-        "id": "n145",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n146"
+        "id": "program_696f9dd49a3e40d18284e49b1a31e554",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n150"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6840
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_8a0455fe81d54e5b96bd82ab05b8ac4f",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "right": {
-            "node": "n151"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 6960
+          "x": 0,
+          "y": 6930
         }
       },
       {
-        "id": "n146",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n147"
+        "id": "program_6772315d3c834740a83ea6a413a33532",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any"
           },
-          "attr": "angle",
-          "ctx": {
-            "node": "n149"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2300,
-          "y": 7008
-        }
+          "x": -320,
+          "y": 7020
+        },
+        "keyword_names": [],
+        "name": "pixel",
+        "argument_count": 3
       },
       {
-        "id": "n147",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n148"
+        "id": "program_3911d54fe2d94d91aa01c828b6fd2381",
+        "op": "property.read",
+        "inputs": {
+          "property": "pixel"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2530,
-          "y": 7056
-        }
+          "x": -320,
+          "y": 7110
+        },
+        "name": "pixel"
       },
       {
-        "id": "n148",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_fa4401cb33994f63bdc43772dc64b028",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 2760,
-          "y": 7104
-        }
-      },
-      {
-        "id": "n149",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 7152
-        }
-      },
-      {
-        "id": "n150",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
+          "x": -320,
           "y": 7200
-        }
+        },
+        "name": "canvas"
       },
       {
-        "id": "n151",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n152"
+        "id": "program_af26dda6aa3145d094c6c0870ac1c25f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n160"
-          },
-          "right": {
-            "node": "n161"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2300,
-          "y": 7248
-        }
+          "x": -320,
+          "y": 7290
+        },
+        "name": "x"
       },
       {
-        "id": "n152",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n153"
+        "id": "program_e14cd8818acf4d43b9bdad2f2510fe5e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n155"
-          },
-          "right": {
-            "node": "n156"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2530,
-          "y": 7296
-        }
-      },
-      {
-        "id": "n153",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n154"
-          }
+          "x": -320,
+          "y": 7380
         },
-        "editor": {
-          "x": 2760,
-          "y": 7344
-        }
+        "name": "y"
       },
       {
-        "id": "n154",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2990,
-          "y": 7392
-        }
-      },
-      {
-        "id": "n155",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2760,
-          "y": 7440
-        }
-      },
-      {
-        "id": "n156",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
+        "id": "program_ee08bf824027478f994181025eeb3b29",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n157"
+            "$tuple": [
+              255,
+              235,
+              185
+            ]
+          }
+        },
+        "scope": "Starfish.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "pi",
-          "ctx": {
-            "node": "n159"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 2760,
-          "y": 7488
-        }
-      },
-      {
-        "id": "n157",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n158"
-          }
+          "x": -320,
+          "y": 7470
         },
-        "editor": {
-          "x": 2990,
-          "y": 7536
-        }
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_5c7aa13d016045008ee16c8ff9281d77",
+          "value"
+        ],
+        "to": [
+          "program_1b08fd74e54e4a998323fbb312c9335a",
+          "base:0"
+        ]
       },
       {
-        "id": "n158",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 3220,
-          "y": 7584
-        }
+        "from": [
+          "program_a303e48f83c44af384c06f07a11c97cd",
+          "value"
+        ],
+        "to": [
+          "program_fd059a12da11456d82f900399eecfa59",
+          "function"
+        ]
       },
       {
-        "id": "n159",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2990,
-          "y": 7632
-        }
+        "from": [
+          "program_fd059a12da11456d82f900399eecfa59",
+          "value"
+        ],
+        "to": [
+          "program_57f956cfa041454a9939172cfe5fa589",
+          "object"
+        ]
       },
       {
-        "id": "n160",
-        "op": "syntax.Div",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 7680
-        }
+        "from": [
+          "program_57f956cfa041454a9939172cfe5fa589",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "function"
+        ]
       },
       {
-        "id": "n161",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 7728
-        },
-        "value": 5
+        "from": [
+          "program_e9e939e2ab5343a3b3145dd1e0f30174",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "argument:0"
+        ]
       },
       {
-        "id": "n162",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 7776
-        }
+        "from": [
+          "program_cc81b1f3b9f04d26b53d348f185d9f0d",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "argument:1"
+        ]
       },
       {
-        "id": "n163",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "radius",
-          "ctx": {
-            "node": "n164"
-          }
-        },
-        "editor": {
-          "x": 1840,
-          "y": 7824
-        }
+        "from": [
+          "program_fd5ceba70c624821bf5bcf2267b26530",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "argument:2"
+        ]
       },
       {
-        "id": "n164",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 7872
-        }
+        "from": [
+          "program_ae8387b7b05d45248bfa127af251f861",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "argument:3"
+        ]
       },
       {
-        "id": "n165",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7920
-        }
+        "from": [
+          "program_2bc2346a6c1448eca6da21269646d6dc",
+          "value"
+        ],
+        "to": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "argument:4"
+        ]
       },
       {
-        "id": "n166",
-        "op": "syntax.IfExp",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "test": {
-            "node": "n167"
-          },
-          "body": {
-            "node": "n175"
-          },
-          "orelse": {
-            "node": "n176"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 7968
-        }
+        "from": [
+          "program_cf08961902c94bf398bcbdec42947861",
+          "value"
+        ],
+        "to": [
+          "program_2c72c6563d0e48a0884886e2334806f2",
+          "value"
+        ]
       },
       {
-        "id": "n167",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n168"
-          },
-          "ops": [
-            {
-              "node": "n173"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n174"
-            }
-          ]
-        },
-        "editor": {
-          "x": 1840,
-          "y": 8016
-        }
+        "from": [
+          "program_5bf557a8d235481ca51a61d3ef0c5510",
+          "body"
+        ],
+        "to": [
+          "program_2c72c6563d0e48a0884886e2334806f2",
+          "exec"
+        ]
       },
       {
-        "id": "n168",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n169"
-          },
-          "op": {
-            "node": "n171"
-          },
-          "right": {
-            "node": "n172"
-          }
-        },
-        "editor": {
-          "x": 2070,
-          "y": 8064
-        }
+        "from": [
+          "program_936528a351e34a6b9ec5d18bee4856d1",
+          "value"
+        ],
+        "to": [
+          "program_34d0bbf97b6b478289c63da0b2407809",
+          "object"
+        ]
       },
       {
-        "id": "n169",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n170"
-          }
-        },
-        "editor": {
-          "x": 2300,
-          "y": 8112
-        }
+        "from": [
+          "program_34d0bbf97b6b478289c63da0b2407809",
+          "value"
+        ],
+        "to": [
+          "program_710b426f91ab472db01068deae574030",
+          "function"
+        ]
       },
       {
-        "id": "n170",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 8160
-        }
+        "from": [
+          "program_0411b142dfb94f9c8b38fb48cf57c2b8",
+          "value"
+        ],
+        "to": [
+          "program_710b426f91ab472db01068deae574030",
+          "argument:0"
+        ]
       },
       {
-        "id": "n171",
-        "op": "syntax.Mod",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 8208
-        }
+        "from": [
+          "program_710b426f91ab472db01068deae574030",
+          "value"
+        ],
+        "to": [
+          "program_1bf28840eff644a3b6dfd0f52e5f188b",
+          "value"
+        ]
       },
       {
-        "id": "n172",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 8256
-        },
-        "value": 2
+        "from": [
+          "program_62c7443d3abb4a4fbc4faf7232874cbd",
+          "value"
+        ],
+        "to": [
+          "program_1bf28840eff644a3b6dfd0f52e5f188b",
+          "target:0"
+        ]
       },
       {
-        "id": "n173",
-        "op": "syntax.Eq",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 8304
-        }
+        "from": [
+          "program_2c72c6563d0e48a0884886e2334806f2",
+          "exec"
+        ],
+        "to": [
+          "program_1bf28840eff644a3b6dfd0f52e5f188b",
+          "exec"
+        ]
       },
       {
-        "id": "n174",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 8352
-        },
-        "value": 0
+        "from": [
+          "program_ab9a3d44db2f4d07b250db3bf9e58513",
+          "value"
+        ],
+        "to": [
+          "program_93bf3fe1b20d40338d8d79111cb780db",
+          "object"
+        ]
       },
       {
-        "id": "n175",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 8400
-        },
-        "value": 1
+        "from": [
+          "program_93bf3fe1b20d40338d8d79111cb780db",
+          "value"
+        ],
+        "to": [
+          "program_d93cb966e4a3486f9744d82d2f319acb",
+          "function"
+        ]
       },
       {
-        "id": "n176",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 8448
-        },
-        "value": 0.42
+        "from": [
+          "program_be0f59be5e4d4d948d0624d2ce6a2b55",
+          "value"
+        ],
+        "to": [
+          "program_d93cb966e4a3486f9744d82d2f319acb",
+          "argument:0"
+        ]
       },
       {
-        "id": "n177",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 8496
-        }
+        "from": [
+          "program_d93cb966e4a3486f9744d82d2f319acb",
+          "value"
+        ],
+        "to": [
+          "program_32d8f0265a0d4a13b4f45c4d8a3a5fb8",
+          "value"
+        ]
       },
       {
-        "id": "n178",
-        "op": "syntax.comprehension",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "target": {
-            "node": "n179"
-          },
-          "iter": {
-            "node": "n181"
-          },
-          "ifs": [],
-          "is_async": 0
-        },
-        "editor": {
-          "x": 920,
-          "y": 8544
-        }
+        "from": [
+          "program_976b1c82fbcf4809bef74831bd8e5d75",
+          "value"
+        ],
+        "to": [
+          "program_d6b472e55a2d4bfeb6bf8c336d1207f5",
+          "object"
+        ]
       },
       {
-        "id": "n179",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n180"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 8592
-        }
+        "from": [
+          "program_d6b472e55a2d4bfeb6bf8c336d1207f5",
+          "value"
+        ],
+        "to": [
+          "program_32d8f0265a0d4a13b4f45c4d8a3a5fb8",
+          "target:0"
+        ]
       },
       {
-        "id": "n180",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 8640
-        }
+        "from": [
+          "program_1bf28840eff644a3b6dfd0f52e5f188b",
+          "exec"
+        ],
+        "to": [
+          "program_32d8f0265a0d4a13b4f45c4d8a3a5fb8",
+          "exec"
+        ]
       },
       {
-        "id": "n181",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n182"
-          },
-          "args": [
-            {
-              "node": "n184"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 1150,
-          "y": 8688
-        }
+        "from": [
+          "program_f9c1516875ec4d5ab785e05c8d8c3594",
+          "value"
+        ],
+        "to": [
+          "program_7231b0b937ab4659b9650be368673098",
+          "object"
+        ]
       },
       {
-        "id": "n182",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "range",
-          "ctx": {
-            "node": "n183"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 8736
-        }
+        "from": [
+          "program_7231b0b937ab4659b9650be368673098",
+          "value"
+        ],
+        "to": [
+          "program_ad498d6da1144af695c16dd11f5e8806",
+          "function"
+        ]
       },
       {
-        "id": "n183",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 8784
-        }
+        "from": [
+          "program_ad498d6da1144af695c16dd11f5e8806",
+          "value"
+        ],
+        "to": [
+          "program_da6d396272c143adbad2036e2f6028ea",
+          "a"
+        ]
       },
       {
-        "id": "n184",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 8832
-        },
-        "value": 10
+        "from": [
+          "program_05b081b87ff14049bef5d7ced0013008",
+          "value"
+        ],
+        "to": [
+          "program_2306ed79f35d424098f5274383efd770",
+          "object"
+        ]
       },
       {
-        "id": "n185",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n186"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 8880
-        }
+        "from": [
+          "program_2306ed79f35d424098f5274383efd770",
+          "value"
+        ],
+        "to": [
+          "program_da6d396272c143adbad2036e2f6028ea",
+          "b"
+        ]
       },
       {
-        "id": "n186",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n187"
-          },
-          "args": [
-            {
-              "node": "n191"
-            },
-            {
-              "node": "n193"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 8928
-        }
+        "from": [
+          "program_da6d396272c143adbad2036e2f6028ea",
+          "value"
+        ],
+        "to": [
+          "program_8d69110bf1f84d61a6bc1a76ee724463",
+          "value"
+        ]
       },
       {
-        "id": "n187",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n188"
-          },
-          "attr": "polygon",
-          "ctx": {
-            "node": "n190"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 8976
-        }
+        "from": [
+          "program_55ef51d5e65d49bf8714b61cb67631d4",
+          "value"
+        ],
+        "to": [
+          "program_79b2efb748cd4d6cb4160974b17f8b8c",
+          "object"
+        ]
       },
       {
-        "id": "n188",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n189"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9024
-        }
+        "from": [
+          "program_79b2efb748cd4d6cb4160974b17f8b8c",
+          "value"
+        ],
+        "to": [
+          "program_8d69110bf1f84d61a6bc1a76ee724463",
+          "target:0"
+        ]
       },
       {
-        "id": "n189",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 9072
-        }
+        "from": [
+          "program_32d8f0265a0d4a13b4f45c4d8a3a5fb8",
+          "exec"
+        ],
+        "to": [
+          "program_8d69110bf1f84d61a6bc1a76ee724463",
+          "exec"
+        ]
       },
       {
-        "id": "n190",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9120
-        }
+        "from": [
+          "program_1b08fd74e54e4a998323fbb312c9335a",
+          "body"
+        ],
+        "to": [
+          "program_5bf557a8d235481ca51a61d3ef0c5510",
+          "exec"
+        ]
       },
       {
-        "id": "n191",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "points",
-          "ctx": {
-            "node": "n192"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 9168
-        }
+        "from": [
+          "program_d192a7a01c7b49198cda7d47ef957a47",
+          "value"
+        ],
+        "to": [
+          "program_b113f7ae1d8048a89eda4171db7ec89c",
+          "object"
+        ]
       },
       {
-        "id": "n192",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9216
-        }
+        "from": [
+          "program_b113f7ae1d8048a89eda4171db7ec89c",
+          "value"
+        ],
+        "to": [
+          "program_e3922567ca97415e941a7a8447cb5a11",
+          "item:0"
+        ]
       },
       {
-        "id": "n193",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "color",
-        "fields": {
-          "value": {
-            "node": "n194"
-          },
-          "attr": "color",
-          "ctx": {
-            "node": "n196"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 9264
-        }
+        "from": [
+          "program_aaaebd657206444ca95cd61f572eb4d0",
+          "value"
+        ],
+        "to": [
+          "program_de87841360fc4c7786c060d92b52f0f0",
+          "object"
+        ]
       },
       {
-        "id": "n194",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n195"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9312
-        }
+        "from": [
+          "program_de87841360fc4c7786c060d92b52f0f0",
+          "value"
+        ],
+        "to": [
+          "program_e3922567ca97415e941a7a8447cb5a11",
+          "item:1"
+        ]
       },
       {
-        "id": "n195",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 9360
-        }
+        "from": [
+          "program_e3922567ca97415e941a7a8447cb5a11",
+          "value"
+        ],
+        "to": [
+          "program_dcaee0734b434c8ea29ca3c05f0611cd",
+          "value"
+        ]
       },
       {
-        "id": "n196",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9408
-        }
+        "from": [
+          "program_cb7187288c46409f8d9d247364b8d218",
+          "value"
+        ],
+        "to": [
+          "program_f86f03c66d86498eb078472762341590",
+          "item:0"
+        ]
       },
       {
-        "id": "n197",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n198"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 9456
-        }
+        "from": [
+          "program_02265df6e1de403eab7a7e67d87ed9bc",
+          "value"
+        ],
+        "to": [
+          "program_f86f03c66d86498eb078472762341590",
+          "item:1"
+        ]
       },
       {
-        "id": "n198",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n199"
-          },
-          "args": [
-            {
-              "node": "n203"
-            },
-            {
-              "node": "n205"
-            },
-            {
-              "node": "n207"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 9504
-        }
+        "from": [
+          "program_f86f03c66d86498eb078472762341590",
+          "value"
+        ],
+        "to": [
+          "program_dcaee0734b434c8ea29ca3c05f0611cd",
+          "target:0"
+        ]
       },
       {
-        "id": "n199",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n200"
-          },
-          "attr": "pixel",
-          "ctx": {
-            "node": "n202"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 9552
-        }
+        "from": [
+          "program_6aa9b47008bf4fb8a9e45fa79123312b",
+          "body"
+        ],
+        "to": [
+          "program_dcaee0734b434c8ea29ca3c05f0611cd",
+          "exec"
+        ]
       },
       {
-        "id": "n200",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n201"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9600
-        }
+        "from": [
+          "program_3c6018ffaeff4cdd8f97da7d1294cd41",
+          "value"
+        ],
+        "to": [
+          "program_a7e2cc14c221427f8ca3d77d1dfcc1d0",
+          "value"
+        ]
       },
       {
-        "id": "n201",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 9648
-        }
+        "from": [
+          "program_2df2212b06414d8dad68e80683a3c277",
+          "value"
+        ],
+        "to": [
+          "program_a7e2cc14c221427f8ca3d77d1dfcc1d0",
+          "target:0"
+        ]
       },
       {
-        "id": "n202",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9696
-        }
+        "from": [
+          "program_dcaee0734b434c8ea29ca3c05f0611cd",
+          "exec"
+        ],
+        "to": [
+          "program_a7e2cc14c221427f8ca3d77d1dfcc1d0",
+          "exec"
+        ]
       },
       {
-        "id": "n203",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n204"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 9744
-        }
+        "from": [
+          "program_792b1f992aa74f55957247ca719cfbe0",
+          "value"
+        ],
+        "to": [
+          "program_51fb8a39db9c47a7ad6f2fa3eb26439f",
+          "a"
+        ]
       },
       {
-        "id": "n204",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9792
-        }
+        "from": [
+          "program_a57bff84f09345a3b73657b88c9beae3",
+          "value"
+        ],
+        "to": [
+          "program_cb2ada58db84424584b309f63bbd6fd1",
+          "object"
+        ]
       },
       {
-        "id": "n205",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n206"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 9840
-        }
+        "from": [
+          "program_cb2ada58db84424584b309f63bbd6fd1",
+          "value"
+        ],
+        "to": [
+          "program_8667b6a678784261910158db80bccc09",
+          "function"
+        ]
       },
       {
-        "id": "n206",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9888
-        }
+        "from": [
+          "program_0187abfa369a42b3897c66ec50e90374",
+          "value"
+        ],
+        "to": [
+          "program_fe05e7bd1dda4f689886978d0735d102",
+          "object"
+        ]
       },
       {
-        "id": "n207",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 9936
-        },
-        "value": {
-          "$tuple": [
-            255,
-            235,
-            185
-          ]
-        }
+        "from": [
+          "program_fe05e7bd1dda4f689886978d0735d102",
+          "value"
+        ],
+        "to": [
+          "program_b6dbef12302f448881d9141c1f7a6a3c",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_d5f6c907d1154c379acd943a9d0cb4d6",
+          "value"
+        ],
+        "to": [
+          "program_00ed05aab06d49fa9921a6f06c9cfdeb",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_98b2ec176aff450487e613995c754457",
+          "value"
+        ],
+        "to": [
+          "program_38cd7f5e8b38475ca5238eb80603685d",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_38cd7f5e8b38475ca5238eb80603685d",
+          "value"
+        ],
+        "to": [
+          "program_00ed05aab06d49fa9921a6f06c9cfdeb",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_00ed05aab06d49fa9921a6f06c9cfdeb",
+          "value"
+        ],
+        "to": [
+          "program_be0c5016d9954ea090eba3fbaa03c589",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_c3a32a78e78d44f481b192577bf1b16e",
+          "value"
+        ],
+        "to": [
+          "program_be0c5016d9954ea090eba3fbaa03c589",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_be0c5016d9954ea090eba3fbaa03c589",
+          "value"
+        ],
+        "to": [
+          "program_b6dbef12302f448881d9141c1f7a6a3c",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_b6dbef12302f448881d9141c1f7a6a3c",
+          "value"
+        ],
+        "to": [
+          "program_8667b6a678784261910158db80bccc09",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_8667b6a678784261910158db80bccc09",
+          "value"
+        ],
+        "to": [
+          "program_de47f90710344c9fb9bd56ed10ce8fd2",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_1f563f6cacdc4d11bcaffd086e4fc401",
+          "value"
+        ],
+        "to": [
+          "program_de47f90710344c9fb9bd56ed10ce8fd2",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_de47f90710344c9fb9bd56ed10ce8fd2",
+          "value"
+        ],
+        "to": [
+          "program_830c7c6a5c28411eb9de788fd94f55b1",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_3fb938755c264d08ae08ab1eaf16742b",
+          "value"
+        ],
+        "to": [
+          "program_0e070ef63ac3493e94acde8d685be027",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_bed9b0e500af4775b1f3ab3019fdf93f",
+          "value"
+        ],
+        "to": [
+          "program_0e070ef63ac3493e94acde8d685be027",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_0e070ef63ac3493e94acde8d685be027",
+          "value"
+        ],
+        "to": [
+          "program_5ce22d9784f44fedbed64ddb1d0e3b17",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_06ef47f80af943ffa8134edf26e1662e",
+          "value"
+        ],
+        "to": [
+          "program_5ce22d9784f44fedbed64ddb1d0e3b17",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_5ce22d9784f44fedbed64ddb1d0e3b17",
+          "value"
+        ],
+        "to": [
+          "program_6c3754d214a04740914df725e7fe4588",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_68301670666e42cc983f386c6f3c3462",
+          "value"
+        ],
+        "to": [
+          "program_6c3754d214a04740914df725e7fe4588",
+          "true"
+        ]
+      },
+      {
+        "from": [
+          "program_df88f0ed0e9a449899fe06b2bdaf83eb",
+          "value"
+        ],
+        "to": [
+          "program_6c3754d214a04740914df725e7fe4588",
+          "false"
+        ]
+      },
+      {
+        "from": [
+          "program_6c3754d214a04740914df725e7fe4588",
+          "value"
+        ],
+        "to": [
+          "program_830c7c6a5c28411eb9de788fd94f55b1",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_830c7c6a5c28411eb9de788fd94f55b1",
+          "value"
+        ],
+        "to": [
+          "program_51fb8a39db9c47a7ad6f2fa3eb26439f",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_51fb8a39db9c47a7ad6f2fa3eb26439f",
+          "value"
+        ],
+        "to": [
+          "program_454b328be14f41dcb7dde119f1777456",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ebaa2a0fc7104f0ea5a85a6107ab4ad4",
+          "value"
+        ],
+        "to": [
+          "program_2d077024f1ab45cab037fde8714fa1ed",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_7ccac7f13f1c457e9d3e5e64fd2fc540",
+          "value"
+        ],
+        "to": [
+          "program_33acdace43294f4fba2e9ef291ce2f24",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_33acdace43294f4fba2e9ef291ce2f24",
+          "value"
+        ],
+        "to": [
+          "program_92376e8f9bd34552ba97cba8d7e0e7ab",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_a42dda5a0d164f2ca5f2647eb46d9259",
+          "value"
+        ],
+        "to": [
+          "program_e7aa892aa566446dbf59296afb8d1607",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_e7aa892aa566446dbf59296afb8d1607",
+          "value"
+        ],
+        "to": [
+          "program_bd2172486201404c880c43e94d707594",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_481f09daf06248ceb21a982dcd0cdc33",
+          "value"
+        ],
+        "to": [
+          "program_3380807f17904d60a6fc552ce2e34226",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_3c23fdb744254db5b29204bb43b9f25d",
+          "value"
+        ],
+        "to": [
+          "program_5aa60a4d69ab405c9cf2576de7eea379",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_5aa60a4d69ab405c9cf2576de7eea379",
+          "value"
+        ],
+        "to": [
+          "program_3380807f17904d60a6fc552ce2e34226",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_3380807f17904d60a6fc552ce2e34226",
+          "value"
+        ],
+        "to": [
+          "program_34624d9f1bf94897a9f29785d2d3761b",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_40d9fe7c1a594915975414488faf70a9",
+          "value"
+        ],
+        "to": [
+          "program_34624d9f1bf94897a9f29785d2d3761b",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_34624d9f1bf94897a9f29785d2d3761b",
+          "value"
+        ],
+        "to": [
+          "program_bd2172486201404c880c43e94d707594",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_bd2172486201404c880c43e94d707594",
+          "value"
+        ],
+        "to": [
+          "program_92376e8f9bd34552ba97cba8d7e0e7ab",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_92376e8f9bd34552ba97cba8d7e0e7ab",
+          "value"
+        ],
+        "to": [
+          "program_3b623ddfd5cc40b185b8f74a7fa7c88e",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_bfd7a7a834d84154b1a97f4dc5d382be",
+          "value"
+        ],
+        "to": [
+          "program_3b623ddfd5cc40b185b8f74a7fa7c88e",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_3b623ddfd5cc40b185b8f74a7fa7c88e",
+          "value"
+        ],
+        "to": [
+          "program_4342232b09f64932aa8494e33a9faf4e",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_b517052e208c4410866bb3d8868caf9a",
+          "value"
+        ],
+        "to": [
+          "program_341a7789c47f45a6a43f37cac8e2bb01",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_1f38609e92034ab0931720de28393955",
+          "value"
+        ],
+        "to": [
+          "program_341a7789c47f45a6a43f37cac8e2bb01",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_341a7789c47f45a6a43f37cac8e2bb01",
+          "value"
+        ],
+        "to": [
+          "program_c8907690d4224d66a9e7b4da3087fb3d",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_54a02e09eb7f4151b379b6502c9f1635",
+          "value"
+        ],
+        "to": [
+          "program_c8907690d4224d66a9e7b4da3087fb3d",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c8907690d4224d66a9e7b4da3087fb3d",
+          "value"
+        ],
+        "to": [
+          "program_4a4a9356bd2840d49d20e133c06fb9df",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_abd9d147f9484dcab88e460120feb01a",
+          "value"
+        ],
+        "to": [
+          "program_4a4a9356bd2840d49d20e133c06fb9df",
+          "true"
+        ]
+      },
+      {
+        "from": [
+          "program_45fda9cf335d4ca98b39db7a55fa3a7e",
+          "value"
+        ],
+        "to": [
+          "program_4a4a9356bd2840d49d20e133c06fb9df",
+          "false"
+        ]
+      },
+      {
+        "from": [
+          "program_4a4a9356bd2840d49d20e133c06fb9df",
+          "value"
+        ],
+        "to": [
+          "program_4342232b09f64932aa8494e33a9faf4e",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_4342232b09f64932aa8494e33a9faf4e",
+          "value"
+        ],
+        "to": [
+          "program_2d077024f1ab45cab037fde8714fa1ed",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_2d077024f1ab45cab037fde8714fa1ed",
+          "value"
+        ],
+        "to": [
+          "program_454b328be14f41dcb7dde119f1777456",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_454b328be14f41dcb7dde119f1777456",
+          "value"
+        ],
+        "to": [
+          "program_23faf2bafa6c4821affc5c690f15d991",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_45a13843528b4bdc8805e25262cff4a2",
+          "value"
+        ],
+        "to": [
+          "program_23faf2bafa6c4821affc5c690f15d991",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_85b69b5ec8324227bffe584207673c04",
+          "value"
+        ],
+        "to": [
+          "program_6d3bc934825a47f5be5843215fc71ec9",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_0c75177dbe894dd48f21d9a8d967823a",
+          "value"
+        ],
+        "to": [
+          "program_6d3bc934825a47f5be5843215fc71ec9",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_6d3bc934825a47f5be5843215fc71ec9",
+          "value"
+        ],
+        "to": [
+          "program_23faf2bafa6c4821affc5c690f15d991",
+          "source:0"
+        ]
+      },
+      {
+        "from": [
+          "program_23faf2bafa6c4821affc5c690f15d991",
+          "value"
+        ],
+        "to": [
+          "program_9d86c148577d411cb0abb6372d70ea30",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_e1f927751ce8411abb9338317b523886",
+          "value"
+        ],
+        "to": [
+          "program_9d86c148577d411cb0abb6372d70ea30",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_a7e2cc14c221427f8ca3d77d1dfcc1d0",
+          "exec"
+        ],
+        "to": [
+          "program_9d86c148577d411cb0abb6372d70ea30",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_682d933fbbfa46278792a357df24b514",
+          "value"
+        ],
+        "to": [
+          "program_9957eaa10b4e46588862eface955a82e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_9957eaa10b4e46588862eface955a82e",
+          "value"
+        ],
+        "to": [
+          "program_8ed995c19a474f48ba7304b02ae8b63c",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_1e302e884e6940868acb45c055b9f142",
+          "value"
+        ],
+        "to": [
+          "program_8ed995c19a474f48ba7304b02ae8b63c",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_696f9dd49a3e40d18284e49b1a31e554",
+          "value"
+        ],
+        "to": [
+          "program_c9692e6e46b5494d838cedbd2943f49e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c9692e6e46b5494d838cedbd2943f49e",
+          "value"
+        ],
+        "to": [
+          "program_8ed995c19a474f48ba7304b02ae8b63c",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_8ed995c19a474f48ba7304b02ae8b63c",
+          "value"
+        ],
+        "to": [
+          "program_aaec3dd86f8b4ab4bbca1487796a5bea",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_9d86c148577d411cb0abb6372d70ea30",
+          "exec"
+        ],
+        "to": [
+          "program_aaec3dd86f8b4ab4bbca1487796a5bea",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_fa4401cb33994f63bdc43772dc64b028",
+          "value"
+        ],
+        "to": [
+          "program_3911d54fe2d94d91aa01c828b6fd2381",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_3911d54fe2d94d91aa01c828b6fd2381",
+          "value"
+        ],
+        "to": [
+          "program_6772315d3c834740a83ea6a413a33532",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_af26dda6aa3145d094c6c0870ac1c25f",
+          "value"
+        ],
+        "to": [
+          "program_6772315d3c834740a83ea6a413a33532",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_e14cd8818acf4d43b9bdad2f2510fe5e",
+          "value"
+        ],
+        "to": [
+          "program_6772315d3c834740a83ea6a413a33532",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_ee08bf824027478f994181025eeb3b29",
+          "value"
+        ],
+        "to": [
+          "program_6772315d3c834740a83ea6a413a33532",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_6772315d3c834740a83ea6a413a33532",
+          "value"
+        ],
+        "to": [
+          "program_8a0455fe81d54e5b96bd82ab05b8ac4f",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_aaec3dd86f8b4ab4bbca1487796a5bea",
+          "exec"
+        ],
+        "to": [
+          "program_8a0455fe81d54e5b96bd82ab05b8ac4f",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5bf557a8d235481ca51a61d3ef0c5510",
+          "exec"
+        ],
+        "to": [
+          "program_6aa9b47008bf4fb8a9e45fa79123312b",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_10f777d81ce346c9b71c00ff71e9b85f",
+          "body"
+        ],
+        "to": [
+          "program_1b08fd74e54e4a998323fbb312c9335a",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "Starfish": "n0",
-      "Starfish.__init__": "n3",
-      "Starfish.draw": "n60"
+      "Starfish": "program_1b08fd74e54e4a998323fbb312c9335a",
+      "Starfish.__init__": "program_5bf557a8d235481ca51a61d3ef0c5510",
+      "Starfish.draw": "program_6aa9b47008bf4fb8a9e45fa79123312b"
     }
   },
   "editor": {

@@ -7,7 +7,9 @@ import keyword
 
 from content.files import ROOT, read, write, revision, read_with_revision
 from content.graph import NODES, ports, validate
-from content.ir import decode, encode
+from content.ir import decode
+from content.program import encode
+from content.ids import new_id
 
 
 def definitions(root=ROOT):
@@ -43,13 +45,23 @@ class Project:
         if self.data["kind"]=="level":
             from content.levels import placement_graph
             self.data["graph"]=placement_graph(self.data["level"],self.data.get("graph"))
+        if self.data.get('logic',{}).get('format')=='timecat.program':
+            from content.organization import organize
+            organize(self.data['logic'])
         self.history, self.future = [], []
+        self.base=copy.deepcopy(self.data)
         self.dirty = False
 
     @property
     def level(self): return self.data.get("level")
 
     def graph(self, name="graph"):
+        if name.startswith('timeline:'):
+            parts=name.split(':')[1:];group=self.graph(parts.pop(0))
+            for identifier in parts:
+                node=next(n for n in group['nodes'] if n['id']==identifier and n['op']=='timeline')
+                group=node.setdefault('graph',{'nodes':[],'links':[]})
+            return group
         if name.startswith("function:"):
             host=self.data if self.data["kind"]=="entity" else self.data.setdefault("graph",{})
             return host.setdefault("functions",{}).setdefault(name.split(":",1)[1],{"nodes":[],"links":[]})
@@ -73,6 +85,17 @@ class Project:
             self.history.append(self.data); self.data=self.future.pop(); self.dirty=True
 
     def save(self):
+        current,stamp=read_with_revision(self.path)
+        if current.get('logic',{}).get('format')=='timecat.program':
+            from content.organization import organize
+            organize(current['logic'])
+        if stamp!=self.revision:
+            if self.level:
+                from content.levels import placement_graph
+                current['graph']=placement_graph(current['level'],current.get('graph'))
+            from content.merge import merge
+            self.data=merge(self.base,current,self.data)
+            self.revision=stamp
         if self.data.get("logic"):
             tree=decode(self.data["logic"])
             if not isinstance(tree,ast.Module):tree=ast.fix_missing_locations(ast.Module(body=[tree],type_ignores=[]))
@@ -87,13 +110,17 @@ class Project:
             document["levels"]=[self.level if level["id"]==self.level["id"] else level for level in document["levels"]]
             validate_document(document)
         self.revision=write(self.path,self.data,self.revision)
+        self.base=copy.deepcopy(self.data)
         self.dirty=False
 
     def add_node(self, operation, position, name="graph"):
         if operation not in NODES: raise ValueError("Unknown operation")
         self.checkpoint();graph=self.graph(name)
-        identifier="node_"+str(max([int(node["id"].split("_")[-1]) for node in graph["nodes"] if re.fullmatch(r"node_\d+",node["id"])]+[0])+1)
+        identifier=new_id()
         node={"id":identifier,"op":operation,"inputs":copy.deepcopy(NODES[operation].get("defaults",{})),"editor":{"x":position[0],"y":position[1]}}
+        if operation=='timeline':node.update(name='Timeline',duration=5,graph={'nodes':[],'links':[]})
+        elif operation=='timeline.event':node.update(name='Event',time=0)
+        elif operation=='timeline.interpolate':node.update(name='Track',value_type='number',keyframes=[])
         graph["nodes"].append(node)
         return node
 
@@ -102,11 +129,16 @@ class Project:
         candidate=copy.deepcopy(graph)
         candidate["links"]=[link for link in candidate.get("links",[]) if link["to"]!=list(target)]
         candidate["links"].append({"from":list(source),"to":list(target)})
-        validate(candidate)
+        if candidate.get('format')=='timecat.program':
+            source_node=next(n for n in candidate['nodes'] if n['id']==source[0])
+            if ports(source_node,True).get(source[1])=='execution':candidate['links']=[l for l in candidate['links'] if l['from']!=list(source) or l['to']==list(target)]
+            decode(candidate)
+        else:validate(candidate)
         self.checkpoint();graph.update(candidate)
 
     def add_object(self, record):
         from content.levels import placement_graph
+        if any(item['id']==record['id'] for item in self.level['objects']):raise ValueError('Duplicate entity ID')
         self.checkpoint();self.level["objects"].append(record)
         self.data["graph"]=placement_graph(self.level,self.graph())
 

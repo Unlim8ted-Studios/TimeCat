@@ -12,29 +12,131 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_1b2fe75ee1fc453bb653f25478d49fc4",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "FlyingLeaf",
-          "bases": [
-            {
-              "node": "n1"
-            }
+        "id": "program_1b2fe75ee1fc453bb653f25478d49fc4",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_730bd7482099499983c668bbb7f1c861",
+        "op": "entity.define",
+        "inputs": {
+          "name": "FlyingLeaf"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "FlyingLeaf",
+        "body_scope": "FlyingLeaf",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_da09165aa9084c6ebfa563c34384d49c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Particle"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Particle"
+      },
+      {
+        "id": "program_163cf870b2774787aa65fc8f0a3fafc5",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "FlyingLeaf",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "name": "draw",
+        "body_scope": "FlyingLeaf.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
           ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            }
-          ],
-          "decorator_list": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_bec93e67d8de4b9fadbd0924844cfcb0",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -42,1113 +144,1144 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Particle",
-          "ctx": {
-            "node": "n2"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n4"
+        "id": "program_7bd677c9e82c48f3b28045c4c6624deb",
+        "op": "logic.not",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "body": [
-            {
-              "node": "n8"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "outputs": {
+            "value": "boolean"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 144
+          "x": -320,
+          "y": 90
         }
       },
       {
-        "id": "n4",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n6"
-            },
-            {
-              "node": "n7"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
+        "id": "program_9a3fa0ac15214911a6af5762bca0b0ef",
+        "op": "property.read",
+        "inputs": {
+          "property": "dead"
         },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.If",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "test": {
-            "node": "n9"
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "body": [
-            {
-              "node": "n15"
-            }
-          ],
-          "orelse": []
+          "outputs": {
+            "value": "boolean"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 384
-        }
+          "x": -320,
+          "y": 180
+        },
+        "name": "dead"
       },
       {
-        "id": "n9",
-        "op": "syntax.UnaryOp",
-        "category": "Mathematics",
-        "output_type": "any",
-        "fields": {
-          "op": {
-            "node": "n10"
+        "id": "program_611e2ac0cc64474384b39e8a74da2cb3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "operand": {
-            "node": "n11"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 432
-        }
+          "x": -320,
+          "y": 270
+        },
+        "name": "self"
       },
       {
-        "id": "n10",
-        "op": "syntax.Not",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "boolean",
-        "fields": {
-          "value": {
-            "node": "n12"
+        "id": "program_17cd474945874cd4b83e174f82e7413e",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "attr": "dead",
-          "ctx": {
-            "node": "n14"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 528
+          "x": 0,
+          "y": 360
         }
       },
       {
-        "id": "n12",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n13"
+        "id": "program_66642276b8f948848911c87ff2020f97",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any",
+            "argument:5": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 576
-        }
+          "x": -320,
+          "y": 450
+        },
+        "keyword_names": [],
+        "name": "line",
+        "argument_count": 6
       },
       {
-        "id": "n13",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 624
-        }
-      },
-      {
-        "id": "n14",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 672
-        }
-      },
-      {
-        "id": "n15",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n16"
+        "id": "program_6cf73d7294b54ee0a2bc2b3695998f81",
+        "op": "property.read",
+        "inputs": {
+          "property": "line"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 540
+        },
+        "name": "line"
+      },
+      {
+        "id": "program_cdaefda2d5844fb2a3765023e665f0bb",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_2143b2a37fe64fc899d3208a6e73322c",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
+        },
+        "name": "x"
       },
       {
-        "id": "n16",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n17"
+        "id": "program_13b1823d024e4e7089ab22ef512cfaa2",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n29"
-            },
-            {
-              "node": "n47"
-            },
-            {
-              "node": "n65"
-            },
-            {
-              "node": "n69"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 768
-        }
+          "x": -320,
+          "y": 810
+        },
+        "name": "self"
       },
       {
-        "id": "n17",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n18"
+        "id": "program_b8631d76ef6e49309d27a665a6a5e8e0",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "line",
-          "ctx": {
-            "node": "n20"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n19"
-          }
+          "x": -320,
+          "y": 900
         },
-        "editor": {
-          "x": 1380,
-          "y": 864
-        }
+        "name": "y"
       },
       {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n22"
+        "id": "program_4ecc4f79d0744461bb70a28122822638",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n24"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n23"
-          }
+          "x": -320,
+          "y": 990
         },
-        "editor": {
-          "x": 1380,
-          "y": 1056
-        }
+        "name": "self"
       },
       {
-        "id": "n23",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n26"
+        "id": "program_279ccbcf7e2a4c5eac67f4a090dd7e06",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n28"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1200
+          "x": -320,
+          "y": 1080
         }
       },
       {
-        "id": "n26",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n27"
-          }
+        "id": "program_b06e44ab08614dd99374f45b9c829437",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
         },
-        "editor": {
-          "x": 1380,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 1296
-        }
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n30"
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n34"
-          },
-          "right": {
-            "node": "n35"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1392
+          "x": -320,
+          "y": 1170
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_3c2db755183a431ca25206d0fac47be1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_d0fa4665ff5e4d02ad434b4577234ff8",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
         }
       },
       {
-        "id": "n30",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n31"
+        "id": "program_629f1674ac864643a5a09f0e32618281",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n33"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
+          "x": -320,
           "y": 1440
-        }
-      },
-      {
-        "id": "n31",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n32"
-          }
         },
-        "editor": {
-          "x": 1610,
-          "y": 1488
-        }
+        "keyword_names": [],
+        "name": "cos",
+        "argument_count": 1
       },
       {
-        "id": "n32",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 1536
-        }
-      },
-      {
-        "id": "n33",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n36"
+        "id": "program_bd4299f315be49b9b1d0dc9caef9bb4a",
+        "op": "property.read",
+        "inputs": {
+          "property": "cos"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n45"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "cos"
+      },
+      {
+        "id": "program_a10f99140b82476fa8f1734f98e095f3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n46"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 1680
-        }
+          "x": -320,
+          "y": 1620
+        },
+        "name": "math"
       },
       {
-        "id": "n36",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n37"
+        "id": "program_c507cdfecc9d4c2dac06bc90ebbbf01c",
+        "op": "property.read",
+        "inputs": {
+          "property": "angle"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
-            {
-              "node": "n41"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 1610,
-          "y": 1728
-        }
+          "x": -320,
+          "y": 1710
+        },
+        "name": "angle"
       },
       {
-        "id": "n37",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n38"
+        "id": "program_2edd7fe5ead940dd8a4dece316b43e29",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "cos",
-          "ctx": {
-            "node": "n40"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n39"
-          }
+          "x": -320,
+          "y": 1800
         },
-        "editor": {
-          "x": 2070,
-          "y": 1824
-        }
+        "name": "self"
       },
       {
-        "id": "n39",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n42"
+        "id": "program_6aeb851b509d4718bff692dfbf012495",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "angle",
-          "ctx": {
-            "node": "n44"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 1968
-        }
+          "x": -320,
+          "y": 1890
+        },
+        "name": "Value"
       },
       {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n43"
+        "id": "program_5e5aad6c988b4cd4aedfd7afbd874f83",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 2016
+          "x": -320,
+          "y": 1980
         }
       },
       {
-        "id": "n43",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_fbfc59add7bc49c2916611beb11029a4",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 2300,
-          "y": 2064
-        }
+          "x": -320,
+          "y": 2070
+        },
+        "name": "y"
       },
       {
-        "id": "n44",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_ee0aa5169e1b4f758ef0b9e1f36cc9e3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 2070,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
+          "x": -320,
           "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2208
         },
-        "value": 2
+        "name": "self"
       },
       {
-        "id": "n47",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n48"
+        "id": "program_41fcc62fcf994375b9f9119487542b5b",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "op": {
-            "node": "n52"
-          },
-          "right": {
-            "node": "n53"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2256
+          "x": -320,
+          "y": 2250
         }
       },
       {
-        "id": "n48",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n49"
+        "id": "program_c4f6a9229d144dbe97e139faf827d942",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n51"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n50"
-          }
+          "x": -320,
+          "y": 2340
         },
-        "editor": {
-          "x": 1610,
-          "y": 2352
-        }
+        "keyword_names": [],
+        "name": "sin",
+        "argument_count": 1
       },
       {
-        "id": "n50",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n54"
+        "id": "program_41daece22aa742028f0dd1ac8d92d7a5",
+        "op": "property.read",
+        "inputs": {
+          "property": "sin"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n63"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2430
+        },
+        "name": "sin"
+      },
+      {
+        "id": "program_151362cf66364acebac47652a94933b8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n64"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 2544
-        }
+          "x": -320,
+          "y": 2520
+        },
+        "name": "math"
       },
       {
-        "id": "n54",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n55"
+        "id": "program_c012e764644a4e60a5d03fe5cdd28f24",
+        "op": "property.read",
+        "inputs": {
+          "property": "angle"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
-            {
-              "node": "n59"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 1610,
-          "y": 2592
-        }
+          "x": -320,
+          "y": 2610
+        },
+        "name": "angle"
       },
       {
-        "id": "n55",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n56"
+        "id": "program_f5c30eb512434aa5b0281d4adddec2dc",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "sin",
-          "ctx": {
-            "node": "n58"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n57"
-          }
+          "x": -320,
+          "y": 2700
         },
-        "editor": {
-          "x": 2070,
-          "y": 2688
-        }
+        "name": "self"
       },
       {
-        "id": "n57",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n60"
+        "id": "program_9feeec2d6fb14f27a93fc183cc1debeb",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "angle",
-          "ctx": {
-            "node": "n62"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 2832
-        }
+          "x": -320,
+          "y": 2790
+        },
+        "name": "Value"
       },
       {
-        "id": "n60",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n61"
+        "id": "program_8531fce3f1314e74a66d39e4c5514925",
+        "op": "property.read",
+        "inputs": {
+          "property": "color"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "color"
           }
         },
         "editor": {
-          "x": 2070,
+          "x": -320,
           "y": 2880
-        }
-      },
-      {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3072
         },
-        "value": 2
+        "name": "color"
       },
       {
-        "id": "n65",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "color",
-        "fields": {
-          "value": {
-            "node": "n66"
+        "id": "program_af7cb57de0be4c4387b3f58141e17b91",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "color",
-          "ctx": {
-            "node": "n68"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n67"
-          }
+          "x": -320,
+          "y": 2970
         },
-        "editor": {
-          "x": 1380,
-          "y": 3168
-        }
+        "name": "self"
       },
       {
-        "id": "n67",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n70"
+        "id": "program_c03944dbc048480892eac64db688699f",
+        "op": "property.read",
+        "inputs": {
+          "property": "opacity"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "opacity",
-          "ctx": {
-            "node": "n72"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3312
-        }
+          "x": -320,
+          "y": 3060
+        },
+        "name": "opacity"
       },
       {
-        "id": "n70",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n71"
+        "id": "program_7f42655524ba43cf9ef25e2906ceed23",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "FlyingLeaf.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 3360
-        }
+          "x": -320,
+          "y": 3150
+        },
+        "name": "self"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_da09165aa9084c6ebfa563c34384d49c",
+          "value"
+        ],
+        "to": [
+          "program_730bd7482099499983c668bbb7f1c861",
+          "base:0"
+        ]
       },
       {
-        "id": "n71",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3408
-        }
+        "from": [
+          "program_611e2ac0cc64474384b39e8a74da2cb3",
+          "value"
+        ],
+        "to": [
+          "program_9a3fa0ac15214911a6af5762bca0b0ef",
+          "object"
+        ]
       },
       {
-        "id": "n72",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3456
-        }
+        "from": [
+          "program_9a3fa0ac15214911a6af5762bca0b0ef",
+          "value"
+        ],
+        "to": [
+          "program_7bd677c9e82c48f3b28045c4c6624deb",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_7bd677c9e82c48f3b28045c4c6624deb",
+          "value"
+        ],
+        "to": [
+          "program_bec93e67d8de4b9fadbd0924844cfcb0",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_cdaefda2d5844fb2a3765023e665f0bb",
+          "value"
+        ],
+        "to": [
+          "program_6cf73d7294b54ee0a2bc2b3695998f81",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_6cf73d7294b54ee0a2bc2b3695998f81",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_13b1823d024e4e7089ab22ef512cfaa2",
+          "value"
+        ],
+        "to": [
+          "program_2143b2a37fe64fc899d3208a6e73322c",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_2143b2a37fe64fc899d3208a6e73322c",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_4ecc4f79d0744461bb70a28122822638",
+          "value"
+        ],
+        "to": [
+          "program_b8631d76ef6e49309d27a665a6a5e8e0",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_b8631d76ef6e49309d27a665a6a5e8e0",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_3c2db755183a431ca25206d0fac47be1",
+          "value"
+        ],
+        "to": [
+          "program_b06e44ab08614dd99374f45b9c829437",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_b06e44ab08614dd99374f45b9c829437",
+          "value"
+        ],
+        "to": [
+          "program_279ccbcf7e2a4c5eac67f4a090dd7e06",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_a10f99140b82476fa8f1734f98e095f3",
+          "value"
+        ],
+        "to": [
+          "program_bd4299f315be49b9b1d0dc9caef9bb4a",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_bd4299f315be49b9b1d0dc9caef9bb4a",
+          "value"
+        ],
+        "to": [
+          "program_629f1674ac864643a5a09f0e32618281",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_2edd7fe5ead940dd8a4dece316b43e29",
+          "value"
+        ],
+        "to": [
+          "program_c507cdfecc9d4c2dac06bc90ebbbf01c",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c507cdfecc9d4c2dac06bc90ebbbf01c",
+          "value"
+        ],
+        "to": [
+          "program_629f1674ac864643a5a09f0e32618281",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_629f1674ac864643a5a09f0e32618281",
+          "value"
+        ],
+        "to": [
+          "program_d0fa4665ff5e4d02ad434b4577234ff8",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_6aeb851b509d4718bff692dfbf012495",
+          "value"
+        ],
+        "to": [
+          "program_d0fa4665ff5e4d02ad434b4577234ff8",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_d0fa4665ff5e4d02ad434b4577234ff8",
+          "value"
+        ],
+        "to": [
+          "program_279ccbcf7e2a4c5eac67f4a090dd7e06",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_279ccbcf7e2a4c5eac67f4a090dd7e06",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_ee0aa5169e1b4f758ef0b9e1f36cc9e3",
+          "value"
+        ],
+        "to": [
+          "program_fbfc59add7bc49c2916611beb11029a4",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_fbfc59add7bc49c2916611beb11029a4",
+          "value"
+        ],
+        "to": [
+          "program_5e5aad6c988b4cd4aedfd7afbd874f83",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_151362cf66364acebac47652a94933b8",
+          "value"
+        ],
+        "to": [
+          "program_41daece22aa742028f0dd1ac8d92d7a5",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_41daece22aa742028f0dd1ac8d92d7a5",
+          "value"
+        ],
+        "to": [
+          "program_c4f6a9229d144dbe97e139faf827d942",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_f5c30eb512434aa5b0281d4adddec2dc",
+          "value"
+        ],
+        "to": [
+          "program_c012e764644a4e60a5d03fe5cdd28f24",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c012e764644a4e60a5d03fe5cdd28f24",
+          "value"
+        ],
+        "to": [
+          "program_c4f6a9229d144dbe97e139faf827d942",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c4f6a9229d144dbe97e139faf827d942",
+          "value"
+        ],
+        "to": [
+          "program_41fcc62fcf994375b9f9119487542b5b",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_9feeec2d6fb14f27a93fc183cc1debeb",
+          "value"
+        ],
+        "to": [
+          "program_41fcc62fcf994375b9f9119487542b5b",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_41fcc62fcf994375b9f9119487542b5b",
+          "value"
+        ],
+        "to": [
+          "program_5e5aad6c988b4cd4aedfd7afbd874f83",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_5e5aad6c988b4cd4aedfd7afbd874f83",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_af7cb57de0be4c4387b3f58141e17b91",
+          "value"
+        ],
+        "to": [
+          "program_8531fce3f1314e74a66d39e4c5514925",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_8531fce3f1314e74a66d39e4c5514925",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_7f42655524ba43cf9ef25e2906ceed23",
+          "value"
+        ],
+        "to": [
+          "program_c03944dbc048480892eac64db688699f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c03944dbc048480892eac64db688699f",
+          "value"
+        ],
+        "to": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "argument:5"
+        ]
+      },
+      {
+        "from": [
+          "program_66642276b8f948848911c87ff2020f97",
+          "value"
+        ],
+        "to": [
+          "program_17cd474945874cd4b83e174f82e7413e",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_bec93e67d8de4b9fadbd0924844cfcb0",
+          "then"
+        ],
+        "to": [
+          "program_17cd474945874cd4b83e174f82e7413e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_163cf870b2774787aa65fc8f0a3fafc5",
+          "body"
+        ],
+        "to": [
+          "program_bec93e67d8de4b9fadbd0924844cfcb0",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_730bd7482099499983c668bbb7f1c861",
+          "body"
+        ],
+        "to": [
+          "program_163cf870b2774787aa65fc8f0a3fafc5",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_1b2fe75ee1fc453bb653f25478d49fc4",
+          "body"
+        ],
+        "to": [
+          "program_730bd7482099499983c668bbb7f1c861",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "FlyingLeaf": "n0",
-      "FlyingLeaf.draw": "n3"
+      "FlyingLeaf": "program_730bd7482099499983c668bbb7f1c861",
+      "FlyingLeaf.draw": "program_163cf870b2774787aa65fc8f0a3fafc5"
     }
   },
   "editor": {

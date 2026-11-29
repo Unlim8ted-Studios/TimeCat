@@ -36,6 +36,7 @@ def save_document(path, document):
                     "level": level, "graph": placement_graph(level), "editor": {}}
         else:
             data = read(file)
+            if apply_circuits(data)==level:continue
             data["level"] = copy.deepcopy(level)
             data["graph"] = placement_graph(level, data.get("graph"))
         write(file, data)

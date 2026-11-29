@@ -10,6 +10,7 @@ import {
   snap,
 } from "./state.js";
 const mapOffset = section => section.scene === "origin" ? 180 : 0;
+import {levelFields} from './level_settings.js';
 export function sectionBounds(section) {
   let left = section.left, right = section.right, bottom = section.floor - 12,
     top = section.floor + 36;
@@ -266,6 +267,8 @@ export function worldDown(canvas, event, space) {
     return;
   }
   if (event.button !== 0) return;
+  const checkpoint=S.doc.levels.find(section=>Math.hypot((point.x-section.checkpoint[0])*S.mapZoom,(point.y-section.checkpoint[1]-mapOffset(section))*S.mapZoom)<9);
+  if(checkpoint){remember();S.mapSelection=new Set([checkpoint.id]);S.current=S.doc.levels.indexOf(checkpoint);drag={mode:'checkpoint',section:checkpoint,recorded:true};refresh();return;}
   const found = hitSection(point);
   if (!found) {
     if (!event.shiftKey) S.mapSelection.clear();
@@ -294,6 +297,7 @@ export function worldMove(canvas, event) {
   $("coordinates").textContent =
     `WORLD / ${point.x.toFixed(0)}, ${point.y.toFixed(0)}`;
   if (!drag) return;
+  if(drag.mode==='checkpoint'){drag.section.checkpoint=[snap(point.x),snap(point.y-mapOffset(drag.section))];S.dirty=true;return;}
   if(drag.mode==="marquee"){
     drag.end=point;S.mapSelection=new Set(drag.initial);
     const left=Math.min(point.x,drag.point.x),right=Math.max(point.x,drag.point.x),bottom=Math.min(point.y,drag.point.y),top=Math.max(point.y,drag.point.y);
@@ -373,6 +377,7 @@ export function sectionInspector(open) {
     $("fields").append(wrap);
   }
   if (sections.length === 1) {
+    levelFields($("fields"),first,{bounds:false});
     for (const [label,key] of [["Left movement edge","left"],["Right movement edge","right"]]) {
       const wrap=document.createElement("label"), input=document.createElement("input");
       wrap.textContent=label; input.type="number"; input.value=first[key];

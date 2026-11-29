@@ -984,6 +984,7 @@ class LevelSession:
             )
 
     def can_time_travel(self):
+        if getattr(self,'node_time_locked',False):return False
         if getattr(self, "finale", None) is not None and not self.finale.can_time_travel():
             return False
         handler = self.handlers.get(self.active_data["id"])

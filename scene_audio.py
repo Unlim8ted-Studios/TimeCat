@@ -10,7 +10,10 @@ import math
 import random
 import sys
 import wave
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
+_EDITOR_SILENCE=ContextVar('timecat_editor_silence',default=False)
 
 
 def scene_sound_wav(name):
@@ -70,6 +73,13 @@ def scene_sound_wav(name):
 class SceneAudio:
     _music_channel = None
 
+    @staticmethod
+    @contextmanager
+    def silenced():
+        token=_EDITOR_SILENCE.set(True)
+        try:yield
+        finally:_EDITOR_SILENCE.reset(token)
+
     def __init__(self, game):
         self.game = game
         self.channel = None
@@ -77,6 +87,7 @@ class SceneAudio:
         self.cache = {}
 
     def play(self, name, loops=0, volume=1, pitch=1):
+        if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
         callback = getattr(self.game, "on_sound", None)
         if callback is not None:
             callback(name)
@@ -120,6 +131,7 @@ class SceneAudio:
         self.channel = None
 
     def music(self, filename, volume=.5):
+        if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
         callback = getattr(self.game, "on_sound", None)
         if callback:
             callback("music:" + filename)

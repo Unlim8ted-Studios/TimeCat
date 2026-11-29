@@ -37,29 +37,156 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_6c44bb71cf5d4483a5a1b3532b86eca5",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "TimelineBlock",
-          "bases": [
-            {
-              "node": "n1"
-            }
+        "id": "program_6c44bb71cf5d4483a5a1b3532b86eca5",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_86ef3b005d124a4ebfe0ad3f79ec897e",
+        "op": "entity.define",
+        "inputs": {
+          "name": "TimelineBlock"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "TimelineBlock",
+        "body_scope": "TimelineBlock",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_8fe183ef7ba14f5eb08c6d48cd1932cf",
+        "op": "variable.read",
+        "inputs": {
+          "name": "DungeonBlock"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "DungeonBlock"
+      },
+      {
+        "id": "program_25afbe33a68b438a8d0e62c3ca4957a7",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "TimelineBlock",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "default:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "name": "__init__",
+        "body_scope": "TimelineBlock.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "world",
+            "x",
+            "y",
+            "width",
+            "height",
+            "timelines"
           ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            }
-          ],
-          "decorator_list": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 1,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_8beee62d8f8843e1839c2179c050342b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "BOTH"
+        },
+        "scope": "TimelineBlock",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "BOTH"
+      },
+      {
+        "id": "program_ef835edbd41a4e4d99240ca887f6a30a",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -67,1003 +194,911 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "DungeonBlock",
-          "ctx": {
-            "node": "n2"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n4"
+        "id": "program_979deb8814d0476b8187467a559a7090",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any"
           },
-          "body": [
-            {
-              "node": "n14"
-            },
-            {
-              "node": "n29"
-            },
-            {
-              "node": "n49"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n6"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": [
-            {
-              "node": "n12"
-            }
-          ]
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "world",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "width",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "height",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "timelines",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "BOTH",
-          "ctx": {
-            "node": "n13"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 624
-        }
-      },
-      {
-        "id": "n14",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n15"
-          }
+          "x": -320,
+          "y": 90
         },
-        "editor": {
-          "x": 460,
-          "y": 672
-        }
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 4
       },
       {
-        "id": "n15",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n16"
+        "id": "program_d975215ef03d411ab222656404a6fa8e",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n27"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 180
+        },
+        "name": "  init  "
+      },
+      {
+        "id": "program_318b93c744a74fdb9ce7e0437e834460",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_128e85456d56439fbe0e61d4caba20d3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_360d7e246d1f42418e9adc59fde7d5c7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_c3b0c35ef0434c9695f419689031a4d0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_adeae350db504bcf9429ed4fca407a6e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_cdac23f950a94bae9c681f5725e6c9a3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
+        },
+        "name": "height"
       },
       {
-        "id": "n16",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n17"
+        "id": "program_b822e8dad16f46ddb5954c4746338944",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n20"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 768
-        }
+          "x": 0,
+          "y": 810
+        },
+        "target_count": 1
       },
       {
-        "id": "n17",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n18"
+        "id": "program_3dc6424eb97d4e33a9eed5e5b8870673",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
           },
-          "args": [],
-          "keywords": []
-        },
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n19"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n22"
-          }
+          "x": -320,
+          "y": 900
         },
-        "editor": {
-          "x": 920,
-          "y": 1008
-        }
+        "item_count": 2
       },
       {
-        "id": "n22",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n24"
-          }
+        "id": "program_4b338a2f763c4466ac607138d7b7c07b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "world"
         },
-        "editor": {
-          "x": 920,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n26"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n28"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1296
-        }
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n30"
-            }
-          ],
-          "value": {
-            "node": "n40"
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1392
-        }
-      },
-      {
-        "id": "n30",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n31"
-            },
-            {
-              "node": "n35"
-            }
-          ],
-          "ctx": {
-            "node": "n39"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 990
+        },
+        "name": "world"
+      },
+      {
+        "id": "program_035cc09f56a240658948729742dd840b",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1080
+        },
+        "keyword_names": [],
+        "name": "tuple",
+        "argument_count": 1
+      },
+      {
+        "id": "program_699d7bcabefb468abb99792c25298b2d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "tuple"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "name": "tuple"
+      },
+      {
+        "id": "program_6955ac48883f453286348bc0058d6114",
+        "op": "variable.read",
+        "inputs": {
+          "name": "timelines"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "timelines"
+      },
+      {
+        "id": "program_bdca5c86a2694c4a8ff041771998e0c4",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_ef8b909609ee44c48cb3f057d02c3d6c",
+        "op": "property.reference",
+        "inputs": {
+          "property": "world"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
+        },
+        "name": "world"
       },
       {
-        "id": "n31",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n32"
+        "id": "program_3f9ea4115a40492092a5c00142cd900d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "world",
-          "ctx": {
-            "node": "n34"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n33"
-          }
+          "x": -320,
+          "y": 1530
         },
-        "editor": {
-          "x": 1150,
-          "y": 1536
-        }
+        "name": "self"
       },
       {
-        "id": "n33",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n36"
+        "id": "program_e05b33a9ac1443e1bbd2d7b7d734097d",
+        "op": "property.reference",
+        "inputs": {
+          "property": "timelines"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "timelines",
-          "ctx": {
-            "node": "n38"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n37"
-          }
+          "x": -320,
+          "y": 1620
         },
-        "editor": {
-          "x": 1150,
-          "y": 1728
-        }
+        "name": "timelines"
       },
       {
-        "id": "n37",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n41"
-            },
-            {
-              "node": "n43"
-            }
-          ],
-          "ctx": {
-            "node": "n48"
-          }
+        "id": "program_208cddaf8bb8460e87c136b8f42d0a03",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
         },
-        "editor": {
-          "x": 690,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "world",
-          "ctx": {
-            "node": "n42"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n44"
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n46"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 920,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "tuple",
-          "ctx": {
-            "node": "n45"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2112
-        }
+          "x": -320,
+          "y": 1710
+        },
+        "name": "self"
       },
       {
-        "id": "n45",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_ed7331206eae49fda10a132594b0cb57",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
         "editor": {
-          "x": 1380,
+          "x": 0,
+          "y": 1800
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_ea329f40ba2d4437a513bd4bc1da8007",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "comparisons": [
+          "contains_item"
+        ],
+        "operand_count": 1
+      },
+      {
+        "id": "program_07fd6f4d80324069a69f71529e35be01",
+        "op": "property.read",
+        "inputs": {
+          "property": "timeline"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "timeline"
+      },
+      {
+        "id": "program_656238b3587140728c52bb286fd62c9c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "world"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "world"
+      },
+      {
+        "id": "program_e79fc378d4714ea9ac73f1a7b0821193",
+        "op": "property.read",
+        "inputs": {
+          "property": "timelines"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "timelines",
-          "ctx": {
-            "node": "n47"
-          }
         },
-        "editor": {
-          "x": 1150,
-          "y": 2208
-        }
+        "name": "timelines"
       },
       {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n50"
-            }
-          ],
-          "value": {
-            "node": "n54"
+        "id": "program_84772c0c81c34bdda25cd8307991fa42",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 2352
-        }
+          "x": -320,
+          "y": 2250
+        },
+        "name": "self"
       },
       {
-        "id": "n50",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "boolean",
-        "fields": {
-          "value": {
-            "node": "n51"
+        "id": "program_cee37c58a97e4457a9fb14f2d8d38b26",
+        "op": "property.reference",
+        "inputs": {
+          "property": "enabled"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "enabled",
-          "ctx": {
-            "node": "n53"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n52"
-          }
+          "x": -320,
+          "y": 2340
         },
-        "editor": {
-          "x": 920,
-          "y": 2448
-        }
+        "name": "enabled"
       },
       {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n55"
+        "id": "program_25241326be8f4490814ab1bb96f15150",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "TimelineBlock.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "ops": [
-            {
-              "node": "n59"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n60"
-            }
-          ]
-        },
-        "editor": {
-          "x": 690,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n56"
-          },
-          "attr": "timeline",
-          "ctx": {
-            "node": "n58"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "world",
-          "ctx": {
-            "node": "n57"
-          }
+          "x": -320,
+          "y": 2430
         },
-        "editor": {
-          "x": 1150,
-          "y": 2688
-        }
+        "name": "self"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_8fe183ef7ba14f5eb08c6d48cd1932cf",
+          "value"
+        ],
+        "to": [
+          "program_86ef3b005d124a4ebfe0ad3f79ec897e",
+          "base:0"
+        ]
       },
       {
-        "id": "n57",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2736
-        }
+        "from": [
+          "program_8beee62d8f8843e1839c2179c050342b",
+          "value"
+        ],
+        "to": [
+          "program_25afbe33a68b438a8d0e62c3ca4957a7",
+          "default:0"
+        ]
       },
       {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2784
-        }
+        "from": [
+          "program_128e85456d56439fbe0e61d4caba20d3",
+          "value"
+        ],
+        "to": [
+          "program_318b93c744a74fdb9ce7e0437e834460",
+          "function"
+        ]
       },
       {
-        "id": "n59",
-        "op": "syntax.In",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2832
-        }
+        "from": [
+          "program_318b93c744a74fdb9ce7e0437e834460",
+          "value"
+        ],
+        "to": [
+          "program_d975215ef03d411ab222656404a6fa8e",
+          "object"
+        ]
       },
       {
-        "id": "n60",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n61"
-          },
-          "attr": "timelines",
-          "ctx": {
-            "node": "n63"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2880
-        }
+        "from": [
+          "program_d975215ef03d411ab222656404a6fa8e",
+          "value"
+        ],
+        "to": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "function"
+        ]
       },
       {
-        "id": "n61",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n62"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 2928
-        }
+        "from": [
+          "program_360d7e246d1f42418e9adc59fde7d5c7",
+          "value"
+        ],
+        "to": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "argument:0"
+        ]
       },
       {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2976
-        }
+        "from": [
+          "program_c3b0c35ef0434c9695f419689031a4d0",
+          "value"
+        ],
+        "to": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "argument:1"
+        ]
       },
       {
-        "id": "n63",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3024
-        }
+        "from": [
+          "program_adeae350db504bcf9429ed4fca407a6e",
+          "value"
+        ],
+        "to": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_cdac23f950a94bae9c681f5725e6c9a3",
+          "value"
+        ],
+        "to": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_979deb8814d0476b8187467a559a7090",
+          "value"
+        ],
+        "to": [
+          "program_ef835edbd41a4e4d99240ca887f6a30a",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_25afbe33a68b438a8d0e62c3ca4957a7",
+          "body"
+        ],
+        "to": [
+          "program_ef835edbd41a4e4d99240ca887f6a30a",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4b338a2f763c4466ac607138d7b7c07b",
+          "value"
+        ],
+        "to": [
+          "program_3dc6424eb97d4e33a9eed5e5b8870673",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_699d7bcabefb468abb99792c25298b2d",
+          "value"
+        ],
+        "to": [
+          "program_035cc09f56a240658948729742dd840b",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_6955ac48883f453286348bc0058d6114",
+          "value"
+        ],
+        "to": [
+          "program_035cc09f56a240658948729742dd840b",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_035cc09f56a240658948729742dd840b",
+          "value"
+        ],
+        "to": [
+          "program_3dc6424eb97d4e33a9eed5e5b8870673",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_3dc6424eb97d4e33a9eed5e5b8870673",
+          "value"
+        ],
+        "to": [
+          "program_b822e8dad16f46ddb5954c4746338944",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_3f9ea4115a40492092a5c00142cd900d",
+          "value"
+        ],
+        "to": [
+          "program_ef8b909609ee44c48cb3f057d02c3d6c",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_ef8b909609ee44c48cb3f057d02c3d6c",
+          "value"
+        ],
+        "to": [
+          "program_bdca5c86a2694c4a8ff041771998e0c4",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_208cddaf8bb8460e87c136b8f42d0a03",
+          "value"
+        ],
+        "to": [
+          "program_e05b33a9ac1443e1bbd2d7b7d734097d",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_e05b33a9ac1443e1bbd2d7b7d734097d",
+          "value"
+        ],
+        "to": [
+          "program_bdca5c86a2694c4a8ff041771998e0c4",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_bdca5c86a2694c4a8ff041771998e0c4",
+          "value"
+        ],
+        "to": [
+          "program_b822e8dad16f46ddb5954c4746338944",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ef835edbd41a4e4d99240ca887f6a30a",
+          "exec"
+        ],
+        "to": [
+          "program_b822e8dad16f46ddb5954c4746338944",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_656238b3587140728c52bb286fd62c9c",
+          "value"
+        ],
+        "to": [
+          "program_07fd6f4d80324069a69f71529e35be01",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_07fd6f4d80324069a69f71529e35be01",
+          "value"
+        ],
+        "to": [
+          "program_ea329f40ba2d4437a513bd4bc1da8007",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_84772c0c81c34bdda25cd8307991fa42",
+          "value"
+        ],
+        "to": [
+          "program_e79fc378d4714ea9ac73f1a7b0821193",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_e79fc378d4714ea9ac73f1a7b0821193",
+          "value"
+        ],
+        "to": [
+          "program_ea329f40ba2d4437a513bd4bc1da8007",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ea329f40ba2d4437a513bd4bc1da8007",
+          "value"
+        ],
+        "to": [
+          "program_ed7331206eae49fda10a132594b0cb57",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_25241326be8f4490814ab1bb96f15150",
+          "value"
+        ],
+        "to": [
+          "program_cee37c58a97e4457a9fb14f2d8d38b26",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_cee37c58a97e4457a9fb14f2d8d38b26",
+          "value"
+        ],
+        "to": [
+          "program_ed7331206eae49fda10a132594b0cb57",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_b822e8dad16f46ddb5954c4746338944",
+          "exec"
+        ],
+        "to": [
+          "program_ed7331206eae49fda10a132594b0cb57",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_86ef3b005d124a4ebfe0ad3f79ec897e",
+          "body"
+        ],
+        "to": [
+          "program_25afbe33a68b438a8d0e62c3ca4957a7",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_6c44bb71cf5d4483a5a1b3532b86eca5",
+          "body"
+        ],
+        "to": [
+          "program_86ef3b005d124a4ebfe0ad3f79ec897e",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "TimelineBlock": "n0",
-      "TimelineBlock.__init__": "n3"
+      "TimelineBlock": "program_86ef3b005d124a4ebfe0ad3f79ec897e",
+      "TimelineBlock.__init__": "program_25afbe33a68b438a8d0e62c3ca4957a7"
     }
   },
   "editor": {

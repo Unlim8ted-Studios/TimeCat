@@ -30,32 +30,194 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_72dd0887246340eb9df35da908a41068",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "LightBeam",
-          "bases": [
-            {
-              "node": "n1"
-            }
+        "id": "program_72dd0887246340eb9df35da908a41068",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_98b9173128034199ac25fceae4b34226",
+        "op": "entity.define",
+        "inputs": {
+          "name": "LightBeam"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "LightBeam",
+        "body_scope": "LightBeam",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_59d35726cad64ef1a3af16421779ed12",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_92e28e627c144985ac719a223756322e",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "LightBeam",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "default:0": "any",
+            "default:1": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "name": "__init__",
+        "body_scope": "LightBeam.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "size",
+            "layer"
           ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n31"
-            }
-          ],
-          "decorator_list": []
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 2,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_3a9ebd21bdf948b48b68e03493587cf7",
+        "op": "value.literal",
+        "inputs": {
+          "value": 10
+        },
+        "scope": "LightBeam",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_3e1fb3d1183240168f67c9196b0a71aa",
+        "op": "math.negate",
+        "inputs": {},
+        "scope": "LightBeam",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        }
+      },
+      {
+        "id": "program_8e8c1b33cacb4432b4e0ce164957a50a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "LightBeam",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_7d97a2235b324db88c297cb9d6e6c7c3",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -63,1707 +225,1687 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
+        "id": "program_6da82c029de14b70a4610790b4c38874",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 230,
-          "y": 48
-        }
+          "x": -320,
+          "y": 90
+        },
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
       },
       {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n4"
+        "id": "program_94a95f5f575240759df9af94aaf4c35e",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "body": [
-            {
-              "node": "n14"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n6"
-            },
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": [
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            }
-          ]
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "size",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "layer",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 480
-        },
-        "value": 10
-      },
-      {
-        "id": "n11",
-        "op": "syntax.UnaryOp",
-        "category": "Mathematics",
-        "output_type": "any",
-        "fields": {
-          "op": {
-            "node": "n12"
-          },
-          "operand": {
-            "node": "n13"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.USub",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 624
+          "x": -320,
+          "y": 180
         },
-        "value": 2
+        "name": "  init  "
       },
       {
-        "id": "n14",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n15"
+        "id": "program_1470b9a630134c06a9e4ca46b0f71a61",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 672
-        }
+          "x": -320,
+          "y": 270
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
       },
       {
-        "id": "n15",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n16"
+        "id": "program_4c923c6407384011956647bff6948002",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n27"
-            },
-            {
-              "node": "n29"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_847234552a0145268238d775254840c1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_df01291e832c49ecbac81a970c24d0bd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_cf7502a3e4ab48c9814285e8243261dd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "size"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "size"
+      },
+      {
+        "id": "program_5b34ca5dfcd54b44b22ac12ecc42c3cf",
+        "op": "variable.read",
+        "inputs": {
+          "name": "size"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
+        },
+        "name": "size"
       },
       {
-        "id": "n16",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n17"
+        "id": "program_2929b36f76d7430cb3eb0c6996142c26",
+        "op": "variable.read",
+        "inputs": {
+          "name": "layer"
+        },
+        "scope": "LightBeam.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n20"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 768
-        }
+          "x": -320,
+          "y": 810
+        },
+        "name": "layer"
       },
       {
-        "id": "n17",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n18"
+        "id": "program_9fd7d178c7a7415aacf905fa27ae0fea",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "LightBeam",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
           },
-          "args": [],
-          "keywords": []
-        },
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n19"
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 864
-        }
+          "x": 0,
+          "y": 360
+        },
+        "name": "draw",
+        "body_scope": "LightBeam.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n22"
+        "id": "program_3429aea776e34e08b1eb7b6afaf05e48",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1008
-        }
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
       },
       {
-        "id": "n22",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n24"
+        "id": "program_f0a94d91476646e48fdb55df9e937f92",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1104
-        }
+          "x": -320,
+          "y": 90
+        },
+        "item_count": 3
       },
       {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "size",
-          "ctx": {
-            "node": "n26"
+        "id": "program_53f1f280d87d4083915f25eb5a3b2769",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1200
-        }
+          "x": -320,
+          "y": 180
+        },
+        "name": "x"
       },
       {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "size",
-          "ctx": {
-            "node": "n28"
+        "id": "program_e24c8f8f1d3f4929b245fe79f92e8a99",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1296
-        }
+          "x": -320,
+          "y": 270
+        },
+        "name": "self"
       },
       {
-        "id": "n28",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "layer",
-          "ctx": {
-            "node": "n30"
+        "id": "program_4cb72160af5347b98979538467fec931",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1392
+          "x": -320,
+          "y": 360
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_d4b7e8b1f787446d8b0b5a09823652b7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_0cc1aeca86a64f2981b65c6ec8d850a6",
+        "op": "property.read",
+        "inputs": {
+          "property": "width"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_3565796bacfa41ea8cc71168e4e34b6f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_29008d590dea469cbb4b51c286aebacf",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "item_count": 3
+      },
+      {
+        "id": "program_48a41738edfe4df4a5a83e928d0f8f8c",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_4c38f7632036459f80db23043dec4bd2",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 900
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_713400f71b1d4640a3e5757355f69644",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "size"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "name": "size"
+      },
+      {
+        "id": "program_09f11e20cb0b405480cc2c3a26361f5c",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1080
         }
       },
       {
-        "id": "n30",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_c562656b916640a7969f9d2d5e436ea1",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 1170
+        },
+        "keyword_names": [],
+        "name": "polygon",
+        "argument_count": 3
+      },
+      {
+        "id": "program_f97f0b1b3d994b4fb417feee029675f3",
+        "op": "property.read",
+        "inputs": {
+          "property": "polygon"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "polygon"
+      },
+      {
+        "id": "program_5347f3c8172d427b8f5db28390173c85",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_0d0f767dc8994d7283d2b78918a32d5a",
+        "op": "collection.list",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
+        },
+        "item_count": 4
       },
       {
-        "id": "n31",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n32"
+        "id": "program_8c9f806b81284f6e81e6a69167237a56",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
           },
-          "body": [
-            {
-              "node": "n36"
-            },
-            {
-              "node": "n59"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n33"
-            },
-            {
-              "node": "n34"
-            },
-            {
-              "node": "n35"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
+          "x": -320,
+          "y": 1530
         },
-        "editor": {
-          "x": 460,
-          "y": 1536
-        }
+        "item_count": 2
       },
       {
-        "id": "n33",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_c2da520e80aa4dc9866bd8b72928da89",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
         },
-        "editor": {
-          "x": 690,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n37"
-            }
-          ],
-          "value": {
-            "node": "n45"
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n38"
-            },
-            {
-              "node": "n40"
-            },
-            {
-              "node": "n42"
-            }
-          ],
-          "ctx": {
-            "node": "n44"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1776
-        }
+          "x": -320,
+          "y": 1620
+        },
+        "name": "x"
       },
       {
-        "id": "n38",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n39"
+        "id": "program_8c8843526b7a482986555df074b04323",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1824
+          "x": -320,
+          "y": 1710
         }
       },
       {
-        "id": "n39",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n41"
+        "id": "program_e8477d83aca84ae7a01009f3c2ca857c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1920
-        }
+          "x": -320,
+          "y": 1800
+        },
+        "name": "y"
       },
       {
-        "id": "n41",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "size",
-          "ctx": {
-            "node": "n43"
+        "id": "program_7367bec577f7497ba568375a2dd2fad6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "size"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2016
-        }
+          "x": -320,
+          "y": 1890
+        },
+        "name": "size"
       },
       {
-        "id": "n43",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n46"
-            },
-            {
-              "node": "n50"
-            },
-            {
-              "node": "n54"
-            }
-          ],
-          "ctx": {
-            "node": "n58"
+        "id": "program_37d721cbc3b54b1d8819b8296e5c5f69",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 1980
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_79056db33e504a18abe9f52e862f4b97",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        }
+      },
+      {
+        "id": "program_4694fa22c02c4064bbff82f00fcecd92",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
-        }
+        },
+        "name": "x"
       },
       {
-        "id": "n46",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n47"
+        "id": "program_d6d199372d424d5ba7ae356a528bb23e",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n49"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n48"
-          }
+          "x": -320,
+          "y": 2250
         },
-        "editor": {
-          "x": 1150,
-          "y": 2256
-        }
+        "name": "Value"
       },
       {
-        "id": "n48",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n51"
+        "id": "program_75e3f94f420c42c9af3027266122fb8e",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n53"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2400
+          "x": -320,
+          "y": 2340
         }
       },
       {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n52"
-          }
+        "id": "program_e3d8852e01c64f289a144d220fc66e9e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
         },
-        "editor": {
-          "x": 1150,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n55"
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "width",
-          "ctx": {
-            "node": "n57"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n56"
-          }
+          "x": -320,
+          "y": 2430
         },
-        "editor": {
-          "x": 1150,
-          "y": 2640
-        }
+        "name": "y"
       },
       {
-        "id": "n56",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n60"
-          }
+        "id": "program_7a286fca066e4f89b77b2d25d1e86802",
+        "op": "variable.read",
+        "inputs": {
+          "name": "size"
         },
-        "editor": {
-          "x": 460,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n61"
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n65"
-            },
-            {
-              "node": "n108"
-            },
-            {
-              "node": "n109"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 2520
+        },
+        "name": "size"
+      },
+      {
+        "id": "program_3a12d6fd8a234921b70c9c3193f93c47",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_2788341887804684ad42cd326ebeaa65",
+        "op": "math.subtract",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        }
+      },
+      {
+        "id": "program_465ecfbe17b243a4b2efa1c66f37b114",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_0b4fecf058ca49e0a33ec0aaaa88b066",
+        "op": "value.literal",
+        "inputs": {
+          "value": 9
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2880
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_92deececb06042c3860ad6273e721568",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2970
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_ca20b7f9196f442cbe7563faffb00532",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3060
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_518d21d75be64c5cbb2ecd3870193cf9",
+        "op": "math.subtract",
+        "inputs": {},
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3150
         }
       },
       {
-        "id": "n61",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
+        "id": "program_e4c8af6a19bb468082d761bf184e8c0b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3240
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_444547f09f124acbbae108bd37864454",
+        "op": "value.literal",
+        "inputs": {
+          "value": 18
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3330
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_dc930fa58e134b6eb4e4d2ebfd6ca58e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_1ef7f66a97af4be0bbde4389aa11bbcd",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n62"
+            "$tuple": [
+              190,
+              184,
+              130
+            ]
+          }
+        },
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "polygon",
-          "ctx": {
-            "node": "n64"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n63"
-          }
+          "x": -320,
+          "y": 3510
         },
-        "editor": {
-          "x": 1150,
-          "y": 2976
-        }
+        "name": "Value"
       },
       {
-        "id": "n63",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3072
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.List",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n66"
-            },
-            {
-              "node": "n76"
-            },
-            {
-              "node": "n89"
-            },
-            {
-              "node": "n98"
-            }
-          ],
-          "ctx": {
-            "node": "n107"
-          }
+        "id": "program_213a6a6c14ae4519baf110ec982ba091",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.1
         },
-        "editor": {
-          "x": 920,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n67"
-            },
-            {
-              "node": "n69"
-            }
-          ],
-          "ctx": {
-            "node": "n75"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3168
-        }
-      },
-      {
-        "id": "n67",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n68"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n70"
+        "scope": "LightBeam.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "op": {
-            "node": "n72"
-          },
-          "right": {
-            "node": "n73"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n71"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "size",
-          "ctx": {
-            "node": "n74"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3552
-        }
-      },
-      {
-        "id": "n75",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
+          "x": -320,
           "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n77"
-            },
-            {
-              "node": "n82"
-            }
-          ],
-          "ctx": {
-            "node": "n88"
-          }
         },
-        "editor": {
-          "x": 1150,
-          "y": 3648
-        }
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_59d35726cad64ef1a3af16421779ed12",
+          "value"
+        ],
+        "to": [
+          "program_98b9173128034199ac25fceae4b34226",
+          "base:0"
+        ]
       },
       {
-        "id": "n77",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n78"
-          },
-          "op": {
-            "node": "n80"
-          },
-          "right": {
-            "node": "n81"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 3696
-        }
+        "from": [
+          "program_3a9ebd21bdf948b48b68e03493587cf7",
+          "value"
+        ],
+        "to": [
+          "program_92e28e627c144985ac719a223756322e",
+          "default:0"
+        ]
       },
       {
-        "id": "n78",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n79"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 3744
-        }
+        "from": [
+          "program_8e8c1b33cacb4432b4e0ce164957a50a",
+          "value"
+        ],
+        "to": [
+          "program_3e1fb3d1183240168f67c9196b0a71aa",
+          "value"
+        ]
       },
       {
-        "id": "n79",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3792
-        }
+        "from": [
+          "program_3e1fb3d1183240168f67c9196b0a71aa",
+          "value"
+        ],
+        "to": [
+          "program_92e28e627c144985ac719a223756322e",
+          "default:1"
+        ]
       },
       {
-        "id": "n80",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3840
-        }
+        "from": [
+          "program_4c923c6407384011956647bff6948002",
+          "value"
+        ],
+        "to": [
+          "program_1470b9a630134c06a9e4ca46b0f71a61",
+          "function"
+        ]
       },
       {
-        "id": "n81",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3888
-        },
-        "value": 3
+        "from": [
+          "program_1470b9a630134c06a9e4ca46b0f71a61",
+          "value"
+        ],
+        "to": [
+          "program_94a95f5f575240759df9af94aaf4c35e",
+          "object"
+        ]
       },
       {
-        "id": "n82",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n83"
-          },
-          "op": {
-            "node": "n85"
-          },
-          "right": {
-            "node": "n86"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 3936
-        }
+        "from": [
+          "program_94a95f5f575240759df9af94aaf4c35e",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "function"
+        ]
       },
       {
-        "id": "n83",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n84"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 3984
-        }
+        "from": [
+          "program_847234552a0145268238d775254840c1",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "argument:0"
+        ]
       },
       {
-        "id": "n84",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4032
-        }
+        "from": [
+          "program_df01291e832c49ecbac81a970c24d0bd",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "argument:1"
+        ]
       },
       {
-        "id": "n85",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4080
-        }
+        "from": [
+          "program_cf7502a3e4ab48c9814285e8243261dd",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "argument:2"
+        ]
       },
       {
-        "id": "n86",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "size",
-          "ctx": {
-            "node": "n87"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 4128
-        }
+        "from": [
+          "program_5b34ca5dfcd54b44b22ac12ecc42c3cf",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "argument:3"
+        ]
       },
       {
-        "id": "n87",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4176
-        }
+        "from": [
+          "program_2929b36f76d7430cb3eb0c6996142c26",
+          "value"
+        ],
+        "to": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "argument:4"
+        ]
       },
       {
-        "id": "n88",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4224
-        }
+        "from": [
+          "program_6da82c029de14b70a4610790b4c38874",
+          "value"
+        ],
+        "to": [
+          "program_7d97a2235b324db88c297cb9d6e6c7c3",
+          "value"
+        ]
       },
       {
-        "id": "n89",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n90"
-            },
-            {
-              "node": "n95"
-            }
-          ],
-          "ctx": {
-            "node": "n97"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4272
-        }
+        "from": [
+          "program_92e28e627c144985ac719a223756322e",
+          "body"
+        ],
+        "to": [
+          "program_7d97a2235b324db88c297cb9d6e6c7c3",
+          "exec"
+        ]
       },
       {
-        "id": "n90",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n91"
-          },
-          "op": {
-            "node": "n93"
-          },
-          "right": {
-            "node": "n94"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4320
-        }
+        "from": [
+          "program_98b9173128034199ac25fceae4b34226",
+          "body"
+        ],
+        "to": [
+          "program_92e28e627c144985ac719a223756322e",
+          "exec"
+        ]
       },
       {
-        "id": "n91",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n92"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 4368
-        }
+        "from": [
+          "program_e24c8f8f1d3f4929b245fe79f92e8a99",
+          "value"
+        ],
+        "to": [
+          "program_53f1f280d87d4083915f25eb5a3b2769",
+          "object"
+        ]
       },
       {
-        "id": "n92",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4416
-        }
+        "from": [
+          "program_53f1f280d87d4083915f25eb5a3b2769",
+          "value"
+        ],
+        "to": [
+          "program_f0a94d91476646e48fdb55df9e937f92",
+          "item:0"
+        ]
       },
       {
-        "id": "n93",
-        "op": "syntax.Sub",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4464
-        }
+        "from": [
+          "program_d4b7e8b1f787446d8b0b5a09823652b7",
+          "value"
+        ],
+        "to": [
+          "program_4cb72160af5347b98979538467fec931",
+          "object"
+        ]
       },
       {
-        "id": "n94",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4512
-        },
-        "value": 9
+        "from": [
+          "program_4cb72160af5347b98979538467fec931",
+          "value"
+        ],
+        "to": [
+          "program_f0a94d91476646e48fdb55df9e937f92",
+          "item:1"
+        ]
       },
       {
-        "id": "n95",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n96"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4560
-        }
+        "from": [
+          "program_3565796bacfa41ea8cc71168e4e34b6f",
+          "value"
+        ],
+        "to": [
+          "program_0cc1aeca86a64f2981b65c6ec8d850a6",
+          "object"
+        ]
       },
       {
-        "id": "n96",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4608
-        }
+        "from": [
+          "program_0cc1aeca86a64f2981b65c6ec8d850a6",
+          "value"
+        ],
+        "to": [
+          "program_f0a94d91476646e48fdb55df9e937f92",
+          "item:2"
+        ]
       },
       {
-        "id": "n97",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4656
-        }
+        "from": [
+          "program_f0a94d91476646e48fdb55df9e937f92",
+          "value"
+        ],
+        "to": [
+          "program_3429aea776e34e08b1eb7b6afaf05e48",
+          "value"
+        ]
       },
       {
-        "id": "n98",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n99"
-            },
-            {
-              "node": "n104"
-            }
-          ],
-          "ctx": {
-            "node": "n106"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4704
-        }
+        "from": [
+          "program_48a41738edfe4df4a5a83e928d0f8f8c",
+          "value"
+        ],
+        "to": [
+          "program_29008d590dea469cbb4b51c286aebacf",
+          "item:0"
+        ]
       },
       {
-        "id": "n99",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n100"
-          },
-          "op": {
-            "node": "n102"
-          },
-          "right": {
-            "node": "n103"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4752
-        }
+        "from": [
+          "program_4c38f7632036459f80db23043dec4bd2",
+          "value"
+        ],
+        "to": [
+          "program_29008d590dea469cbb4b51c286aebacf",
+          "item:1"
+        ]
       },
       {
-        "id": "n100",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n101"
-          }
-        },
-        "editor": {
-          "x": 1610,
-          "y": 4800
-        }
+        "from": [
+          "program_713400f71b1d4640a3e5757355f69644",
+          "value"
+        ],
+        "to": [
+          "program_29008d590dea469cbb4b51c286aebacf",
+          "item:2"
+        ]
       },
       {
-        "id": "n101",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 4848
-        }
+        "from": [
+          "program_29008d590dea469cbb4b51c286aebacf",
+          "value"
+        ],
+        "to": [
+          "program_3429aea776e34e08b1eb7b6afaf05e48",
+          "target:0"
+        ]
       },
       {
-        "id": "n102",
-        "op": "syntax.Sub",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4896
-        }
+        "from": [
+          "program_9fd7d178c7a7415aacf905fa27ae0fea",
+          "body"
+        ],
+        "to": [
+          "program_3429aea776e34e08b1eb7b6afaf05e48",
+          "exec"
+        ]
       },
       {
-        "id": "n103",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4944
-        },
-        "value": 18
+        "from": [
+          "program_5347f3c8172d427b8f5db28390173c85",
+          "value"
+        ],
+        "to": [
+          "program_f97f0b1b3d994b4fb417feee029675f3",
+          "object"
+        ]
       },
       {
-        "id": "n104",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n105"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4992
-        }
+        "from": [
+          "program_f97f0b1b3d994b4fb417feee029675f3",
+          "value"
+        ],
+        "to": [
+          "program_c562656b916640a7969f9d2d5e436ea1",
+          "function"
+        ]
       },
       {
-        "id": "n105",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5040
-        }
+        "from": [
+          "program_c2da520e80aa4dc9866bd8b72928da89",
+          "value"
+        ],
+        "to": [
+          "program_8c9f806b81284f6e81e6a69167237a56",
+          "item:0"
+        ]
       },
       {
-        "id": "n106",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5088
-        }
+        "from": [
+          "program_e8477d83aca84ae7a01009f3c2ca857c",
+          "value"
+        ],
+        "to": [
+          "program_8c8843526b7a482986555df074b04323",
+          "a"
+        ]
       },
       {
-        "id": "n107",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5136
-        }
+        "from": [
+          "program_7367bec577f7497ba568375a2dd2fad6",
+          "value"
+        ],
+        "to": [
+          "program_8c8843526b7a482986555df074b04323",
+          "b"
+        ]
       },
       {
-        "id": "n108",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5184
-        },
-        "value": {
-          "$tuple": [
-            190,
-            184,
-            130
-          ]
-        }
+        "from": [
+          "program_8c8843526b7a482986555df074b04323",
+          "value"
+        ],
+        "to": [
+          "program_8c9f806b81284f6e81e6a69167237a56",
+          "item:1"
+        ]
       },
       {
-        "id": "n109",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5232
-        },
-        "value": 0.1
+        "from": [
+          "program_8c9f806b81284f6e81e6a69167237a56",
+          "value"
+        ],
+        "to": [
+          "program_0d0f767dc8994d7283d2b78918a32d5a",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_4694fa22c02c4064bbff82f00fcecd92",
+          "value"
+        ],
+        "to": [
+          "program_79056db33e504a18abe9f52e862f4b97",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_d6d199372d424d5ba7ae356a528bb23e",
+          "value"
+        ],
+        "to": [
+          "program_79056db33e504a18abe9f52e862f4b97",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_79056db33e504a18abe9f52e862f4b97",
+          "value"
+        ],
+        "to": [
+          "program_37d721cbc3b54b1d8819b8296e5c5f69",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_e3d8852e01c64f289a144d220fc66e9e",
+          "value"
+        ],
+        "to": [
+          "program_75e3f94f420c42c9af3027266122fb8e",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_7a286fca066e4f89b77b2d25d1e86802",
+          "value"
+        ],
+        "to": [
+          "program_75e3f94f420c42c9af3027266122fb8e",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_75e3f94f420c42c9af3027266122fb8e",
+          "value"
+        ],
+        "to": [
+          "program_37d721cbc3b54b1d8819b8296e5c5f69",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_37d721cbc3b54b1d8819b8296e5c5f69",
+          "value"
+        ],
+        "to": [
+          "program_0d0f767dc8994d7283d2b78918a32d5a",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_465ecfbe17b243a4b2efa1c66f37b114",
+          "value"
+        ],
+        "to": [
+          "program_2788341887804684ad42cd326ebeaa65",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_0b4fecf058ca49e0a33ec0aaaa88b066",
+          "value"
+        ],
+        "to": [
+          "program_2788341887804684ad42cd326ebeaa65",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_2788341887804684ad42cd326ebeaa65",
+          "value"
+        ],
+        "to": [
+          "program_3a12d6fd8a234921b70c9c3193f93c47",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_92deececb06042c3860ad6273e721568",
+          "value"
+        ],
+        "to": [
+          "program_3a12d6fd8a234921b70c9c3193f93c47",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_3a12d6fd8a234921b70c9c3193f93c47",
+          "value"
+        ],
+        "to": [
+          "program_0d0f767dc8994d7283d2b78918a32d5a",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_e4c8af6a19bb468082d761bf184e8c0b",
+          "value"
+        ],
+        "to": [
+          "program_518d21d75be64c5cbb2ecd3870193cf9",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_444547f09f124acbbae108bd37864454",
+          "value"
+        ],
+        "to": [
+          "program_518d21d75be64c5cbb2ecd3870193cf9",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_518d21d75be64c5cbb2ecd3870193cf9",
+          "value"
+        ],
+        "to": [
+          "program_ca20b7f9196f442cbe7563faffb00532",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_dc930fa58e134b6eb4e4d2ebfd6ca58e",
+          "value"
+        ],
+        "to": [
+          "program_ca20b7f9196f442cbe7563faffb00532",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_ca20b7f9196f442cbe7563faffb00532",
+          "value"
+        ],
+        "to": [
+          "program_0d0f767dc8994d7283d2b78918a32d5a",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_0d0f767dc8994d7283d2b78918a32d5a",
+          "value"
+        ],
+        "to": [
+          "program_c562656b916640a7969f9d2d5e436ea1",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_1ef7f66a97af4be0bbde4389aa11bbcd",
+          "value"
+        ],
+        "to": [
+          "program_c562656b916640a7969f9d2d5e436ea1",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_213a6a6c14ae4519baf110ec982ba091",
+          "value"
+        ],
+        "to": [
+          "program_c562656b916640a7969f9d2d5e436ea1",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_c562656b916640a7969f9d2d5e436ea1",
+          "value"
+        ],
+        "to": [
+          "program_09f11e20cb0b405480cc2c3a26361f5c",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_3429aea776e34e08b1eb7b6afaf05e48",
+          "exec"
+        ],
+        "to": [
+          "program_09f11e20cb0b405480cc2c3a26361f5c",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_92e28e627c144985ac719a223756322e",
+          "exec"
+        ],
+        "to": [
+          "program_9fd7d178c7a7415aacf905fa27ae0fea",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_72dd0887246340eb9df35da908a41068",
+          "body"
+        ],
+        "to": [
+          "program_98b9173128034199ac25fceae4b34226",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "LightBeam": "n0",
-      "LightBeam.__init__": "n3",
-      "LightBeam.draw": "n31"
+      "LightBeam": "program_98b9173128034199ac25fceae4b34226",
+      "LightBeam.__init__": "program_92e28e627c144985ac719a223756322e",
+      "LightBeam.draw": "program_9fd7d178c7a7415aacf905fa27ae0fea"
     }
   },
   "editor": {

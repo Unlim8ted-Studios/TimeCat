@@ -76,6 +76,7 @@ def catalog():
                 continue
             default = parameter.default
             fields[key] = None if default is inspect.Parameter.empty else default
+        if getattr(getattr(entities,name),"__timecat_graph_entity__",False):fields.update(getattr(getattr(entities,name),"_properties",{}))
         result.append(
             {
                 "kind": "actor",

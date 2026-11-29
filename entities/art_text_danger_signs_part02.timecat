@@ -12,4024 +12,4777 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_165d439ff110420ab619cbde8fad5a20",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "ArtTextDangerSignsPart02",
-          "bases": [
-            {
-              "node": "n1"
-            }
-          ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n7"
-            }
-          ],
-          "decorator_list": []
+        "id": "program_165d439ff110420ab619cbde8fad5a20",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
         },
         "editor": {
-          "x": 0,
+          "x": -320,
           "y": 0
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "ArtworkEntity",
-          "ctx": {
-            "node": "n2"
+        "id": "program_6587bc9e932a4996b4814d686dc521a9",
+        "op": "entity.define",
+        "inputs": {
+          "name": "ArtTextDangerSignsPart02"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 230,
-          "y": 48
-        }
+          "x": 0,
+          "y": 90
+        },
+        "name": "ArtTextDangerSignsPart02",
+        "body_scope": "ArtTextDangerSignsPart02",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
       },
       {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_85841c3497d240fcb3d21876b93d728a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "ArtworkEntity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 460,
-          "y": 96
-        }
+          "x": -320,
+          "y": 180
+        },
+        "name": "ArtworkEntity"
       },
       {
-        "id": "n3",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n4"
-            }
-          ],
+        "id": "program_a882399e29ed4befb953240469c7b2bd",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_e37d9171eb8a41d1ab281626ad7d13ee",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n6"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "_asset_entry",
-          "ctx": {
-            "node": "n5"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 192
-        }
-      },
-      {
-        "id": "n5",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 240
-        }
-      },
-      {
-        "id": "n6",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 288
-        },
-        "value": {
-          "$dict": [
-            [
-              "label",
-              "Text\\danger signs / 2"
-            ],
-            [
-              "source",
-              "Text/danger signs.png.svg"
-            ],
-            [
-              "frames",
-              1
-            ],
-            [
-              "animated",
-              false
-            ],
-            [
-              "aspect",
-              2.065610859728507
-            ]
-          ]
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n8"
-          },
-          "body": [
-            {
-              "node": "n12"
-            },
-            {
-              "node": "n41"
-            },
-            {
-              "node": "n57"
-            },
-            {
-              "node": "n61"
-            },
-            {
-              "node": "n72"
-            },
-            {
-              "node": "n82"
-            },
-            {
-              "node": "n97"
-            },
-            {
-              "node": "n105"
-            },
-            {
-              "node": "n113"
-            },
-            {
-              "node": "n121"
-            },
-            {
-              "node": "n129"
-            },
-            {
-              "node": "n137"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n11"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n13"
-            }
-          ],
-          "value": {
-            "node": "n23"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n14"
-            },
-            {
-              "node": "n16"
-            },
-            {
-              "node": "n18"
-            },
-            {
-              "node": "n20"
-            }
-          ],
-          "ctx": {
-            "node": "n22"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 624
-        }
-      },
-      {
-        "id": "n14",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n15"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 672
-        }
-      },
-      {
-        "id": "n15",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n17"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 768
-        }
-      },
-      {
-        "id": "n17",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n19"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n21"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n24"
-            },
-            {
-              "node": "n28"
-            },
-            {
-              "node": "n32"
-            },
-            {
-              "node": "n36"
-            }
-          ],
-          "ctx": {
-            "node": "n40"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n25"
-          },
-          "attr": "x",
-          "ctx": {
-            "node": "n27"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n26"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1200
-        }
-      },
-      {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1296
-        }
-      },
-      {
-        "id": "n28",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n29"
-          },
-          "attr": "y",
-          "ctx": {
-            "node": "n31"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1344
-        }
-      },
-      {
-        "id": "n29",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n30"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1392
-        }
-      },
-      {
-        "id": "n30",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1440
-        }
-      },
-      {
-        "id": "n31",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n33"
-          },
-          "attr": "width",
-          "ctx": {
-            "node": "n35"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1536
-        }
-      },
-      {
-        "id": "n33",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n34"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n37"
-          },
-          "attr": "height",
-          "ctx": {
-            "node": "n39"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n38"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n42"
-            }
-          ],
-          "value": {
-            "node": "n44"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n43"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n45"
-          },
-          "args": [
-            {
-              "node": "n49"
-            },
-            {
-              "node": "n51"
-            },
-            {
-              "node": "n53"
-            },
-            {
-              "node": "n55"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n46"
-          },
-          "attr": "local",
-          "ctx": {
-            "node": "n48"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n47"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n50"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n52"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n54"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "height",
-          "ctx": {
-            "node": "n56"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n58"
-            }
-          ],
-          "value": {
-            "node": "n60"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "gradient_1",
-          "ctx": {
-            "node": "n59"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 2784
-        }
-      },
-      {
-        "id": "n59",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 2880
-        },
-        "value": {
-          "$dict": [
-            [
-              "stops",
+            "$dict": [
               [
+                "label",
+                "Text\\danger signs / 2"
+              ],
+              [
+                "source",
+                "Text/danger signs.png.svg"
+              ],
+              [
+                "frames",
+                1
+              ],
+              [
+                "animated",
+                false
+              ],
+              [
+                "aspect",
+                2.065610859728507
+              ]
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2cc0b7df7fd14b49aafdcff1d94b60b1",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "_asset_entry"
+        },
+        "scope": "ArtTextDangerSignsPart02",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "_asset_entry"
+      },
+      {
+        "id": "program_8bcf17c8ecc0468b8db4f9399d580777",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "ArtTextDangerSignsPart02",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 270
+        },
+        "name": "draw",
+        "body_scope": "ArtTextDangerSignsPart02.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_2cb33edec8a94917b1eb53d9749eecbf",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_33bedd01e2f241ef9af53e21226593e9",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_8bd1529cce35401090957dd510f40f5a",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_d030114a078846f7a808f09795063c74",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_6eaf96b45d3e43e4b6ccbf86f8880e60",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_a150973aea6c4f15a58db21bf1f0a88f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_120730b61a95497cb394e4fe4fc56bf3",
+        "op": "property.read",
+        "inputs": {
+          "property": "width"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_eed5814ef97049649442cf7ba2350c41",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_62ab49dda6de482bae2d31dab209d8e4",
+        "op": "property.read",
+        "inputs": {
+          "property": "height"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_e6a0963fd4a04222b1926b0738a98641",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 900
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_7c8c7972953e4ac5a943003742ba74d1",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_615731f4e8a9486cac527c43c3f0d279",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1080
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_226fc3fc3568456cabb172a14eac3f58",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_88cbb117a56343cda9b218a85b03ad7a",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_c3a264b5c9d54d6086031644b0a53188",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1350
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_2a288316e5c842fab9609775bcc3e2be",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1440
+        },
+        "keyword_names": [],
+        "name": "local",
+        "argument_count": 4
+      },
+      {
+        "id": "program_a84ee09a16094355b83143d93801502f",
+        "op": "property.read",
+        "inputs": {
+          "property": "local"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "local"
+      },
+      {
+        "id": "program_5a23e9387b474720b62917f69a9faaf4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1620
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_c9344c1e72be4353a93109cee25f5db4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_2ca486f368424140986fb2c6405dfd5d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1800
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_91e61041a9c546d4a6afc01a71891ca5",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_98d66ead8a054debb73890893ec18644",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_9e38ec3935cf44d9ba9ed3debc193e53",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_29de947250fc4601ada16e214639593b",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2160
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_f1527942c6fb4d44ad902ec713e44019",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$dict": [
+              [
+                "stops",
+                [
+                  {
+                    "$tuple": [
+                      0.0,
+                      [
+                        188,
+                        145,
+                        73
+                      ]
+                    ]
+                  },
+                  {
+                    "$tuple": [
+                      0.5,
+                      [
+                        138,
+                        89,
+                        44
+                      ]
+                    ]
+                  },
+                  {
+                    "$tuple": [
+                      1.0,
+                      [
+                        79,
+                        50,
+                        30
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                "axis",
                 {
                   "$tuple": [
                     0.0,
-                    [
-                      188,
-                      145,
-                      73
-                    ]
-                  ]
-                },
-                {
-                  "$tuple": [
-                    0.5,
-                    [
-                      138,
-                      89,
-                      44
-                    ]
-                  ]
-                },
-                {
-                  "$tuple": [
-                    1.0,
-                    [
-                      79,
-                      50,
-                      30
-                    ]
+                    0.0,
+                    0.3,
+                    1.0
                   ]
                 }
               ]
-            ],
-            [
-              "axis",
-              {
-                "$tuple": [
-                  0.0,
-                  0.0,
-                  0.3,
-                  1.0
-                ]
-              }
             ]
-          ]
-        }
-      },
-      {
-        "id": "n61",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n62"
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 2928
+          "x": -320,
+          "y": 2250
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_a385dbe7b1c5435292649693e973a4d1",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "gradient_1"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "gradient_1"
+      },
+      {
+        "id": "program_bd2e9188f02c4c56908dfb50b83a3ab7",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2430
         }
       },
       {
-        "id": "n62",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n63"
+        "id": "program_59b2b76d8ec84d05bb107b7cde70111e",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2520
+        },
+        "keyword_names": [],
+        "name": "rectangle",
+        "argument_count": 5
+      },
+      {
+        "id": "program_bd0e754a6dce4fb6b054b82818928053",
+        "op": "property.read",
+        "inputs": {
+          "property": "rectangle"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        },
+        "name": "rectangle"
+      },
+      {
+        "id": "program_f050552a60eb45958138371258e077b1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_de8600d83d4741c2b799d9b8119d15e8",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.368368
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_120d903927fa4691912ac0b8c85d8669",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.01809955
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2880
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e4dfcc0b7b96433ca12aa34c165266e8",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.1156188
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2970
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e307932ed4ae4d6b93f17251a2aaf69d",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.9751131
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3060
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c5a6da4491194ed68d5d78e4656440be",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              89,
+              69,
+              46
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3150
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_a380c7238da747d982e7fe13831e0b7e",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3240
+        }
+      },
+      {
+        "id": "program_5bc52babdcac449898b2bd0e9788910d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3330
+        },
+        "keyword_names": [
+          "fill"
+        ],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_312db23a856541aa8a50ca266b84bd5f",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_85772e1ad48040e2bdfa996cef6c74af",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3510
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_25e393b8681343cfbbadb62dad3f8eaa",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n67"
+              "$tuple": [
+                "M",
+                0.368368,
+                0.9932127
+              ]
             },
             {
-              "node": "n68"
+              "$tuple": [
+                "L",
+                0.4839869,
+                0.9932127
+              ]
             },
             {
-              "node": "n69"
+              "$tuple": [
+                "L",
+                0.4839869,
+                0.01809955
+              ]
             },
             {
-              "node": "n70"
+              "$tuple": [
+                "L",
+                0.368368,
+                0.01809955
+              ]
             },
             {
-              "node": "n71"
+              "$tuple": [
+                "L",
+                0.368368,
+                0.9932127
+              ]
             }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n64"
-          },
-          "attr": "rectangle",
-          "ctx": {
-            "node": "n66"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n65"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3072
-        }
-      },
-      {
-        "id": "n65",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3168
-        }
-      },
-      {
-        "id": "n67",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3216
-        },
-        "value": 0.368368
-      },
-      {
-        "id": "n68",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3264
-        },
-        "value": 0.01809955
-      },
-      {
-        "id": "n69",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3312
-        },
-        "value": 0.1156188
-      },
-      {
-        "id": "n70",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3360
-        },
-        "value": 0.9751131
-      },
-      {
-        "id": "n71",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3408
-        },
-        "value": {
-          "$tuple": [
-            89,
-            69,
-            46
-          ]
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n73"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n74"
-          },
-          "args": [
-            {
-              "node": "n78"
-            },
-            {
-              "node": "n79"
-            }
-          ],
-          "keywords": [
-            {
-              "node": "n80"
-            }
           ]
         },
-        "editor": {
-          "x": 690,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n75"
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n77"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3552
-        }
-      },
-      {
-        "id": "n75",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n76"
-          }
-        },
-        "editor": {
-          "x": 1150,
+          "x": -320,
           "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3648
-        }
-      },
-      {
-        "id": "n77",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3696
-        }
-      },
-      {
-        "id": "n78",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3744
         },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.368368,
-              0.9932127
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4839869,
-              0.9932127
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4839869,
-              0.01809955
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.368368,
-              0.01809955
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.368368,
-              0.9932127
-            ]
-          }
-        ]
+        "name": "Value"
       },
       {
-        "id": "n79",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3792
-        },
-        "value": {
-          "$tuple": [
-            48,
-            43,
-            34
-          ]
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "fill",
+        "id": "program_ce1fbaf012be459d80d150f601a5dd0f",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n81"
+            "$tuple": [
+              48,
+              43,
+              34
+            ]
           }
         },
-        "editor": {
-          "x": 920,
-          "y": 3840
-        }
-      },
-      {
-        "id": "n81",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "boolean",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3888
-        },
-        "value": false
-      },
-      {
-        "id": "n82",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n83"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 3936
-        }
-      },
-      {
-        "id": "n83",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n84"
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3690
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_c10d6d6635164779b0b0de1de3fe8100",
+        "op": "value.literal",
+        "inputs": {
+          "value": false
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3780
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_7a22ceb17ad24ca8aa827312094e771c",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3870
+        }
+      },
+      {
+        "id": "program_2735c213d3ba40558bfe521456ebb090",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any",
+            "keyword:1": "any",
+            "keyword:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3960
+        },
+        "keyword_names": [
+          "gradient",
+          "stroke",
+          "stroke_width"
+        ],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_e308c4d236544ad69195e23839d52d9d",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4050
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_ef2e7d1a077c4585a3447eb58d5e6957",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_2246df430e6d4d81afb16fb43b2f9ad9",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n88"
+              "$tuple": [
+                "M",
+                0.04819277,
+                0.8761991
+              ]
             },
             {
-              "node": "n89"
+              "$tuple": [
+                "L",
+                0.7152245,
+                0.8761991
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.9286747,
+                0.5251584
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7152245,
+                0.1936199
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.04819277,
+                0.1936199
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": [
-            {
-              "node": "n90"
-            },
-            {
-              "node": "n93"
-            },
-            {
-              "node": "n95"
-            }
           ]
         },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 690,
-          "y": 3984
-        }
+          "x": -320,
+          "y": 4230
+        },
+        "name": "Value"
       },
       {
-        "id": "n84",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
+        "id": "program_52fd90e7fceb456e99602185c01b9c85",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n85"
+            "$tuple": [
+              138,
+              89,
+              44
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n87"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 4032
-        }
-      },
-      {
-        "id": "n85",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n86"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4080
-        }
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4128
-        }
-      },
-      {
-        "id": "n87",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4176
-        }
-      },
-      {
-        "id": "n88",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4224
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.04819277,
-              0.8761991
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7152245,
-              0.8761991
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.9286747,
-              0.5251584
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7152245,
-              0.1936199
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.04819277,
-              0.1936199
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n89",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4272
-        },
-        "value": {
-          "$tuple": [
-            138,
-            89,
-            44
-          ]
-        }
-      },
-      {
-        "id": "n90",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "gradient",
-          "value": {
-            "node": "n91"
-          }
-        },
-        "editor": {
-          "x": 920,
+          "x": -320,
           "y": 4320
-        }
-      },
-      {
-        "id": "n91",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "gradient_1",
-          "ctx": {
-            "node": "n92"
-          }
         },
-        "editor": {
-          "x": 1150,
-          "y": 4368
-        }
+        "name": "Value"
       },
       {
-        "id": "n92",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4416
-        }
-      },
-      {
-        "id": "n93",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "stroke",
-          "value": {
-            "node": "n94"
-          }
+        "id": "program_ff57797165d14ae08bb44634233d0042",
+        "op": "variable.read",
+        "inputs": {
+          "name": "gradient_1"
         },
-        "editor": {
-          "x": 920,
-          "y": 4464
-        }
-      },
-      {
-        "id": "n94",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4512
-        },
-        "value": {
-          "$tuple": [
-            48,
-            43,
-            32
-          ]
-        }
-      },
-      {
-        "id": "n95",
-        "op": "syntax.keyword",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "arg": "stroke_width",
-          "value": {
-            "node": "n96"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4560
-        }
-      },
-      {
-        "id": "n96",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4608
-        },
-        "value": 0.01862516
-      },
-      {
-        "id": "n97",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n98"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 4656
-        }
-      },
-      {
-        "id": "n98",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n99"
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4410
+        },
+        "name": "gradient_1"
+      },
+      {
+        "id": "program_66f696ae6bdb4d56b49183471c3bb377",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              48,
+              43,
+              32
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4500
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_710c5a05110747afbfc62cdd520e95e2",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.01862516
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4590
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_8984a0ec39d841e9908d07198d3832dc",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 4680
+        }
+      },
+      {
+        "id": "program_69ca435264234e15b2f9c8ce9bd72731",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4770
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_aadfc8306d714651b0d75c1e47c56463",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4860
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_b59f6f998daa4e8dab11cb962184d1b9",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4950
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_04a489043631423bb75d2ac73f7f9f9f",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n103"
+              "$tuple": [
+                "M",
+                0.1326423,
+                0.6090128
+              ]
             },
             {
-              "node": "n104"
+              "$tuple": [
+                "L",
+                0.1326423,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1889694,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1889694,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2077451,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2077451,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.217133,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.217133,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2265208,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2265208,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.217133,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.217133,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2077451,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2077451,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1326423,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1326423,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1232544,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1232544,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            },
+            {
+              "$tuple": [
+                "M",
+                0.1795816,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1608058,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1608058,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1701937,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1701937,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1795816,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1795816,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1889694,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1889694,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1795816,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 4704
-        }
-      },
-      {
-        "id": "n99",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n100"
-          },
-          "attr": "path",
-          "ctx": {
-            "node": "n102"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4752
-        }
-      },
-      {
-        "id": "n100",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n101"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4800
-        }
-      },
-      {
-        "id": "n101",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4848
-        }
-      },
-      {
-        "id": "n102",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4896
-        }
-      },
-      {
-        "id": "n103",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4944
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.1326423,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1326423,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1889694,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1889694,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2077451,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2077451,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.217133,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.217133,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2265208,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2265208,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.217133,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.217133,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2077451,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2077451,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1326423,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1326423,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1232544,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1232544,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          },
-          {
-            "$tuple": [
-              "M",
-              0.1795816,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1608058,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1608058,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1701937,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1701937,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1795816,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1795816,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1889694,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1889694,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.1795816,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n104",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4992
-        },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
           ]
-        }
-      },
-      {
-        "id": "n105",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n106"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
+          "x": -320,
           "y": 5040
+        },
+        "name": "Static artwork"
+      },
+      {
+        "id": "program_4814c0c9b8a54e1580c2b3d94f08f473",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              47,
+              43,
+              34
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5130
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4f397341fe3c4d06b8b2dde8288a2d21",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 5220
         }
       },
       {
-        "id": "n106",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n107"
+        "id": "program_4871528921914c61b89b3f9a9efc073d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5310
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_5abddd2cfbed4660b05151cac0512e41",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5400
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_1556b98ad3694054a45021c6863563ac",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5490
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_2038b0729c5b4c0aa4fe93c06da40c96",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n111"
+              "$tuple": [
+                "M",
+                0.282848,
+                0.6090128
+              ]
             },
             {
-              "node": "n112"
+              "$tuple": [
+                "L",
+                0.282848,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3203994,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3203994,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3297872,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3297872,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3391751,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3391751,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3297872,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3297872,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3110115,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3110115,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3016237,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3016237,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2922358,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2922358,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2734601,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2734601,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2640722,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2640722,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2452965,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2452965,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2359087,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2359087,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2452965,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2452965,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2546844,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2546844,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2640722,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2640722,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2734601,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2734601,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            },
+            {
+              "$tuple": [
+                "M",
+                0.3110115,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2922358,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.2922358,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.282848,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.282848,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3016237,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3016237,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3110115,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 5088
-        }
-      },
-      {
-        "id": "n107",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n108"
-          },
-          "attr": "path",
-          "ctx": {
-            "node": "n110"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5136
-        }
-      },
-      {
-        "id": "n108",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n109"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 5184
-        }
-      },
-      {
-        "id": "n109",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5232
-        }
-      },
-      {
-        "id": "n110",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5280
-        }
-      },
-      {
-        "id": "n111",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5328
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.282848,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.282848,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3203994,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3203994,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3297872,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3297872,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3391751,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3391751,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3297872,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3297872,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3110115,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3110115,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3016237,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3016237,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2922358,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2922358,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2734601,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2734601,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2640722,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2640722,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2452965,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2452965,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2359087,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2359087,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2452965,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2452965,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2546844,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2546844,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2640722,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2640722,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2734601,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2734601,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          },
-          {
-            "$tuple": [
-              "M",
-              0.3110115,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2922358,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.2922358,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.282848,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.282848,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3016237,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3016237,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3110115,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n112",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5376
-        },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
           ]
-        }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5580
+        },
+        "name": "Static artwork"
       },
       {
-        "id": "n113",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
+        "id": "program_7dfe096bc6df4f04a3582689c9da015b",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n114"
+            "$tuple": [
+              47,
+              43,
+              34
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 5424
-        }
-      },
-      {
-        "id": "n114",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n115"
-          },
-          "args": [
-            {
-              "node": "n119"
-            },
-            {
-              "node": "n120"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 5670
         },
-        "editor": {
-          "x": 690,
-          "y": 5472
-        }
+        "name": "Value"
       },
       {
-        "id": "n115",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n116"
+        "id": "program_c6e0391212f24a78b85cb726743ed50d",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n118"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 5520
-        }
-      },
-      {
-        "id": "n116",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n117"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 5568
-        }
-      },
-      {
-        "id": "n117",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5616
-        }
-      },
-      {
-        "id": "n118",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5664
-        }
-      },
-      {
-        "id": "n119",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5712
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.3673386,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3673386,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3955022,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3955022,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4048901,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4048901,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4142779,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4142779,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4236658,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4236658,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4330536,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4330536,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4518293,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4518293,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4612172,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4612172,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4518293,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4518293,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4424415,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4424415,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4142779,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4142779,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4048901,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4048901,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3955022,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3955022,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3861143,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3861143,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3767265,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3767265,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3579508,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3579508,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3485629,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3485629,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3579508,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.3579508,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n120",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
+          "x": 0,
           "y": 5760
-        },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
-          ]
         }
       },
       {
-        "id": "n121",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n122"
+        "id": "program_ba941f8649a74bd18f62619569039509",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 5808
-        }
+          "x": -320,
+          "y": 5850
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
       },
       {
-        "id": "n122",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n123"
+        "id": "program_50e46977bab647549fa4c806953e1f48",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5940
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_a89f42015a2d4e9f8d35651a5c8f8c0b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6030
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_a5a9b90827ab4b43aa14ee578f360ef6",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n127"
+              "$tuple": [
+                "M",
+                0.3673386,
+                0.6090128
+              ]
             },
             {
-              "node": "n128"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 5856
-        }
-      },
-      {
-        "id": "n123",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n124"
-          },
-          "attr": "path",
-          "ctx": {
-            "node": "n126"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5904
-        }
-      },
-      {
-        "id": "n124",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n125"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 5952
-        }
-      },
-      {
-        "id": "n125",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6000
-        }
-      },
-      {
-        "id": "n126",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6048
-        }
-      },
-      {
-        "id": "n127",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6096
-        },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.5081565,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5081565,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5550957,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5550957,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5550957,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5550957,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5081565,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5081565,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.53632,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.53632,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5175443,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5269322,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5269322,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5738714,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5738714,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5644836,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5457079,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5457079,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4987686,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4987686,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4799929,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4799929,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.470605,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.470605,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4799929,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4799929,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4893807,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.4893807,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "n128",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6144
-        },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
-          ]
-        }
-      },
-      {
-        "id": "n129",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n130"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 6192
-        }
-      },
-      {
-        "id": "n130",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n131"
-          },
-          "args": [
-            {
-              "node": "n135"
+              "$tuple": [
+                "L",
+                0.3673386,
+                0.6313132
+              ]
             },
             {
-              "node": "n136"
+              "$tuple": [
+                "L",
+                0.3955022,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3955022,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4048901,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4048901,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4142779,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4142779,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4236658,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4236658,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4330536,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4330536,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4518293,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4518293,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4612172,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4612172,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4518293,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4518293,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4424415,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4424415,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4142779,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4142779,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4048901,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4048901,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3955022,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3955022,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3861143,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3861143,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3767265,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3767265,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3579508,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3579508,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3485629,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3485629,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3579508,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.3579508,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": []
+          ]
         },
-        "editor": {
-          "x": 690,
-          "y": 6240
-        }
-      },
-      {
-        "id": "n131",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n132"
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n134"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 6288
-        }
+          "x": -320,
+          "y": 6120
+        },
+        "name": "Static artwork"
       },
       {
-        "id": "n132",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n133"
+        "id": "program_cc49887135a24bffbdcc153ac8d83137",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              47,
+              43,
+              34
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 6336
+          "x": -320,
+          "y": 6210
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_2e273080f6c245519a27053f8e349c4f",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 6300
         }
       },
       {
-        "id": "n133",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_a958a31d06d14f1a89729b0ec7dbd940",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 6384
-        }
+          "x": -320,
+          "y": 6390
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
       },
       {
-        "id": "n134",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_a2fed29af5b64eb784137b04c2ff4f23",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1150,
-          "y": 6432
-        }
-      },
-      {
-        "id": "n135",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
+          "x": -320,
           "y": 6480
         },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.6114228,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6114228,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.6313132
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6771378,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6771378,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6301986,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6301986,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6583621,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6583621,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6489743,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6489743,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6208107,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6208107,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.66775,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6583621,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6583621,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5926471,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5926471,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5832593,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5832593,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5926471,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.5926471,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.602035,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.602035,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          }
-        ]
+        "name": "path"
       },
       {
-        "id": "n136",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6528
+        "id": "program_5532671a516a43069a5ff52946f98c6a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
         },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
-          ]
-        }
-      },
-      {
-        "id": "n137",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n138"
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 6576
-        }
+          "x": -320,
+          "y": 6570
+        },
+        "name": "art"
       },
       {
-        "id": "n138",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n139"
-          },
-          "args": [
+        "id": "program_9f36d2de74dd4e38a6ed0dbe3a695ede",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
             {
-              "node": "n143"
+              "$tuple": [
+                "M",
+                0.5081565,
+                0.6090128
+              ]
             },
             {
-              "node": "n144"
+              "$tuple": [
+                "L",
+                0.5081565,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5550957,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5550957,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5550957,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5550957,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5081565,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5081565,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.53632,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.53632,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5175443,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5269322,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5269322,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5738714,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5738714,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5644836,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5457079,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5457079,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4987686,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4987686,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4799929,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4799929,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.470605,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.470605,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4799929,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4799929,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4893807,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.4893807,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
             }
-          ],
-          "keywords": []
+          ]
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 6624
-        }
+          "x": -320,
+          "y": 6660
+        },
+        "name": "Static artwork"
       },
       {
-        "id": "n139",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
+        "id": "program_2469139049f7455f97db058dea7d23e4",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n140"
+            "$tuple": [
+              47,
+              43,
+              34
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "path",
-          "ctx": {
-            "node": "n142"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 6672
-        }
+          "x": -320,
+          "y": 6750
+        },
+        "name": "Value"
       },
       {
-        "id": "n140",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "art",
-          "ctx": {
-            "node": "n141"
+        "id": "program_2e2211502ac046878edb0f828a3fcd38",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 6720
+          "x": 0,
+          "y": 6840
         }
       },
       {
-        "id": "n141",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 6768
-        }
-      },
-      {
-        "id": "n142",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6816
-        }
-      },
-      {
-        "id": "n143",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6864
+        "id": "program_552c6d2c88474331af0e3d2ebb6d37df",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
-        "value": [
-          {
-            "$tuple": [
-              "M",
-              0.7146892,
-              0.6090128
-            ]
+        "editor": {
+          "x": -320,
+          "y": 6930
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_b167a43aee1f478aa61908d354756123",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          {
-            "$tuple": [
-              "L",
-              0.7146892,
-              0.6313132
-            ]
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7020
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_4f817136afba49b0b2cf75421404c135",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          {
-            "$tuple": [
-              "L",
-              0.7710164,
-              0.6313132
-            ]
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7110
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_24432a8adecb4cdc96acb88a3e870221",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
+            {
+              "$tuple": [
+                "M",
+                0.6114228,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6114228,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6771378,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6771378,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6301986,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6301986,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6583621,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6583621,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6489743,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6489743,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6208107,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6208107,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.66775,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6583621,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6583621,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5926471,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5926471,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5832593,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5832593,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5926471,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.5926471,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.602035,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.602035,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            }
+          ]
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          {
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7200
+        },
+        "name": "Static artwork"
+      },
+      {
+        "id": "program_d2ff877afd38460093dbb0f0382f5be4",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
             "$tuple": [
-              "L",
-              0.7710164,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7897921,
-              0.5867124
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7897921,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7710164,
-              0.4752104
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7710164,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.45291
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7897921,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7897921,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7804042,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7522407,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7522407,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7428528,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7428528,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.733465,
-              0.4083092
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.733465,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7240771,
-              0.4306096
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7240771,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7146892,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7146892,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6959135,
-              0.3637084
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6959135,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6865257,
-              0.3860088
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6865257,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6959135,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.6959135,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7053014,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7053014,
-              0.6090128
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
-            ]
-          },
-          {
-            "$tuple": [
-              "M",
-              0.7522407,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.733465,
-              0.564412
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.733465,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7240771,
-              0.5421116
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7240771,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7428528,
-              0.4975108
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7428528,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "L",
-              0.7522407,
-              0.5198112
-            ]
-          },
-          {
-            "$tuple": [
-              "Z"
+              47,
+              43,
+              34
             ]
           }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7290
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_1ec96d5aa67c4f08b977873087b29543",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 7380
+        }
+      },
+      {
+        "id": "program_1995ea1797be4ec5ad9c7370f697735d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7470
+        },
+        "keyword_names": [],
+        "name": "path",
+        "argument_count": 2
+      },
+      {
+        "id": "program_017af0911e314e369dc98b35bea6ed9c",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7560
+        },
+        "name": "path"
+      },
+      {
+        "id": "program_48927190d1544ef2bc30c81e5de40a0b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7650
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_a1314a6636084b23a5f8af940e349a6b",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
+            {
+              "$tuple": [
+                "M",
+                0.7146892,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7146892,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7710164,
+                0.6313132
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7710164,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7897921,
+                0.5867124
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7897921,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7710164,
+                0.4752104
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7710164,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.45291
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7897921,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7897921,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7804042,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7522407,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7522407,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7428528,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7428528,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.733465,
+                0.4083092
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.733465,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7240771,
+                0.4306096
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7240771,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7146892,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7146892,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6959135,
+                0.3637084
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6959135,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6865257,
+                0.3860088
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6865257,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6959135,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.6959135,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7053014,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7053014,
+                0.6090128
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            },
+            {
+              "$tuple": [
+                "M",
+                0.7522407,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.733465,
+                0.564412
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.733465,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7240771,
+                0.5421116
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7240771,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7428528,
+                0.4975108
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7428528,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.7522407,
+                0.5198112
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            }
+          ]
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7740
+        },
+        "name": "Static artwork"
+      },
+      {
+        "id": "program_766fc05788e648f887212051a0806376",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              47,
+              43,
+              34
+            ]
+          }
+        },
+        "scope": "ArtTextDangerSignsPart02.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7830
+        },
+        "name": "Value"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_85841c3497d240fcb3d21876b93d728a",
+          "value"
+        ],
+        "to": [
+          "program_6587bc9e932a4996b4814d686dc521a9",
+          "base:0"
         ]
       },
       {
-        "id": "n144",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6912
-        },
-        "value": {
-          "$tuple": [
-            47,
-            43,
-            34
-          ]
-        }
+        "from": [
+          "program_e37d9171eb8a41d1ab281626ad7d13ee",
+          "value"
+        ],
+        "to": [
+          "program_a882399e29ed4befb953240469c7b2bd",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_2cc0b7df7fd14b49aafdcff1d94b60b1",
+          "value"
+        ],
+        "to": [
+          "program_a882399e29ed4befb953240469c7b2bd",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_6587bc9e932a4996b4814d686dc521a9",
+          "body"
+        ],
+        "to": [
+          "program_a882399e29ed4befb953240469c7b2bd",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_d030114a078846f7a808f09795063c74",
+          "value"
+        ],
+        "to": [
+          "program_8bd1529cce35401090957dd510f40f5a",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_8bd1529cce35401090957dd510f40f5a",
+          "value"
+        ],
+        "to": [
+          "program_33bedd01e2f241ef9af53e21226593e9",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_a150973aea6c4f15a58db21bf1f0a88f",
+          "value"
+        ],
+        "to": [
+          "program_6eaf96b45d3e43e4b6ccbf86f8880e60",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_6eaf96b45d3e43e4b6ccbf86f8880e60",
+          "value"
+        ],
+        "to": [
+          "program_33bedd01e2f241ef9af53e21226593e9",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_eed5814ef97049649442cf7ba2350c41",
+          "value"
+        ],
+        "to": [
+          "program_120730b61a95497cb394e4fe4fc56bf3",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_120730b61a95497cb394e4fe4fc56bf3",
+          "value"
+        ],
+        "to": [
+          "program_33bedd01e2f241ef9af53e21226593e9",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_e6a0963fd4a04222b1926b0738a98641",
+          "value"
+        ],
+        "to": [
+          "program_62ab49dda6de482bae2d31dab209d8e4",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_62ab49dda6de482bae2d31dab209d8e4",
+          "value"
+        ],
+        "to": [
+          "program_33bedd01e2f241ef9af53e21226593e9",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_33bedd01e2f241ef9af53e21226593e9",
+          "value"
+        ],
+        "to": [
+          "program_2cb33edec8a94917b1eb53d9749eecbf",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_7c8c7972953e4ac5a943003742ba74d1",
+          "value"
+        ],
+        "to": [
+          "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_615731f4e8a9486cac527c43c3f0d279",
+          "value"
+        ],
+        "to": [
+          "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_226fc3fc3568456cabb172a14eac3f58",
+          "value"
+        ],
+        "to": [
+          "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_88cbb117a56343cda9b218a85b03ad7a",
+          "value"
+        ],
+        "to": [
+          "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_ccbdcd018e1843b3acbd43d4ca3fe6e3",
+          "value"
+        ],
+        "to": [
+          "program_2cb33edec8a94917b1eb53d9749eecbf",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_8bcf17c8ecc0468b8db4f9399d580777",
+          "body"
+        ],
+        "to": [
+          "program_2cb33edec8a94917b1eb53d9749eecbf",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5a23e9387b474720b62917f69a9faaf4",
+          "value"
+        ],
+        "to": [
+          "program_a84ee09a16094355b83143d93801502f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_a84ee09a16094355b83143d93801502f",
+          "value"
+        ],
+        "to": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_c9344c1e72be4353a93109cee25f5db4",
+          "value"
+        ],
+        "to": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2ca486f368424140986fb2c6405dfd5d",
+          "value"
+        ],
+        "to": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_91e61041a9c546d4a6afc01a71891ca5",
+          "value"
+        ],
+        "to": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_98d66ead8a054debb73890893ec18644",
+          "value"
+        ],
+        "to": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_2a288316e5c842fab9609775bcc3e2be",
+          "value"
+        ],
+        "to": [
+          "program_c3a264b5c9d54d6086031644b0a53188",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_9e38ec3935cf44d9ba9ed3debc193e53",
+          "value"
+        ],
+        "to": [
+          "program_c3a264b5c9d54d6086031644b0a53188",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2cb33edec8a94917b1eb53d9749eecbf",
+          "exec"
+        ],
+        "to": [
+          "program_c3a264b5c9d54d6086031644b0a53188",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_f1527942c6fb4d44ad902ec713e44019",
+          "value"
+        ],
+        "to": [
+          "program_29de947250fc4601ada16e214639593b",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_a385dbe7b1c5435292649693e973a4d1",
+          "value"
+        ],
+        "to": [
+          "program_29de947250fc4601ada16e214639593b",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c3a264b5c9d54d6086031644b0a53188",
+          "exec"
+        ],
+        "to": [
+          "program_29de947250fc4601ada16e214639593b",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_f050552a60eb45958138371258e077b1",
+          "value"
+        ],
+        "to": [
+          "program_bd0e754a6dce4fb6b054b82818928053",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_bd0e754a6dce4fb6b054b82818928053",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_de8600d83d4741c2b799d9b8119d15e8",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_120d903927fa4691912ac0b8c85d8669",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_e4dfcc0b7b96433ca12aa34c165266e8",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_e307932ed4ae4d6b93f17251a2aaf69d",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_c5a6da4491194ed68d5d78e4656440be",
+          "value"
+        ],
+        "to": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_59b2b76d8ec84d05bb107b7cde70111e",
+          "value"
+        ],
+        "to": [
+          "program_bd2e9188f02c4c56908dfb50b83a3ab7",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_29de947250fc4601ada16e214639593b",
+          "exec"
+        ],
+        "to": [
+          "program_bd2e9188f02c4c56908dfb50b83a3ab7",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_85772e1ad48040e2bdfa996cef6c74af",
+          "value"
+        ],
+        "to": [
+          "program_312db23a856541aa8a50ca266b84bd5f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_312db23a856541aa8a50ca266b84bd5f",
+          "value"
+        ],
+        "to": [
+          "program_5bc52babdcac449898b2bd0e9788910d",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_25e393b8681343cfbbadb62dad3f8eaa",
+          "value"
+        ],
+        "to": [
+          "program_5bc52babdcac449898b2bd0e9788910d",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ce1fbaf012be459d80d150f601a5dd0f",
+          "value"
+        ],
+        "to": [
+          "program_5bc52babdcac449898b2bd0e9788910d",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_c10d6d6635164779b0b0de1de3fe8100",
+          "value"
+        ],
+        "to": [
+          "program_5bc52babdcac449898b2bd0e9788910d",
+          "keyword:0"
+        ]
+      },
+      {
+        "from": [
+          "program_5bc52babdcac449898b2bd0e9788910d",
+          "value"
+        ],
+        "to": [
+          "program_a380c7238da747d982e7fe13831e0b7e",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_bd2e9188f02c4c56908dfb50b83a3ab7",
+          "exec"
+        ],
+        "to": [
+          "program_a380c7238da747d982e7fe13831e0b7e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_ef2e7d1a077c4585a3447eb58d5e6957",
+          "value"
+        ],
+        "to": [
+          "program_e308c4d236544ad69195e23839d52d9d",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_e308c4d236544ad69195e23839d52d9d",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_2246df430e6d4d81afb16fb43b2f9ad9",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_52fd90e7fceb456e99602185c01b9c85",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_ff57797165d14ae08bb44634233d0042",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "keyword:0"
+        ]
+      },
+      {
+        "from": [
+          "program_66f696ae6bdb4d56b49183471c3bb377",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "keyword:1"
+        ]
+      },
+      {
+        "from": [
+          "program_710c5a05110747afbfc62cdd520e95e2",
+          "value"
+        ],
+        "to": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "keyword:2"
+        ]
+      },
+      {
+        "from": [
+          "program_2735c213d3ba40558bfe521456ebb090",
+          "value"
+        ],
+        "to": [
+          "program_7a22ceb17ad24ca8aa827312094e771c",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_a380c7238da747d982e7fe13831e0b7e",
+          "exec"
+        ],
+        "to": [
+          "program_7a22ceb17ad24ca8aa827312094e771c",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_b59f6f998daa4e8dab11cb962184d1b9",
+          "value"
+        ],
+        "to": [
+          "program_aadfc8306d714651b0d75c1e47c56463",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_aadfc8306d714651b0d75c1e47c56463",
+          "value"
+        ],
+        "to": [
+          "program_69ca435264234e15b2f9c8ce9bd72731",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_04a489043631423bb75d2ac73f7f9f9f",
+          "value"
+        ],
+        "to": [
+          "program_69ca435264234e15b2f9c8ce9bd72731",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_4814c0c9b8a54e1580c2b3d94f08f473",
+          "value"
+        ],
+        "to": [
+          "program_69ca435264234e15b2f9c8ce9bd72731",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_69ca435264234e15b2f9c8ce9bd72731",
+          "value"
+        ],
+        "to": [
+          "program_8984a0ec39d841e9908d07198d3832dc",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_7a22ceb17ad24ca8aa827312094e771c",
+          "exec"
+        ],
+        "to": [
+          "program_8984a0ec39d841e9908d07198d3832dc",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_1556b98ad3694054a45021c6863563ac",
+          "value"
+        ],
+        "to": [
+          "program_5abddd2cfbed4660b05151cac0512e41",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_5abddd2cfbed4660b05151cac0512e41",
+          "value"
+        ],
+        "to": [
+          "program_4871528921914c61b89b3f9a9efc073d",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_2038b0729c5b4c0aa4fe93c06da40c96",
+          "value"
+        ],
+        "to": [
+          "program_4871528921914c61b89b3f9a9efc073d",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_7dfe096bc6df4f04a3582689c9da015b",
+          "value"
+        ],
+        "to": [
+          "program_4871528921914c61b89b3f9a9efc073d",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_4871528921914c61b89b3f9a9efc073d",
+          "value"
+        ],
+        "to": [
+          "program_4f397341fe3c4d06b8b2dde8288a2d21",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_8984a0ec39d841e9908d07198d3832dc",
+          "exec"
+        ],
+        "to": [
+          "program_4f397341fe3c4d06b8b2dde8288a2d21",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a89f42015a2d4e9f8d35651a5c8f8c0b",
+          "value"
+        ],
+        "to": [
+          "program_50e46977bab647549fa4c806953e1f48",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_50e46977bab647549fa4c806953e1f48",
+          "value"
+        ],
+        "to": [
+          "program_ba941f8649a74bd18f62619569039509",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_a5a9b90827ab4b43aa14ee578f360ef6",
+          "value"
+        ],
+        "to": [
+          "program_ba941f8649a74bd18f62619569039509",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_cc49887135a24bffbdcc153ac8d83137",
+          "value"
+        ],
+        "to": [
+          "program_ba941f8649a74bd18f62619569039509",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_ba941f8649a74bd18f62619569039509",
+          "value"
+        ],
+        "to": [
+          "program_c6e0391212f24a78b85cb726743ed50d",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_4f397341fe3c4d06b8b2dde8288a2d21",
+          "exec"
+        ],
+        "to": [
+          "program_c6e0391212f24a78b85cb726743ed50d",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5532671a516a43069a5ff52946f98c6a",
+          "value"
+        ],
+        "to": [
+          "program_a2fed29af5b64eb784137b04c2ff4f23",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_a2fed29af5b64eb784137b04c2ff4f23",
+          "value"
+        ],
+        "to": [
+          "program_a958a31d06d14f1a89729b0ec7dbd940",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_9f36d2de74dd4e38a6ed0dbe3a695ede",
+          "value"
+        ],
+        "to": [
+          "program_a958a31d06d14f1a89729b0ec7dbd940",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2469139049f7455f97db058dea7d23e4",
+          "value"
+        ],
+        "to": [
+          "program_a958a31d06d14f1a89729b0ec7dbd940",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_a958a31d06d14f1a89729b0ec7dbd940",
+          "value"
+        ],
+        "to": [
+          "program_2e273080f6c245519a27053f8e349c4f",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_c6e0391212f24a78b85cb726743ed50d",
+          "exec"
+        ],
+        "to": [
+          "program_2e273080f6c245519a27053f8e349c4f",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4f817136afba49b0b2cf75421404c135",
+          "value"
+        ],
+        "to": [
+          "program_b167a43aee1f478aa61908d354756123",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_b167a43aee1f478aa61908d354756123",
+          "value"
+        ],
+        "to": [
+          "program_552c6d2c88474331af0e3d2ebb6d37df",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_24432a8adecb4cdc96acb88a3e870221",
+          "value"
+        ],
+        "to": [
+          "program_552c6d2c88474331af0e3d2ebb6d37df",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d2ff877afd38460093dbb0f0382f5be4",
+          "value"
+        ],
+        "to": [
+          "program_552c6d2c88474331af0e3d2ebb6d37df",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_552c6d2c88474331af0e3d2ebb6d37df",
+          "value"
+        ],
+        "to": [
+          "program_2e2211502ac046878edb0f828a3fcd38",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_2e273080f6c245519a27053f8e349c4f",
+          "exec"
+        ],
+        "to": [
+          "program_2e2211502ac046878edb0f828a3fcd38",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_48927190d1544ef2bc30c81e5de40a0b",
+          "value"
+        ],
+        "to": [
+          "program_017af0911e314e369dc98b35bea6ed9c",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_017af0911e314e369dc98b35bea6ed9c",
+          "value"
+        ],
+        "to": [
+          "program_1995ea1797be4ec5ad9c7370f697735d",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_a1314a6636084b23a5f8af940e349a6b",
+          "value"
+        ],
+        "to": [
+          "program_1995ea1797be4ec5ad9c7370f697735d",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_766fc05788e648f887212051a0806376",
+          "value"
+        ],
+        "to": [
+          "program_1995ea1797be4ec5ad9c7370f697735d",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_1995ea1797be4ec5ad9c7370f697735d",
+          "value"
+        ],
+        "to": [
+          "program_1ec96d5aa67c4f08b977873087b29543",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_2e2211502ac046878edb0f828a3fcd38",
+          "exec"
+        ],
+        "to": [
+          "program_1ec96d5aa67c4f08b977873087b29543",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a882399e29ed4befb953240469c7b2bd",
+          "exec"
+        ],
+        "to": [
+          "program_8bcf17c8ecc0468b8db4f9399d580777",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_165d439ff110420ab619cbde8fad5a20",
+          "body"
+        ],
+        "to": [
+          "program_6587bc9e932a4996b4814d686dc521a9",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "ArtTextDangerSignsPart02": "n0",
-      "ArtTextDangerSignsPart02.draw": "n7"
+      "ArtTextDangerSignsPart02": "program_6587bc9e932a4996b4814d686dc521a9",
+      "ArtTextDangerSignsPart02.draw": "program_8bcf17c8ecc0468b8db4f9399d580777"
     }
   },
   "editor": {

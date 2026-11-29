@@ -119,6 +119,7 @@ def extension_tree(data):
     if not name.isidentifier():raise ValueError("Invalid entity identifier")
     for event,graph in data["graphs"].items():
         if not event.isidentifier():raise ValueError("Invalid entity event")
+        graph=copy.deepcopy(graph);graph.setdefault('functions',{}).update(data.get('functions',{}))
         function=compile_function(graph,"_"+name+"_node_"+event,event)
         body.append(function)
         body.extend(ast.parse(name+"._graph_"+event+"=staticmethod("+function.name+")").body)
@@ -139,6 +140,13 @@ def _{name}_draw(self,game,canvas,*args,**kwargs):
     if game is not None:self.timecat_event('draw',game,0,canvas=canvas)
     return result
 {name}.draw=_{name}_draw
+'''
+    if 'draw' in data.get('graph_overrides',[]):
+        source+=f'''
+def _{name}_visual_draw(self,game,canvas,*args,**kwargs):
+    game=game if game is not None else self.world.game
+    return self.timecat_event('draw',game,0,canvas=canvas)
+{name}.draw=_{name}_visual_draw
 '''
     return body+ast.parse(source).body
 

@@ -17,6 +17,8 @@ def locate(server,kind,identifier):
         path=next((path for path in level_files(directory) if read(path)["level"]["id"]==identifier),None)
     elif kind=="entity":
         path=next((path for path in server.art_path.glob("*.timecat") if not path.name.startswith("_") and read(path).get("id")==identifier),None)
+    elif kind=="library":
+        path=next((path for folder in (directory,server.art_path) for path in folder.glob("_*.timecat") if read(path).get("module")==identifier and read(path).get("logic")),None)
     else:raise ValueError("Unknown node content kind")
     if path is None:raise ValueError("Unknown "+kind+": "+identifier)
     return path
@@ -37,8 +39,14 @@ def catalog(server):
 def load(server,kind,identifier):
     path=locate(server,kind,identifier);data,stamp=read_with_revision(path)
     if kind=="level":data["graph"]=placement_graph(data["level"],data.get("graph"))
-    return {"content":data,"revision":stamp,"source":str(path),"operations":NODES,
-            "entity_ports":ENTITY_PORTS,"definitions":catalog(server),"syntax_templates":syntax_templates()}
+    if data.get('logic',{}).get('format')=='timecat.program':
+        from content.organization import organize
+        organize(data['logic'])
+    from content.ownership import sources
+    from content.program import templates
+    return {"content":data,"revision":stamp,"source":str(path),"operations":NODES,'related_graphs':sources(data['level'],Path(server.data_path)) if kind=='level' else [],
+            "entity_ports":ENTITY_PORTS,"definitions":catalog(server),"syntax_templates":syntax_templates() if data.get('logic',{}).get('format')=='timecat.syntax' else {},'program_templates':templates(),
+            "libraries":[{"id":read(path)["module"],"source":str(path)} for folder in (Path(server.data_path),server.art_path) for path in folder.glob("_*.timecat") if read(path).get("module") and read(path).get("logic")]}
 
 
 def syntax_templates():
@@ -52,10 +60,18 @@ def syntax_templates():
 
 def save(server,payload):
     path=locate(server,payload["kind"],payload["id"]);current,stamp=read_with_revision(path)
-    if payload.get("revision")!=stamp:raise FileExistsError("Node content changed on disk. Reload the graph before saving.")
+    if current.get('logic',{}).get('format')=='timecat.program':
+        from content.organization import organize
+        organize(current['logic'])
     updates=payload.get("changes",{})
     allowed={"graph","logic","editor"} if payload["kind"]=="level" else {"graphs","logic","properties","children","functions","editor","public"}
     if set(updates)-allowed:raise ValueError("Only graphs and definition properties can be edited here")
+    if payload.get('revision')!=stamp:
+        if not isinstance(payload.get('base'),dict):raise FileExistsError('Node content changed on disk. Reload the graph before saving.')
+        from content.merge import merge
+        if current['kind']=='level':current['graph']=placement_graph(current['level'],current.get('graph'))
+        updates={key:merge(payload['base'].get(key),current.get(key),value,key) for key,value in updates.items()}
+    if current.get('logic',{}).get('format')=='timecat.program' and updates.get('logic',{}).get('format')=='timecat.syntax':raise FileExistsError('The implementation format was converted. Reload this graph before editing its implementation.')
     current.update(copy.deepcopy(updates))
     if current.get("logic"):
         decoded=decode(current["logic"])
@@ -64,12 +80,12 @@ def save(server,payload):
     if payload["kind"]=="level":
         from compiler.generate import module_tree
         validate(current.get("graph",{}));compile(module_tree(current),str(path),"exec")
-    else:
+    elif payload["kind"]=="entity":
         for graph in current.get("graphs",{}).values():validate(graph)
         if not current.get("logic"):compile(compile_entity(current),str(path),"exec")
-    write(path,current,payload["revision"])
+    saved_revision=write(path,current,stamp)
     from editor.level_source import revision as repository_revision
-    return {"saved":True,"revision":revision(path),"repository_revision":repository_revision(server.data_path),"source":str(path)}
+    return {"saved":True,"revision":saved_revision,"repository_revision":repository_revision(server.data_path),"source":str(path),'content':current}
 
 
 def create(server,payload):

@@ -26,35 +26,91 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_762c285ae6804d3ab7d32cd5a92ff9fe",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "SludgeStain",
-          "bases": [
-            {
-              "node": "n1"
-            }
-          ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n27"
-            }
-          ],
-          "decorator_list": []
+        "id": "program_762c285ae6804d3ab7d32cd5a92ff9fe",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_32833e9785c941fdaa72dcea6f2926c4",
+        "op": "entity.define",
+        "inputs": {
+          "name": "SludgeStain"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "SludgeStain",
+        "body_scope": "SludgeStain",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_2ed103f090024294853eac7d6e144724",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_70199ae69efb4699b49c9ea038473fd0",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -62,3458 +118,4184 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
-          }
+        "id": "program_e42f29668cbb4792803ed83dd715459e",
+        "op": "value.literal",
+        "inputs": {
+          "value": "Black sludge soaks into the soil instead of sitting only on its surface."
         },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n4"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 192
-        },
-        "value": "Black sludge soaks into the soil instead of sitting only on its surface."
-      },
-      {
-        "id": "n5",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n6"
+        "scope": "SludgeStain",
+        "interface": {
+          "inputs": {
+            "value": "string"
           },
-          "body": [
-            {
-              "node": "n12"
-            }
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_34aada30400346398f49d0a146482aa9",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "SludgeStain",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "default:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 180
+        },
+        "name": "__init__",
+        "body_scope": "SludgeStain.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "width"
           ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 230,
-          "y": 240
-        }
+        "default_count": 1,
+        "keyword_default_count": 0
       },
       {
-        "id": "n6",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            },
-            {
-              "node": "n10"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": [
-            {
-              "node": "n11"
-            }
-          ]
+        "id": "program_592be68585dc4ab086be8f4cc12e4b4a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3.2
         },
-        "editor": {
-          "x": 460,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "x",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "y",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "width",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 480
-        }
-      },
-      {
-        "id": "n11",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 528
-        },
-        "value": 3.2
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n13"
+        "scope": "SludgeStain",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n14"
-          },
-          "args": [
-            {
-              "node": "n19"
-            },
-            {
-              "node": "n21"
-            },
-            {
-              "node": "n23"
-            },
-            {
-              "node": "n25"
-            },
-            {
-              "node": "n26"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 270
         },
-        "editor": {
-          "x": 690,
-          "y": 624
-        }
+        "name": "Value"
       },
       {
-        "id": "n14",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n15"
+        "id": "program_1d7571cc906d461598d6b84c0a38391e",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n18"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 672
+          "x": 0,
+          "y": 0
         }
       },
       {
-        "id": "n15",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n16"
+        "id": "program_7761bbd275554e7d897c7d2ad87f99c9",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
           },
-          "args": [],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 90
+        },
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
+      },
+      {
+        "id": "program_f24dd14a0c964573b49398ab1fa02792",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "  init  "
+      },
+      {
+        "id": "program_68644823c4894a52b37c60320a9d7fad",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_fcd9e861bb294190ac0e53b59287f35f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_5e8e4a3ff5b34347a71c536bd0e7e5a7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_7b082e8abc77406b83fd9fdbdbd5d5a1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_149c4ced85f44c439e02dc2a4f5c8cb6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_3d0a41ccb3414cebb36a1743a62d1779",
+        "op": "value.literal",
+        "inputs": {
+          "value": 4.5
+        },
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
-        }
-      },
-      {
-        "id": "n16",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n17"
-          }
         },
-        "editor": {
-          "x": 1380,
-          "y": 768
-        }
+        "name": "Value"
       },
       {
-        "id": "n17",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 816
-        }
-      },
-      {
-        "id": "n18",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n20"
-          }
+        "id": "program_47d51077efa644979a443e0ed9c601e9",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
         },
-        "editor": {
-          "x": 920,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 960
-        }
-      },
-      {
-        "id": "n21",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n22"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1056
-        }
-      },
-      {
-        "id": "n23",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "width",
-          "ctx": {
-            "node": "n24"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1200
-        },
-        "value": 4.5
-      },
-      {
-        "id": "n26",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1248
-        },
-        "value": 3
-      },
-      {
-        "id": "n27",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "draw",
-          "args": {
-            "node": "n28"
+        "scope": "SludgeStain.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "body": [
-            {
-              "node": "n32"
-            },
-            {
-              "node": "n40"
-            },
-            {
-              "node": "n183"
-            },
-            {
-              "node": "n202"
-            }
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_583672c5c9724ca4a56eb5d5a46cd8bc",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "SludgeStain",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 360
+        },
+        "name": "draw",
+        "body_scope": "SludgeStain.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
           ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_a376e2b2e8c04bd4a43bdccdff840b25",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 230,
-          "y": 1296
+          "x": 0,
+          "y": 0
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_213bcdb1632746a1b1ebc059c7733405",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              [],
+              []
+            ]
+          }
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_e935efbe729f460cb5a6abd70eef1e2b",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_c453fb928f2f48b19e87b1f8766d5314",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "top"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "name": "top"
+      },
+      {
+        "id": "program_547a0623d01c47f688039abc413ace21",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "bottom"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "bottom"
+      },
+      {
+        "id": "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+        "op": "control.for_each",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "target": "any",
+            "collection": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 450
         }
       },
       {
-        "id": "n28",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n29"
-            },
-            {
-              "node": "n30"
-            },
-            {
-              "node": "n31"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
+        "id": "program_ee2fed8403ed4cc8b086cc59bf9431df",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 460,
-          "y": 1344
+          "x": -320,
+          "y": 540
+        },
+        "name": "index"
+      },
+      {
+        "id": "program_1d0b20aedf0f4f7886ba99f5b5b279ea",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "keyword_names": [],
+        "name": "range",
+        "argument_count": 1
+      },
+      {
+        "id": "program_936fb5de0492436c940dea225db4fb48",
+        "op": "variable.read",
+        "inputs": {
+          "name": "range"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 720
+        },
+        "name": "range"
+      },
+      {
+        "id": "program_2f0f1da77a334a67add223bbd64dd3a1",
+        "op": "value.literal",
+        "inputs": {
+          "value": 9
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_9ef1db21c3d9424b9e0a889d51d87fb6",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 900
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_5b7cc5a1e3c545fda58db7022056e9a2",
+        "op": "math.divide",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 990
         }
       },
       {
-        "id": "n29",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_7268a784631f4923a2041f966e2d1f2f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 1392
-        }
+          "x": -320,
+          "y": 1080
+        },
+        "name": "index"
       },
       {
-        "id": "n30",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_e0af3f948b694ee5bbe69f04bd275a99",
+        "op": "value.literal",
+        "inputs": {
+          "value": 8
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 1170
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_686ca2751e674571b0885cd411b6d1d6",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "fraction"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "fraction"
+      },
+      {
+        "id": "program_2a0d449c36a940f3993d0c7a6f4a6d3e",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1350
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_8e344c4341d840cba5016b3a5dcd9969",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
         }
       },
       {
-        "id": "n31",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "canvas",
-          "annotation": null,
-          "type_comment": null
+        "id": "program_158520acb6ec46cd9c68b2548fef8caa",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
         },
-        "editor": {
-          "x": 690,
-          "y": 1488
-        }
-      },
-      {
-        "id": "n32",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n33"
-            }
-          ],
-          "value": {
-            "node": "n39"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1536
-        }
-      },
-      {
-        "id": "n33",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n34"
-            },
-            {
-              "node": "n36"
-            }
-          ],
-          "ctx": {
-            "node": "n38"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "top",
-          "ctx": {
-            "node": "n35"
-          }
+          "x": -320,
+          "y": 1530
         },
-        "editor": {
-          "x": 920,
-          "y": 1632
-        }
+        "name": "x"
       },
       {
-        "id": "n35",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "bottom",
-          "ctx": {
-            "node": "n37"
-          }
+        "id": "program_131dcaad0b0b48ccb43dfc7fc53cccfb",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
         },
-        "editor": {
-          "x": 920,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1776
-        }
-      },
-      {
-        "id": "n38",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 1872
-        },
-        "value": {
-          "$tuple": [
-            [],
-            []
-          ]
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.For",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "target": {
-            "node": "n41"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "iter": {
-            "node": "n43"
-          },
-          "body": [
-            {
-              "node": "n47"
-            },
-            {
-              "node": "n55"
-            },
-            {
-              "node": "n75"
-            },
-            {
-              "node": "n85"
-            },
-            {
-              "node": "n100"
-            },
-            {
-              "node": "n114"
-            },
-            {
-              "node": "n139"
-            },
-            {
-              "node": "n151"
-            },
-            {
-              "node": "n167"
-            }
-          ],
-          "orelse": [],
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n42"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n44"
-          },
-          "args": [
-            {
-              "node": "n46"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 1620
         },
-        "editor": {
-          "x": 690,
-          "y": 2064
-        }
+        "name": "self"
       },
       {
-        "id": "n44",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "range",
-          "ctx": {
-            "node": "n45"
+        "id": "program_b5c9430ef09641d2a2b844c011d0d62e",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2112
+          "x": -320,
+          "y": 1710
         }
       },
       {
-        "id": "n45",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_0d1440d39c0740f58166fe0ffb504ebc",
+        "op": "property.read",
+        "inputs": {
+          "property": "width"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 1800
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_8b547568744b4c02aa9902f50683418d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_305de43df93341c59d54b489eccda064",
+        "op": "math.subtract",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        }
+      },
+      {
+        "id": "program_aa5a7489a5f74d3f9912487e54e5133c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "fraction"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "fraction"
+      },
+      {
+        "id": "program_3b7fd28cef7c4bfa9081cfab2746b3bc",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.5
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2208
         },
-        "value": 9
+        "name": "Value"
       },
       {
-        "id": "n47",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n48"
-            }
-          ],
-          "value": {
-            "node": "n50"
+        "id": "program_142e85ca4fc14355b30cc395bca47fc6",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "fraction",
-          "ctx": {
-            "node": "n49"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2304
-        }
+          "x": -320,
+          "y": 2250
+        },
+        "name": "x"
       },
       {
-        "id": "n49",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n51"
+        "id": "program_bf0f0c4a59bb4981aa39ea6e96400875",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "op": {
-            "node": "n53"
-          },
-          "right": {
-            "node": "n54"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n52"
-          }
+          "x": 0,
+          "y": 2340
         },
-        "editor": {
-          "x": 1150,
-          "y": 2448
-        }
+        "target_count": 1
       },
       {
-        "id": "n52",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Div",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2592
-        },
-        "value": 8
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n56"
-            }
-          ],
-          "value": {
-            "node": "n58"
+        "id": "program_b542323c718d4499b2386bad8d34e453",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2640
-        }
-      },
-      {
-        "id": "n56",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n57"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2688
-        }
+          "x": -320,
+          "y": 2430
+        },
+        "keyword_names": [],
+        "name": "surface",
+        "argument_count": 1
       },
       {
-        "id": "n57",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2736
-        }
-      },
-      {
-        "id": "n58",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n59"
+        "id": "program_0adb467ed3e54e9fa451360e484a61a6",
+        "op": "property.read",
+        "inputs": {
+          "property": "surface"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n63"
-          },
-          "right": {
-            "node": "n64"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 2784
-        }
+          "x": -320,
+          "y": 2520
+        },
+        "name": "surface"
       },
       {
-        "id": "n59",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n60"
+        "id": "program_5a8cff4bc9a04d419cadfb0c44ab286d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "x",
-          "ctx": {
-            "node": "n62"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2832
-        }
+          "x": -320,
+          "y": 2610
+        },
+        "name": "game"
       },
       {
-        "id": "n60",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n61"
+        "id": "program_dddde57d8b9d4358b6857e441670b0c8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 2700
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_ec20915d9ad04f35b2445321d1a82c59",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "ground"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "ground"
+      },
+      {
+        "id": "program_d3f010cea1714a728c7f5b0e38c86c8f",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
           "y": 2880
-        }
+        },
+        "target_count": 1
       },
       {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3024
-        }
-      },
-      {
-        "id": "n64",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n65"
+        "id": "program_187ebffde28e43a0bc80eb9d4092af38",
+        "op": "logic.select",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "true": "any",
+            "false": "any"
           },
-          "op": {
-            "node": "n69"
-          },
-          "right": {
-            "node": "n70"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3072
+          "x": -320,
+          "y": 2970
         }
       },
       {
-        "id": "n65",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n66"
+        "id": "program_2914b98143aa4c71bf09b1a5e6f1209e",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
           },
-          "attr": "width",
-          "ctx": {
-            "node": "n68"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 3120
-        }
+          "x": -320,
+          "y": 3060
+        },
+        "comparisons": [
+          "is"
+        ],
+        "operand_count": 1
       },
       {
-        "id": "n66",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n67"
+        "id": "program_5a52331dea5e4534893c47070b3c27f0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "ground"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 3168
-        }
+          "x": -320,
+          "y": 3150
+        },
+        "name": "ground"
       },
       {
-        "id": "n67",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n71"
+        "id": "program_b91428f6c7a849c0ab9504bf31ea81aa",
+        "op": "value.literal",
+        "inputs": {
+          "value": null
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "op": {
-            "node": "n73"
-          },
-          "right": {
-            "node": "n74"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 3360
-        }
+          "x": -320,
+          "y": 3240
+        },
+        "name": "Value"
       },
       {
-        "id": "n71",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "fraction",
-          "ctx": {
-            "node": "n72"
+        "id": "program_fc97d024ae334d50aa5858d767ac04db",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Sub",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3504
-        }
-      },
-      {
-        "id": "n74",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3552
+          "x": -320,
+          "y": 3330
         },
-        "value": 0.5
+        "name": "y"
       },
       {
-        "id": "n75",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n76"
-            }
-          ],
-          "value": {
-            "node": "n78"
+        "id": "program_25e9d687b53f4dfe9ba5c27f1615ded8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
+          "x": -320,
+          "y": 3420
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_18da0c8e974447d19456c14d470829f2",
+        "op": "variable.read",
+        "inputs": {
+          "name": "ground"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3510
+        },
+        "name": "ground"
+      },
+      {
+        "id": "program_595c563841c34780ac6f9c5cacf84f4a",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "ground",
-          "ctx": {
-            "node": "n77"
-          }
         },
-        "editor": {
-          "x": 920,
-          "y": 3648
-        }
+        "name": "y"
       },
       {
-        "id": "n77",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3696
-        }
-      },
-      {
-        "id": "n78",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n79"
+        "id": "program_2d0dde91f7724642ba65d25f668d7b13",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "args": [
-            {
-              "node": "n83"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 3744
-        }
+          "x": 0,
+          "y": 3690
+        },
+        "target_count": 1
       },
       {
-        "id": "n79",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n80"
+        "id": "program_a2e85b33306c45a589a4e40b7f984d41",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          "attr": "surface",
-          "ctx": {
-            "node": "n82"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 3792
-        }
-      },
-      {
-        "id": "n80",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "game",
-          "ctx": {
-            "node": "n81"
-          }
+          "x": -320,
+          "y": 3780
         },
-        "editor": {
-          "x": 1380,
-          "y": 3840
-        }
+        "keyword_names": [],
+        "name": "max",
+        "argument_count": 2
       },
       {
-        "id": "n81",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 3888
-        }
-      },
-      {
-        "id": "n82",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3936
-        }
-      },
-      {
-        "id": "n83",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n84"
-          }
+        "id": "program_e8c99847e20e496ba30e949603a98a0d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "max"
         },
-        "editor": {
-          "x": 1150,
-          "y": 3984
-        }
-      },
-      {
-        "id": "n84",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4032
-        }
-      },
-      {
-        "id": "n85",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n86"
-            }
-          ],
-          "value": {
-            "node": "n88"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4080
-        }
-      },
-      {
-        "id": "n86",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n87"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 4128
-        }
+          "x": -320,
+          "y": 3870
+        },
+        "name": "max"
       },
       {
-        "id": "n87",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4176
-        }
-      },
-      {
-        "id": "n88",
-        "op": "syntax.IfExp",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "test": {
-            "node": "n89"
+        "id": "program_116b18a802cd424abbcca80607dff33a",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.2
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "body": {
-            "node": "n94"
-          },
-          "orelse": {
-            "node": "n98"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 4224
-        }
-      },
-      {
-        "id": "n89",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n90"
-          },
-          "ops": [
-            {
-              "node": "n92"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n93"
-            }
-          ]
+          "x": -320,
+          "y": 3960
         },
-        "editor": {
-          "x": 1150,
-          "y": 4272
-        }
+        "name": "Value"
       },
       {
-        "id": "n90",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "ground",
-          "ctx": {
-            "node": "n91"
+        "id": "program_d6d0339f10f74db89518ee6a9625d602",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 4050
+        }
+      },
+      {
+        "id": "program_33b04a6088b14d57ad7664f6c2deac49",
+        "op": "property.read",
+        "inputs": {
+          "property": "world_units_per_pixel"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4140
+        },
+        "name": "world units per pixel"
+      },
+      {
+        "id": "program_bd3d9fa225c641b3a986cfc61001b550",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4230
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_10039e8a4eea455e82d68d978d24ff27",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.65
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 4320
-        }
-      },
-      {
-        "id": "n91",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4368
-        }
-      },
-      {
-        "id": "n92",
-        "op": "syntax.Is",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4416
-        }
-      },
-      {
-        "id": "n93",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4464
         },
-        "value": null
+        "name": "Value"
       },
       {
-        "id": "n94",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "number",
-        "fields": {
-          "value": {
-            "node": "n95"
+        "id": "program_d1e1524f64e14b25b03f0a0b8bd24205",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "wet_edge"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "y",
-          "ctx": {
-            "node": "n97"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 4512
-        }
-      },
-      {
-        "id": "n95",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n96"
-          }
+          "x": -320,
+          "y": 4410
         },
-        "editor": {
-          "x": 1380,
-          "y": 4560
-        }
+        "name": "wet_edge"
       },
       {
-        "id": "n96",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4608
-        }
-      },
-      {
-        "id": "n97",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4656
-        }
-      },
-      {
-        "id": "n98",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "ground",
-          "ctx": {
-            "node": "n99"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4704
-        }
-      },
-      {
-        "id": "n99",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4752
-        }
-      },
-      {
-        "id": "n100",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n101"
-            }
-          ],
-          "value": {
-            "node": "n103"
+        "id": "program_89b17f6a20174ce485d06da8d385f8fc",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 4800
-        }
-      },
-      {
-        "id": "n101",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "wet_edge",
-          "ctx": {
-            "node": "n102"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 4848
-        }
+          "x": 0,
+          "y": 4500
+        },
+        "target_count": 1
       },
       {
-        "id": "n102",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4896
-        }
-      },
-      {
-        "id": "n103",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n104"
+        "id": "program_a2ee059917894659ab66c7cd8788a2b0",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "args": [
-            {
-              "node": "n106"
-            },
-            {
-              "node": "n107"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 920,
-          "y": 4944
-        }
-      },
-      {
-        "id": "n104",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "max",
-          "ctx": {
-            "node": "n105"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 4992
+          "x": -320,
+          "y": 4590
         }
       },
       {
-        "id": "n105",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_42707f9852fa4741bd232018ae4d880c",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.55
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 1380,
+          "x": -320,
+          "y": 4680
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_3716f1ca2549437e9c49e58be8248f01",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4770
+        }
+      },
+      {
+        "id": "program_002fbd08358b47b5a6f54e63df6aae81",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3.9
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4860
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_a83233510e4443a1953bb758c12fc2c7",
+        "op": "math.power",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 4950
+        }
+      },
+      {
+        "id": "program_f4c8c25903d646e685fb1b1ad1e34655",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 5040
-        }
-      },
-      {
-        "id": "n106",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5088
         },
-        "value": 0.2
+        "keyword_names": [],
+        "name": "sin",
+        "argument_count": 1
       },
       {
-        "id": "n107",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n108"
+        "id": "program_70beace86bef4eda91cb112be7b7df7e",
+        "op": "property.read",
+        "inputs": {
+          "property": "sin"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "op": {
-            "node": "n112"
-          },
-          "right": {
-            "node": "n113"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 5136
-        }
+          "x": -320,
+          "y": 5130
+        },
+        "name": "sin"
       },
       {
-        "id": "n108",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n109"
+        "id": "program_a98294d78db5446c9326d484eabf1956",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "world_units_per_pixel",
-          "ctx": {
-            "node": "n111"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 5184
-        }
+          "x": -320,
+          "y": 5220
+        },
+        "name": "math"
       },
       {
-        "id": "n109",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n110"
+        "id": "program_9103eb068e9a4c46b2bd71e6ba06a232",
+        "op": "math.multiply",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 5232
+          "x": -320,
+          "y": 5310
         }
       },
       {
-        "id": "n110",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 5280
-        }
-      },
-      {
-        "id": "n111",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5328
-        }
-      },
-      {
-        "id": "n112",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5376
-        }
-      },
-      {
-        "id": "n113",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5424
+        "id": "program_b97d739091bc4b2b8bb2cf37ab4be5c7",
+        "op": "property.read",
+        "inputs": {
+          "property": "pi"
         },
-        "value": 0.65
-      },
-      {
-        "id": "n114",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n115"
-            }
-          ],
-          "value": {
-            "node": "n117"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 5472
-        }
-      },
-      {
-        "id": "n115",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "depth",
-          "ctx": {
-            "node": "n116"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 5520
-        }
+          "x": -320,
+          "y": 5400
+        },
+        "name": "pi"
       },
       {
-        "id": "n116",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5568
-        }
-      },
-      {
-        "id": "n117",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n118"
+        "id": "program_4f9de60b530346ce8504601ba25aa850",
+        "op": "variable.read",
+        "inputs": {
+          "name": "math"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n119"
-          },
-          "right": {
-            "node": "n120"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 5616
-        }
-      },
-      {
-        "id": "n118",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5664
+          "x": -320,
+          "y": 5490
         },
-        "value": 0.55
+        "name": "math"
       },
       {
-        "id": "n119",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5712
-        }
-      },
-      {
-        "id": "n120",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n121"
+        "id": "program_0c209ecbfada446688f8b5b5856f3ffd",
+        "op": "variable.read",
+        "inputs": {
+          "name": "fraction"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n122"
-          },
-          "right": {
-            "node": "n123"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 5580
+        },
+        "name": "fraction"
+      },
+      {
+        "id": "program_1f2a799b584e4e2281fddc56f763d800",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.65
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 5670
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_134cbd03daf8498a965e774326205fc0",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "depth"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 5760
-        }
-      },
-      {
-        "id": "n121",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5808
         },
-        "value": 3.9
+        "name": "depth"
       },
       {
-        "id": "n122",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5856
-        }
-      },
-      {
-        "id": "n123",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n124"
+        "id": "program_cf62055351b84f73b47eebd2fa973ca0",
+        "op": "variable.modify",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "target": "any",
+            "value": "any",
+            "exec": "execution"
           },
-          "op": {
-            "node": "n137"
-          },
-          "right": {
-            "node": "n138"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 5904
-        }
+          "x": 0,
+          "y": 5850
+        },
+        "operator": "multiply"
       },
       {
-        "id": "n124",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n125"
+        "id": "program_fcd94dcaeac14e749d9e2594a0f100a8",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "depth"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n129"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 1610,
-          "y": 5952
-        }
+          "x": -320,
+          "y": 5940
+        },
+        "name": "depth"
       },
       {
-        "id": "n125",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n126"
+        "id": "program_2c89d1c41b55467f835e619c59a78b2e",
+        "op": "logic.select",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "true": "any",
+            "false": "any"
           },
-          "attr": "sin",
-          "ctx": {
-            "node": "n128"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 6000
+          "x": -320,
+          "y": 6030
         }
       },
       {
-        "id": "n126",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n127"
-          }
-        },
-        "editor": {
-          "x": 2070,
-          "y": 6048
-        }
-      },
-      {
-        "id": "n127",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6096
-        }
-      },
-      {
-        "id": "n128",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 6144
-        }
-      },
-      {
-        "id": "n129",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n130"
+        "id": "program_45050a5652924562bb06d1b4e1b5f9a4",
+        "op": "math.modulo",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
           },
-          "op": {
-            "node": "n134"
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 6120
+        }
+      },
+      {
+        "id": "program_c7a8af9934624c99b43f139dad7ccefb",
+        "op": "variable.read",
+        "inputs": {
+          "name": "index"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "right": {
-            "node": "n135"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1840,
-          "y": 6192
-        }
+          "x": -320,
+          "y": 6210
+        },
+        "name": "index"
       },
       {
-        "id": "n130",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n131"
+        "id": "program_dab993fb97bb45568557871e16c78425",
+        "op": "value.literal",
+        "inputs": {
+          "value": 2
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "attr": "pi",
-          "ctx": {
-            "node": "n133"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2070,
-          "y": 6240
-        }
+          "x": -320,
+          "y": 6300
+        },
+        "name": "Value"
       },
       {
-        "id": "n131",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "math",
-          "ctx": {
-            "node": "n132"
+        "id": "program_1e3fa2ab093047a88e44c19c18148c3d",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2300,
-          "y": 6288
-        }
+          "x": -320,
+          "y": 6390
+        },
+        "name": "Value"
       },
       {
-        "id": "n132",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2530,
-          "y": 6336
-        }
-      },
-      {
-        "id": "n133",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6384
-        }
-      },
-      {
-        "id": "n134",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2070,
-          "y": 6432
-        }
-      },
-      {
-        "id": "n135",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "fraction",
-          "ctx": {
-            "node": "n136"
+        "id": "program_ebb350db98d84023906c3b74e414a665",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.87
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 2070,
+          "x": -320,
           "y": 6480
-        }
-      },
-      {
-        "id": "n136",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 2300,
-          "y": 6528
-        }
-      },
-      {
-        "id": "n137",
-        "op": "syntax.Pow",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6576
-        }
-      },
-      {
-        "id": "n138",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 6624
         },
-        "value": 0.65
+        "name": "Value"
       },
       {
-        "id": "n139",
-        "op": "syntax.AugAssign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "target": {
-            "node": "n140"
+        "id": "program_45ed0740e09f4eaeb11f0e15f3727dd8",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "op": {
-            "node": "n142"
-          },
-          "value": {
-            "node": "n143"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 6672
+          "x": 0,
+          "y": 6570
         }
       },
       {
-        "id": "n140",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "depth",
-          "ctx": {
-            "node": "n141"
+        "id": "program_17e1c995d8bf4da9b7588c4bf22b2e3b",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 6720
-        }
+          "x": -320,
+          "y": 6660
+        },
+        "keyword_names": [],
+        "name": "append",
+        "argument_count": 1
       },
       {
-        "id": "n141",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 6768
-        }
-      },
-      {
-        "id": "n142",
-        "op": "syntax.Mult",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 6816
-        }
-      },
-      {
-        "id": "n143",
-        "op": "syntax.IfExp",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "test": {
-            "node": "n144"
+        "id": "program_1a1aeb1ea8b14ad9b9379a88404fc4d4",
+        "op": "property.read",
+        "inputs": {
+          "property": "append"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "body": {
-            "node": "n149"
-          },
-          "orelse": {
-            "node": "n150"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 6864
-        }
+          "x": -320,
+          "y": 6750
+        },
+        "name": "append"
       },
       {
-        "id": "n144",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n145"
+        "id": "program_5e1533a88e0f4ee39c27a0720a09553d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "top"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "op": {
-            "node": "n147"
-          },
-          "right": {
-            "node": "n148"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 6912
-        }
+          "x": -320,
+          "y": 6840
+        },
+        "name": "top"
       },
       {
-        "id": "n145",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "index",
-          "ctx": {
-            "node": "n146"
+        "id": "program_9fb6e36ed0614e54a13260b3a280cfe7",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 6960
-        }
-      },
-      {
-        "id": "n146",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7008
-        }
-      },
-      {
-        "id": "n147",
-        "op": "syntax.Mod",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7056
-        }
-      },
-      {
-        "id": "n148",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7104
+          "x": -320,
+          "y": 6930
         },
-        "value": 2
+        "item_count": 2
       },
       {
-        "id": "n149",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 7152
+        "id": "program_9c3864e939664ea288c52d03f44e5021",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
         },
-        "value": 1
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7020
+        },
+        "name": "x"
       },
       {
-        "id": "n150",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
+        "id": "program_e9ee6a972006418ebff73ee173efebaf",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": -320,
+          "y": 7110
+        }
+      },
+      {
+        "id": "program_73054592e4a24164ad56b12cd8ceef35",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 7200
         },
-        "value": 0.87
+        "name": "y"
       },
       {
-        "id": "n151",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n152"
-          }
+        "id": "program_3a803140583944329310889678d6bc87",
+        "op": "variable.read",
+        "inputs": {
+          "name": "wet_edge"
         },
-        "editor": {
-          "x": 690,
-          "y": 7248
-        }
-      },
-      {
-        "id": "n152",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n153"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n157"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 7296
-        }
+          "x": -320,
+          "y": 7290
+        },
+        "name": "wet_edge"
       },
       {
-        "id": "n153",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n154"
+        "id": "program_653e4ebb85af45ad94494db567defdf4",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "attr": "append",
-          "ctx": {
-            "node": "n156"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 7344
+          "x": 0,
+          "y": 7380
         }
       },
       {
-        "id": "n154",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "top",
-          "ctx": {
-            "node": "n155"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 7392
-        }
-      },
-      {
-        "id": "n155",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7440
-        }
-      },
-      {
-        "id": "n156",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7488
-        }
-      },
-      {
-        "id": "n157",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n158"
-            },
-            {
-              "node": "n160"
-            }
-          ],
-          "ctx": {
-            "node": "n166"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 7536
-        }
-      },
-      {
-        "id": "n158",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n159"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 7584
-        }
-      },
-      {
-        "id": "n159",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7632
-        }
-      },
-      {
-        "id": "n160",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n161"
+        "id": "program_a5df2c13e18a4beb939ef6c2615b432d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
           },
-          "op": {
-            "node": "n163"
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 7470
+        },
+        "keyword_names": [],
+        "name": "append",
+        "argument_count": 1
+      },
+      {
+        "id": "program_c587dd3e8c9f4e26a404204b661770d0",
+        "op": "property.read",
+        "inputs": {
+          "property": "append"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "right": {
-            "node": "n164"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 7680
-        }
+          "x": -320,
+          "y": 7560
+        },
+        "name": "append"
       },
       {
-        "id": "n161",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n162"
+        "id": "program_5d36af3a74a24ebe84f376410b7d72d6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "bottom"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 7728
-        }
+          "x": -320,
+          "y": 7650
+        },
+        "name": "bottom"
       },
       {
-        "id": "n162",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 7776
-        }
-      },
-      {
-        "id": "n163",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 7824
-        }
-      },
-      {
-        "id": "n164",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "wet_edge",
-          "ctx": {
-            "node": "n165"
+        "id": "program_9bb9c6d417d04c24afd3956a8030f8ff",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 7872
-        }
+          "x": -320,
+          "y": 7740
+        },
+        "item_count": 2
       },
       {
-        "id": "n165",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_577c589640054f428a16e0a6f762fe9a",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1840,
+          "x": -320,
+          "y": 7830
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_86d64a8a852d49e8ab3581624d488f7b",
+        "op": "math.subtract",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 7920
         }
       },
       {
-        "id": "n166",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 7968
-        }
-      },
-      {
-        "id": "n167",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n168"
-          }
+        "id": "program_cb254a59559f4f579c6489850445dfbe",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
         },
-        "editor": {
-          "x": 690,
-          "y": 8016
-        }
-      },
-      {
-        "id": "n168",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n169"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n173"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 920,
-          "y": 8064
-        }
+          "x": -320,
+          "y": 8010
+        },
+        "name": "y"
       },
       {
-        "id": "n169",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n170"
+        "id": "program_d93d30a56e374fd79fde0484e9965c06",
+        "op": "variable.read",
+        "inputs": {
+          "name": "depth"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "append",
-          "ctx": {
-            "node": "n172"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 8112
-        }
-      },
-      {
-        "id": "n170",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "bottom",
-          "ctx": {
-            "node": "n171"
-          }
+          "x": -320,
+          "y": 8100
         },
-        "editor": {
-          "x": 1380,
-          "y": 8160
-        }
+        "name": "depth"
       },
       {
-        "id": "n171",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 8208
-        }
-      },
-      {
-        "id": "n172",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 8256
-        }
-      },
-      {
-        "id": "n173",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n174"
-            },
-            {
-              "node": "n176"
-            }
-          ],
-          "ctx": {
-            "node": "n182"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 8304
-        }
-      },
-      {
-        "id": "n174",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "x",
-          "ctx": {
-            "node": "n175"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 8352
-        }
-      },
-      {
-        "id": "n175",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 8400
-        }
-      },
-      {
-        "id": "n176",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n177"
+        "id": "program_eb4fa5cfe9c84c8d82056f8d3bd2ef68",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "op": {
-            "node": "n179"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 8190
+        }
+      },
+      {
+        "id": "program_e571345ace9b44c2826c24ec94a914bc",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
           },
-          "right": {
-            "node": "n180"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 8448
-        }
+          "x": -320,
+          "y": 8280
+        },
+        "keyword_names": [],
+        "name": "polygon",
+        "argument_count": 2
       },
       {
-        "id": "n177",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "y",
-          "ctx": {
-            "node": "n178"
+        "id": "program_c7dc5a64702a427e99936c634ff88393",
+        "op": "property.read",
+        "inputs": {
+          "property": "polygon"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 8496
-        }
+          "x": -320,
+          "y": 8370
+        },
+        "name": "polygon"
       },
       {
-        "id": "n178",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 8544
-        }
-      },
-      {
-        "id": "n179",
-        "op": "syntax.Sub",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 8592
-        }
-      },
-      {
-        "id": "n180",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "depth",
-          "ctx": {
-            "node": "n181"
+        "id": "program_8e54ea4d04874d77a012fa59b3d02c67",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
+          "x": -320,
+          "y": 8460
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_db44b1b4b5b1487d89cef08391b8cea6",
+        "op": "math.add",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "b": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 8550
+        }
+      },
+      {
+        "id": "program_b39bbf57255b408eb5a5c8b7405997e8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "top"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 8640
-        }
+        },
+        "name": "top"
       },
       {
-        "id": "n181",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_95edb84bab4b4a8085e8ab6d81aeb5ed",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1840,
-          "y": 8688
-        }
+          "x": -320,
+          "y": 8730
+        },
+        "keyword_names": [],
+        "name": "list",
+        "argument_count": 1
       },
       {
-        "id": "n182",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_4568fc33df9c4b7aa33a14bd2da2baac",
+        "op": "variable.read",
+        "inputs": {
+          "name": "list"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 8736
-        }
+          "x": -320,
+          "y": 8820
+        },
+        "name": "list"
       },
       {
-        "id": "n183",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
+        "id": "program_de5d8502a9c14229aa41e37216f46fc0",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 8910
+        },
+        "keyword_names": [],
+        "name": "reversed",
+        "argument_count": 1
+      },
+      {
+        "id": "program_dd2551fa021043c39d835c4cb8a59552",
+        "op": "variable.read",
+        "inputs": {
+          "name": "reversed"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 9000
+        },
+        "name": "reversed"
+      },
+      {
+        "id": "program_82a4b8a999854a6d91cfdb4d58450911",
+        "op": "variable.read",
+        "inputs": {
+          "name": "bottom"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 9090
+        },
+        "name": "bottom"
+      },
+      {
+        "id": "program_f98adbfd9a14408aac83aed459e24a73",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n184"
+            "$tuple": [
+              5,
+              8,
+              10
+            ]
           }
         },
-        "editor": {
-          "x": 460,
-          "y": 8784
-        }
-      },
-      {
-        "id": "n184",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n185"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "args": [
-            {
-              "node": "n189"
-            },
-            {
-              "node": "n201"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 8832
-        }
+          "x": -320,
+          "y": 9180
+        },
+        "name": "Value"
       },
       {
-        "id": "n185",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n186"
+        "id": "program_e8e031dde0f946e0b61e538d28958e00",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
           },
-          "attr": "polygon",
-          "ctx": {
-            "node": "n188"
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 8880
+          "x": 0,
+          "y": 9270
         }
       },
       {
-        "id": "n186",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n187"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 8928
-        }
-      },
-      {
-        "id": "n187",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 8976
-        }
-      },
-      {
-        "id": "n188",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9024
-        }
-      },
-      {
-        "id": "n189",
-        "op": "syntax.BinOp",
-        "category": "Mathematics",
-        "output_type": "number",
-        "fields": {
-          "left": {
-            "node": "n190"
+        "id": "program_b1ae2875de254c32866652b0e0f43da5",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any"
           },
-          "op": {
-            "node": "n192"
-          },
-          "right": {
-            "node": "n193"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 9072
-        }
-      },
-      {
-        "id": "n190",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "top",
-          "ctx": {
-            "node": "n191"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9120
-        }
-      },
-      {
-        "id": "n191",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 9168
-        }
-      },
-      {
-        "id": "n192",
-        "op": "syntax.Add",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9216
-        }
-      },
-      {
-        "id": "n193",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n194"
-          },
-          "args": [
-            {
-              "node": "n196"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9264
-        }
-      },
-      {
-        "id": "n194",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "list",
-          "ctx": {
-            "node": "n195"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 9312
-        }
-      },
-      {
-        "id": "n195",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
+          "x": -320,
           "y": 9360
-        }
+        },
+        "keyword_names": [],
+        "name": "line",
+        "argument_count": 4
       },
       {
-        "id": "n196",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n197"
+        "id": "program_43f30c6716bb45a3a2982f2c7c3cec58",
+        "op": "property.read",
+        "inputs": {
+          "property": "line"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "args": [
-            {
-              "node": "n199"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 1380,
-          "y": 9408
-        }
-      },
-      {
-        "id": "n197",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "reversed",
-          "ctx": {
-            "node": "n198"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 9456
-        }
-      },
-      {
-        "id": "n198",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 9504
-        }
-      },
-      {
-        "id": "n199",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "bottom",
-          "ctx": {
-            "node": "n200"
-          }
+          "x": -320,
+          "y": 9450
         },
-        "editor": {
-          "x": 1610,
-          "y": 9552
-        }
+        "name": "line"
       },
       {
-        "id": "n200",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 9600
-        }
-      },
-      {
-        "id": "n201",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 9648
+        "id": "program_8fce41ddc5a44641b88076de50453b7b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
         },
-        "value": {
-          "$tuple": [
-            5,
-            8,
-            10
-          ]
-        }
-      },
-      {
-        "id": "n202",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n203"
-          }
-        },
-        "editor": {
-          "x": 460,
-          "y": 9696
-        }
-      },
-      {
-        "id": "n203",
-        "op": "syntax.Call",
-        "category": "Drawing",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n204"
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "args": [
-            {
-              "node": "n208"
-            },
-            {
-              "node": "n215"
-            },
-            {
-              "node": "n222"
-            },
-            {
-              "node": "n223"
-            }
-          ],
-          "keywords": []
+          "outputs": {
+            "value": "any"
+          }
         },
         "editor": {
-          "x": 690,
-          "y": 9744
-        }
+          "x": -320,
+          "y": 9540
+        },
+        "name": "canvas"
       },
       {
-        "id": "n204",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n205"
+        "id": "program_024db534761b494195a9b467381bae8c",
+        "op": "collection.expand",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "attr": "line",
-          "ctx": {
-            "node": "n207"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 9792
+          "x": -320,
+          "y": 9630
         }
       },
       {
-        "id": "n205",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "canvas",
-          "ctx": {
-            "node": "n206"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 9840
-        }
-      },
-      {
-        "id": "n206",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 9888
-        }
-      },
-      {
-        "id": "n207",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 9936
-        }
-      },
-      {
-        "id": "n208",
-        "op": "syntax.Starred",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n209"
+        "id": "program_916ba2f5925b49ed937f06431acbd1e6",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
           },
-          "ctx": {
-            "node": "n214"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 9984
+          "x": -320,
+          "y": 9720
         }
       },
       {
-        "id": "n209",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n210"
+        "id": "program_11f7b6b124cd445aa905a6202e2a20a4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "top"
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "slice": {
-            "node": "n212"
-          },
-          "ctx": {
-            "node": "n213"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 10032
+          "x": -320,
+          "y": 9810
+        },
+        "name": "top"
+      },
+      {
+        "id": "program_19c37056f0514701ab0dda80374020ae",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 9900
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_5dbeb4da8c064ad988ec890ba6e33109",
+        "op": "collection.expand",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 9990
         }
       },
       {
-        "id": "n210",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "top",
-          "ctx": {
-            "node": "n211"
+        "id": "program_b670260ae38740dbbaf50927316d4bf1",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
+          "x": -320,
           "y": 10080
         }
       },
       {
-        "id": "n211",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 10128
-        }
-      },
-      {
-        "id": "n212",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 10176
+        "id": "program_338a946fa0e443bca9385a8cadabf6de",
+        "op": "variable.read",
+        "inputs": {
+          "name": "top"
         },
-        "value": 3
-      },
-      {
-        "id": "n213",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1380,
-          "y": 10224
-        }
+          "x": -320,
+          "y": 10170
+        },
+        "name": "top"
       },
       {
-        "id": "n214",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_ddf1acfdc6564b5a81609fcff6a9a505",
+        "op": "value.literal",
+        "inputs": {
+          "value": 5
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
         "editor": {
-          "x": 1150,
-          "y": 10272
-        }
+          "x": -320,
+          "y": 10260
+        },
+        "name": "Value"
       },
       {
-        "id": "n215",
-        "op": "syntax.Starred",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
+        "id": "program_99527c3feb7f432c9e6970bfc3b19ab7",
+        "op": "value.literal",
+        "inputs": {
           "value": {
-            "node": "n216"
+            "$tuple": [
+              27,
+              34,
+              32
+            ]
+          }
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "ctx": {
-            "node": "n221"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 10320
-        }
+          "x": -320,
+          "y": 10350
+        },
+        "name": "Value"
       },
       {
-        "id": "n216",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n217"
+        "id": "program_ba2325169f43426ebd1dcad7df31eb2b",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.5
+        },
+        "scope": "SludgeStain.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "slice": {
-            "node": "n219"
-          },
-          "ctx": {
-            "node": "n220"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 10368
-        }
+          "x": -320,
+          "y": 10440
+        },
+        "name": "Value"
       },
       {
-        "id": "n217",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "top",
-          "ctx": {
-            "node": "n218"
+        "id": "program_9df073a48f524eaf82f9624a6af9bfbb",
+        "op": "logic.truthy",
+        "name": "Is truthy",
+        "scope": "SludgeStain.draw",
+        "inputs": {},
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 10416
+          "x": -320,
+          "y": 6120
         }
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_2ed103f090024294853eac7d6e144724",
+          "value"
+        ],
+        "to": [
+          "program_32833e9785c941fdaa72dcea6f2926c4",
+          "base:0"
+        ]
       },
       {
-        "id": "n218",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 10464
-        }
+        "from": [
+          "program_e42f29668cbb4792803ed83dd715459e",
+          "value"
+        ],
+        "to": [
+          "program_70199ae69efb4699b49c9ea038473fd0",
+          "value"
+        ]
       },
       {
-        "id": "n219",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 10512
-        },
-        "value": 5
+        "from": [
+          "program_32833e9785c941fdaa72dcea6f2926c4",
+          "body"
+        ],
+        "to": [
+          "program_70199ae69efb4699b49c9ea038473fd0",
+          "exec"
+        ]
       },
       {
-        "id": "n220",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 10560
-        }
+        "from": [
+          "program_592be68585dc4ab086be8f4cc12e4b4a",
+          "value"
+        ],
+        "to": [
+          "program_34aada30400346398f49d0a146482aa9",
+          "default:0"
+        ]
       },
       {
-        "id": "n221",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 10608
-        }
+        "from": [
+          "program_fcd9e861bb294190ac0e53b59287f35f",
+          "value"
+        ],
+        "to": [
+          "program_68644823c4894a52b37c60320a9d7fad",
+          "function"
+        ]
       },
       {
-        "id": "n222",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 10656
-        },
-        "value": {
-          "$tuple": [
-            27,
-            34,
-            32
-          ]
-        }
+        "from": [
+          "program_68644823c4894a52b37c60320a9d7fad",
+          "value"
+        ],
+        "to": [
+          "program_f24dd14a0c964573b49398ab1fa02792",
+          "object"
+        ]
       },
       {
-        "id": "n223",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 10704
-        },
-        "value": 0.5
+        "from": [
+          "program_f24dd14a0c964573b49398ab1fa02792",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_5e8e4a3ff5b34347a71c536bd0e7e5a7",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_7b082e8abc77406b83fd9fdbdbd5d5a1",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_149c4ced85f44c439e02dc2a4f5c8cb6",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_3d0a41ccb3414cebb36a1743a62d1779",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_47d51077efa644979a443e0ed9c601e9",
+          "value"
+        ],
+        "to": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_7761bbd275554e7d897c7d2ad87f99c9",
+          "value"
+        ],
+        "to": [
+          "program_1d7571cc906d461598d6b84c0a38391e",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_34aada30400346398f49d0a146482aa9",
+          "body"
+        ],
+        "to": [
+          "program_1d7571cc906d461598d6b84c0a38391e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_70199ae69efb4699b49c9ea038473fd0",
+          "exec"
+        ],
+        "to": [
+          "program_34aada30400346398f49d0a146482aa9",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_213bcdb1632746a1b1ebc059c7733405",
+          "value"
+        ],
+        "to": [
+          "program_a376e2b2e8c04bd4a43bdccdff840b25",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_c453fb928f2f48b19e87b1f8766d5314",
+          "value"
+        ],
+        "to": [
+          "program_e935efbe729f460cb5a6abd70eef1e2b",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_547a0623d01c47f688039abc413ace21",
+          "value"
+        ],
+        "to": [
+          "program_e935efbe729f460cb5a6abd70eef1e2b",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_e935efbe729f460cb5a6abd70eef1e2b",
+          "value"
+        ],
+        "to": [
+          "program_a376e2b2e8c04bd4a43bdccdff840b25",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_583672c5c9724ca4a56eb5d5a46cd8bc",
+          "body"
+        ],
+        "to": [
+          "program_a376e2b2e8c04bd4a43bdccdff840b25",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_ee2fed8403ed4cc8b086cc59bf9431df",
+          "value"
+        ],
+        "to": [
+          "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+          "target"
+        ]
+      },
+      {
+        "from": [
+          "program_936fb5de0492436c940dea225db4fb48",
+          "value"
+        ],
+        "to": [
+          "program_1d0b20aedf0f4f7886ba99f5b5b279ea",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_2f0f1da77a334a67add223bbd64dd3a1",
+          "value"
+        ],
+        "to": [
+          "program_1d0b20aedf0f4f7886ba99f5b5b279ea",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_1d0b20aedf0f4f7886ba99f5b5b279ea",
+          "value"
+        ],
+        "to": [
+          "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_7268a784631f4923a2041f966e2d1f2f",
+          "value"
+        ],
+        "to": [
+          "program_5b7cc5a1e3c545fda58db7022056e9a2",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_e0af3f948b694ee5bbe69f04bd275a99",
+          "value"
+        ],
+        "to": [
+          "program_5b7cc5a1e3c545fda58db7022056e9a2",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_5b7cc5a1e3c545fda58db7022056e9a2",
+          "value"
+        ],
+        "to": [
+          "program_9ef1db21c3d9424b9e0a889d51d87fb6",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_686ca2751e674571b0885cd411b6d1d6",
+          "value"
+        ],
+        "to": [
+          "program_9ef1db21c3d9424b9e0a889d51d87fb6",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+          "body"
+        ],
+        "to": [
+          "program_9ef1db21c3d9424b9e0a889d51d87fb6",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_131dcaad0b0b48ccb43dfc7fc53cccfb",
+          "value"
+        ],
+        "to": [
+          "program_158520acb6ec46cd9c68b2548fef8caa",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_158520acb6ec46cd9c68b2548fef8caa",
+          "value"
+        ],
+        "to": [
+          "program_8e344c4341d840cba5016b3a5dcd9969",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_8b547568744b4c02aa9902f50683418d",
+          "value"
+        ],
+        "to": [
+          "program_0d1440d39c0740f58166fe0ffb504ebc",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_0d1440d39c0740f58166fe0ffb504ebc",
+          "value"
+        ],
+        "to": [
+          "program_b5c9430ef09641d2a2b844c011d0d62e",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_aa5a7489a5f74d3f9912487e54e5133c",
+          "value"
+        ],
+        "to": [
+          "program_305de43df93341c59d54b489eccda064",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_3b7fd28cef7c4bfa9081cfab2746b3bc",
+          "value"
+        ],
+        "to": [
+          "program_305de43df93341c59d54b489eccda064",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_305de43df93341c59d54b489eccda064",
+          "value"
+        ],
+        "to": [
+          "program_b5c9430ef09641d2a2b844c011d0d62e",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_b5c9430ef09641d2a2b844c011d0d62e",
+          "value"
+        ],
+        "to": [
+          "program_8e344c4341d840cba5016b3a5dcd9969",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_8e344c4341d840cba5016b3a5dcd9969",
+          "value"
+        ],
+        "to": [
+          "program_2a0d449c36a940f3993d0c7a6f4a6d3e",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_142e85ca4fc14355b30cc395bca47fc6",
+          "value"
+        ],
+        "to": [
+          "program_2a0d449c36a940f3993d0c7a6f4a6d3e",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_9ef1db21c3d9424b9e0a889d51d87fb6",
+          "exec"
+        ],
+        "to": [
+          "program_2a0d449c36a940f3993d0c7a6f4a6d3e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5a8cff4bc9a04d419cadfb0c44ab286d",
+          "value"
+        ],
+        "to": [
+          "program_0adb467ed3e54e9fa451360e484a61a6",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_0adb467ed3e54e9fa451360e484a61a6",
+          "value"
+        ],
+        "to": [
+          "program_b542323c718d4499b2386bad8d34e453",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_dddde57d8b9d4358b6857e441670b0c8",
+          "value"
+        ],
+        "to": [
+          "program_b542323c718d4499b2386bad8d34e453",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_b542323c718d4499b2386bad8d34e453",
+          "value"
+        ],
+        "to": [
+          "program_bf0f0c4a59bb4981aa39ea6e96400875",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_ec20915d9ad04f35b2445321d1a82c59",
+          "value"
+        ],
+        "to": [
+          "program_bf0f0c4a59bb4981aa39ea6e96400875",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2a0d449c36a940f3993d0c7a6f4a6d3e",
+          "exec"
+        ],
+        "to": [
+          "program_bf0f0c4a59bb4981aa39ea6e96400875",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5a52331dea5e4534893c47070b3c27f0",
+          "value"
+        ],
+        "to": [
+          "program_2914b98143aa4c71bf09b1a5e6f1209e",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_b91428f6c7a849c0ab9504bf31ea81aa",
+          "value"
+        ],
+        "to": [
+          "program_2914b98143aa4c71bf09b1a5e6f1209e",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2914b98143aa4c71bf09b1a5e6f1209e",
+          "value"
+        ],
+        "to": [
+          "program_187ebffde28e43a0bc80eb9d4092af38",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_25e9d687b53f4dfe9ba5c27f1615ded8",
+          "value"
+        ],
+        "to": [
+          "program_fc97d024ae334d50aa5858d767ac04db",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_fc97d024ae334d50aa5858d767ac04db",
+          "value"
+        ],
+        "to": [
+          "program_187ebffde28e43a0bc80eb9d4092af38",
+          "true"
+        ]
+      },
+      {
+        "from": [
+          "program_18da0c8e974447d19456c14d470829f2",
+          "value"
+        ],
+        "to": [
+          "program_187ebffde28e43a0bc80eb9d4092af38",
+          "false"
+        ]
+      },
+      {
+        "from": [
+          "program_187ebffde28e43a0bc80eb9d4092af38",
+          "value"
+        ],
+        "to": [
+          "program_d3f010cea1714a728c7f5b0e38c86c8f",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_595c563841c34780ac6f9c5cacf84f4a",
+          "value"
+        ],
+        "to": [
+          "program_d3f010cea1714a728c7f5b0e38c86c8f",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_bf0f0c4a59bb4981aa39ea6e96400875",
+          "exec"
+        ],
+        "to": [
+          "program_d3f010cea1714a728c7f5b0e38c86c8f",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e8c99847e20e496ba30e949603a98a0d",
+          "value"
+        ],
+        "to": [
+          "program_a2e85b33306c45a589a4e40b7f984d41",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_116b18a802cd424abbcca80607dff33a",
+          "value"
+        ],
+        "to": [
+          "program_a2e85b33306c45a589a4e40b7f984d41",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_bd3d9fa225c641b3a986cfc61001b550",
+          "value"
+        ],
+        "to": [
+          "program_33b04a6088b14d57ad7664f6c2deac49",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_33b04a6088b14d57ad7664f6c2deac49",
+          "value"
+        ],
+        "to": [
+          "program_d6d0339f10f74db89518ee6a9625d602",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_10039e8a4eea455e82d68d978d24ff27",
+          "value"
+        ],
+        "to": [
+          "program_d6d0339f10f74db89518ee6a9625d602",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_d6d0339f10f74db89518ee6a9625d602",
+          "value"
+        ],
+        "to": [
+          "program_a2e85b33306c45a589a4e40b7f984d41",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_a2e85b33306c45a589a4e40b7f984d41",
+          "value"
+        ],
+        "to": [
+          "program_2d0dde91f7724642ba65d25f668d7b13",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_d1e1524f64e14b25b03f0a0b8bd24205",
+          "value"
+        ],
+        "to": [
+          "program_2d0dde91f7724642ba65d25f668d7b13",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d3f010cea1714a728c7f5b0e38c86c8f",
+          "exec"
+        ],
+        "to": [
+          "program_2d0dde91f7724642ba65d25f668d7b13",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_42707f9852fa4741bd232018ae4d880c",
+          "value"
+        ],
+        "to": [
+          "program_a2ee059917894659ab66c7cd8788a2b0",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_002fbd08358b47b5a6f54e63df6aae81",
+          "value"
+        ],
+        "to": [
+          "program_3716f1ca2549437e9c49e58be8248f01",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_a98294d78db5446c9326d484eabf1956",
+          "value"
+        ],
+        "to": [
+          "program_70beace86bef4eda91cb112be7b7df7e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_70beace86bef4eda91cb112be7b7df7e",
+          "value"
+        ],
+        "to": [
+          "program_f4c8c25903d646e685fb1b1ad1e34655",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_4f9de60b530346ce8504601ba25aa850",
+          "value"
+        ],
+        "to": [
+          "program_b97d739091bc4b2b8bb2cf37ab4be5c7",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_b97d739091bc4b2b8bb2cf37ab4be5c7",
+          "value"
+        ],
+        "to": [
+          "program_9103eb068e9a4c46b2bd71e6ba06a232",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_0c209ecbfada446688f8b5b5856f3ffd",
+          "value"
+        ],
+        "to": [
+          "program_9103eb068e9a4c46b2bd71e6ba06a232",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_9103eb068e9a4c46b2bd71e6ba06a232",
+          "value"
+        ],
+        "to": [
+          "program_f4c8c25903d646e685fb1b1ad1e34655",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_f4c8c25903d646e685fb1b1ad1e34655",
+          "value"
+        ],
+        "to": [
+          "program_a83233510e4443a1953bb758c12fc2c7",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_1f2a799b584e4e2281fddc56f763d800",
+          "value"
+        ],
+        "to": [
+          "program_a83233510e4443a1953bb758c12fc2c7",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_a83233510e4443a1953bb758c12fc2c7",
+          "value"
+        ],
+        "to": [
+          "program_3716f1ca2549437e9c49e58be8248f01",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_3716f1ca2549437e9c49e58be8248f01",
+          "value"
+        ],
+        "to": [
+          "program_a2ee059917894659ab66c7cd8788a2b0",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_a2ee059917894659ab66c7cd8788a2b0",
+          "value"
+        ],
+        "to": [
+          "program_89b17f6a20174ce485d06da8d385f8fc",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_134cbd03daf8498a965e774326205fc0",
+          "value"
+        ],
+        "to": [
+          "program_89b17f6a20174ce485d06da8d385f8fc",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_2d0dde91f7724642ba65d25f668d7b13",
+          "exec"
+        ],
+        "to": [
+          "program_89b17f6a20174ce485d06da8d385f8fc",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_fcd94dcaeac14e749d9e2594a0f100a8",
+          "value"
+        ],
+        "to": [
+          "program_cf62055351b84f73b47eebd2fa973ca0",
+          "target"
+        ]
+      },
+      {
+        "from": [
+          "program_c7a8af9934624c99b43f139dad7ccefb",
+          "value"
+        ],
+        "to": [
+          "program_45050a5652924562bb06d1b4e1b5f9a4",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_dab993fb97bb45568557871e16c78425",
+          "value"
+        ],
+        "to": [
+          "program_45050a5652924562bb06d1b4e1b5f9a4",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_9df073a48f524eaf82f9624a6af9bfbb",
+          "value"
+        ],
+        "to": [
+          "program_2c89d1c41b55467f835e619c59a78b2e",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_1e3fa2ab093047a88e44c19c18148c3d",
+          "value"
+        ],
+        "to": [
+          "program_2c89d1c41b55467f835e619c59a78b2e",
+          "true"
+        ]
+      },
+      {
+        "from": [
+          "program_ebb350db98d84023906c3b74e414a665",
+          "value"
+        ],
+        "to": [
+          "program_2c89d1c41b55467f835e619c59a78b2e",
+          "false"
+        ]
+      },
+      {
+        "from": [
+          "program_2c89d1c41b55467f835e619c59a78b2e",
+          "value"
+        ],
+        "to": [
+          "program_cf62055351b84f73b47eebd2fa973ca0",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_89b17f6a20174ce485d06da8d385f8fc",
+          "exec"
+        ],
+        "to": [
+          "program_cf62055351b84f73b47eebd2fa973ca0",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5e1533a88e0f4ee39c27a0720a09553d",
+          "value"
+        ],
+        "to": [
+          "program_1a1aeb1ea8b14ad9b9379a88404fc4d4",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_1a1aeb1ea8b14ad9b9379a88404fc4d4",
+          "value"
+        ],
+        "to": [
+          "program_17e1c995d8bf4da9b7588c4bf22b2e3b",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_9c3864e939664ea288c52d03f44e5021",
+          "value"
+        ],
+        "to": [
+          "program_9fb6e36ed0614e54a13260b3a280cfe7",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_73054592e4a24164ad56b12cd8ceef35",
+          "value"
+        ],
+        "to": [
+          "program_e9ee6a972006418ebff73ee173efebaf",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_3a803140583944329310889678d6bc87",
+          "value"
+        ],
+        "to": [
+          "program_e9ee6a972006418ebff73ee173efebaf",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_e9ee6a972006418ebff73ee173efebaf",
+          "value"
+        ],
+        "to": [
+          "program_9fb6e36ed0614e54a13260b3a280cfe7",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_9fb6e36ed0614e54a13260b3a280cfe7",
+          "value"
+        ],
+        "to": [
+          "program_17e1c995d8bf4da9b7588c4bf22b2e3b",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_17e1c995d8bf4da9b7588c4bf22b2e3b",
+          "value"
+        ],
+        "to": [
+          "program_45ed0740e09f4eaeb11f0e15f3727dd8",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_cf62055351b84f73b47eebd2fa973ca0",
+          "exec"
+        ],
+        "to": [
+          "program_45ed0740e09f4eaeb11f0e15f3727dd8",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5d36af3a74a24ebe84f376410b7d72d6",
+          "value"
+        ],
+        "to": [
+          "program_c587dd3e8c9f4e26a404204b661770d0",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c587dd3e8c9f4e26a404204b661770d0",
+          "value"
+        ],
+        "to": [
+          "program_a5df2c13e18a4beb939ef6c2615b432d",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_577c589640054f428a16e0a6f762fe9a",
+          "value"
+        ],
+        "to": [
+          "program_9bb9c6d417d04c24afd3956a8030f8ff",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_cb254a59559f4f579c6489850445dfbe",
+          "value"
+        ],
+        "to": [
+          "program_86d64a8a852d49e8ab3581624d488f7b",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_d93d30a56e374fd79fde0484e9965c06",
+          "value"
+        ],
+        "to": [
+          "program_86d64a8a852d49e8ab3581624d488f7b",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_86d64a8a852d49e8ab3581624d488f7b",
+          "value"
+        ],
+        "to": [
+          "program_9bb9c6d417d04c24afd3956a8030f8ff",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_9bb9c6d417d04c24afd3956a8030f8ff",
+          "value"
+        ],
+        "to": [
+          "program_a5df2c13e18a4beb939ef6c2615b432d",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_a5df2c13e18a4beb939ef6c2615b432d",
+          "value"
+        ],
+        "to": [
+          "program_653e4ebb85af45ad94494db567defdf4",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_45ed0740e09f4eaeb11f0e15f3727dd8",
+          "exec"
+        ],
+        "to": [
+          "program_653e4ebb85af45ad94494db567defdf4",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a376e2b2e8c04bd4a43bdccdff840b25",
+          "exec"
+        ],
+        "to": [
+          "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_8e54ea4d04874d77a012fa59b3d02c67",
+          "value"
+        ],
+        "to": [
+          "program_c7dc5a64702a427e99936c634ff88393",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_c7dc5a64702a427e99936c634ff88393",
+          "value"
+        ],
+        "to": [
+          "program_e571345ace9b44c2826c24ec94a914bc",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_b39bbf57255b408eb5a5c8b7405997e8",
+          "value"
+        ],
+        "to": [
+          "program_db44b1b4b5b1487d89cef08391b8cea6",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_4568fc33df9c4b7aa33a14bd2da2baac",
+          "value"
+        ],
+        "to": [
+          "program_95edb84bab4b4a8085e8ab6d81aeb5ed",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_dd2551fa021043c39d835c4cb8a59552",
+          "value"
+        ],
+        "to": [
+          "program_de5d8502a9c14229aa41e37216f46fc0",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_82a4b8a999854a6d91cfdb4d58450911",
+          "value"
+        ],
+        "to": [
+          "program_de5d8502a9c14229aa41e37216f46fc0",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_de5d8502a9c14229aa41e37216f46fc0",
+          "value"
+        ],
+        "to": [
+          "program_95edb84bab4b4a8085e8ab6d81aeb5ed",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_95edb84bab4b4a8085e8ab6d81aeb5ed",
+          "value"
+        ],
+        "to": [
+          "program_db44b1b4b5b1487d89cef08391b8cea6",
+          "b"
+        ]
+      },
+      {
+        "from": [
+          "program_db44b1b4b5b1487d89cef08391b8cea6",
+          "value"
+        ],
+        "to": [
+          "program_e571345ace9b44c2826c24ec94a914bc",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_f98adbfd9a14408aac83aed459e24a73",
+          "value"
+        ],
+        "to": [
+          "program_e571345ace9b44c2826c24ec94a914bc",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_e571345ace9b44c2826c24ec94a914bc",
+          "value"
+        ],
+        "to": [
+          "program_eb4fa5cfe9c84c8d82056f8d3bd2ef68",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_7c51aa54fdef4ddb8537bc15dcb8a6a5",
+          "exec"
+        ],
+        "to": [
+          "program_eb4fa5cfe9c84c8d82056f8d3bd2ef68",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_8fce41ddc5a44641b88076de50453b7b",
+          "value"
+        ],
+        "to": [
+          "program_43f30c6716bb45a3a2982f2c7c3cec58",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_43f30c6716bb45a3a2982f2c7c3cec58",
+          "value"
+        ],
+        "to": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_11f7b6b124cd445aa905a6202e2a20a4",
+          "value"
+        ],
+        "to": [
+          "program_916ba2f5925b49ed937f06431acbd1e6",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_19c37056f0514701ab0dda80374020ae",
+          "value"
+        ],
+        "to": [
+          "program_916ba2f5925b49ed937f06431acbd1e6",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_916ba2f5925b49ed937f06431acbd1e6",
+          "value"
+        ],
+        "to": [
+          "program_024db534761b494195a9b467381bae8c",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_024db534761b494195a9b467381bae8c",
+          "value"
+        ],
+        "to": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_338a946fa0e443bca9385a8cadabf6de",
+          "value"
+        ],
+        "to": [
+          "program_b670260ae38740dbbaf50927316d4bf1",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_ddf1acfdc6564b5a81609fcff6a9a505",
+          "value"
+        ],
+        "to": [
+          "program_b670260ae38740dbbaf50927316d4bf1",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_b670260ae38740dbbaf50927316d4bf1",
+          "value"
+        ],
+        "to": [
+          "program_5dbeb4da8c064ad988ec890ba6e33109",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_5dbeb4da8c064ad988ec890ba6e33109",
+          "value"
+        ],
+        "to": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_99527c3feb7f432c9e6970bfc3b19ab7",
+          "value"
+        ],
+        "to": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_ba2325169f43426ebd1dcad7df31eb2b",
+          "value"
+        ],
+        "to": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_b1ae2875de254c32866652b0e0f43da5",
+          "value"
+        ],
+        "to": [
+          "program_e8e031dde0f946e0b61e538d28958e00",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_eb4fa5cfe9c84c8d82056f8d3bd2ef68",
+          "exec"
+        ],
+        "to": [
+          "program_e8e031dde0f946e0b61e538d28958e00",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_34aada30400346398f49d0a146482aa9",
+          "exec"
+        ],
+        "to": [
+          "program_583672c5c9724ca4a56eb5d5a46cd8bc",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_762c285ae6804d3ab7d32cd5a92ff9fe",
+          "body"
+        ],
+        "to": [
+          "program_32833e9785c941fdaa72dcea6f2926c4",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_45050a5652924562bb06d1b4e1b5f9a4",
+          "value"
+        ],
+        "to": [
+          "program_9df073a48f524eaf82f9624a6af9bfbb",
+          "value"
+        ]
       }
     ],
     "groups": {
-      "SludgeStain": "n0",
-      "SludgeStain.__init__": "n5",
-      "SludgeStain.draw": "n27"
+      "SludgeStain": "program_32833e9785c941fdaa72dcea6f2926c4",
+      "SludgeStain.__init__": "program_34aada30400346398f49d0a146482aa9",
+      "SludgeStain.draw": "program_583672c5c9724ca4a56eb5d5a46cd8bc"
     }
   },
   "editor": {

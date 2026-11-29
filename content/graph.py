@@ -4,10 +4,16 @@ import copy
 import keyword
 from contextlib import contextmanager
 import math
+from contextvars import ContextVar
+
+_EXECUTION = ContextVar('timecat_graph_execution', default=None)
+
+
+class GraphBreakpoint(RuntimeError):pass
 
 
 def spec(category, inputs=None, outputs=None):
-    return {"category": category, "inputs": inputs or {}, "outputs": outputs or {"value": "any"}}
+    return {"category": category, "inputs": inputs or {}, "outputs": {"value": "any"} if outputs is None else outputs}
 
 
 NODES = {
@@ -106,55 +112,130 @@ for operation in ("draw.polygon","draw.path","draw.circle","draw.rectangle","dra
     NODES[operation]["defaults"]={key:value for key,value in NODES[operation]["defaults"].items() if key in NODES[operation]["inputs"]}
 for operation in ("math.divide","math.modulo","math.power"):NODES[operation]["defaults"]={"b":1}
 
+NODES['event.condition'] = spec('Events', {'condition':'boolean','enabled':'boolean','initial':'string','reset':'execution'},
+    {name:'execution' for name in ('while_true','while_false','became_true','became_false','first_true','changed')})
+NODES['event.condition']['defaults']={'condition':False,'enabled':True,'initial':'fire'}
+NODES['timeline'] = spec('Animation', {**{name:'execution' for name in ('start','stop','pause','resume','reset','set_time')},
+    'time':'number','playback_speed':'number','reverse':'boolean','loop':'boolean'},
+    {**{name:'execution' for name in ('started','stopped','finished','paused','resumed','looped','update')},
+     'playing':'boolean','current_time':'number','duration':'number','progress':'number'})
+NODES['timeline']['defaults']={'time':0,'playback_speed':1,'reverse':False,'loop':False}
+NODES['timeline.event'] = spec('Animation', outputs={'exec':'execution'})
+NODES['timeline.update'] = spec('Animation', outputs={'exec':'execution','dt':'number'})
+NODES['timeline.interpolate'] = spec('Animation', outputs={'value':'any'})
+from content.operations import REGISTRY as EXTRA_NODES, PURE as EXTRA_PURE
+NODES.update(EXTRA_NODES)
+NODES['control.do_once']=spec('Control flow',{'exec':'execution','reset':'execution'},{'exec':'execution'})
+NODES['control.gate']=spec('Control flow',{name:'execution' for name in ('exec','open','close','toggle')},{'exec':'execution','open':'boolean'})
+NODES['control.toggle']=spec('Control flow',{'exec':'execution'},{'exec':'execution','value':'boolean'})
+NODES['control.for_each']=spec('Control flow',{'exec':'execution','collection':'array'},{'body':'execution','exec':'execution','item':'any','index':'number'})
+NODES['control.break']=spec('Control flow',{'exec':'execution'},{})
+NODES['control.continue']=spec('Control flow',{'exec':'execution'},{})
+NODES['collection.pack']=spec('Variables',{}, {'value':'array'})
+
 ENTITY_PORTS = {"entity": "entity", "position": "vector", "velocity": "vector", "color": "color", "open": "boolean",
                 **{key: "number" for key in ("x", "y", "width", "height", "health", "velocity_x", "velocity_y", "time")},
                 **{key: "boolean" for key in ("pressed", "powered", "signal", "enabled", "dead", "grounded", "eaten")}}
 
 
 def ports(node, output=False):
+    if node.get('interface'):
+        return node['interface'].get('outputs' if output else 'inputs',{})
     if node.get("op") == "entity.instance": return {**ENTITY_PORTS,**node.get("sockets",{})}
     result = dict(NODES.get(node.get("op"), {}).get("outputs" if output else "inputs", {}))
+    if node.get('op')=='collection.pack' and not output:
+        count=node.get('arity',0)
+        if not isinstance(count,int) or isinstance(count,bool) or not 0<=count<=256:raise ValueError('Pack node arity must be between zero and 256')
+        result={str(i):'any' for i in range(count)}
     if node.get("output_type") and "value" in result: result["value"] = node["output_type"]
+    if node.get('op')=='timeline.interpolate':result['value']={'integer':'number','angle':'number'}.get(node.get('value_type'),node.get('value_type','number'))
     return result
 
 
-def validate(graph):
+def validate(graph,_depth=0):
+    if _depth>32:raise ValueError('Nested graph depth exceeded')
     nodes = {node["id"]: node for node in graph.get("nodes", [])}
     if len(nodes) != len(graph.get("nodes", [])): raise ValueError("Duplicate graph node IDs")
     for node in nodes.values():
         if node["op"] not in NODES: raise ValueError("Unknown node operation: " + node["op"])
+        if node['op']=='timeline':
+            from content.timeline import validate_timeline
+            validate_timeline(node);validate(node.get('graph',{}),_depth+1)
         for key,value in node.get("inputs",{}).items():
-            kind=ports(node).get(key,"any")
+            if key not in ports(node):raise ValueError('Unknown input socket: '+node['id']+'.'+key)
+            kind=ports(node)[key]
             valid=True
             if kind=="number":valid=isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value)
             elif kind=="boolean":valid=isinstance(value,bool)
             elif kind=="string":valid=isinstance(value,str)
-            elif kind in ("color","vector"):valid=isinstance(value,(list,tuple)) and len(value) in ((2,) if kind=="vector" else (3,4)) and all(isinstance(part,(int,float)) for part in value)
+            elif kind in ("color","vector"):valid=isinstance(value,(list,tuple)) and len(value) in ((2,) if kind=="vector" else (3,4)) and all(isinstance(part,(int,float)) and not isinstance(part,bool) and math.isfinite(part) for part in value)
             elif kind=="array":valid=isinstance(value,list)
             elif kind=="dictionary":valid=isinstance(value,dict)
             if not valid:raise ValueError("Invalid "+kind+" value on "+node["id"]+"."+key)
+    incoming=set();dependencies={key:set() for key in nodes}
     for link in graph.get("links", []):
         source, target = link["from"], link["to"]
         if source[0] not in nodes or target[0] not in nodes: raise ValueError("Dangling graph connection")
         a, b = ports(nodes[source[0]], True).get(source[1]), ports(nodes[target[0]]).get(target[1])
         if a is None or b is None: raise ValueError("Unknown socket")
         if a != b and ("execution" in (a,b) or "any" not in (a, b)): raise ValueError("Incompatible sockets: " + a + " -> " + b)
+        # Legacy circuit bindings describe the engine's multi-plate AND circuit;
+        # they are consumed by apply_circuits, not continuous graph assignments.
+        if a!='execution' and link.get('binding')!='circuit':
+            target_key=tuple(target)
+            if target_key in incoming:raise ValueError('Multiple continuous connections to '+'.'.join(target))
+            incoming.add(target_key)
+            if nodes[target[0]]['op']!='time.previous':dependencies[target[0]].add(source[0])
+    visiting=set();visited=set()
+    def visit(key):
+        if key in visiting:raise ValueError('Data cycle; use Previous Tick to break feedback')
+        if key in visited:return
+        visiting.add(key)
+        for parent in dependencies[key]:visit(parent)
+        visiting.remove(key);visited.add(key)
+    for key in nodes:visit(key)
+    for name,definition in graph.get('functions',{}).items():
+        if not name.isidentifier() or keyword.iskeyword(name):raise ValueError('Invalid function name')
+        validate(definition.get('graph',definition),_depth+1)
     return graph
 
 
 def compile_function(graph, name, event="update"):
+    if not name.isidentifier() or keyword.iskeyword(name):raise ValueError('Invalid generated function name')
     validate(graph)
+    updating=event in ('update','timeline_update','timeline_monitor')
     nodes = {node["id"]: node for node in graph.get("nodes", [])}
     links = [link for link in graph.get("links", []) if link.get("binding") != "circuit"]
     incoming = {(link["to"][0], link["to"][1]): link["from"] for link in links}
     lines = [f"def {name}(scene, game, dt, owner=None, canvas=None, payload=None):"]
-    roots = [node for node in nodes.values() if node["op"] == "event." + event or (node["op"] == "event.custom" and node.get("inputs",{}).get("name") == event)]
+    roots = [node for node in nodes.values() if node["op"] == "event." + event or (node["op"] == "event.custom" and node.get("inputs",{}).get("name") == event)
+             or (node['op']=='timeline.event' and event=='marker:'+node['id']) or (node['op']=='timeline.update' and event=='timeline_update')]
     implicit = [link for link in links if nodes[link["to"][0]]["op"] == "entity.instance" and link["to"][1] not in ("entity", "exec")] if event == "update" else []
-    if not roots and not implicit and not (event=="update" and any(node["op"]!="entity.instance" for node in nodes.values())):
+    if not roots and not implicit and not (updating and any(node["op"]!="entity.instance" for node in nodes.values())):
         return ast.parse("\n".join(lines + ["    return None"])).body[0]
     lines.extend(["    from content.graph import get_context, lerp", "    import math",
                   f"    ctx = get_context(scene, game, dt, owner, canvas, payload, {name!r}, {graph.get('variables', {})!r}, {graph.get('globals', [])!r})"])
     if event == "update": lines.append("    ctx.advance(dt)")
+    for node in nodes.values():
+        if node['op']!='timeline':continue
+        callbacks={}
+        for index,inner in enumerate(node.get('graph',{}).get('nodes',[])):
+            if inner['op'] not in ('timeline.event','timeline.update'):continue
+            key=inner['id'] if inner['op']=='timeline.event' else 'update'
+            nested_name='_timeline_'+str(len(lines))+'_'+str(index)
+            nested=compile_function(node['graph'],nested_name,'marker:'+inner['id'] if inner['op']=='timeline.event' else 'timeline_update')
+            lines.extend('    '+line for line in ast.unparse(nested).splitlines())
+            callbacks[key]=nested_name
+        if 'update' not in callbacks:
+            nested_name='_timeline_update_'+str(len(lines))
+            nested=compile_function(node.get('graph',{}),nested_name,'timeline_update')
+            lines.extend('    '+line for line in ast.unparse(nested).splitlines())
+            callbacks['update']=nested_name
+        nested_name='_timeline_monitor_'+str(len(lines))
+        nested=compile_function(node.get('graph',{}),nested_name,'timeline_monitor')
+        lines.extend('    '+line for line in ast.unparse(nested).splitlines());callbacks['monitor']=nested_name
+        definition={key:value for key,value in node.items() if key not in ('editor',)}
+        lines.append(f"    ctx.register_timeline({node['id']!r}, {definition!r}, {{"+', '.join(repr(key)+': '+value for key,value in callbacks.items())+'})')
     for function_name, definition in graph.get("functions", {}).items():
         nested = compile_function(definition.get("graph", definition), "_custom_" + function_name, "function")
         setup = 3 if nested.body and isinstance(nested.body[0], ast.ImportFrom) else 0
@@ -177,6 +258,9 @@ def compile_function(graph, name, event="update"):
             if op == "entity.instance":
                 ref = f"ctx.ref({node.get('entity', identifier)!r})"
                 result = ref if port == "entity" else f"ctx.get_property({ref}, {port!r})"
+            elif op in EXTRA_PURE:
+                args='{'+', '.join(repr(key)+': '+inp(node,key) for key in ports(node))+'}'
+                result=f"ctx.operation({identifier!r}, {op!r}, {args})"
             elif op == "entity.self": result = "owner"
             elif op == "entity.reference": result = f"ctx.ref({inp(node, 'id', '')})"
             elif op == "entity.get": result = f"ctx.get_property({inp(node, 'entity')}, {inp(node, 'property', '')})"
@@ -186,11 +270,17 @@ def compile_function(graph, name, event="update"):
             elif op == "variable.get": result = f"ctx.variables.get({inp(node, 'name', '')})"
             elif op == "variable.global_get": result = f"ctx.global_get({inp(node,'name','')})"
             elif op in ("array.make", "dictionary.make"): result = inp(node, "items", [] if op == "array.make" else {})
+            elif op=='collection.pack':result='['+', '.join(inp(node,str(i)) for i in range(node.get('arity',0)))+']'
             elif op == "array.get": result = f"({inp(node, 'array', [])})[int({inp(node, 'index', 0)})]"
             elif op == "dictionary.get": result = f"({inp(node, 'dictionary', {})}).get({inp(node, 'key', '')}, {inp(node, 'default')})"
             elif op == "function.parameter": result = f"ctx.payload.get({inp(node, 'name', '')})"
             elif op in ("entity.spawn", "function.call"): result = f"ctx.results.get({identifier!r})"
             elif op == "control.for": result = f"ctx.results.get({identifier!r}, 0)"
+            elif op=='control.for_each':result=f"ctx.results.get({identifier!r}, {{}}).get({port!r})"
+            elif op in ('control.toggle','control.gate'):result=f"ctx.control_state.get({identifier!r}, False)"
+            elif op=='timeline':result=f"ctx.timeline_value({identifier!r}, {port!r})"
+            elif op=='timeline.interpolate':result=f"ctx.interpolate({node!r})"
+            elif op=='timeline.update':result='dt'
             elif op == "event.update": result = "dt"
             elif op.startswith("event."): result = f"ctx.payload.get({port!r})"
             elif op == "physics.raycast": result = f"ctx.raycast({inp(node, 'origin', [0,0])}, {inp(node, 'direction', [1,0])}, {inp(node, 'length', 10)})"
@@ -210,22 +300,33 @@ def compile_function(graph, name, event="update"):
             elif op == "draw.gradient": result = "{'stops': " + inp(node,'stops',[]) + ", 'axis': " + inp(node,'axis',[0,0,1,1]) + "}"
             else: raise ValueError("Not a value node: " + op)
         finally: active.remove(identifier)
-        return result
+        return f"ctx.observe({identifier!r}, {port!r}, {result})"
 
     def targets(identifier, socket="exec"):
-        return [link["to"][0] for link in links if link["from"] == [identifier, socket]]
+        return [link["to"] for link in links if link["from"] == [identifier, socket]]
 
-    def flow(identifier, indent=1, chain=()):
+    def flow(identifier, indent=1, chain=(), input_socket='exec'):
         if identifier in chain: raise ValueError("Execution cycle; use a While node")
         chain = chain + (identifier,)
         node = nodes[identifier]; op = node["op"]; pad = "    " * indent
         lines.append(pad + "ctx.guard()")
+        lines.append(pad+f"ctx.trace_node({identifier!r}, {op!r}, {bool(node.get('breakpoint',False))!r})")
+        if not op.startswith(('draw.','control.','event.')) and op not in ('function.call','function.return','timeline.event','timeline.update'):
+            lines.append(pad+'ctx.writable()')
         def emit(text): lines.append(pad + text)
         def branch(socket, level=indent):
             children = targets(identifier, socket)
             if not children: lines.append("    " * level + "pass")
-            for child in children: flow(child, level, chain)
-        if op.startswith("event.") and op != "event.emit": pass
+            for child,socket in children: flow(child, level, chain,socket)
+        if op in EXTRA_NODES:
+            options='{'+', '.join(repr(key)+': '+inp(node,key) for key in ports(node) if key!='exec')+'}'
+            emit(f"ctx.operation({identifier!r}, {op!r}, {options})")
+        elif op=='event.condition':emit(f"ctx.reset_condition({identifier!r})");return
+        elif op=='timeline':
+            emit(f"ctx.timeline_command({identifier!r}, {input_socket!r}, {inp(node,'time',0)}, {inp(node,'playback_speed',1)}, {inp(node,'reverse',False)}, {inp(node,'loop',False)})")
+            return
+        elif op in ('timeline.event','timeline.update'):pass
+        elif op.startswith("event.") and op != "event.emit": pass
         elif op == "control.if":
             emit(f"if {inp(node,'condition',False)}:"); branch("then", indent+1)
             emit("else:"); branch("else", indent+1)
@@ -235,6 +336,26 @@ def compile_function(graph, name, event="update"):
             lines.append(pad + "    ctx.guard()")
             lines.append(pad + f"    ctx.results[{identifier!r}] = _index")
             branch("body", indent+1)
+        elif op=='control.for_each':
+            emit(f"for _index, _item in enumerate({inp(node,'collection',[])}):")
+            lines.append(pad+'    ctx.guard()')
+            lines.append(pad+f"    ctx.results[{identifier!r}] = {{'index':_index, 'item':_item}}")
+            branch('body',indent+1)
+        elif op in ('control.break','control.continue'):
+            if not any(nodes[key]['op'] in ('control.for','control.for_each','control.while') for key in chain[:-1]):raise ValueError('Break and Continue require an enclosing loop')
+            emit('break' if op=='control.break' else 'continue');return
+        elif op=='control.do_once':
+            emit('ctx.writable()')
+            if input_socket=='reset':emit(f"ctx.control_state[{identifier!r}]=False");return
+            emit(f"if not ctx.control_state.get({identifier!r},False):")
+            lines.append(pad+f"    ctx.control_state[{identifier!r}]=True")
+            branch('exec',indent+1);return
+        elif op=='control.gate':
+            emit('ctx.writable()')
+            if input_socket!='exec':
+                emit(f"ctx.control_state[{identifier!r}] = "+('True' if input_socket=='open' else 'False' if input_socket=='close' else f"not ctx.control_state.get({identifier!r},False)"));return
+            emit(f"if ctx.control_state.get({identifier!r},False):");branch('exec',indent+1);return
+        elif op=='control.toggle':emit('ctx.writable()');emit(f"ctx.control_state[{identifier!r}] = not ctx.control_state.get({identifier!r},False)")
         elif op == "control.while":
             emit(f"while {inp(node,'condition',False)}:")
             lines.append(pad + "    ctx.guard()")
@@ -266,15 +387,36 @@ def compile_function(graph, name, event="update"):
         elif op == "function.call": emit(f"ctx.results[{identifier!r}] = ctx.call({inp(node,'name','')}, {inp(node,'arguments',{})})")
         elif op == "function.return": emit("return " + inp(node,"value")); return
         elif op not in ("control.sequence", "control.else"): raise ValueError("Not an execution node: " + op)
-        for child in targets(identifier): flow(child, indent, chain)
+        for child,socket in targets(identifier): flow(child, indent, chain,socket)
 
     for node in roots: flow(node["id"])
+    if updating:
+        for node in nodes.values():
+            if node['op']!='event.condition' or event=='timeline_update':continue
+            lines.append(f"    _condition_outputs = ctx.condition({node['id']!r}, {inp(node,'condition',False)}, {inp(node,'enabled',True)}, {inp(node,'initial','fire')})")
+            for socket in ports(node,True):
+                children=targets(node['id'],socket)
+                if not children:continue
+                lines.append(f"    if {socket!r} in _condition_outputs:")
+                for child,input_socket in children:flow(child,2,(),input_socket)
+        for node in nodes.values():
+            if node['op']!='timeline' or event=='timeline_monitor':continue
+            lines.append(f"    _timeline_outputs = ctx.advance_timeline({node['id']!r}, dt, {inp(node,'playback_speed',1)}, {inp(node,'reverse',False)}, {inp(node,'loop',False)})")
+            for socket in ('started','stopped','finished','paused','resumed','looped','update'):
+                children=targets(node['id'],socket)
+                if not children:continue
+                lines.append(f"    for _timeline_event in _timeline_outputs:")
+                lines.append(f"        if _timeline_event == {socket!r}:")
+                for child,input_socket in children:flow(child,3,(),input_socket)
     for link in implicit:
         target = nodes[link["to"][0]]
         lines.append(f"    ctx.set_property(ctx.ref({target.get('entity',target['id'])!r}), {link['to'][1]!r}, {expression(*link['from'])})")
-    previous={node["id"]:inp(node,'value') for node in nodes.values() if node["op"]=="time.previous"} if event=="update" else {}
+    previous={node["id"]:inp(node,'value') for node in nodes.values() if node["op"]=="time.previous"} if updating else {}
     if previous:lines.append("    ctx.previous.update({"+", ".join(repr(key)+": "+value for key,value in previous.items())+"})")
-    return ast.parse("\n".join(lines) + "\n").body[0]
+    function=ast.parse("\n".join(lines) + "\n").body[0]
+    # One shared budget and Draw restriction spans nested calls and custom events.
+    function.body[3:]=[ast.With(items=[ast.withitem(context_expr=ast.Call(func=ast.Attribute(value=ast.Name(id='ctx',ctx=ast.Load()),attr='execution',ctx=ast.Load()),args=[ast.Constant(value=event)],keywords=[]),optional_vars=None)],body=function.body[3:] or [ast.Pass()],type_comment=None)]
+    return ast.fix_missing_locations(function)
 
 
 def lerp(a, b, factor):
@@ -293,6 +435,14 @@ class Context:
         if owner is not None:owner._node_variables=self.variables
         self.previous, self.results, self.timers, self.cooldowns = {}, {}, [], {}
         self.timer_values = {}
+        self.conditions = {}
+        self.timelines = {}
+        self.timeline_callbacks = {}
+        self.timeline_pending = {}
+        self.timeline_stack = []
+        self.value_cache,self.randoms,self.changed_values={},{},{}
+        self.control_state={}
+        self.debug_values={};self.debug_execution=[];self.debug_error=None
         self.clock = 0
         self.animation = ""
         self.functions = {}
@@ -301,16 +451,111 @@ class Context:
         self.audio = SceneAudio(game)
 
     def guard(self):
-        self.steps += 1
-        if self.steps > 100000: raise RuntimeError("Node execution budget exceeded")
+        scope=_EXECUTION.get()
+        if scope is not None:
+            scope['steps']+=1
+            if scope['steps']>100000:raise RuntimeError('Node execution budget exceeded')
+        else:
+            self.steps += 1
+            if self.steps > 100000: raise RuntimeError("Node execution budget exceeded")
+
+    @contextmanager
+    def execution(self,event):
+        scope=_EXECUTION.get();token=None
+        if scope is None:
+            scope={'steps':0,'depth':0,'draw':False};token=_EXECUTION.set(scope)
+        previous=scope['draw'];scope['depth']+=1;scope['draw']=previous or event=='draw'
+        try:
+            if scope['depth']>64:raise RuntimeError('Node call depth exceeded')
+            yield
+        finally:
+            scope['depth']-=1;scope['draw']=previous
+            if token is not None:_EXECUTION.reset(token)
+
+    def writable(self):
+        if _EXECUTION.get() and _EXECUTION.get()['draw']:raise RuntimeError('Draw graphs cannot modify gameplay state')
+
+    def observe(self,key,port,value):
+        if getattr(self.game,'_timecat_debug_enabled',False):
+            if len(self.debug_values)>4096:self.debug_values.clear()
+            self.debug_values[(key,port)]=(self.clock,value if isinstance(value,(str,int,float,bool,type(None))) else repr(value)[:180])
+        return value
+
+    def trace_node(self,key,op,breakpoint=False):
+        if not getattr(self.game,'_timecat_debug_enabled',False):return
+        self.debug_execution.append((self.clock,key,op));self.debug_execution=self.debug_execution[-256:]
+        if breakpoint:raise GraphBreakpoint('Breakpoint at '+key+' ('+op+')')
+
+    def operation(self,key,op,arguments):
+        from content.operations import execute
+        self.guard();return execute(self,key,op,arguments)
+
+    def condition(self,key,value,enabled=True,initial='fire'):
+        self.writable()
+        if initial not in ('fire','observe'):raise ValueError('Condition initialization must be fire or observe')
+        state=self.conditions.setdefault(key,{'previous':None,'first':False,'active':False,'tick':None,'outputs':[]})
+        if state['tick']==self.clock:return state['outputs']
+        state['tick']=self.clock
+        if not enabled:state['active']=False;state['outputs']=[];return []
+        value=bool(value);outputs=['while_true' if value else 'while_false']
+        before=state['previous'] if state['active'] else (False if initial=='fire' else value)
+        if value!=before:outputs.extend(['changed','became_true' if value else 'became_false'])
+        if value and not state['first']:
+            if state['active'] or initial=='fire':outputs.append('first_true')
+            state['first']=True
+        state.update(previous=value,active=True,outputs=outputs)
+        return outputs
+
+    def reset_condition(self,key):
+        self.writable();state=self.conditions.get(key)
+        if state is not None:state['first']=False;state['tick']=None
+
+    def register_timeline(self,key,definition,callbacks):
+        from content.timeline import Playback
+        if key not in self.timelines:self.timelines[key]=Playback(definition)
+        self.timeline_callbacks[key]=callbacks
+
+    def timeline_command(self,key,command,time=0,speed=1,reverse=False,loop=False):
+        self.writable();playback=self.timelines[key]
+        playback.speed=speed;playback.reverse=reverse;playback.loop=loop
+        self.timeline_pending.setdefault(key,[]).extend(playback.command(command,time))
+
+    def timeline_value(self,key,port):
+        state=self.timelines[key]
+        return {'playing':state.playing and not state.paused,'current_time':state.time,'duration':state.duration,'progress':state.time/state.duration}[port]
+
+    def interpolate(self,track):
+        from content.timeline import sample
+        return sample(track,self.timelines[self.timeline_stack[-1]].time if self.timeline_stack else 0)
+
+    def advance_timeline(self,key,dt,speed,reverse,loop):
+        self.writable();state=self.timelines[key]
+        state.speed=speed;state.reverse=reverse;state.loop=loop
+        outputs=self.timeline_pending.pop(key,[])
+        def dispatch(event):
+            callback=self.timeline_callbacks.get(key,{}).get(event)
+            if callback:
+                self.timeline_stack.append(key)
+                try:callback(self.scene,self.game,dt,self.owner,self.canvas,self.payload)
+                finally:self.timeline_stack.pop()
+        if state.playing:dispatch('monitor')
+        outputs.extend(state.advance(dt,self.guard,dispatch))
+        if state.playing and not state.paused or 'finished' in outputs:
+            dispatch('update');outputs.append('update')
+        return outputs
 
     def advance(self, dt):
+        if not math.isfinite(dt) or dt<0:raise ValueError('Graph dt must be finite and nonnegative')
         self.clock += dt
         due = [item for item in self.timers if item[0] <= self.clock]
         self.timers = [item for item in self.timers if item[0] > self.clock]
         for _, callback in due: callback()
 
-    def delay(self, seconds, callback): self.timers.append((self.clock + max(0,seconds), callback))
+    def delay(self, seconds, callback):
+        self.writable()
+        if not math.isfinite(seconds):raise ValueError('Delay must be finite')
+        if len(self.timers)>=4096:raise RuntimeError('Timer limit exceeded')
+        self.timers.append((self.clock + max(0,seconds), callback))
     def timer(self, key, seconds, cooldown=False):
         if key in self.timer_values and self.timer_values[key][0] == self.clock: return self.timer_values[key][1]
         deadline = self.cooldowns.setdefault(key, self.clock + seconds)
@@ -334,6 +579,7 @@ class Context:
         from helpers import overlaps
         return bool(a is not None and b is not None and overlaps(a,b))
     def play_animation(self,name,duration):
+        self.writable()
         self.animation=name
         if self.owner is not None:self.owner.animation_state=name
         if duration>0:self.delay(duration,lambda:self.play_animation("",0))
@@ -351,10 +597,12 @@ class Context:
         if name not in self.allowed_globals:raise ValueError("Global variable is not exposed: "+name)
         return getattr(self.game,"node_globals",{}).get(name)
     def global_set(self,name,value):
+        self.writable()
         if name not in self.allowed_globals:raise ValueError("Global variable is not exposed: "+name)
         if not hasattr(self.game,"node_globals"):self.game.node_globals={}
         self.game.node_globals[name]=value
     def set_property(self, entity, name, value):
+        self.writable()
         if entity is None: return
         if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
         if name == "signal" or (name=="powered" and hasattr(entity,"target_pose") and hasattr(entity,"active_timelines")):
@@ -365,9 +613,11 @@ class Context:
         else: setattr(entity, name, value)
         if isinstance(getattr(entity,"state",None),dict) and name in entity.state: entity.state[name] = copy.deepcopy(value)
     def set_variable(self, name, value):
+        self.writable()
         self.variables[name] = value
         if self.owner is not None and name in getattr(self.owner,"_properties",{}): setattr(self.owner,name,value)
     def physics(self, operation, entity, value):
+        self.writable()
         if entity is None:return
         if operation == "velocity": entity.velocity_x,entity.velocity_y=value
         elif operation == "force": entity.velocity_x+=value[0]*self.dt;entity.velocity_y+=value[1]*self.dt
@@ -386,6 +636,7 @@ class Context:
             if overlap_depth(self.game,*point,.05,.05,0)>0:return {"hit":True,"position":point}
         return {"hit":False,"position":point}
     def spawn(self, definition, position, properties):
+        self.writable()
         from editor.entity_catalog import create_actor
         return create_actor(self.scene.puzzles,{"type":"actor","entity_class":definition,"x":position[0],"y":position[1],"settings":properties})
     def draw(self, operation, options):
@@ -410,13 +661,16 @@ class Context:
         self.canvas=ScaledCanvas(RotatedCanvas(old,*position,rotation),*position,*scale)
         try:yield
         finally:self.canvas=old
-    def audio_play(self,name,volume,pitch): self.audio.play(name,volume=volume,pitch=pitch)
+    def audio_play(self,name,volume,pitch):
+        self.writable()
+        if not getattr(self.game,'_timecat_preview_seeking',False):self.audio.play(name,volume=volume,pitch=pitch)
     def call(self,name,arguments):
         old=self.payload
         self.payload=arguments
         try:return self.functions[name]()
         finally:self.payload=old
-    def emit(self,name,payload): emit_event(self.scene,self.game,name,self.dt,payload)
+    def emit(self,name,payload):
+        self.writable();emit_event(self.scene,self.game,name,self.dt,payload)
 
 
 def get_context(scene, game, dt, owner, canvas, payload, key, defaults, permitted=None):

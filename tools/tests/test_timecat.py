@@ -101,6 +101,20 @@ class ContentTests(unittest.TestCase):
         calls=[];canvas=SimpleNamespace(rectangle=lambda *args:calls.append(args))
         first.draw(game,canvas);self.assertEqual(calls[0][:4],(9,0,9,2))
 
+    def test_health_drives_artwork_color_without_float_pixel_errors(self):
+        from render import Canvas
+        game,scene,puzzle=world()
+        data=graph([node("draw","event.draw"),node("health","variable.get",{"name":"health"}),
+                    node("color","math.lerp",{"a":[0,0,0],"b":[255,0,0]}),node("circle","draw.circle",{"position":[3,3],"radius":2})],
+                   [link("draw","exec","circle","exec"),link("health","value","color","factor"),link("color","value","circle","color")])
+        data["variables"]={"health":1}
+        draw=callback(data,"draw");canvas=Canvas(8,8,0,0,(0,0,0));draw(scene,game,0,canvas=canvas)
+        self.assertIn((255,0,0),[pixel for row in canvas.pixels for pixel in row])
+        scene._timecat_contexts["test"].variables["health"]=.5
+        canvas=Canvas(8,8,0,0,(0,0,0));draw(scene,game,0,canvas=canvas)
+        self.assertIn((128,0,0),[pixel for row in canvas.pixels for pixel in row])
+        bytes(channel for row in canvas.pixels for pixel in row for channel in pixel)
+
     def test_delay_persists_between_initialize_and_update(self):
         game,scene,puzzle=world()
         data=graph([node("start","event.initialize"),node("tick","event.update"),node("delay","time.delay",{"seconds":.5}),node("set","variable.set",{"name":"ready","value":True})],
@@ -137,6 +151,10 @@ class ContentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/"button.timecat";write(path,examples()[0]);project=Project(path)
             data=read(path);data["editor"]["external_change"]=True;write(path,data)
+            project.save()
+            self.assertTrue(read(path)['editor']['external_change'])
+            project.data['editor']['external_change']='local'
+            data=read(path);data['editor']['external_change']='external';write(path,data)
             with self.assertRaises(FileExistsError):project.save()
 
     def test_unique_box_keeps_engine_physics_registration_and_instance_properties(self):

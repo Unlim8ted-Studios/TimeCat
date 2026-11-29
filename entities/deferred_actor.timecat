@@ -22,35 +22,91 @@
     ]
   },
   "logic": {
-    "format": "timecat.syntax",
+    "format": "timecat.program",
     "version": 1,
-    "root": "n0",
+    "root": "program_a363724d914d446db5a9429fbefe4f1f",
+    "root_kind": "definition",
     "nodes": [
       {
-        "id": "n0",
-        "op": "syntax.ClassDef",
-        "category": "Entities",
-        "output_type": "execution",
-        "fields": {
-          "name": "DeferredActor",
-          "bases": [
-            {
-              "node": "n1"
-            }
-          ],
-          "keywords": [],
-          "body": [
-            {
-              "node": "n3"
-            },
-            {
-              "node": "n5"
-            },
-            {
-              "node": "n47"
-            }
-          ],
-          "decorator_list": []
+        "id": "program_a363724d914d446db5a9429fbefe4f1f",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 0
+        }
+      },
+      {
+        "id": "program_5b24b8a8417b42e7b4f030ef63dc051e",
+        "op": "entity.define",
+        "inputs": {
+          "name": "DeferredActor"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 90
+        },
+        "name": "DeferredActor",
+        "body_scope": "DeferredActor",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_e6a121f4872c43d1b3709c6dab880812",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Entity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 180
+        },
+        "name": "Entity"
+      },
+      {
+        "id": "program_324eee0e19fd462f8960a10d006ff6db",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "DeferredActor",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
         },
         "editor": {
           "x": 0,
@@ -58,1865 +114,2176 @@
         }
       },
       {
-        "id": "n1",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "Entity",
-          "ctx": {
-            "node": "n2"
-          }
+        "id": "program_8706af6dfe3749d38cd1bc38aa3d69f3",
+        "op": "value.literal",
+        "inputs": {
+          "value": "Resolve actors needing a story controller after all levels are built."
         },
-        "editor": {
-          "x": 230,
-          "y": 48
-        }
-      },
-      {
-        "id": "n2",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 96
-        }
-      },
-      {
-        "id": "n3",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n4"
-          }
-        },
-        "editor": {
-          "x": 230,
-          "y": 144
-        }
-      },
-      {
-        "id": "n4",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 460,
-          "y": 192
-        },
-        "value": "Resolve actors needing a story controller after all levels are built."
-      },
-      {
-        "id": "n5",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "__init__",
-          "args": {
-            "node": "n6"
+        "scope": "DeferredActor",
+        "interface": {
+          "inputs": {
+            "value": "string"
           },
-          "body": [
-            {
-              "node": "n10"
-            },
-            {
-              "node": "n30"
-            }
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 90
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_517144a9ea99491fa201ce6891df663b",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "DeferredActor",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 180
+        },
+        "name": "__init__",
+        "body_scope": "DeferredActor.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "world",
+            "record"
           ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 230,
-          "y": 240
-        }
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n6",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n7"
-            },
-            {
-              "node": "n8"
-            },
-            {
-              "node": "n9"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 288
-        }
-      },
-      {
-        "id": "n7",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 336
-        }
-      },
-      {
-        "id": "n8",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "world",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 384
-        }
-      },
-      {
-        "id": "n9",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "record",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 432
-        }
-      },
-      {
-        "id": "n10",
-        "op": "syntax.Expr",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "value": {
-            "node": "n11"
+        "id": "program_a244419e6bec4471b1f51868a7b11f4c",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 460,
-          "y": 480
+          "x": 0,
+          "y": 0
         }
       },
       {
-        "id": "n11",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n12"
+        "id": "program_765e91821c7940f886d2403814fb9d4f",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
           },
-          "args": [
-            {
-              "node": "n17"
-            },
-            {
-              "node": "n22"
-            },
-            {
-              "node": "n27"
-            },
-            {
-              "node": "n28"
-            },
-            {
-              "node": "n29"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 690,
-          "y": 528
-        }
-      },
-      {
-        "id": "n12",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n13"
-          },
-          "attr": "__init__",
-          "ctx": {
-            "node": "n16"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 576
-        }
-      },
-      {
-        "id": "n13",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n14"
-          },
-          "args": [],
-          "keywords": []
+          "x": -320,
+          "y": 90
         },
-        "editor": {
-          "x": 1150,
-          "y": 624
-        }
+        "keyword_names": [],
+        "name": "  init  ",
+        "argument_count": 5
       },
       {
-        "id": "n14",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "super",
-          "ctx": {
-            "node": "n15"
+        "id": "program_3b150b459c1a42cd9c409bba0b9a3d5d",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 672
+          "x": -320,
+          "y": 180
+        },
+        "name": "  init  "
+      },
+      {
+        "id": "program_7dfe73c5921f4588b217af82b768396e",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 270
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_27f99f1f7caf478aaf0590e82684a566",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 360
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_931598d3f4fd40649ee100222c81122b",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 450
         }
       },
       {
-        "id": "n15",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_4c6c6447e3144debbd2c34081fc953c7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "record"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
         "editor": {
-          "x": 1610,
+          "x": -320,
+          "y": 540
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_a1a47924e2984958ac532ac3d9d312c0",
+        "op": "value.literal",
+        "inputs": {
+          "value": "x"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_d04200389122491ca5a92d6f05401742",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 720
         }
       },
       {
-        "id": "n16",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 768
-        }
-      },
-      {
-        "id": "n17",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n18"
+        "id": "program_8d9e5a2d52ea4126916c89304d8fcd90",
+        "op": "variable.read",
+        "inputs": {
+          "name": "record"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "slice": {
-            "node": "n20"
-          },
-          "ctx": {
-            "node": "n21"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 816
-        }
+          "x": -320,
+          "y": 810
+        },
+        "name": "record"
       },
       {
-        "id": "n18",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "record",
-          "ctx": {
-            "node": "n19"
+        "id": "program_802e88c389d84efebc9ab4fa82af29b4",
+        "op": "value.literal",
+        "inputs": {
+          "value": "y"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 864
-        }
-      },
-      {
-        "id": "n19",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 912
-        }
-      },
-      {
-        "id": "n20",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 960
+          "x": -320,
+          "y": 900
         },
-        "value": "x"
+        "name": "Value"
       },
       {
-        "id": "n21",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1008
-        }
-      },
-      {
-        "id": "n22",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n23"
+        "id": "program_39735270c9e447d9ab73fea137e783df",
+        "op": "value.literal",
+        "inputs": {
+          "value": 12
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "slice": {
-            "node": "n25"
-          },
-          "ctx": {
-            "node": "n26"
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1056
-        }
+          "x": -320,
+          "y": 990
+        },
+        "name": "Value"
       },
       {
-        "id": "n23",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "record",
-          "ctx": {
-            "node": "n24"
+        "id": "program_82ccf5295d094eb09b16ff654f2cab6b",
+        "op": "value.literal",
+        "inputs": {
+          "value": 12
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 1104
-        }
-      },
-      {
-        "id": "n24",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1152
-        }
-      },
-      {
-        "id": "n25",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1200
+          "x": -320,
+          "y": 1080
         },
-        "value": "y"
+        "name": "Value"
       },
       {
-        "id": "n26",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1248
-        }
-      },
-      {
-        "id": "n27",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1296
+        "id": "program_d94e0a399c5f43f898de09b7fe6ae1de",
+        "op": "value.literal",
+        "inputs": {
+          "value": 3
         },
-        "value": 12
-      },
-      {
-        "id": "n28",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1344
-        },
-        "value": 12
-      },
-      {
-        "id": "n29",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "number",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1392
-        },
-        "value": 3
-      },
-      {
-        "id": "n30",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n31"
-            }
-          ],
-          "value": {
-            "node": "n41"
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "number"
           },
-          "type_comment": null
+          "outputs": {
+            "value": "number"
+          }
         },
         "editor": {
-          "x": 460,
+          "x": -320,
+          "y": 1170
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_d979166b1e494673b6d7820d32adfa63",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1260
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_a1cfe064d1624ed2a605a06f97999a44",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_baa903deaf7447f7a2a4a73985c169f7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "world"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 1440
-        }
+        },
+        "name": "world"
       },
       {
-        "id": "n31",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n32"
-            },
-            {
-              "node": "n36"
-            }
+        "id": "program_3fd1e5e5c7a94a6bb450246a7fe042f7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "record"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_49d2560d63c94669afb7ee714c8b22eb",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1620
+        },
+        "item_count": 2
+      },
+      {
+        "id": "program_11258f17a23a49deab72ed4f6fccc395",
+        "op": "property.reference",
+        "inputs": {
+          "property": "world"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "world"
+      },
+      {
+        "id": "program_152e114689524debbe4716fd37bee2b8",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1800
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_b315dfbb7e8e40aea3a7b9d75a481e99",
+        "op": "property.reference",
+        "inputs": {
+          "property": "record"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_4e381dc7650140eb93f06a9a3e07d7c7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_518b89cb517a46d18fcb2934e4103c54",
+        "op": "function.define",
+        "inputs": {
+          "name": "update"
+        },
+        "scope": "DeferredActor",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 270
+        },
+        "name": "update",
+        "body_scope": "DeferredActor.update",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "delta_time"
           ],
-          "ctx": {
-            "node": "n40"
-          }
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
         },
-        "editor": {
-          "x": 690,
-          "y": 1488
-        }
+        "default_count": 0,
+        "keyword_default_count": 0
       },
       {
-        "id": "n32",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n33"
+        "id": "program_4007f581886b4e729ea8a05e279df865",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
           },
-          "attr": "world",
-          "ctx": {
-            "node": "n35"
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1536
+          "x": 0,
+          "y": 0
         }
       },
       {
-        "id": "n33",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n34"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 1584
-        }
-      },
-      {
-        "id": "n34",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1632
-        }
-      },
-      {
-        "id": "n35",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1680
-        }
-      },
-      {
-        "id": "n36",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n37"
+        "id": "program_87191bf217054123b4b3de1dfc2cf109",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
           },
-          "attr": "record",
-          "ctx": {
-            "node": "n39"
+          "outputs": {
+            "value": "boolean"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 1728
-        }
-      },
-      {
-        "id": "n37",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n38"
-          }
+          "x": -320,
+          "y": 90
         },
-        "editor": {
-          "x": 1150,
-          "y": 1776
-        }
+        "comparisons": [
+          "is"
+        ],
+        "operand_count": 1
       },
       {
-        "id": "n38",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 1824
-        }
-      },
-      {
-        "id": "n39",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 1872
-        }
-      },
-      {
-        "id": "n40",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 1920
-        }
-      },
-      {
-        "id": "n41",
-        "op": "syntax.Tuple",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "elts": [
-            {
-              "node": "n42"
-            },
-            {
-              "node": "n44"
-            }
-          ],
-          "ctx": {
-            "node": "n46"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 1968
-        }
-      },
-      {
-        "id": "n42",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "world",
-          "ctx": {
-            "node": "n43"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2016
-        }
-      },
-      {
-        "id": "n43",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2064
-        }
-      },
-      {
-        "id": "n44",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "record",
-          "ctx": {
-            "node": "n45"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 2112
-        }
-      },
-      {
-        "id": "n45",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 2160
-        }
-      },
-      {
-        "id": "n46",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 2208
-        }
-      },
-      {
-        "id": "n47",
-        "op": "syntax.FunctionDef",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
-          "name": "update",
-          "args": {
-            "node": "n48"
+        "id": "program_e7ffee6c693e40358e247f994087fa7d",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any"
           },
-          "body": [
-            {
-              "node": "n52"
-            },
-            {
-              "node": "n68"
-            },
-            {
-              "node": "n70"
-            },
-            {
-              "node": "n84"
-            },
-            {
-              "node": "n96"
-            },
-            {
-              "node": "n114"
-            }
-          ],
-          "decorator_list": [],
-          "returns": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 230,
-          "y": 2256
-        }
-      },
-      {
-        "id": "n48",
-        "op": "syntax.arguments",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "posonlyargs": [],
-          "args": [
-            {
-              "node": "n49"
-            },
-            {
-              "node": "n50"
-            },
-            {
-              "node": "n51"
-            }
-          ],
-          "vararg": null,
-          "kwonlyargs": [],
-          "kw_defaults": [],
-          "kwarg": null,
-          "defaults": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 2304
-        }
-      },
-      {
-        "id": "n49",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "self",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2352
-        }
-      },
-      {
-        "id": "n50",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "game",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2400
-        }
-      },
-      {
-        "id": "n51",
-        "op": "syntax.arg",
-        "category": "Functions",
-        "output_type": "any",
-        "fields": {
-          "arg": "delta_time",
-          "annotation": null,
-          "type_comment": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 2448
-        }
-      },
-      {
-        "id": "n52",
-        "op": "syntax.If",
-        "category": "Control flow",
-        "output_type": "execution",
-        "fields": {
-          "test": {
-            "node": "n53"
-          },
-          "body": [
-            {
-              "node": "n67"
-            }
-          ],
-          "orelse": []
-        },
-        "editor": {
-          "x": 460,
-          "y": 2496
-        }
-      },
-      {
-        "id": "n53",
-        "op": "syntax.Compare",
-        "category": "Logic",
-        "output_type": "boolean",
-        "fields": {
-          "left": {
-            "node": "n54"
-          },
-          "ops": [
-            {
-              "node": "n65"
-            }
-          ],
-          "comparators": [
-            {
-              "node": "n66"
-            }
-          ]
-        },
-        "editor": {
-          "x": 690,
-          "y": 2544
-        }
-      },
-      {
-        "id": "n54",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n55"
-          },
-          "args": [
-            {
-              "node": "n57"
-            },
-            {
-              "node": "n63"
-            },
-            {
-              "node": "n64"
-            }
-          ],
-          "keywords": []
-        },
-        "editor": {
-          "x": 920,
-          "y": 2592
-        }
-      },
-      {
-        "id": "n55",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "getattr",
-          "ctx": {
-            "node": "n56"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2640
-        }
+          "x": -320,
+          "y": 180
+        },
+        "keyword_names": [],
+        "name": "getattr",
+        "argument_count": 3
       },
       {
-        "id": "n56",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2688
-        }
-      },
-      {
-        "id": "n57",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n58"
+        "id": "program_a5bd2f8b49414596b59f4c6c0ac0862c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "getattr"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
           },
-          "attr": "scene",
-          "ctx": {
-            "node": "n62"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1150,
-          "y": 2736
-        }
+          "x": -320,
+          "y": 270
+        },
+        "name": "getattr"
       },
       {
-        "id": "n58",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n59"
+        "id": "program_91af567f5ae047989714aee0e6e4527b",
+        "op": "property.read",
+        "inputs": {
+          "property": "scene"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
           },
-          "attr": "world",
-          "ctx": {
-            "node": "n61"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1380,
-          "y": 2784
-        }
+          "x": -320,
+          "y": 360
+        },
+        "name": "scene"
       },
       {
-        "id": "n59",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n60"
+        "id": "program_8ec2cf3d183742bfb577e8da01082fb0",
+        "op": "property.read",
+        "inputs": {
+          "property": "world"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 1610,
-          "y": 2832
-        }
-      },
-      {
-        "id": "n60",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1840,
-          "y": 2880
-        }
-      },
-      {
-        "id": "n61",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 2928
-        }
-      },
-      {
-        "id": "n62",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 2976
-        }
-      },
-      {
-        "id": "n63",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3024
+          "x": -320,
+          "y": 450
         },
-        "value": "boss"
+        "name": "world"
       },
       {
-        "id": "n64",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3072
+        "id": "program_ae0123665ae1468a8ec52f63177a11f7",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
         },
-        "value": null
-      },
-      {
-        "id": "n65",
-        "op": "syntax.Is",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3120
-        }
-      },
-      {
-        "id": "n66",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3168
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
         },
-        "value": null
+        "editor": {
+          "x": -320,
+          "y": 540
+        },
+        "name": "self"
       },
       {
-        "id": "n67",
-        "op": "syntax.Return",
-        "category": "Functions",
-        "output_type": "execution",
-        "fields": {
+        "id": "program_8bcce24146f84a878e1c0dee3698e855",
+        "op": "value.literal",
+        "inputs": {
+          "value": "boss"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 630
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_89a5f319ff8f4a06acbd7ad6841218cc",
+        "op": "value.literal",
+        "inputs": {
           "value": null
         },
-        "editor": {
-          "x": 690,
-          "y": 3216
-        }
-      },
-      {
-        "id": "n68",
-        "op": "syntax.ImportFrom",
-        "category": "Values",
-        "output_type": "execution",
-        "fields": {
-          "module": "editor.entity_catalog",
-          "names": [
-            {
-              "node": "n69"
-            }
-          ],
-          "level": 0
-        },
-        "editor": {
-          "x": 460,
-          "y": 3264
-        }
-      },
-      {
-        "id": "n69",
-        "op": "syntax.alias",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "name": "create_actor",
-          "asname": null
-        },
-        "editor": {
-          "x": 690,
-          "y": 3312
-        }
-      },
-      {
-        "id": "n70",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n71"
-            }
-          ],
-          "value": {
-            "node": "n73"
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any"
           },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 3360
-        }
-      },
-      {
-        "id": "n71",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "actor",
-          "ctx": {
-            "node": "n72"
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 690,
-          "y": 3408
-        }
-      },
-      {
-        "id": "n72",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 3456
-        }
-      },
-      {
-        "id": "n73",
-        "op": "syntax.Call",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "func": {
-            "node": "n74"
-          },
-          "args": [
-            {
-              "node": "n76"
-            },
-            {
-              "node": "n80"
-            }
-          ],
-          "keywords": []
+          "x": -320,
+          "y": 720
         },
-        "editor": {
-          "x": 690,
-          "y": 3504
-        }
+        "name": "Value"
       },
       {
-        "id": "n74",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "create_actor",
-          "ctx": {
-            "node": "n75"
+        "id": "program_3ae4468edc3048b1994ee15b8f98f73c",
+        "op": "value.literal",
+        "inputs": {
+          "value": null
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
           }
         },
         "editor": {
-          "x": 920,
-          "y": 3552
+          "x": -320,
+          "y": 810
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_6aa9a8b3b7e64f0f929d25e02d84bf55",
+        "op": "function.return",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 900
         }
       },
       {
-        "id": "n75",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
+        "id": "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
         "editor": {
-          "x": 1150,
+          "x": 0,
+          "y": 990
+        },
+        "module": "editor.entity_catalog",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "create_actor",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_0bcd5764a8164997b08b6448c6652bde",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1080
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_7ecde1d76e6f4855b76d43548d2f8462",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1170
+        },
+        "keyword_names": [],
+        "name": "create actor",
+        "argument_count": 2
+      },
+      {
+        "id": "program_1444e5213e6b4d83a97ae29e26facfee",
+        "op": "variable.read",
+        "inputs": {
+          "name": "create_actor"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1260
+        },
+        "name": "create_actor"
+      },
+      {
+        "id": "program_51e27c51a11743c6990c3d82fdb68899",
+        "op": "property.read",
+        "inputs": {
+          "property": "world"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1350
+        },
+        "name": "world"
+      },
+      {
+        "id": "program_7a2f13d542b642128d2745838d6a0935",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1440
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_6a7a57a918c34da6a0221734d0dc8a2b",
+        "op": "property.read",
+        "inputs": {
+          "property": "record"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1530
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_cba8702effa346f4b9f13c434f094101",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1620
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_93ad1ed68a6c4085bdc1fa86c34bed96",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "actor"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1710
+        },
+        "name": "actor"
+      },
+      {
+        "id": "program_c0589b09aba24f8d885f734e220c9c0c",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1800
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_fd7e26c01a8e415688c5083f83c7b97b",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1890
+        }
+      },
+      {
+        "id": "program_3657314a5a3541718aa4ed9ecce453d5",
+        "op": "property.read",
+        "inputs": {
+          "property": "record"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 1980
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_bffd269fa93e48eb82df031d8edd8df5",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2070
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_18de87f3e3544db8b6672efd16ac6e19",
+        "op": "value.literal",
+        "inputs": {
+          "value": "id"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2160
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_80df1251ab1b4a5d919f377ed121f6f7",
+        "op": "property.reference",
+        "inputs": {
+          "property": "editor_id"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2250
+        },
+        "name": "editor id"
+      },
+      {
+        "id": "program_ab886b40544e4d7495c89845eb413eec",
+        "op": "variable.read",
+        "inputs": {
+          "name": "actor"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2340
+        },
+        "name": "actor"
+      },
+      {
+        "id": "program_428ffd7467a4456f9f8889e0eb354234",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2430
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_4a13fea707e444aeb5df964a8c2207d6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "actor"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2520
+        },
+        "name": "actor"
+      },
+      {
+        "id": "program_927b1db076c549119564177e074cfb21",
+        "op": "collection.reference",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2610
+        }
+      },
+      {
+        "id": "program_591870ff1cb14a468e185b5dc2544dd2",
+        "op": "property.read",
+        "inputs": {
+          "property": "level_objects"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2700
+        },
+        "name": "level objects"
+      },
+      {
+        "id": "program_0fe2a72d54734fab8f272d27a8812f54",
+        "op": "property.read",
+        "inputs": {
+          "property": "world"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2790
+        },
+        "name": "world"
+      },
+      {
+        "id": "program_c59102a2947342c79eb2778a29319ef3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2880
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_622925a0a58047f8af08f1f8552e8bd7",
+        "op": "collection.index",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "collection": "any",
+            "index": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 2970
+        }
+      },
+      {
+        "id": "program_69f1b3a3f8cc47e883f81435ff037746",
+        "op": "property.read",
+        "inputs": {
+          "property": "record"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3060
+        },
+        "name": "record"
+      },
+      {
+        "id": "program_93d28e3ea7864cb79b62b18d252434d0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3150
+        },
+        "name": "self"
+      },
+      {
+        "id": "program_5d37bf653c574042bb79843077d1b10b",
+        "op": "value.literal",
+        "inputs": {
+          "value": "id"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3240
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_53e5e7a88bf046e7b38c207d0fe6393a",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3330
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_b3083da4ee8f49f8ae6c9ef30c577b44",
+        "op": "value.literal",
+        "inputs": {
+          "value": true
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3420
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_dd4876cc7faf4a82bdd797e1a17f7234",
+        "op": "property.reference",
+        "inputs": {
+          "property": "dead"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": -320,
+          "y": 3510
+        },
+        "name": "dead"
+      },
+      {
+        "id": "program_6682acdb9e7f4cdf9e107248e0f0580b",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "DeferredActor.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": -320,
           "y": 3600
-        }
-      },
-      {
-        "id": "n76",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n77"
-          },
-          "attr": "world",
-          "ctx": {
-            "node": "n79"
-          }
         },
-        "editor": {
-          "x": 920,
-          "y": 3648
-        }
+        "name": "self"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_e6a121f4872c43d1b3709c6dab880812",
+          "value"
+        ],
+        "to": [
+          "program_5b24b8a8417b42e7b4f030ef63dc051e",
+          "base:0"
+        ]
       },
       {
-        "id": "n77",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n78"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3696
-        }
+        "from": [
+          "program_8706af6dfe3749d38cd1bc38aa3d69f3",
+          "value"
+        ],
+        "to": [
+          "program_324eee0e19fd462f8960a10d006ff6db",
+          "value"
+        ]
       },
       {
-        "id": "n78",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3744
-        }
+        "from": [
+          "program_5b24b8a8417b42e7b4f030ef63dc051e",
+          "body"
+        ],
+        "to": [
+          "program_324eee0e19fd462f8960a10d006ff6db",
+          "exec"
+        ]
       },
       {
-        "id": "n79",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3792
-        }
+        "from": [
+          "program_27f99f1f7caf478aaf0590e82684a566",
+          "value"
+        ],
+        "to": [
+          "program_7dfe73c5921f4588b217af82b768396e",
+          "function"
+        ]
       },
       {
-        "id": "n80",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n81"
-          },
-          "attr": "record",
-          "ctx": {
-            "node": "n83"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 3840
-        }
+        "from": [
+          "program_7dfe73c5921f4588b217af82b768396e",
+          "value"
+        ],
+        "to": [
+          "program_3b150b459c1a42cd9c409bba0b9a3d5d",
+          "object"
+        ]
       },
       {
-        "id": "n81",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n82"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 3888
-        }
+        "from": [
+          "program_3b150b459c1a42cd9c409bba0b9a3d5d",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "function"
+        ]
       },
       {
-        "id": "n82",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 3936
-        }
+        "from": [
+          "program_4c6c6447e3144debbd2c34081fc953c7",
+          "value"
+        ],
+        "to": [
+          "program_931598d3f4fd40649ee100222c81122b",
+          "collection"
+        ]
       },
       {
-        "id": "n83",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 3984
-        }
+        "from": [
+          "program_a1a47924e2984958ac532ac3d9d312c0",
+          "value"
+        ],
+        "to": [
+          "program_931598d3f4fd40649ee100222c81122b",
+          "index"
+        ]
       },
       {
-        "id": "n84",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n85"
-            }
-          ],
-          "value": {
-            "node": "n89"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 4032
-        }
+        "from": [
+          "program_931598d3f4fd40649ee100222c81122b",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "argument:0"
+        ]
       },
       {
-        "id": "n85",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n86"
-          },
-          "attr": "editor_id",
-          "ctx": {
-            "node": "n88"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 4080
-        }
+        "from": [
+          "program_8d9e5a2d52ea4126916c89304d8fcd90",
+          "value"
+        ],
+        "to": [
+          "program_d04200389122491ca5a92d6f05401742",
+          "collection"
+        ]
       },
       {
-        "id": "n86",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "actor",
-          "ctx": {
-            "node": "n87"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4128
-        }
+        "from": [
+          "program_802e88c389d84efebc9ab4fa82af29b4",
+          "value"
+        ],
+        "to": [
+          "program_d04200389122491ca5a92d6f05401742",
+          "index"
+        ]
       },
       {
-        "id": "n87",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4176
-        }
+        "from": [
+          "program_d04200389122491ca5a92d6f05401742",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "argument:1"
+        ]
       },
       {
-        "id": "n88",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4224
-        }
+        "from": [
+          "program_39735270c9e447d9ab73fea137e783df",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "argument:2"
+        ]
       },
       {
-        "id": "n89",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n90"
-          },
-          "slice": {
-            "node": "n94"
-          },
-          "ctx": {
-            "node": "n95"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 4272
-        }
+        "from": [
+          "program_82ccf5295d094eb09b16ff654f2cab6b",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "argument:3"
+        ]
       },
       {
-        "id": "n90",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n91"
-          },
-          "attr": "record",
-          "ctx": {
-            "node": "n93"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4320
-        }
+        "from": [
+          "program_d94e0a399c5f43f898de09b7fe6ae1de",
+          "value"
+        ],
+        "to": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "argument:4"
+        ]
       },
       {
-        "id": "n91",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n92"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4368
-        }
+        "from": [
+          "program_765e91821c7940f886d2403814fb9d4f",
+          "value"
+        ],
+        "to": [
+          "program_a244419e6bec4471b1f51868a7b11f4c",
+          "value"
+        ]
       },
       {
-        "id": "n92",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4416
-        }
+        "from": [
+          "program_517144a9ea99491fa201ce6891df663b",
+          "body"
+        ],
+        "to": [
+          "program_a244419e6bec4471b1f51868a7b11f4c",
+          "exec"
+        ]
       },
       {
-        "id": "n93",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4464
-        }
+        "from": [
+          "program_baa903deaf7447f7a2a4a73985c169f7",
+          "value"
+        ],
+        "to": [
+          "program_a1cfe064d1624ed2a605a06f97999a44",
+          "item:0"
+        ]
       },
       {
-        "id": "n94",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4512
-        },
-        "value": "id"
+        "from": [
+          "program_3fd1e5e5c7a94a6bb450246a7fe042f7",
+          "value"
+        ],
+        "to": [
+          "program_a1cfe064d1624ed2a605a06f97999a44",
+          "item:1"
+        ]
       },
       {
-        "id": "n95",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 4560
-        }
+        "from": [
+          "program_a1cfe064d1624ed2a605a06f97999a44",
+          "value"
+        ],
+        "to": [
+          "program_d979166b1e494673b6d7820d32adfa63",
+          "value"
+        ]
       },
       {
-        "id": "n96",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n97"
-            }
-          ],
-          "value": {
-            "node": "n112"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 4608
-        }
+        "from": [
+          "program_152e114689524debbe4716fd37bee2b8",
+          "value"
+        ],
+        "to": [
+          "program_11258f17a23a49deab72ed4f6fccc395",
+          "object"
+        ]
       },
       {
-        "id": "n97",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n98"
-          },
-          "slice": {
-            "node": "n104"
-          },
-          "ctx": {
-            "node": "n111"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 4656
-        }
+        "from": [
+          "program_11258f17a23a49deab72ed4f6fccc395",
+          "value"
+        ],
+        "to": [
+          "program_49d2560d63c94669afb7ee714c8b22eb",
+          "item:0"
+        ]
       },
       {
-        "id": "n98",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n99"
-          },
-          "attr": "level_objects",
-          "ctx": {
-            "node": "n103"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4704
-        }
+        "from": [
+          "program_4e381dc7650140eb93f06a9a3e07d7c7",
+          "value"
+        ],
+        "to": [
+          "program_b315dfbb7e8e40aea3a7b9d75a481e99",
+          "object"
+        ]
       },
       {
-        "id": "n99",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n100"
-          },
-          "attr": "world",
-          "ctx": {
-            "node": "n102"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 4752
-        }
+        "from": [
+          "program_b315dfbb7e8e40aea3a7b9d75a481e99",
+          "value"
+        ],
+        "to": [
+          "program_49d2560d63c94669afb7ee714c8b22eb",
+          "item:1"
+        ]
       },
       {
-        "id": "n100",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n101"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 4800
-        }
+        "from": [
+          "program_49d2560d63c94669afb7ee714c8b22eb",
+          "value"
+        ],
+        "to": [
+          "program_d979166b1e494673b6d7820d32adfa63",
+          "target:0"
+        ]
       },
       {
-        "id": "n101",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 4848
-        }
+        "from": [
+          "program_a244419e6bec4471b1f51868a7b11f4c",
+          "exec"
+        ],
+        "to": [
+          "program_d979166b1e494673b6d7820d32adfa63",
+          "exec"
+        ]
       },
       {
-        "id": "n102",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 4896
-        }
+        "from": [
+          "program_324eee0e19fd462f8960a10d006ff6db",
+          "exec"
+        ],
+        "to": [
+          "program_517144a9ea99491fa201ce6891df663b",
+          "exec"
+        ]
       },
       {
-        "id": "n103",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 4944
-        }
+        "from": [
+          "program_a5bd2f8b49414596b59f4c6c0ac0862c",
+          "value"
+        ],
+        "to": [
+          "program_e7ffee6c693e40358e247f994087fa7d",
+          "function"
+        ]
       },
       {
-        "id": "n104",
-        "op": "syntax.Subscript",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n105"
-          },
-          "slice": {
-            "node": "n109"
-          },
-          "ctx": {
-            "node": "n110"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 4992
-        }
+        "from": [
+          "program_ae0123665ae1468a8ec52f63177a11f7",
+          "value"
+        ],
+        "to": [
+          "program_8ec2cf3d183742bfb577e8da01082fb0",
+          "object"
+        ]
       },
       {
-        "id": "n105",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "value": {
-            "node": "n106"
-          },
-          "attr": "record",
-          "ctx": {
-            "node": "n108"
-          }
-        },
-        "editor": {
-          "x": 1150,
-          "y": 5040
-        }
+        "from": [
+          "program_8ec2cf3d183742bfb577e8da01082fb0",
+          "value"
+        ],
+        "to": [
+          "program_91af567f5ae047989714aee0e6e4527b",
+          "object"
+        ]
       },
       {
-        "id": "n106",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n107"
-          }
-        },
-        "editor": {
-          "x": 1380,
-          "y": 5088
-        }
+        "from": [
+          "program_91af567f5ae047989714aee0e6e4527b",
+          "value"
+        ],
+        "to": [
+          "program_e7ffee6c693e40358e247f994087fa7d",
+          "argument:0"
+        ]
       },
       {
-        "id": "n107",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1610,
-          "y": 5136
-        }
+        "from": [
+          "program_8bcce24146f84a878e1c0dee3698e855",
+          "value"
+        ],
+        "to": [
+          "program_e7ffee6c693e40358e247f994087fa7d",
+          "argument:1"
+        ]
       },
       {
-        "id": "n108",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1380,
-          "y": 5184
-        }
+        "from": [
+          "program_89a5f319ff8f4a06acbd7ad6841218cc",
+          "value"
+        ],
+        "to": [
+          "program_e7ffee6c693e40358e247f994087fa7d",
+          "argument:2"
+        ]
       },
       {
-        "id": "n109",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "string",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5232
-        },
-        "value": "id"
+        "from": [
+          "program_e7ffee6c693e40358e247f994087fa7d",
+          "value"
+        ],
+        "to": [
+          "program_87191bf217054123b4b3de1dfc2cf109",
+          "a"
+        ]
       },
       {
-        "id": "n110",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5280
-        }
+        "from": [
+          "program_3ae4468edc3048b1994ee15b8f98f73c",
+          "value"
+        ],
+        "to": [
+          "program_87191bf217054123b4b3de1dfc2cf109",
+          "operand:0"
+        ]
       },
       {
-        "id": "n111",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5328
-        }
+        "from": [
+          "program_87191bf217054123b4b3de1dfc2cf109",
+          "value"
+        ],
+        "to": [
+          "program_4007f581886b4e729ea8a05e279df865",
+          "condition"
+        ]
       },
       {
-        "id": "n112",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "actor",
-          "ctx": {
-            "node": "n113"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 5376
-        }
+        "from": [
+          "program_4007f581886b4e729ea8a05e279df865",
+          "then"
+        ],
+        "to": [
+          "program_6aa9a8b3b7e64f0f929d25e02d84bf55",
+          "exec"
+        ]
       },
       {
-        "id": "n113",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5424
-        }
+        "from": [
+          "program_518b89cb517a46d18fcb2934e4103c54",
+          "body"
+        ],
+        "to": [
+          "program_4007f581886b4e729ea8a05e279df865",
+          "exec"
+        ]
       },
       {
-        "id": "n114",
-        "op": "syntax.Assign",
-        "category": "Variables",
-        "output_type": "execution",
-        "fields": {
-          "targets": [
-            {
-              "node": "n115"
-            }
-          ],
-          "value": {
-            "node": "n119"
-          },
-          "type_comment": null
-        },
-        "editor": {
-          "x": 460,
-          "y": 5472
-        }
+        "from": [
+          "program_4007f581886b4e729ea8a05e279df865",
+          "exec"
+        ],
+        "to": [
+          "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
+          "exec"
+        ]
       },
       {
-        "id": "n115",
-        "op": "syntax.Attribute",
-        "category": "Variables",
-        "output_type": "boolean",
-        "fields": {
-          "value": {
-            "node": "n116"
-          },
-          "attr": "dead",
-          "ctx": {
-            "node": "n118"
-          }
-        },
-        "editor": {
-          "x": 690,
-          "y": 5520
-        }
+        "from": [
+          "program_1444e5213e6b4d83a97ae29e26facfee",
+          "value"
+        ],
+        "to": [
+          "program_7ecde1d76e6f4855b76d43548d2f8462",
+          "function"
+        ]
       },
       {
-        "id": "n116",
-        "op": "syntax.Name",
-        "category": "Variables",
-        "output_type": "any",
-        "fields": {
-          "id": "self",
-          "ctx": {
-            "node": "n117"
-          }
-        },
-        "editor": {
-          "x": 920,
-          "y": 5568
-        }
+        "from": [
+          "program_7a2f13d542b642128d2745838d6a0935",
+          "value"
+        ],
+        "to": [
+          "program_51e27c51a11743c6990c3d82fdb68899",
+          "object"
+        ]
       },
       {
-        "id": "n117",
-        "op": "syntax.Load",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 1150,
-          "y": 5616
-        }
+        "from": [
+          "program_51e27c51a11743c6990c3d82fdb68899",
+          "value"
+        ],
+        "to": [
+          "program_7ecde1d76e6f4855b76d43548d2f8462",
+          "argument:0"
+        ]
       },
       {
-        "id": "n118",
-        "op": "syntax.Store",
-        "category": "Values",
-        "output_type": "any",
-        "fields": {},
-        "editor": {
-          "x": 920,
-          "y": 5664
-        }
+        "from": [
+          "program_cba8702effa346f4b9f13c434f094101",
+          "value"
+        ],
+        "to": [
+          "program_6a7a57a918c34da6a0221734d0dc8a2b",
+          "object"
+        ]
       },
       {
-        "id": "n119",
-        "op": "literal",
-        "category": "Values",
-        "output_type": "boolean",
-        "fields": {},
-        "editor": {
-          "x": 690,
-          "y": 5712
-        },
-        "value": true
+        "from": [
+          "program_6a7a57a918c34da6a0221734d0dc8a2b",
+          "value"
+        ],
+        "to": [
+          "program_7ecde1d76e6f4855b76d43548d2f8462",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_7ecde1d76e6f4855b76d43548d2f8462",
+          "value"
+        ],
+        "to": [
+          "program_0bcd5764a8164997b08b6448c6652bde",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_93ad1ed68a6c4085bdc1fa86c34bed96",
+          "value"
+        ],
+        "to": [
+          "program_0bcd5764a8164997b08b6448c6652bde",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
+          "exec"
+        ],
+        "to": [
+          "program_0bcd5764a8164997b08b6448c6652bde",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_bffd269fa93e48eb82df031d8edd8df5",
+          "value"
+        ],
+        "to": [
+          "program_3657314a5a3541718aa4ed9ecce453d5",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_3657314a5a3541718aa4ed9ecce453d5",
+          "value"
+        ],
+        "to": [
+          "program_fd7e26c01a8e415688c5083f83c7b97b",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_18de87f3e3544db8b6672efd16ac6e19",
+          "value"
+        ],
+        "to": [
+          "program_fd7e26c01a8e415688c5083f83c7b97b",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_fd7e26c01a8e415688c5083f83c7b97b",
+          "value"
+        ],
+        "to": [
+          "program_c0589b09aba24f8d885f734e220c9c0c",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_ab886b40544e4d7495c89845eb413eec",
+          "value"
+        ],
+        "to": [
+          "program_80df1251ab1b4a5d919f377ed121f6f7",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_80df1251ab1b4a5d919f377ed121f6f7",
+          "value"
+        ],
+        "to": [
+          "program_c0589b09aba24f8d885f734e220c9c0c",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0bcd5764a8164997b08b6448c6652bde",
+          "exec"
+        ],
+        "to": [
+          "program_c0589b09aba24f8d885f734e220c9c0c",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_4a13fea707e444aeb5df964a8c2207d6",
+          "value"
+        ],
+        "to": [
+          "program_428ffd7467a4456f9f8889e0eb354234",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_c59102a2947342c79eb2778a29319ef3",
+          "value"
+        ],
+        "to": [
+          "program_0fe2a72d54734fab8f272d27a8812f54",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_0fe2a72d54734fab8f272d27a8812f54",
+          "value"
+        ],
+        "to": [
+          "program_591870ff1cb14a468e185b5dc2544dd2",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_591870ff1cb14a468e185b5dc2544dd2",
+          "value"
+        ],
+        "to": [
+          "program_927b1db076c549119564177e074cfb21",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_93d28e3ea7864cb79b62b18d252434d0",
+          "value"
+        ],
+        "to": [
+          "program_69f1b3a3f8cc47e883f81435ff037746",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_69f1b3a3f8cc47e883f81435ff037746",
+          "value"
+        ],
+        "to": [
+          "program_622925a0a58047f8af08f1f8552e8bd7",
+          "collection"
+        ]
+      },
+      {
+        "from": [
+          "program_5d37bf653c574042bb79843077d1b10b",
+          "value"
+        ],
+        "to": [
+          "program_622925a0a58047f8af08f1f8552e8bd7",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_622925a0a58047f8af08f1f8552e8bd7",
+          "value"
+        ],
+        "to": [
+          "program_927b1db076c549119564177e074cfb21",
+          "index"
+        ]
+      },
+      {
+        "from": [
+          "program_927b1db076c549119564177e074cfb21",
+          "value"
+        ],
+        "to": [
+          "program_428ffd7467a4456f9f8889e0eb354234",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_c0589b09aba24f8d885f734e220c9c0c",
+          "exec"
+        ],
+        "to": [
+          "program_428ffd7467a4456f9f8889e0eb354234",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_b3083da4ee8f49f8ae6c9ef30c577b44",
+          "value"
+        ],
+        "to": [
+          "program_53e5e7a88bf046e7b38c207d0fe6393a",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_6682acdb9e7f4cdf9e107248e0f0580b",
+          "value"
+        ],
+        "to": [
+          "program_dd4876cc7faf4a82bdd797e1a17f7234",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_dd4876cc7faf4a82bdd797e1a17f7234",
+          "value"
+        ],
+        "to": [
+          "program_53e5e7a88bf046e7b38c207d0fe6393a",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_428ffd7467a4456f9f8889e0eb354234",
+          "exec"
+        ],
+        "to": [
+          "program_53e5e7a88bf046e7b38c207d0fe6393a",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_517144a9ea99491fa201ce6891df663b",
+          "exec"
+        ],
+        "to": [
+          "program_518b89cb517a46d18fcb2934e4103c54",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_a363724d914d446db5a9429fbefe4f1f",
+          "body"
+        ],
+        "to": [
+          "program_5b24b8a8417b42e7b4f030ef63dc051e",
+          "exec"
+        ]
       }
     ],
     "groups": {
-      "DeferredActor": "n0",
-      "DeferredActor.__init__": "n5",
-      "DeferredActor.update": "n47"
+      "DeferredActor": "program_5b24b8a8417b42e7b4f030ef63dc051e",
+      "DeferredActor.__init__": "program_517144a9ea99491fa201ce6891df663b",
+      "DeferredActor.update": "program_518b89cb517a46d18fcb2934e4103c54"
     }
   },
   "editor": {
