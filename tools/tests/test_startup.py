@@ -68,7 +68,7 @@ class StartupTests(unittest.TestCase):
         ), patch("main.Game") as game, patch(
             "main.sys.stdout", new_callable=io.StringIO
         ):
-            main.main(["--scene","forest"])
+            main.main(["--terminal","--scene","forest"])
         game.assert_called_once_with(keyboard, 45, 28)
         self.assertTrue(keyboard.closed)
 

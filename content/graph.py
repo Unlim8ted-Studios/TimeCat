@@ -1,0 +1,499 @@
+"""Typed visual operations compiled to ordinary Python, shared by both modes."""
+import ast
+import copy
+import keyword
+from contextlib import contextmanager
+import math
+
+
+def spec(category, inputs=None, outputs=None):
+    return {"category": category, "inputs": inputs or {}, "outputs": outputs or {"value": "any"}}
+
+
+NODES = {
+    "event.spawn": spec("Events", outputs={"exec":"execution","entity":"entity"}),
+    "event.draw": spec("Events", outputs={"exec": "execution"}),
+    "event.function": spec("Functions", outputs={"exec": "execution"}),
+    "event.update": spec("Events", outputs={"exec": "execution", "dt": "number"}),
+    "event.initialize": spec("Events", outputs={"exec": "execution"}),
+    "event.collision": spec("Events", outputs={"exec": "execution", "other": "entity"}),
+    "event.death": spec("Events", outputs={"exec": "execution"}),
+    "event.time_travel": spec("Events", outputs={"exec": "execution"}),
+    "event.custom": spec("Events", {"name": "string"}, {"exec": "execution"}),
+    "value.number": spec("Variables", {"value": "number"}, {"value": "number"}),
+    "value.boolean": spec("Variables", {"value": "boolean"}, {"value": "boolean"}),
+    "value.string": spec("Variables", {"value": "string"}, {"value": "string"}),
+    "value.color": spec("Drawing", {"value": "color"}, {"value": "color"}),
+    "value.vector": spec("Mathematics", {"x": "number", "y": "number"}, {"value": "vector"}),
+    "value.geometry": spec("Drawing", {"value": "geometry"}, {"value": "geometry"}),
+    "entity.instance": spec("Entities"),
+    "entity.self": spec("Entities", outputs={"value": "entity"}),
+    "entity.reference": spec("Entities", {"id": "string"}, {"value": "entity"}),
+    "entity.get": spec("Entities", {"entity": "entity", "property": "string"}),
+    "entity.set": spec("Entities", {"exec": "execution", "entity": "entity", "property": "string", "value": "any"}, {"exec": "execution"}),
+    "entity.spawn": spec("Entities", {"exec": "execution", "definition": "string", "position": "vector", "properties": "dictionary"}, {"exec": "execution", "entity": "entity"}),
+    "entity.destroy": spec("Entities", {"exec": "execution", "entity": "entity"}, {"exec": "execution"}),
+    "control.if": spec("Control flow", {"exec": "execution", "condition": "boolean"}, {"then": "execution", "else": "execution"}),
+    "control.sequence": spec("Control flow", {"exec": "execution"}, {"exec": "execution"}),
+    "control.for": spec("Control flow", {"exec": "execution", "count": "number"}, {"body": "execution", "exec": "execution", "index": "number"}),
+    "control.while": spec("Control flow", {"exec": "execution", "condition": "boolean"}, {"body": "execution", "exec": "execution"}),
+    "variable.get": spec("Variables", {"name": "string"}),
+    "variable.set": spec("Variables", {"exec": "execution", "name": "string", "value": "any"}, {"exec": "execution"}),
+    "array.make": spec("Variables", {"items": "array"}, {"value": "array"}),
+    "array.get": spec("Variables", {"array": "array", "index": "number"}),
+    "array.append": spec("Variables", {"exec": "execution", "array": "array", "value": "any"}, {"exec": "execution"}),
+    "dictionary.make": spec("Variables", {"items": "dictionary"}, {"value": "dictionary"}),
+    "dictionary.get": spec("Variables", {"dictionary": "dictionary", "key": "string", "default": "any"}),
+    "dictionary.set": spec("Variables", {"exec": "execution", "dictionary": "dictionary", "key": "string", "value": "any"}, {"exec": "execution"}),
+    "physics.velocity": spec("Physics", {"exec": "execution", "entity": "entity", "value": "vector"}, {"exec": "execution"}),
+    "physics.force": spec("Physics", {"exec": "execution", "entity": "entity", "value": "vector"}, {"exec": "execution"}),
+    "physics.gravity": spec("Physics", {"exec": "execution", "entity": "entity", "strength": "number"}, {"exec": "execution"}),
+    "physics.move": spec("Physics", {"exec": "execution", "entity": "entity", "delta": "vector"}, {"exec": "execution"}),
+    "physics.raycast": spec("Physics", {"origin": "vector", "direction": "vector", "length": "number"}, {"value": "dictionary"}),
+    "draw.polygon": spec("Drawing", {"exec": "execution", "points": "geometry", "color": "color"}, {"exec": "execution"}),
+    "draw.path": spec("Drawing", {"exec": "execution", "commands": "geometry", "color": "color", "gradient": "any"}, {"exec": "execution"}),
+    "draw.circle": spec("Drawing", {"exec": "execution", "position": "vector", "radius": "number", "color": "color"}, {"exec": "execution"}),
+    "draw.sprite": spec("Drawing", {"exec": "execution", "name": "string", "frame": "number", "position": "vector", "size": "vector"}, {"exec": "execution"}),
+    "draw.gradient": spec("Drawing", {"stops": "array", "axis": "array"}),
+    "draw.transform": spec("Drawing", {"exec": "execution", "position": "vector", "scale": "vector", "rotation": "number"}, {"body": "execution", "exec": "execution"}),
+    "animation.state": spec("Animation", {"name": "string"}, {"value": "string"}),
+    "animation.play": spec("Animation", {"exec": "execution", "name": "string", "duration": "number"}, {"exec": "execution"}),
+    "audio.play": spec("Audio", {"exec": "execution", "name": "string", "volume": "number", "pitch": "number"}, {"exec": "execution"}),
+    "audio.stop": spec("Audio", {"exec": "execution"}, {"exec": "execution"}),
+    "time.delay": spec("Time", {"exec": "execution", "seconds": "number"}, {"exec": "execution"}),
+    "time.timer": spec("Time", {"seconds": "number"}, {"value": "boolean"}),
+    "time.cooldown": spec("Time", {"seconds": "number"}, {"value": "boolean"}),
+    "time.previous": spec("Time", {"value": "any", "default": "any"}),
+    "function.parameter": spec("Functions", {"name": "string"}),
+    "function.call": spec("Functions", {"exec": "execution", "name": "string", "arguments": "dictionary"}, {"exec": "execution", "value": "any"}),
+    "function.return": spec("Functions", {"exec": "execution", "value": "any"}, {}),
+    "event.emit": spec("Events", {"exec": "execution", "name": "string", "payload": "dictionary"}, {"exec": "execution"}),
+}
+for operation in ("add", "subtract", "multiply", "divide", "modulo", "power", "min", "max"):
+    NODES["math." + operation] = spec("Mathematics", {"a": "number", "b": "number"}, {"value": "number"})
+for operation in ("sin", "cos", "tan", "sqrt", "abs", "floor", "ceil"):
+    NODES["math." + operation] = spec("Mathematics", {"value": "number"}, {"value": "number"})
+NODES["math.lerp"] = spec("Animation", {"a": "any", "b": "any", "factor": "number"})
+for operation in ("greater", "less", "equal", "greater_equal", "less_equal"):
+    NODES["logic." + operation] = spec("Logic", {"a": "any", "b": "any"}, {"value": "boolean"})
+for operation in ("and", "or"):
+    NODES["logic." + operation] = spec("Logic", {"a": "boolean", "b": "boolean"}, {"value": "boolean"})
+NODES["control.else"] = spec("Control flow", {"exec":"execution"}, {"exec":"execution"})
+NODES["logic.select"] = spec("Logic", {"condition":"boolean", "true":"any", "false":"any"})
+NODES["logic.not"] = spec("Logic", {"value": "boolean"}, {"value": "boolean"})
+NODES["physics.overlap"] = spec("Physics", {"a":"entity", "b":"entity"}, {"value":"boolean"})
+NODES["entity.query"] = spec("Entities", {"definition":"string"}, {"value":"array"})
+NODES["draw.rectangle"] = spec("Drawing", {"exec":"execution","position":"vector","size":"vector","color":"color"}, {"exec":"execution"})
+NODES["draw.line"] = spec("Drawing", {"exec":"execution","start":"vector","end":"vector","color":"color"}, {"exec":"execution"})
+NODES["math.vector_add"] = spec("Mathematics", {"a":"vector","b":"vector"}, {"value":"vector"})
+NODES["math.vector_subtract"] = spec("Mathematics", {"a":"vector","b":"vector"}, {"value":"vector"})
+NODES["math.vector_scale"] = spec("Mathematics", {"vector":"vector","scale":"number"}, {"value":"vector"})
+NODES["math.vector_length"] = spec("Mathematics", {"vector":"vector"}, {"value":"number"})
+NODES["math.vector_normalize"] = spec("Mathematics", {"vector":"vector"}, {"value":"vector"})
+NODES["math.vector_dot"] = spec("Mathematics", {"a":"vector","b":"vector"}, {"value":"number"})
+NODES["variable.global_get"] = spec("Variables", {"name":"string"})
+NODES["variable.global_set"] = spec("Variables", {"exec":"execution","name":"string","value":"any"}, {"exec":"execution"})
+NODES["animation.frame"] = spec("Animation", {"fps":"number","frames":"number","loop":"boolean"}, {"value":"number"})
+for operation in ("draw.polygon","draw.path","draw.circle","draw.rectangle","draw.line","draw.sprite"):
+    NODES[operation]["inputs"]["alpha"]="number"
+    NODES[operation]["defaults"]={"color":[255,255,255],"alpha":1,"position":[0,0],"size":[5,5]}
+NODES["draw.polygon"]["defaults"]["points"]=[[0,0],[5,0],[5,5],[0,5]]
+NODES["draw.path"]["defaults"]["commands"]=[["M",0,0],["L",5,5]]
+NODES["draw.circle"]["defaults"]["radius"]=2
+NODES["draw.line"]["defaults"].update(start=[0,0],end=[5,5])
+NODES["draw.sprite"]["defaults"].update(name="player_avatar",frame=0,size=[17,17])
+for operation in ("draw.polygon","draw.path","draw.circle","draw.rectangle","draw.line","draw.sprite"):
+    NODES[operation]["defaults"]={key:value for key,value in NODES[operation]["defaults"].items() if key in NODES[operation]["inputs"]}
+for operation in ("math.divide","math.modulo","math.power"):NODES[operation]["defaults"]={"b":1}
+
+ENTITY_PORTS = {"entity": "entity", "position": "vector", "velocity": "vector", "color": "color", "open": "boolean",
+                **{key: "number" for key in ("x", "y", "width", "height", "health", "velocity_x", "velocity_y", "time")},
+                **{key: "boolean" for key in ("pressed", "powered", "signal", "enabled", "dead", "grounded", "eaten")}}
+
+
+def ports(node, output=False):
+    if node.get("op") == "entity.instance": return {**ENTITY_PORTS,**node.get("sockets",{})}
+    result = dict(NODES.get(node.get("op"), {}).get("outputs" if output else "inputs", {}))
+    if node.get("output_type") and "value" in result: result["value"] = node["output_type"]
+    return result
+
+
+def validate(graph):
+    nodes = {node["id"]: node for node in graph.get("nodes", [])}
+    if len(nodes) != len(graph.get("nodes", [])): raise ValueError("Duplicate graph node IDs")
+    for node in nodes.values():
+        if node["op"] not in NODES: raise ValueError("Unknown node operation: " + node["op"])
+        for key,value in node.get("inputs",{}).items():
+            kind=ports(node).get(key,"any")
+            valid=True
+            if kind=="number":valid=isinstance(value,(int,float)) and not isinstance(value,bool) and math.isfinite(value)
+            elif kind=="boolean":valid=isinstance(value,bool)
+            elif kind=="string":valid=isinstance(value,str)
+            elif kind in ("color","vector"):valid=isinstance(value,(list,tuple)) and len(value) in ((2,) if kind=="vector" else (3,4)) and all(isinstance(part,(int,float)) for part in value)
+            elif kind=="array":valid=isinstance(value,list)
+            elif kind=="dictionary":valid=isinstance(value,dict)
+            if not valid:raise ValueError("Invalid "+kind+" value on "+node["id"]+"."+key)
+    for link in graph.get("links", []):
+        source, target = link["from"], link["to"]
+        if source[0] not in nodes or target[0] not in nodes: raise ValueError("Dangling graph connection")
+        a, b = ports(nodes[source[0]], True).get(source[1]), ports(nodes[target[0]]).get(target[1])
+        if a is None or b is None: raise ValueError("Unknown socket")
+        if a != b and ("execution" in (a,b) or "any" not in (a, b)): raise ValueError("Incompatible sockets: " + a + " -> " + b)
+    return graph
+
+
+def compile_function(graph, name, event="update"):
+    validate(graph)
+    nodes = {node["id"]: node for node in graph.get("nodes", [])}
+    links = [link for link in graph.get("links", []) if link.get("binding") != "circuit"]
+    incoming = {(link["to"][0], link["to"][1]): link["from"] for link in links}
+    lines = [f"def {name}(scene, game, dt, owner=None, canvas=None, payload=None):"]
+    roots = [node for node in nodes.values() if node["op"] == "event." + event or (node["op"] == "event.custom" and node.get("inputs",{}).get("name") == event)]
+    implicit = [link for link in links if nodes[link["to"][0]]["op"] == "entity.instance" and link["to"][1] not in ("entity", "exec")] if event == "update" else []
+    if not roots and not implicit and not (event=="update" and any(node["op"]!="entity.instance" for node in nodes.values())):
+        return ast.parse("\n".join(lines + ["    return None"])).body[0]
+    lines.extend(["    from content.graph import get_context, lerp", "    import math",
+                  f"    ctx = get_context(scene, game, dt, owner, canvas, payload, {name!r}, {graph.get('variables', {})!r}, {graph.get('globals', [])!r})"])
+    if event == "update": lines.append("    ctx.advance(dt)")
+    for function_name, definition in graph.get("functions", {}).items():
+        nested = compile_function(definition.get("graph", definition), "_custom_" + function_name, "function")
+        setup = 3 if nested.body and isinstance(nested.body[0], ast.ImportFrom) else 0
+        nested.body = nested.body[setup:] or [ast.Pass()]
+        nested.args = ast.arguments(posonlyargs=[], args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None, defaults=[])
+        lines.extend("    " + line for line in ast.unparse(nested).splitlines())
+        lines.append(f"    ctx.functions[{function_name!r}] = _custom_{function_name}")
+    active = set()
+
+    def inp(node, key, default=None):
+        ref = incoming.get((node["id"], key))
+        return expression(*ref) if ref else repr(node.get("inputs", {}).get(key,NODES.get(node["op"],{}).get("defaults",{}).get(key,default)))
+
+    def expression(identifier, port="value"):
+        node = nodes[identifier]; op = node["op"]
+        if op == "time.previous": return f"ctx.previous.get({identifier!r}, {inp(node, 'default')})"
+        if identifier in active: raise ValueError("Data cycle; use Previous Tick to break feedback")
+        active.add(identifier)
+        try:
+            if op == "entity.instance":
+                ref = f"ctx.ref({node.get('entity', identifier)!r})"
+                result = ref if port == "entity" else f"ctx.get_property({ref}, {port!r})"
+            elif op == "entity.self": result = "owner"
+            elif op == "entity.reference": result = f"ctx.ref({inp(node, 'id', '')})"
+            elif op == "entity.get": result = f"ctx.get_property({inp(node, 'entity')}, {inp(node, 'property', '')})"
+            elif op == "entity.query": result = f"[item for item in game.entities if type(item).__name__ == {inp(node,'definition','')}]"
+            elif op == "physics.overlap": result = f"ctx.overlap({inp(node,'a')},{inp(node,'b')})"
+            elif op.startswith("value."): result = f"({inp(node, 'x', 0)}, {inp(node, 'y', 0)})" if op == "value.vector" else inp(node, "value", 0)
+            elif op == "variable.get": result = f"ctx.variables.get({inp(node, 'name', '')})"
+            elif op == "variable.global_get": result = f"ctx.global_get({inp(node,'name','')})"
+            elif op in ("array.make", "dictionary.make"): result = inp(node, "items", [] if op == "array.make" else {})
+            elif op == "array.get": result = f"({inp(node, 'array', [])})[int({inp(node, 'index', 0)})]"
+            elif op == "dictionary.get": result = f"({inp(node, 'dictionary', {})}).get({inp(node, 'key', '')}, {inp(node, 'default')})"
+            elif op == "function.parameter": result = f"ctx.payload.get({inp(node, 'name', '')})"
+            elif op in ("entity.spawn", "function.call"): result = f"ctx.results.get({identifier!r})"
+            elif op == "control.for": result = f"ctx.results.get({identifier!r}, 0)"
+            elif op == "event.update": result = "dt"
+            elif op.startswith("event."): result = f"ctx.payload.get({port!r})"
+            elif op == "physics.raycast": result = f"ctx.raycast({inp(node, 'origin', [0,0])}, {inp(node, 'direction', [1,0])}, {inp(node, 'length', 10)})"
+            elif op == "math.lerp": result = f"lerp({inp(node, 'a',0)}, {inp(node,'b',1)}, {inp(node,'factor',.5)})"
+            elif op.startswith("math.vector_"): result = f"ctx.vector({op[12:]!r}, {inp(node,'a',[0,0])}, {inp(node,'b',[0,0])}, {inp(node,'vector',[0,0])}, {inp(node,'scale',1)})"
+            elif op in ("math.sin", "math.cos", "math.tan", "math.sqrt", "math.floor", "math.ceil"): result = f"math.{op.split('.')[1]}({inp(node,'value',0)})"
+            elif op == "math.abs": result = f"abs({inp(node,'value',0)})"
+            elif op in ("math.min", "math.max"): result = f"{op.split('.')[1]}({inp(node,'a',0)}, {inp(node,'b',0)})"
+            elif op == "logic.select": result = f"({inp(node,'true')} if {inp(node,'condition',False)} else {inp(node,'false')})"
+            elif op.startswith(("math.", "logic.")):
+                operators = {"add":"+", "subtract":"-", "multiply":"*", "divide":"/", "modulo":"%", "power":"**",
+                             "greater":">", "less":"<", "equal":"==", "greater_equal":">=", "less_equal":"<=", "and":"and", "or":"or"}
+                result = f"(not {inp(node,'value',False)})" if op == "logic.not" else f"({inp(node,'a',0)} {operators[op.split('.')[1]]} {inp(node,'b',0)})"
+            elif op in ("time.timer", "time.cooldown"): result = f"ctx.timer({identifier!r}, {inp(node, 'seconds',1)}, {op == 'time.cooldown'!r})"
+            elif op == "animation.state": result = "ctx.animation"
+            elif op == "animation.frame": result = f"ctx.frame({inp(node,'fps',12)}, {inp(node,'frames',1)}, {inp(node,'loop',True)})"
+            elif op == "draw.gradient": result = "{'stops': " + inp(node,'stops',[]) + ", 'axis': " + inp(node,'axis',[0,0,1,1]) + "}"
+            else: raise ValueError("Not a value node: " + op)
+        finally: active.remove(identifier)
+        return result
+
+    def targets(identifier, socket="exec"):
+        return [link["to"][0] for link in links if link["from"] == [identifier, socket]]
+
+    def flow(identifier, indent=1, chain=()):
+        if identifier in chain: raise ValueError("Execution cycle; use a While node")
+        chain = chain + (identifier,)
+        node = nodes[identifier]; op = node["op"]; pad = "    " * indent
+        lines.append(pad + "ctx.guard()")
+        def emit(text): lines.append(pad + text)
+        def branch(socket, level=indent):
+            children = targets(identifier, socket)
+            if not children: lines.append("    " * level + "pass")
+            for child in children: flow(child, level, chain)
+        if op.startswith("event.") and op != "event.emit": pass
+        elif op == "control.if":
+            emit(f"if {inp(node,'condition',False)}:"); branch("then", indent+1)
+            emit("else:"); branch("else", indent+1)
+            return
+        elif op == "control.for":
+            emit(f"for _index in range(max(0, int({inp(node,'count',0)}))):")
+            lines.append(pad + "    ctx.guard()")
+            lines.append(pad + f"    ctx.results[{identifier!r}] = _index")
+            branch("body", indent+1)
+        elif op == "control.while":
+            emit(f"while {inp(node,'condition',False)}:")
+            lines.append(pad + "    ctx.guard()")
+            branch("body", indent+1)
+        elif op == "time.delay":
+            callback = "_after_" + str(len(lines))
+            emit(f"def {callback}():"); branch("exec", indent+1)
+            emit(f"ctx.delay({inp(node,'seconds',0)}, {callback})")
+            return
+        elif op == "variable.set": emit(f"ctx.set_variable({inp(node,'name','')}, {inp(node,'value')})")
+        elif op == "variable.global_set": emit(f"ctx.global_set({inp(node,'name','')}, {inp(node,'value')})")
+        elif op == "entity.set": emit(f"ctx.set_property({inp(node,'entity')}, {inp(node,'property','')}, {inp(node,'value')})")
+        elif op == "entity.destroy": emit(f"ctx.set_property({inp(node,'entity')}, 'dead', True)")
+        elif op == "entity.spawn": emit(f"ctx.results[{identifier!r}] = ctx.spawn({inp(node,'definition','')}, {inp(node,'position',[0,0])}, {inp(node,'properties',{})})")
+        elif op.startswith("physics."): emit(f"ctx.physics({op.split('.')[1]!r}, {inp(node,'entity')}, {inp(node, 'value' if 'value' in ports(node) else 'delta' if op == 'physics.move' else 'strength', 40 if op=='physics.gravity' else [0,0])})")
+        elif op.startswith("draw."):
+            if op == "draw.transform":
+                emit(f"with ctx.transform({inp(node,'position',[0,0])}, {inp(node,'scale',[1,1])}, {inp(node,'rotation',0)}):")
+                branch("body", indent+1)
+            else:
+                options = "{" + ", ".join(repr(key) + ": " + inp(node,key) for key in ports(node) if key != "exec") + "}"
+                emit(f"ctx.draw({op.split('.')[1]!r}, {options})")
+        elif op == "array.append": emit(f"({inp(node,'array',[])}).append({inp(node,'value')})")
+        elif op == "dictionary.set": emit(f"({inp(node,'dictionary',{})})[{inp(node,'key','')}] = {inp(node,'value')}")
+        elif op == "audio.play": emit(f"ctx.audio_play({inp(node,'name','')}, {inp(node,'volume',1)}, {inp(node,'pitch',1)})")
+        elif op == "audio.stop": emit("ctx.audio.stop()")
+        elif op == "animation.play": emit(f"ctx.play_animation({inp(node,'name','')}, {inp(node,'duration',0)})")
+        elif op == "event.emit": emit(f"ctx.emit({inp(node,'name','')}, {inp(node,'payload',{})})")
+        elif op == "function.call": emit(f"ctx.results[{identifier!r}] = ctx.call({inp(node,'name','')}, {inp(node,'arguments',{})})")
+        elif op == "function.return": emit("return " + inp(node,"value")); return
+        elif op not in ("control.sequence", "control.else"): raise ValueError("Not an execution node: " + op)
+        for child in targets(identifier): flow(child, indent, chain)
+
+    for node in roots: flow(node["id"])
+    for link in implicit:
+        target = nodes[link["to"][0]]
+        lines.append(f"    ctx.set_property(ctx.ref({target.get('entity',target['id'])!r}), {link['to'][1]!r}, {expression(*link['from'])})")
+    previous={node["id"]:inp(node,'value') for node in nodes.values() if node["op"]=="time.previous"} if event=="update" else {}
+    if previous:lines.append("    ctx.previous.update({"+", ".join(repr(key)+": "+value for key,value in previous.items())+"})")
+    return ast.parse("\n".join(lines) + "\n").body[0]
+
+
+def lerp(a, b, factor):
+    if isinstance(a, (tuple, list)): return type(a)(lerp(x,y,factor) for x,y in zip(a,b))
+    return a + (b-a) * factor
+
+
+class Context:
+    def __init__(self, scene, game, owner, defaults):
+        self.scene, self.game, self.owner = scene, game, owner
+        self.variables = getattr(owner, "state", None) if owner is not None else None
+        if self.variables is not None and not isinstance(self.variables,dict):self.variables=getattr(owner,"_node_variables",None)
+        if self.variables is None: self.variables = copy.deepcopy(defaults)
+        else:
+            for key,value in defaults.items():self.variables.setdefault(key,copy.deepcopy(value))
+        if owner is not None:owner._node_variables=self.variables
+        self.previous, self.results, self.timers, self.cooldowns = {}, {}, [], {}
+        self.timer_values = {}
+        self.clock = 0
+        self.animation = ""
+        self.functions = {}
+        self.payload = {}
+        from scene_audio import SceneAudio
+        self.audio = SceneAudio(game)
+
+    def guard(self):
+        self.steps += 1
+        if self.steps > 100000: raise RuntimeError("Node execution budget exceeded")
+
+    def advance(self, dt):
+        self.clock += dt
+        due = [item for item in self.timers if item[0] <= self.clock]
+        self.timers = [item for item in self.timers if item[0] > self.clock]
+        for _, callback in due: callback()
+
+    def delay(self, seconds, callback): self.timers.append((self.clock + max(0,seconds), callback))
+    def timer(self, key, seconds, cooldown=False):
+        if key in self.timer_values and self.timer_values[key][0] == self.clock: return self.timer_values[key][1]
+        deadline = self.cooldowns.setdefault(key, self.clock + seconds)
+        ready = self.clock >= deadline
+        if ready and cooldown: self.cooldowns[key] = self.clock + seconds
+        self.timer_values[key] = (self.clock, ready)
+        return ready
+    def ref(self, identifier):
+        if identifier == "player": return self.game.player
+        if identifier == "self": return self.owner
+        return self.scene.puzzles.level_objects.get(identifier)
+    def get_property(self, entity, name):
+        if entity is None: return None
+        if name == "position": return (entity.x, entity.y)
+        if name == "velocity": return (entity.velocity_x, entity.velocity_y)
+        if name == "open": return getattr(entity,"_graph_open",getattr(entity,"powered",False))
+        if name == "signal":return getattr(entity,"_graph_signal",getattr(entity,"powered",False))
+        if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
+        return getattr(entity, name, None)
+    def overlap(self,a,b):
+        from helpers import overlaps
+        return bool(a is not None and b is not None and overlaps(a,b))
+    def play_animation(self,name,duration):
+        self.animation=name
+        if self.owner is not None:self.owner.animation_state=name
+        if duration>0:self.delay(duration,lambda:self.play_animation("",0))
+    def frame(self,fps,frames,loop):
+        frames=max(1,int(frames));value=max(0,int(self.clock*fps))
+        return value%frames if loop else min(frames-1,value)
+    def vector(self,op,a,b,vector,scale):
+        if op=="add":return tuple(x+y for x,y in zip(a,b))
+        if op=="subtract":return tuple(x-y for x,y in zip(a,b))
+        if op=="dot":return sum(x*y for x,y in zip(a,b))
+        if op=="scale":return tuple(x*scale for x in vector)
+        length=math.hypot(*vector)
+        return length if op=="length" else tuple(x/length if length else 0 for x in vector)
+    def global_get(self,name):
+        if name not in self.allowed_globals:raise ValueError("Global variable is not exposed: "+name)
+        return getattr(self.game,"node_globals",{}).get(name)
+    def global_set(self,name,value):
+        if name not in self.allowed_globals:raise ValueError("Global variable is not exposed: "+name)
+        if not hasattr(self.game,"node_globals"):self.game.node_globals={}
+        self.game.node_globals[name]=value
+    def set_property(self, entity, name, value):
+        if entity is None: return
+        if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
+        if name == "signal" or (name=="powered" and hasattr(entity,"target_pose") and hasattr(entity,"active_timelines")):
+            entity._graph_signal=bool(value)
+        elif name == "open": entity._graph_open = bool(value)
+        elif name == "position": entity.x, entity.y = value
+        elif name == "velocity": entity.velocity_x, entity.velocity_y = value
+        else: setattr(entity, name, value)
+        if isinstance(getattr(entity,"state",None),dict) and name in entity.state: entity.state[name] = copy.deepcopy(value)
+    def set_variable(self, name, value):
+        self.variables[name] = value
+        if self.owner is not None and name in getattr(self.owner,"_properties",{}): setattr(self.owner,name,value)
+    def physics(self, operation, entity, value):
+        if entity is None:return
+        if operation == "velocity": entity.velocity_x,entity.velocity_y=value
+        elif operation == "force": entity.velocity_x+=value[0]*self.dt;entity.velocity_y+=value[1]*self.dt
+        elif operation == "gravity": entity.velocity_y-=value*self.dt
+        elif operation == "move":
+            from collisions import move_on_terrain
+            motion=move_on_terrain(self.game,entity,*value)
+            entity.grounded=motion.grounded
+    def raycast(self, origin, direction, length):
+        from collisions import overlap_depth
+        steps=max(1,min(4096,int(length*4)))
+        norm=max(.0001,math.hypot(*direction))
+        point=origin
+        for index in range(steps+1):
+            point=tuple(origin[i]+direction[i]/norm*length*index/steps for i in range(2))
+            if overlap_depth(self.game,*point,.05,.05,0)>0:return {"hit":True,"position":point}
+        return {"hit":False,"position":point}
+    def spawn(self, definition, position, properties):
+        from editor.entity_catalog import create_actor
+        return create_actor(self.scene.puzzles,{"type":"actor","entity_class":definition,"x":position[0],"y":position[1],"settings":properties})
+    def draw(self, operation, options):
+        if self.canvas is None: return
+        options=dict(options);color=options.get("color",[255,255,255])
+        alpha=options.get("alpha",1)
+        if color is not None:
+            if len(color)>3:alpha*=color[3]/255
+            options["color"]=tuple(max(0,min(255,round(channel))) for channel in color[:3])
+        if operation=="circle":self.canvas.circle(*options["position"],options["radius"],options["color"],alpha)
+        elif operation=="polygon":self.canvas.polygon(options["points"],options["color"],alpha)
+        elif operation=="path":self.canvas.path(options["commands"],options["color"],alpha,**({"gradient":options["gradient"]} if options.get("gradient") else {}))
+        elif operation=="rectangle":self.canvas.rectangle(*options["position"],*options["size"],options["color"],alpha)
+        elif operation=="line":self.canvas.line(*options["start"],*options["end"],options["color"],alpha)
+        elif operation=="sprite":
+            from content.drawing import sprite
+            sprite(self.canvas,options["name"],int(options["frame"]),options["position"],options["size"],alpha,self.game)
+    @contextmanager
+    def transform(self, position, scale, rotation):
+        from render import ScaledCanvas,RotatedCanvas
+        old=self.canvas
+        self.canvas=ScaledCanvas(RotatedCanvas(old,*position,rotation),*position,*scale)
+        try:yield
+        finally:self.canvas=old
+    def audio_play(self,name,volume,pitch): self.audio.play(name,volume=volume,pitch=pitch)
+    def call(self,name,arguments):
+        old=self.payload
+        self.payload=arguments
+        try:return self.functions[name]()
+        finally:self.payload=old
+    def emit(self,name,payload): emit_event(self.scene,self.game,name,self.dt,payload)
+
+
+def get_context(scene, game, dt, owner, canvas, payload, key, defaults, permitted=None):
+    host=owner if owner is not None else scene
+    if not hasattr(host,"_timecat_contexts"):host._timecat_contexts={}
+    key = "entity" if owner is not None else scene.active_data["id"]
+    if key not in host._timecat_contexts: host._timecat_contexts[key] = Context(scene,game,owner,defaults)
+    ctx=host._timecat_contexts[key]
+    ctx.scene,ctx.game=scene,game
+    ctx.dt,ctx.canvas,ctx.payload,ctx.steps=dt,canvas,payload or {},0
+    ctx.allowed_globals=set(permitted or [])
+    return ctx
+
+
+def emit_event(scene,game,event,dt=0,payload=None):
+    handler=scene.handlers.get(scene.active_data["id"])
+    callback=getattr(handler,"timecat_graph_"+event,None)
+    if callback:callback(scene,game,dt,payload=payload)
+    for entity in game.entities:
+        callback=getattr(entity,"timecat_event",None)
+        if callback:callback(event,game,dt,payload)
+
+
+def dispatch_entity(owner,event,game,dt=0,payload=None,canvas=None):
+    scene=getattr(game,"dungeon",None)
+    if scene is None:
+        from types import SimpleNamespace
+        if not hasattr(game,"_origin_node_scene"):
+            game._origin_node_scene=SimpleNamespace(active_data={"id":"origin"},handlers={},puzzles=SimpleNamespace(level_objects={}))
+        scene=game._origin_node_scene
+    if not getattr(owner,"_node_initialized",False):
+        owner._node_initialized=True
+        initialize=getattr(owner,"_graph_initialize",None)
+        result=initialize(scene,game,0,owner) if initialize else None
+        if event=="initialize":return result
+    callback=getattr(owner,"_graph_"+event,None)
+    if callback:return callback(scene,game,dt,owner,canvas,payload)
+    if event=="update":
+        for ctx in getattr(owner,"_timecat_contexts",{}).values():
+            ctx.steps=0;ctx.dt=dt;ctx.advance(dt)
+
+
+def compile_entity(data):
+    name=data["id"]
+    if not name.isidentifier() or keyword.iskeyword(name):raise ValueError("Invalid entity definition name")
+    properties=data.get("properties",{})
+    defaults={key:entry.get("default") if isinstance(entry,dict) else entry for key,entry in properties.items()}
+    graphs=copy.deepcopy(data.get("graphs",{}))
+    for graph in graphs.values():graph.setdefault("functions",{}).update(data.get("functions",{}))
+    lines=["from entities import Entity", "import copy",f"class {name}(Entity):", "    __timecat_graph_entity__ = True",
+           f"    _properties = {defaults!r}",
+           "    def __init__(self, world, x=0, y=0, **properties):",
+           "        super().__init__(x,y,properties.get('width',5),properties.get('height',5),properties.get('layer',5))",
+           "        self.world = world", "        self.state = copy.deepcopy(self._properties)",
+           "        self.state.update(properties)",
+           "        for key,value in self.state.items(): setattr(self,key,copy.deepcopy(value))",
+           "        self.children = []",
+           f"        for child in {data.get('children',[])!r}:",
+           "            from editor.entity_catalog import create_actor",
+           "            spec = copy.deepcopy(child)",
+           "            spec.update(type='actor', x=x+spec.get('x',0), y=y+spec.get('y',0))",
+           "            item=create_actor(world,spec)",
+           "            item._parent_offset=(child.get('x',0),child.get('y',0))",
+           "            item._follow_parent=child.get('follow',True)",
+           "            item.parent=self",
+           "            self.children.append(item)",
+           "        self.timecat_event('initialize',world.game,0)",
+           "    def update(self, game, dt):",
+           "        self.timecat_event('update',game,dt)",
+           "        for child in self.children:",
+           "            if getattr(child,'_follow_parent',True):child.x,child.y=self.x+child._parent_offset[0],self.y+child._parent_offset[1]",
+           "    def draw(self, game, canvas): self.timecat_event('draw',game,0,canvas=canvas)",
+           "    def timecat_event(self,event,game,dt=0,payload=None,canvas=None):",
+           "        from content.graph import dispatch_entity",
+           "        return dispatch_entity(self,event,game,dt,payload,canvas)"]
+    for event,graph in graphs.items():
+        function=compile_function(graph,"_graph_"+event,event)
+        source=ast.unparse(function)
+        lines.append("    @staticmethod\n"+"\n".join("    "+line for line in source.splitlines()))
+    return "\n".join(lines)+"\n"

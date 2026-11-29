@@ -52,7 +52,8 @@ def asset_catalog():
 
 def known_actor(name):
     from editor.entity_catalog import ACTORS
-    return name in ACTORS or name in active_assets() or name in entries()
+    import entities
+    return name in ACTORS or name in active_assets() or name in entries() or any(getattr(getattr(entities,name,None),flag,False) for flag in ("__timecat_graph_entity__","__timecat_custom__","_editor_art"))
 
 
 def load_class(name, path=LIBRARY):
@@ -100,6 +101,12 @@ def promote(names, entity_path=ROOT / "entities.py", library_path=LIBRARY):
     names = sorted(set(names) & set(available))
     if not names:
         return []
+    if not entity_path.is_file() or entity_path.is_dir():
+        from editor.project import store_class
+        for name in names:
+            store_class(available[name][1],entity_path.parent if entity_path.is_dir() else None)
+            exec(compile(ast.Module(body=[available[name][1]],type_ignores=[]),str(library_path),"exec"),entities.__dict__)
+        return names
     original = entity_path.read_text(encoding="utf-8")
     library_original = library_path.read_text(encoding="utf-8")
     existing = {n.name for n in ast.parse(original).body if isinstance(n, ast.ClassDef)}

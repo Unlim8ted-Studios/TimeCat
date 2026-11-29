@@ -76,7 +76,7 @@ class SceneAudio:
         self.channels = []
         self.cache = {}
 
-    def play(self, name, loops=0):
+    def play(self, name, loops=0, volume=1, pitch=1):
         callback = getattr(self.game, "on_sound", None)
         if callback is not None:
             callback(name)
@@ -87,12 +87,27 @@ class SceneAudio:
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init()
-            if name not in self.cache:
-                self.cache[name] = pygame.mixer.Sound(file=io.BytesIO(scene_sound_wav(name)))
-            volume = getattr(self.game, "preferences", {}).get("sound_volume", .6)
-            self.cache[name].set_volume(max(0, min(1, volume)))
+            pitch=round(max(.1,min(4,pitch)),3)
+            key=name if pitch==1 else (name,pitch)
+            if key not in self.cache:
+                from compiler.audio import official_audio
+                from content.files import ROOT,ENGINE_ROOT
+                data=official_audio(name)
+                path=ROOT/"audio"/name
+                if not path.is_file():path=ENGINE_ROOT/"audio"/name
+                if data is None: data=path.read_bytes() if path.is_file() else scene_sound_wav(name)
+                sound=pygame.mixer.Sound(file=io.BytesIO(data))
+                if pitch!=1:
+                    rate,fmt,channels=pygame.mixer.get_init()
+                    frame_size=abs(fmt)//8*channels
+                    raw=sound.get_raw();count=len(raw)//frame_size
+                    raw=b''.join(raw[int(i*pitch)*frame_size:(int(i*pitch)+1)*frame_size] for i in range(int(count/pitch)))
+                    sound=pygame.mixer.Sound(buffer=raw)
+                self.cache[key]=sound
+            volume *= getattr(self.game, "preferences", {}).get("sound_volume", .6)
+            self.cache[key].set_volume(max(0, min(1, volume)))
             self.channels = [channel for channel in self.channels if channel.get_busy()]
-            self.channel = self.cache[name].play(loops=loops)
+            self.channel = self.cache[key].play(loops=loops)
             if self.channel is not None:
                 self.channels.append(self.channel)
         except pygame.error:
@@ -116,9 +131,14 @@ class SceneAudio:
             if not pygame.mixer.get_init():
                 pygame.mixer.init()
             SceneAudio.stop_music()
-            path = Path(__file__).resolve().parent / "music" / filename
-            if path.is_file():
-                pygame.mixer.music.load(str(path))
+            from compiler.audio import official_audio
+            data=official_audio(filename)
+            path = Path(__file__).resolve().parent / "audio" / filename
+            if data is not None or path.is_file():
+                if data is not None:
+                    self._music_bytes=io.BytesIO(data)
+                    pygame.mixer.music.load(self._music_bytes,"ogg")
+                else:pygame.mixer.music.load(str(path))
                 pygame.mixer.music.set_volume(volume)
                 pygame.mixer.music.play(-1, fade_ms=900)
             else:

@@ -193,7 +193,17 @@ class FlattenModule(ast.NodeTransformer):
 
 
 def runtime_sources():
-    sources = {module_name(file): (ROOT / file).read_text(encoding="utf-8-sig") for file in FILES}
+    from compiler.generate import generated_source
+    sources = {}
+    for file in FILES:
+        module = module_name(file)
+        try:
+            sources[module] = generated_source(module)
+        except KeyError:
+            sources[module] = (ROOT / file).read_text(encoding="utf-8-sig")
+    # Generated official graphs are compiled away in the portable Python export.
+    sources["content"] = ""
+    sources["content.graph"] = (ROOT / "content/graph.py").read_text(encoding="utf-8")
     # Editing and filesystem discovery do not belong in the playable export.
     sources["editor.art_library"] = """
 def active_assets():
@@ -208,6 +218,17 @@ def load_class(name):
     import entities
     return getattr(entities, name)
 """
+    sources["levels"] = sources["levels"].replace("from content.modules import install\ninstall()\n", "")
+    from content.files import read
+    from content.levels import level_files
+    handlers={read(path)["level"]["id"]:"levels."+path.stem for path in level_files(ROOT/"levels") if read(path)["level"].get("scene")!="origin"}
+    tree=ast.parse(sources["levels"])
+    function=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=="level_handlers")
+    replacement="def level_handlers():\n"+"".join("    import "+name+"\n" for name in handlers.values())+"    return {"+", ".join(repr(key)+": "+name for key,name in handlers.items())+"}\n"
+    lines=sources["levels"].splitlines(keepends=True);lines[function.lineno-1:function.end_lineno]=[replacement];sources["levels"]="".join(lines)
+    sources["compiler"]=""
+    sources["compiler.audio"]="def official_audio(name):\n    return None\n"
+    sources["content.files"]="from pathlib import Path\nROOT=Path('.')\n"
     sources["editor.playtest"] = "def apply_editor_checkpoint(game):\n    pass\n"
     source = sources["editor.level_data"]
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "read_document")

@@ -1,0 +1,196 @@
+"""Shared native-editor model; content edits never write authored Python."""
+import ast
+import copy
+from pathlib import Path
+import re
+import keyword
+
+from content.files import ROOT, read, write, revision, read_with_revision
+from content.graph import NODES, ports, validate
+from content.ir import decode, encode
+
+
+def definitions(root=ROOT):
+    return [(path, read(path)) for path in (Path(root)/"entities").glob("*.timecat")
+            if not path.name.startswith("_")]
+
+
+def definition_path(name, root=ROOT):
+    return next((path for path, data in definitions(root) if data["id"] == name), None)
+
+
+def store_class(node, root=None):
+    """Legacy artwork import is converted to nodes immediately, never persisted as Python."""
+    from content.files import ROOT
+    root=root or ROOT
+    from tools.migrate_timecat import public_definition
+    path = definition_path(node.name, root) or Path(root)/"entities"/(node.name.lower()+".timecat")
+    data = {"format":"timecat","version":1,"kind":"entity","id":node.name,"official":False,
+            "public":public_definition(node),"logic":encode(node),"editor":{}}
+    write(path,data)
+    index_path = Path(root)/"entities/_index.timecat"
+    index = read(index_path)
+    if path.name not in index["definitions"]:
+        index["definitions"].append(path.name)
+        write(index_path,index)
+    return path
+
+
+class Project:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.data,self.revision = read_with_revision(path)
+        if self.data["kind"]=="level":
+            from content.levels import placement_graph
+            self.data["graph"]=placement_graph(self.data["level"],self.data.get("graph"))
+        self.history, self.future = [], []
+        self.dirty = False
+
+    @property
+    def level(self): return self.data.get("level")
+
+    def graph(self, name="graph"):
+        if name.startswith("function:"):
+            host=self.data if self.data["kind"]=="entity" else self.data.setdefault("graph",{})
+            return host.setdefault("functions",{}).setdefault(name.split(":",1)[1],{"nodes":[],"links":[]})
+        if name == "logic": return self.data["logic"]
+        if self.data["kind"] == "entity":
+            return self.data.setdefault("graphs",{}).setdefault(name,{"nodes":[],"links":[],"variables":{}})
+        return self.data.setdefault("graph",{"nodes":[],"links":[],"variables":{}})
+
+    def checkpoint(self):
+        self.history.append(copy.deepcopy(self.data))
+        self.history = self.history[-40:]
+        self.future.clear()
+        self.dirty = True
+
+    def undo(self):
+        if self.history:
+            self.future.append(self.data); self.data=self.history.pop(); self.dirty=True
+
+    def redo(self):
+        if self.future:
+            self.history.append(self.data); self.data=self.future.pop(); self.dirty=True
+
+    def save(self):
+        if self.data.get("logic"):
+            tree=decode(self.data["logic"])
+            if not isinstance(tree,ast.Module):tree=ast.fix_missing_locations(ast.Module(body=[tree],type_ignores=[]))
+            compile(tree,str(self.path),"exec")
+        for graph in ([self.data["graph"]] if "graph" in self.data else self.data.get("graphs",{}).values()): validate(graph)
+        if self.level:
+            from content.levels import apply_circuits
+            self.data["level"]=apply_circuits(self.data)
+            from editor.level_data import validate_document
+            from content.levels import read_document
+            document=read_document(self.path.parent)
+            document["levels"]=[self.level if level["id"]==self.level["id"] else level for level in document["levels"]]
+            validate_document(document)
+        self.revision=write(self.path,self.data,self.revision)
+        self.dirty=False
+
+    def add_node(self, operation, position, name="graph"):
+        if operation not in NODES: raise ValueError("Unknown operation")
+        self.checkpoint();graph=self.graph(name)
+        identifier="node_"+str(max([int(node["id"].split("_")[-1]) for node in graph["nodes"] if re.fullmatch(r"node_\d+",node["id"])]+[0])+1)
+        node={"id":identifier,"op":operation,"inputs":copy.deepcopy(NODES[operation].get("defaults",{})),"editor":{"x":position[0],"y":position[1]}}
+        graph["nodes"].append(node)
+        return node
+
+    def connect(self, source, target, name="graph"):
+        graph=self.graph(name)
+        candidate=copy.deepcopy(graph)
+        candidate["links"]=[link for link in candidate.get("links",[]) if link["to"]!=list(target)]
+        candidate["links"].append({"from":list(source),"to":list(target)})
+        validate(candidate)
+        self.checkpoint();graph.update(candidate)
+
+    def add_object(self, record):
+        from content.levels import placement_graph
+        self.checkpoint();self.level["objects"].append(record)
+        self.data["graph"]=placement_graph(self.level,self.graph())
+
+    def unique(self, record, new_name):
+        if not new_name.isidentifier() or keyword.iskeyword(new_name): raise ValueError("Use an identifier for the definition name")
+        root=self.path.parent.parent
+        from editor.entity_catalog import CATALOG
+        original=record.get("definition",record.get("entity_class",CATALOG.get(record["type"],{}).get("class",record["type"])))
+        path=definition_path(original,root)
+        if path is None: raise ValueError("Choose a custom actor to make unique")
+        destination=root/"entities"/(new_name.lower()+".timecat")
+        if destination.exists(): raise ValueError("Definition already exists")
+        data=clone_definition(read(path),new_name)
+        write(destination,data)
+        index_path=root/"entities/_index.timecat";index=read(index_path)
+        index["definitions"].append(destination.name);write(index_path,index)
+        self.checkpoint()
+        if record["type"]=="actor":record["entity_class"]=new_name
+        else:record["definition"]=new_name
+        return destination
+
+    def set_spatial_threshold(self,node,axis,value):
+        if node["op"] not in ("logic.greater","logic.less","logic.greater_equal","logic.less_equal"):
+            raise ValueError("Select a comparison node")
+        self.checkpoint();node.setdefault("inputs",{})["b"]=round(value,3)
+        node.setdefault("editor",{})["spatial"]={"axis":axis,"input":"b"}
+
+
+def create_entity(path, name):
+    if not name.isidentifier() or keyword.iskeyword(name) or name.startswith("_"):raise ValueError("Use a public identifier for the entity name")
+    data={"format":"timecat","version":1,"kind":"entity","id":name,"official":False,
+          "properties":{"width":{"type":"number","default":5},"height":{"type":"number","default":5}},
+          "graphs":{name:{"nodes":[{"id":"event","op":"event."+name,"editor":{"x":0,"y":0}}],"links":[]}
+                    for name in ("initialize","update","draw","collision","death","time_travel")},
+          "children":[],"functions":{},"editor":{}}
+    write(path,data)
+    index_path=Path(path).parent/"_index.timecat"
+    index=read(index_path);index["definitions"].append(Path(path).name);write(index_path,index)
+    return Project(path)
+
+
+def clone_definition(original,name):
+    """Keep engine type capabilities while making all source graphs independent."""
+    data=copy.deepcopy(original);old=data["id"]
+    data.update(id=name,official=False,base_definition=old)
+    data.setdefault("public",{})["name"]=name
+    if data.get("logic"):
+        tree=decode(data["logic"])
+        for node in ast.walk(tree):
+            if isinstance(node,ast.ClassDef) and node.name==old:node.name=name
+            if isinstance(node,ast.Name) and node.id==old:node.id=name
+        class PreserveSuper(ast.NodeTransformer):
+            def visit_Call(self,node):
+                self.generic_visit(node)
+                if isinstance(node.func,ast.Name) and node.func.id=="super" and not node.args:
+                    node.args=[ast.Name(id=old,ctx=ast.Load()),ast.Name(id="self",ctx=ast.Load())]
+                return node
+        tree=PreserveSuper().visit(tree)
+        if isinstance(tree,ast.ClassDef):
+            tree.bases=[ast.Name(id=old,ctx=ast.Load())]
+            tree.body.extend(ast.parse("__timecat_custom__=True").body)
+        data["logic"]=encode(ast.fix_missing_locations(tree))
+    return data
+
+
+def arrange_graph(graph,visible=None,heights=None):
+    """Layer connections from left to right, with measured non-overlapping rows."""
+    from content.graph import ports
+    records={node["id"]:node for node in graph.get("nodes",[]) if visible is None or node["id"] in visible}
+    incoming={key:[] for key in records};outgoing={key:[] for key in records}
+    for link in graph.get("links",[]):
+        a,b=link["from"][0],link["to"][0]
+        if a in records and b in records and records[b]["op"]!="time.previous":incoming[b].append(a);outgoing[a].append(b)
+    counts={key:len(value) for key,value in incoming.items()};rank={key:0 for key in records}
+    queue=[key for key in records if not counts[key]]
+    while queue:
+        key=queue.pop(0)
+        for child in outgoing[key]:
+            rank[child]=max(rank[child],rank[key]+1);counts[child]-=1
+            if not counts[child]:queue.append(child)
+    columns={}
+    for key in records:columns.setdefault(rank[key],[]).append(key)
+    for column,keys in sorted(columns.items()):
+        y=0
+        for key in sorted(keys):
+            node=records[key];node.setdefault("editor",{}).update(x=column*300,y=y,native_layout=True)
+            y+=(heights or {}).get(key,max(90,46+max(len(ports(node)),len(ports(node,True)))*19))+40

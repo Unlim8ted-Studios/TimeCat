@@ -1,3 +1,4 @@
+import {initNodes, saveNodeDrafts, hasNodeChanges, openNodes, reloadNodeDrafts} from "./nodes.js";
 import { openArtEditor } from "./art_editor.js";
 import {thumbnail,clearThumbnails} from "./palette_preview.js";
 import {
@@ -164,6 +165,12 @@ function list() {
       continue;
     const b = document.createElement("button");
     b.textContent = object.name || object.entity_class || object.id;
+    b.draggable = true;
+    b.title = "Drag into the node graph to add a reference";
+    b.ondragstart = event => {
+      event.dataTransfer.setData("application/x-timecat-object",JSON.stringify({id:object.id,level:level().id}));
+      event.dataTransfer.effectAllowed="copy";
+    };
     b.classList.toggle("active", S.selection.has(object.id));
     b.onclick = (e) => {
       S.tool = "select";
@@ -179,6 +186,8 @@ function list() {
   $("count").textContent = level().objects.length;
 }
 S.callbacks.refresh = () => {
+  S.callbacks.levelChanged?.(level().id);
+  S.callbacks.selectionChanged?.();
   $("level").replaceChildren();
   S.doc.levels.forEach((l, i) => {
     const option = document.createElement("option");
@@ -187,7 +196,7 @@ S.callbacks.refresh = () => {
     $("level").append(option);
   });
   $("level").value = S.current;
-  $("save").textContent = S.dirty ? "Save Python changes ?" : "Save Python";
+  $("save").textContent = S.dirty ? "Save .timecat changes" : "Save .timecat";
   $("undo").disabled = !S.history.length;
   $("redo").disabled = !S.future.length;
   document.body.classList.toggle("world-view", S.view === "world");
@@ -214,9 +223,10 @@ async function save() {
     });
     S.revision = result.revision;
     if(result.document)S.doc=result.document;
+    await saveNodeDrafts();
     S.dirty = false;
     refresh();
-    notify("Saved Python source. Timestamped backup created.");
+    notify("Saved and formatted .timecat content.");
     return true;
   } catch (error) {
     notify(error.message, true);
@@ -224,7 +234,7 @@ async function save() {
   }
 }
 async function reload() {
-  if (S.dirty && !confirm("Discard unsaved edits and reload Python source?"))
+  if (S.dirty && !confirm("Discard unsaved edits and reload  .timecat content?"))
     return;
   try {
     S.doc = await request("/api/level");
@@ -242,11 +252,12 @@ async function reload() {
     S.dirty = false;
     S.history = [];
     S.future = [];
+    reloadNodeDrafts();
     palette();
     refresh();
     fit();
     $("source").textContent = meta.source;
-    notify("Loaded Python level builders");
+    notify("Loaded .timecat levels");
     const names=[...new Set(S.doc.levels.flatMap(section=>section.objects.flatMap(object=>[object.artwork,object.artwork_past,object.artwork_present])).filter(Boolean))];
     const results=await Promise.allSettled(names.map(async name=>art.set(name,await request("/api/art?name="+encodeURIComponent(name)))));
     draw();
@@ -827,7 +838,7 @@ $("play").onclick = async () => {
   }
 };
 window.onkeydown = (e) => {
-  if($("artDialog").open)return;
+  if($("artDialog").open || e.target.closest?.("#nodePanel"))return;
   if (["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
   if (S.view === "world" && e.key === "Enter") {
     openSection(S.current);
@@ -907,6 +918,7 @@ window.onbeforeunload = (e) => {
   }
 };
 new ResizeObserver(draw).observe(canvas);
+initNodes(save);
 await reload();
 for (const name of ["sleep", "wake"])
   request("/api/art?name=" + name)
@@ -980,7 +992,7 @@ $("stopPlay").onclick = async () => {
   }
 };
 
-// Watch saved Python sources without overwriting unsaved editor work.
+// Watch saved  .timecat contents without overwriting unsaved editor work.
 let pollingSource = false;
 setInterval(async () => {
   if (pollingSource || !S.doc) return;
@@ -988,7 +1000,7 @@ setInterval(async () => {
   try {
     const status = await request("/api/revision");
     if (status.revision !== S.revision) {
-      if (S.dirty) notify("Python level changed outside the editor. Save or reload to resolve the changes.", true);
+      if (S.dirty) notify(".timecat content changed outside the editor. Save or reload to resolve the changes.", true);
       else {
         const currentId = level().id;
         S.doc = await request("/api/level");
@@ -997,7 +1009,7 @@ setInterval(async () => {
         S.selection.clear();
         refresh();
         if (S.view === "world") { fitWorld(canvas); draw(); }
-        notify("World map updated from Python level changes.");
+        notify("World map updated from .timecat changes.");
       }
     }
   } catch (error) { /* A temporary connection failure must not discard edits. */ }

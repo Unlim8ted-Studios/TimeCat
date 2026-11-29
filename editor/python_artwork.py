@@ -71,7 +71,11 @@ def save_artwork(pending, path=ROOT / "entities.py"):
     import ast
 
     path = Path(path)
-    text = path.read_text(encoding="utf-8")
+    node_storage = not path.is_file() or path.is_dir()
+    if node_storage:
+        from compiler.generate import generated_source
+        text = generated_source("entities")
+    else:text = path.read_text(encoding="utf-8")
     definitions = []
     for name, result in pending.items():
         if hasattr(entities, name):
@@ -90,6 +94,12 @@ def save_artwork(pending, path=ROOT / "entities.py"):
         definitions.append(definition)
         text += definition
     ast.parse(text)
+    if node_storage:
+        from editor.project import store_class
+        for definition in definitions:
+            store_class(ast.parse(definition).body[0],path.parent if path.is_dir() else None)
+            exec(compile(definition,str(path),"exec"),entities.__dict__)
+        return
     backups = path.parent / ".backups"
     backups.mkdir(exist_ok=True)
     shutil.copy2(
@@ -115,7 +125,11 @@ def replace_class_artwork(pending, path=ROOT / "entities.py"):
     if not pending:return
     import ast, textwrap
     path=Path(path)
-    source=path.read_text(encoding="utf-8")
+    node_storage=not path.is_file() or path.is_dir()
+    if node_storage:
+        from compiler.generate import generated_source
+        source=generated_source("entities")
+    else:source=path.read_text(encoding="utf-8")
     functions=[]
     for result in pending.values():
         name=result["replace_class"]
@@ -141,6 +155,15 @@ def replace_class_artwork(pending, path=ROOT / "entities.py"):
         source="".join(old_lines)
         functions.append((name,textwrap.dedent(method)))
     compile(source,str(path),"exec")
+    if node_storage:
+        from editor.project import store_class
+        names={name for name,_ in functions}
+        for cls in ast.parse(source).body:
+            if isinstance(cls,ast.ClassDef) and cls.name in names:store_class(cls,path.parent if path.is_dir() else None)
+        for name,method in functions:
+            namespace=dict(vars(entities));exec(compile(method,str(path),"exec"),namespace)
+            getattr(entities,name).draw=namespace["draw"]
+        return
     backups=path.parent/".backups";backups.mkdir(exist_ok=True)
     shutil.copy2(path,backups/("entities.class-art."+datetime.now().strftime("%Y%m%d-%H%M%S-%f")+".py"))
     from editor.art_library import atomic_write

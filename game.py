@@ -64,6 +64,7 @@ class Game(UI):
             self.particle_systems.append(ParticleSystem(particles=[entity]))
             return entity
         self.entities.append(entity)
+        if hasattr(entity,"timecat_event"):entity._node_spawn_pending=True
         if getattr(entity, "solid", False):
             self.solids.append(entity)
         return entity
@@ -156,7 +157,22 @@ class Game(UI):
             return
         for entity in self.entities[:]:
             if not entity.dead and self.cutscene is None:
+                if getattr(entity,"_node_spawn_pending",False):
+                    entity._node_spawn_pending=False
+                    entity.timecat_event("spawn",self,delta_time,{"entity":entity})
+                    if self.dungeon is not None:
+                        handler=self.dungeon.handlers.get(self.dungeon.active_data["id"])
+                        callback=getattr(handler,"timecat_graph_spawn",None)
+                        if callback:callback(self.dungeon,self,delta_time,payload={"entity":entity})
                 entity.update(self, delta_time)
+                if hasattr(entity,"timecat_event") and self.dungeon is not None:
+                    from helpers import overlaps
+                    from collisions import nearby_solids
+                    candidates=[self.player]+list(nearby_solids(self,entity.x,entity.width))
+                    touching={other for other in candidates if other is not entity and not other.dead and getattr(other,"enabled",True) and overlaps(entity,other)}
+                    previous=getattr(entity,"_node_contacts",set())
+                    for other in touching-previous:entity.timecat_event("collision",self,delta_time,{"other":other})
+                    entity._node_contacts=touching
         if self.dungeon is not None and not self.controls_locked:
             self.dungeon.puzzles.sync_boxes()
             self.dungeon.puzzles.refresh()
@@ -170,6 +186,10 @@ class Game(UI):
         self.particle_systems = [
             system for system in self.particle_systems if not system.dead
         ]
+        if self.dungeon is not None:
+            for entity in self.entities[:]:
+                if entity.dead and hasattr(entity, "timecat_event"):
+                    entity.timecat_event("death", self)
         self.entities = [entity for entity in self.entities if not entity.dead]
         self.softlock_watch.update(self, delta_time)
         if getattr(self,"preferences",{}).get("reduced_motion"):self.camera.shake_time=0

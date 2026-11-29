@@ -103,6 +103,8 @@ export function inspect() {
     return;
   }
   const object = objects[0];
+  if(objects.length===1){const nodeButton=document.createElement("button");nodeButton.textContent="Edit entity nodes";nodeButton.onclick=()=>S.callbacks.openEntityNodes?.(object);$("fields").append(nodeButton);}
+
   if (objects.length === 1)
     input("ID", object.id, (value) => {
       if (!value || all().some((o) => o !== object && o.id === value))

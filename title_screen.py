@@ -6,12 +6,16 @@ import time
 
 
 def profile_path():
-    return Path(os.environ.get("ASCIICAT_PROFILE",str(Path.home()/".asciicat"/"profile.json")))
+    from content.files import user_root
+    return Path(os.environ.get("ASCIICAT_PROFILE",str(user_root()/"profile.json")))
 
 
 def read_profile():
     try:
-        data=json.loads(profile_path().read_text(encoding="utf-8"))
+        path=profile_path()
+        legacy=Path.home()/".asciicat/profile.json"
+        if not path.exists() and legacy.exists() and not os.environ.get("ASCIICAT_PROFILE"):path=legacy
+        data=json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data,dict):raise ValueError("Invalid profile")
     except (OSError,ValueError):data={}
     if not isinstance(data.get("settings"),dict):data["settings"]={}

@@ -8,7 +8,11 @@ def apply_editor_checkpoint(game):
     source = os.environ.get("ASCIICAT_ART_SOURCE")
     if source:
         import ast, pathlib, entities
-        text = pathlib.Path(source).read_text(encoding="utf-8")
+        source_path=pathlib.Path(source)
+        if source_path.is_dir():
+            from compiler.generate import generated_source
+            text=generated_source("entities",source_path.parent)
+        else:text = source_path.read_text(encoding="utf-8")
         for node in ast.parse(text).body:
             if isinstance(node, ast.ClassDef) and any(isinstance(item, ast.Assign) and any(isinstance(target, ast.Name) and target.id in ("_editor_art", "_asset_entry") for target in item.targets) for item in node.body):
                 exec(compile(ast.Module(body=[node], type_ignores=[]), source, "exec"), entities.__dict__)

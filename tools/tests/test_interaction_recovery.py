@@ -19,14 +19,15 @@ class InteractionRecoveryTests(unittest.TestCase):
         self.player=self.game.player
 
     def test_box_pushes_chain_and_wall_stops_whole_chain(self):
-        first=self.world.box(750,-28)
-        second=self.world.box(755,-28)
-        self.player.x,self.player.y=746,-28
+        self.world.block(730,96,60,4)
+        first=self.world.box(750,100)
+        second=self.world.box(755,100)
+        self.player.x,self.player.y=746,100
         self.player.move(2,0)
         self.assertGreater(first.x,750)
         self.assertGreater(second.x,755)
         self.assertFalse(overlaps(first,second))
-        self.world.block(764,-28,2,12)
+        self.world.block(764,100,2,12)
         self.player.move(25,0)
         self.assertLessEqual(second.x+5,764.01)
         self.assertLessEqual(first.x+5,second.x+.01)
@@ -142,12 +143,55 @@ class InteractionRecoveryTests(unittest.TestCase):
             watch.update(self.game, .25)
         self.assertIsNone(self.game.recovery)
 
-    def test_accessible_plate_inside_pocket_is_still_a_puzzle(self):
+    def test_unconnected_plate_inside_pocket_does_not_hide_softlock(self):
         self.make_closed_pocket()
         self.world.plate("pocket_exit", 753, 100)
         watch = SoftlockWatch()
         for _ in range(18):
             watch.update(self.game, .25)
+        self.assertIsNotNone(self.game.recovery)
+
+    def test_large_sealed_room_with_box_and_useless_switch_recovers(self):
+        self.player.x,self.player.y=750,100
+        self.world.block(690,96,110,4)
+        self.world.block(690,124,110,4)
+        self.world.block(690,100,4,24)
+        self.world.block(796,100,4,24)
+        self.world.box(735,100)
+        self.world.plate("irrelevant_pocket_switch",745,100,timelines=("lab",))
+        watch=SoftlockWatch()
+        for index in range(18):
+            self.scene.timeline="lab" if index%2 else "moss"
+            self.world.refresh()
+            self.player.x=750+index%7
+            watch.update(self.game,.25)
+        self.assertIsNotNone(self.game.recovery)
+        self.assertTrue(self.game.recovery.softlock)
+
+    def test_reachable_switch_that_can_open_exit_is_not_a_softlock(self):
+        self.player.x,self.player.y=747,100
+        self.world.block(738,96,40,4)
+        self.world.block(738,124,40,4)
+        self.world.block(738,100,4,24)
+        self.world.plate("working_pocket_exit",750,100)
+        self.world.door(766,100,inputs=["working_pocket_exit"])
+        self.world.block(766,107,5,17)
+        self.world.refresh()
+        watch=SoftlockWatch()
+        for _ in range(18):watch.update(self.game,.25)
+        self.assertIsNone(self.game.recovery)
+
+    def test_remote_box_holding_a_past_switch_keeps_time_escape_valid(self):
+        self.player.x,self.player.y=750,100
+        self.world.block(738,96,40,4);self.world.block(738,124,40,4)
+        self.world.plate("remote_past_exit",730,100,timelines=("lab",))
+        box=self.world.box(731,100);box.positions["lab"]=(731,100);box.x=700
+        for x in (742,766):
+            self.world.door(x,100,inputs=["remote_past_exit"])
+            self.world.block(x,107,5,17)
+        self.scene.timeline="moss";self.world.refresh()
+        watch=SoftlockWatch()
+        for _ in range(18):watch.update(self.game,.25)
         self.assertIsNone(self.game.recovery)
 
     def test_acid_is_visible_above_floor_and_health_is_text(self):

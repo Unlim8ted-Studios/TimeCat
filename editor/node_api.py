@@ -1,0 +1,95 @@
+"""Revision-checked JSON node editing shared with the browser workshop."""
+import ast
+import copy
+import keyword
+from pathlib import Path
+
+from content.files import read, write, revision, read_with_revision
+from content.graph import NODES, ENTITY_PORTS, validate, compile_entity
+from content.ir import decode, encode
+from content.levels import level_files, placement_graph
+
+
+def locate(server,kind,identifier):
+    directory=Path(server.data_path)
+    if not directory.is_dir():raise ValueError("Node editing requires a .timecat level directory")
+    if kind=="level":
+        path=next((path for path in level_files(directory) if read(path)["level"]["id"]==identifier),None)
+    elif kind=="entity":
+        path=next((path for path in server.art_path.glob("*.timecat") if not path.name.startswith("_") and read(path).get("id")==identifier),None)
+    else:raise ValueError("Unknown node content kind")
+    if path is None:raise ValueError("Unknown "+kind+": "+identifier)
+    return path
+
+
+def catalog(server):
+    result=[]
+    for path in server.art_path.glob("*.timecat"):
+        if path.name.startswith("_"):continue
+        data=read(path)
+        result.append({"id":data["id"],"official":data.get("official",False),
+                       "base_definition":data.get("base_definition"),
+                       "properties":data.get("properties",data.get("public",{}).get("properties",{})),
+                       "editable":bool(data.get("logic") or data.get("graphs")),"source":path.name})
+    return sorted(result,key=lambda item:item["id"].lower())
+
+
+def load(server,kind,identifier):
+    path=locate(server,kind,identifier);data,stamp=read_with_revision(path)
+    if kind=="level":data["graph"]=placement_graph(data["level"],data.get("graph"))
+    return {"content":data,"revision":stamp,"source":str(path),"operations":NODES,
+            "entity_ports":ENTITY_PORTS,"definitions":catalog(server),"syntax_templates":syntax_templates()}
+
+
+def syntax_templates():
+    examples={"Value":"0", "Variable":"value", "Set variable":"value = 0", "Property":"self.x",
+              "Set property":"self.x = 0", "Arithmetic":"0 + 1", "Compare":"0 > 1", "If / Else":"if True:\n    pass\nelse:\n    pass",
+              "For":"for item in []:\n    pass", "While":"while False:\n    pass", "Function":"def custom_function(value):\n    return value",
+              "Return":"return None", "Call":"callback()", "Polygon":"canvas.polygon([(0,0),(5,0),(5,5)],(255,255,255))",
+              "Circle":"canvas.circle(0,0,5,(255,255,255))", "Path":"canvas.path([('M',0,0),('L',5,5)],(255,255,255))"}
+    return {name:encode(ast.parse(source).body[0]) for name,source in examples.items()}
+
+
+def save(server,payload):
+    path=locate(server,payload["kind"],payload["id"]);current,stamp=read_with_revision(path)
+    if payload.get("revision")!=stamp:raise FileExistsError("Node content changed on disk. Reload the graph before saving.")
+    updates=payload.get("changes",{})
+    allowed={"graph","logic","editor"} if payload["kind"]=="level" else {"graphs","logic","properties","children","functions","editor","public"}
+    if set(updates)-allowed:raise ValueError("Only graphs and definition properties can be edited here")
+    current.update(copy.deepcopy(updates))
+    if current.get("logic"):
+        decoded=decode(current["logic"])
+        tree=decoded if isinstance(decoded,ast.Module) else ast.Module(body=[decoded],type_ignores=[])
+        compile(ast.fix_missing_locations(tree),str(path),"exec")
+    if payload["kind"]=="level":
+        from compiler.generate import module_tree
+        validate(current.get("graph",{}));compile(module_tree(current),str(path),"exec")
+    else:
+        for graph in current.get("graphs",{}).values():validate(graph)
+        if not current.get("logic"):compile(compile_entity(current),str(path),"exec")
+    write(path,current,payload["revision"])
+    from editor.level_source import revision as repository_revision
+    return {"saved":True,"revision":revision(path),"repository_revision":repository_revision(server.data_path),"source":str(path)}
+
+
+def create(server,payload):
+    name=payload["name"]
+    if not name.isidentifier() or keyword.iskeyword(name) or name.startswith("_"):raise ValueError("Use a public identifier for the definition name")
+    directory=server.art_path;path=directory/(name.lower()+".timecat")
+    if path.exists() or any(entry["id"]==name for entry in catalog(server)):raise ValueError("Definition already exists")
+    if payload.get("copy_from"):
+        from editor.project import clone_definition
+        original=clone_definition(read(locate(server,"entity",payload["copy_from"])),name)
+        write(path,original)
+        index_path=directory/"_index.timecat";index=read(index_path);index["definitions"].append(path.name);write(index_path,index)
+    else:
+        from editor.project import create_entity
+        create_entity(path,name)
+    import entities
+    from compiler.generate import entities_tree
+    # Reuse existing class identities; only register the new definition.
+    data=read(path)
+    if data.get("logic"):tree=ast.fix_missing_locations(ast.Module(body=[decode(data["logic"])],type_ignores=[]));code=compile(tree,str(path),"exec")
+    else:code=compile(compile_entity(data),str(path),"exec")
+    exec(code,vars(entities))
+    return load(server,"entity",name)

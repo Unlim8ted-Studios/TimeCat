@@ -1,0 +1,225 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "ExampleDoor",
+  "official": false,
+  "properties": {
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "solid": {
+      "type": "boolean",
+      "default": true
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "width": {
+      "type": "number",
+      "default": 5
+    },
+    "height": {
+      "type": "number",
+      "default": 14
+    }
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "tick",
+          "op": "event.update",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 0
+          }
+        },
+        {
+          "id": "open",
+          "op": "entity.get",
+          "inputs": {
+            "property": "open"
+          },
+          "editor": {
+            "x": 520,
+            "y": 0
+          }
+        },
+        {
+          "id": "invert",
+          "op": "logic.not",
+          "inputs": {},
+          "editor": {
+            "x": 780,
+            "y": 0
+          }
+        },
+        {
+          "id": "solid",
+          "op": "entity.set",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 0,
+            "y": 220
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "tick",
+            "exec"
+          ],
+          "to": [
+            "solid",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "open",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "open",
+            "value"
+          ],
+          "to": [
+            "invert",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "solid",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "invert",
+            "value"
+          ],
+          "to": [
+            "solid",
+            "value"
+          ]
+        }
+      ],
+      "variables": {}
+    },
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 0
+          }
+        },
+        {
+          "id": "position",
+          "op": "entity.get",
+          "inputs": {
+            "property": "position"
+          },
+          "editor": {
+            "x": 520,
+            "y": 0
+          }
+        },
+        {
+          "id": "paint",
+          "op": "draw.rectangle",
+          "inputs": {
+            "size": [
+              5,
+              14
+            ],
+            "color": [
+              95,
+              150,
+              180
+            ]
+          },
+          "editor": {
+            "x": 780,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "paint",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "position",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "paint",
+            "position"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  },
+  "children": [],
+  "functions": {},
+  "editor": {}
+}

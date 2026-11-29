@@ -79,13 +79,13 @@ class WorldSectionTests(unittest.TestCase):
         self.assertTrue(scene.button_eaten);self.assertAlmostEqual(game.player.y,100,delta=.1)
 
     def test_story_and_tools_are_in_the_requested_locations(self):
-        for index in range(1,8):self.assertTrue(Path(f'levels/level{index}.py').exists())
-        self.assertTrue(Path('levels/level8.py').exists())
+        for index in range(1,8):self.assertTrue(Path(f'levels/level{index}.timecat').exists())
+        self.assertTrue(Path('levels/level8.timecat').exists())
         self.assertFalse(Path('story/levels').exists());self.assertFalse(Path('story/cutscenes').exists())
         for name in ('edit_levels.cmd','preview.cmd','pygame_full.py'):
             self.assertTrue((Path('tools')/name).exists());self.assertFalse(Path(name).exists())
         self.assertTrue(Path('editor/server.py').exists());self.assertTrue(Path('editor/index.html').exists())
-        boss=Path('levels/level8.py').read_text();self.assertIn('class SpiderBossEncounter',boss)
+        boss=__import__('compiler.generate',fromlist=['generated_source']).generated_source('levels.level8');self.assertIn('class SpiderBossEncounter',boss)
         self.assertNotIn('class SpiderBossEncounter',Path('mechanics.py').read_text())
 
     def test_svg_converter_emits_direct_drawing_code(self):
@@ -94,7 +94,7 @@ class WorldSectionTests(unittest.TestCase):
         self.assertNotIn('shapes',result['code'])
         namespace={};exec(result['code'],namespace)
         namespace['draw_test'](Canvas(20,20,0,0,(0,0,0)),0,0,10,10)
-        self.assertNotIn('class SVGEntity',Path('entities.py').read_text())
+        self.assertNotIn('class SVGEntity',__import__('compiler.generate',fromlist=['generated_source']).generated_source('entities'))
         self.assertFalse(any(Path('assets').rglob('*.svg')))
         self.assertFalse((Path('assets')/'rat'/'rat_sprites.json').exists())
 

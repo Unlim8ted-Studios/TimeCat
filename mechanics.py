@@ -497,67 +497,98 @@ class SoftlockWatch:
         self.reason = ""
 
     def enclosed_pocket(self, game):
-        """Prove a small enclosure even when the cat can walk around inside it.
+        """Prove enclosure in both dates, allowing reachable switches to open doors.
 
-        Search freely in both axes (including impossible jumps), so ordinary
-        pits and climbable walls are deliberately treated as escapable.
-        Explore both dates when time travel is available, without mutating
-        puzzle history or triggering any switches.
+        This is a conservative free-flight search: boxes and jump limits cannot
+        make a solvable room look trapped. Obstacle edges and interval midpoints
+        replace the old fixed-radius grid, so a large sealed room is still found.
         """
+        from bisect import bisect_left, bisect_right
         from collections import deque
-
-        scene, player = game.dungeon, game.player
-        travel = scene.time_unlocked and scene.gap_seen and scene.can_time_travel()
-        phases = BOTH if travel else (scene.timeline,)
-        barriers = {}
+        scene,player=game.dungeon,game.player
+        if getattr(getattr(scene,"boss",None),"active",False):return False
+        data=scene.active_data
+        travel=scene.time_unlocked and scene.gap_seen and scene.can_time_travel()
+        phases=BOTH if travel else (scene.timeline,)
+        left=min(data["left"]-16,player.x-16)
+        right=max(data["right"]+16,player.x+player.width+16)
+        bottom=min(data["floor"]-40,player.y-32)
+        top=max(data["floor"]+64,player.y+player.height+32)
+        xs={left,right,player.x};ys={bottom,top,player.y}
+        barriers={phase:[] for phase in phases}
+        plates=list(scene.puzzles.plates.values())
         for phase in phases:
-            solids = []
             for solid in game.solids:
-                if solid.dead or isinstance(solid, Box):
-                    continue
-                timelines = getattr(solid, "timelines", (scene.timeline,))
-                if phase not in timelines:
-                    continue
-                if isinstance(solid, Door):
-                    # An already open or latched door remains a possible escape.
-                    if solid.powered or solid.normally_open or solid.latched.get(phase, False):
-                        continue
-                elif not solid.enabled and phase == scene.timeline:
-                    continue
-                if abs(solid.x - player.x) < 100 or solid.x <= player.x <= solid.x + solid.width:
-                    solids.append(solid)
-            barriers[phase] = solids
-
-        def blocked(x, y, phase):
-            return any(x + player.width > b.x + .02 and x < b.x + b.width - .02
-                       and y + player.height > b.y + .02 and y < b.y + b.height - .02
-                       for b in barriers[phase])
-
-        origin = (0, 0, scene.timeline)
-        queue, seen = deque([origin]), {origin}
-        while queue:
-            dx, dy, phase = queue.popleft()
-            if abs(dx) >= 32 or abs(dy) >= 48:
-                return False
-            neighbors = [(dx + sx, dy + sy, phase)
-                         for sx, sy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-            if travel:
-                neighbors.append((dx, dy, PRESENT if phase == PAST else PAST))
-            for point in neighbors:
-                if point not in seen and not blocked(player.x + point[0], player.y + point[1], point[2]):
-                    seen.add(point)
-                    queue.append(point)
-        # An accessible switch or movable object means this can still be a puzzle.
-        for item in [*scene.puzzles.plates.values(), *scene.puzzles.boxes]:
-            if isinstance(item, Box) and ((not item.enabled and not travel) or item.trapped):
-                continue
-            if any(player.x + dx + player.width > item.x
-                   and player.x + dx < item.x + item.width
-                   and abs(player.y + dy - item.y) < (6 if isinstance(item, Box) else 1)
-                   for dx, dy, phase in seen
-                   if phase in getattr(item, "timelines", BOTH)):
-                return False
-        return True
+                if solid.dead or isinstance(solid,(Box,Piston,SwingingPlatform)):continue
+                if phase not in getattr(solid,"timelines",(scene.timeline,)):continue
+                if solid.x+solid.width<left or solid.x-player.width>right or solid.y+solid.height<bottom or solid.y-player.height>top:continue
+                if isinstance(solid,Door):
+                    if solid.normally_open or solid.latched.get(phase,False):continue
+                    if phase==scene.timeline and (solid.powered or not solid.enabled):continue
+                elif phase==scene.timeline and not solid.enabled:continue
+                barriers[phase].append(solid)
+                xs.update((max(left,solid.x-player.width+.02),min(right,solid.x+solid.width-.02)))
+                ys.update((max(bottom,solid.y-player.height+.02),min(top,solid.y+solid.height-.02)))
+        for plate in plates:
+            if left<=plate.x<=right and bottom<=plate.y<=top:
+                xs.update((max(left,plate.x+.5-player.width),min(right,plate.x+plate.width-.5)))
+                ys.add(plate.y)
+        def axis(values):
+            values=sorted(values)
+            return sorted(set(values)|{(a+b)/2 for a,b in zip(values,values[1:])})
+        xs,ys=axis(xs),axis(ys);width=len(xs);height=len(ys)
+        start=(xs.index(player.x),ys.index(player.y),scene.timeline)
+        opened={phase:set() for phase in phases}
+        while True:
+            occupied={}
+            for phase in phases:
+                cells=set()
+                for solid in barriers[phase]:
+                    if solid in opened[phase]:continue
+                    x0=bisect_right(xs,solid.x-player.width+.02);x1=bisect_left(xs,solid.x+solid.width-.02)
+                    y0=bisect_right(ys,solid.y-player.height+.02);y1=bisect_left(ys,solid.y+solid.height-.02)
+                    for y in range(y0,y1):cells.update(range(y*width+x0,y*width+x1))
+                occupied[phase]=cells
+            queue=deque([start]);seen={start}
+            while queue:
+                x,y,phase=queue.popleft()
+                if x in (0,width-1) or y in (0,height-1):return False
+                candidates=[(x+1,y,phase),(x-1,y,phase),(x,y+1,phase),(x,y-1,phase)]
+                if travel:candidates.append((x,y,PRESENT if phase==PAST else PAST))
+                for point in candidates:
+                    if point not in seen and point[1]*width+point[0] not in occupied[point[2]]:
+                        seen.add(point);queue.append(point)
+            signals={phase:set() for phase in phases}
+            # A box may already hold a remote switch in the other date. Do not
+            # require the cat to reach that switch before recognising the exit.
+            for phase in phases:
+                signals[phase].update(name for name,value in scene.puzzles.external_signals.items() if value)
+                for plate in plates:
+                    if phase not in getattr(plate,"timelines",BOTH):continue
+                    for box in scene.puzzles.boxes:
+                        if box.dead or box.carried or (box.timebox and box.timeline!=phase):continue
+                        if phase==scene.timeline:
+                            if not box.enabled:continue
+                            x,y=box.x,box.y
+                        elif box.timebox:x,y=box.x,box.y
+                        else:x,y=box.positions.get(PAST,box.initial_state[:2])
+                        if x+box.width>plate.x+.5 and x<plate.x+plate.width-.5 and y>=plate.y-.9:
+                            signals[phase].add(plate.name);break
+            for plate in plates:
+                for phase in phases:
+                    if phase not in getattr(plate,"timelines",BOTH):continue
+                    x0=bisect_right(xs,plate.x+.5-player.width);x1=bisect_left(xs,plate.x+plate.width-.5)
+                    y0=bisect_left(ys,plate.y-1);y1=bisect_right(ys,plate.y+1)
+                    if any((x,y,phase) in seen for y in range(y0,y1) for x in range(x0,x1)):
+                        signals[phase].add(plate.name)
+            expanded=False
+            for phase in phases:
+                for solid in barriers[phase]:
+                    if not isinstance(solid,Door) or solid in opened[phase]:continue
+                    if getattr(solid,"_graph_open",None) is False:continue
+                    if signals[phase].intersection((*solid.inputs,*solid.latch_inputs)):
+                        opened[phase].add(solid);expanded=True
+            if not expanded:return True
 
     def update(self, game, delta_time):
         self.sample_time += delta_time
@@ -569,7 +600,7 @@ class SoftlockWatch:
             self.blocked_time = 0
             return
         player = game.player
-        context=(scene.active_data["id"],scene.timeline)
+        context=scene.active_data["id"]
         if context!=self.context:
             self.context=context;self.last_position=None;self.blocked_time=0
         position = (player.x, player.y)
@@ -944,6 +975,8 @@ class LevelSession:
 
     def respawn(self, game, reason="fall"):
         if game.recovery is None:
+            from content.graph import emit_event
+            emit_event(self, game, "death", payload={"reason": reason})
             from mechanics import RecoverySequence
 
             game.recovery = RecoverySequence(
@@ -973,6 +1006,9 @@ class LevelSession:
         result = self.puzzles.switch()
         if result and self.boss.active:
             self.boss.timeline_changed()
+        if result:
+            from content.graph import emit_event
+            emit_event(self, game, "time_travel", payload={"timeline": self.timeline})
         self.switch_blocked = not result
         return result
 
@@ -986,6 +1022,11 @@ class LevelSession:
             return
         if self.chase.update(delta_time):
             return
+        from content.graph import emit_event
+        if getattr(self, "_graph_level", None) != self.active_data["id"]:
+            self._graph_level = self.active_data["id"]
+            emit_event(self, game, "initialize")
+        emit_event(self, game, "update", delta_time)
         self.room_time += delta_time
         handler = self.handlers.get(self.active_data["id"])
         if handler and hasattr(handler, "before_update"):
@@ -1064,6 +1105,8 @@ class LevelSession:
             draw_dungeon_materials(self, game, canvas)
         if handler and hasattr(handler, "draw_background"):
             handler.draw_background(self, game, canvas)
+        callback = getattr(handler, "timecat_graph_draw", None)
+        if callback: callback(self, game, 0, canvas=canvas)
         self.finale.draw_background(canvas)
 
     def draw_overlay(self, game, canvas):

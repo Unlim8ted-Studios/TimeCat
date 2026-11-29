@@ -60,7 +60,7 @@ def main(arguments=None):
     parser.add_argument(
         "--pygame",
         action="store_true",
-        help="Use the optional Pygame testing renderer and input.",
+        help="Use the default grid-based Pygame renderer.",
     )
     parser.add_argument(
         "--pygame-full",
@@ -82,7 +82,10 @@ def main(arguments=None):
     parser.add_argument(
         "--scale", type=int, default=8, help="Initial Pygame window pixel scale."
     )
+    parser.add_argument("--terminal", action="store_true", help="Use the terminal renderer.")
     options = parser.parse_args(arguments)
+    if options.terminal and (options.pygame or options.pygame_full):
+        parser.error("Choose a single renderer.")
     if options.pygame_full:
         if options.pygame:
             parser.error("Choose --pygame or --pygame-full.")
@@ -92,29 +95,32 @@ def main(arguments=None):
 
         run(options.scene or "forest", options.window_width, options.window_height, show_title=options.scene is None)
         return
-    if options.pygame:
+    if not options.terminal:
         if options.width < 20 or options.height < 12 or not 1 <= options.scale <= 32:
             parser.error(
                 "Pygame requires width >= 20, height >= 12, and scale between 1 and 32."
             )
-        from tools.tests.pygame_preview import run_preview
-
-        run_preview(options.scene or "forest", options.width, options.height, options.scale, show_title=options.scene is None)
-        return
+        try:
+            import pygame
+            from tools.tests.pygame_preview import run_preview
+            run_preview(options.scene or "forest", options.width, options.height, options.scale, show_title=options.scene is None)
+            return
+        except (ImportError, pygame.error if "pygame" in locals() else ImportError) as error:
+            print("Pygame unavailable; using terminal: " + str(error), file=sys.stderr)
     keyboard = KeyboardInput()
     from render import TerminalOutput
     terminal_output = TerminalOutput()
     try:
         sys.stdout.write("\x1b[?1049h\x1b[2J\x1b[?25l")
         sys.stdout.flush()
-        from title_screen import terminal_title,configure_game
-        choice=terminal_title(keyboard) if options.scene is None else None
-        if options.scene is None and choice is None:return
-        sys.stdout.write("\x1b[2J")
         viewport_size = choose_viewport_size(keyboard)
         if viewport_size is None:
             return
         width, height = viewport_size
+        from title_screen import terminal_title,configure_game
+        choice=terminal_title(keyboard) if options.scene is None else None
+        if options.scene is None and choice is None:return
+        sys.stdout.write("\x1b[2J")
         game = Game(keyboard, width, height)
         game.start_scene(options.scene or "forest")
         configure_game(game,choice)

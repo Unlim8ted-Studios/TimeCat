@@ -85,7 +85,7 @@ class ObjectArtTests(unittest.TestCase):
         self.assertAlmostEqual(game.player.x,15)
 
     def test_capture_edit_and_compile_does_not_modify_warm_house(self):
-        source=Path("entities.py").read_text(encoding="utf-8")
+        source=__import__("compiler.generate",fromlist=["generated_source"]).generated_source("entities")
         house=next(node for node in ast.parse(source).body if isinstance(node,ast.ClassDef) and node.name=="WarmHouse")
         original=ast.get_source_segment(source,house)
         document=read_document()
@@ -108,7 +108,7 @@ class ObjectArtTests(unittest.TestCase):
             saved_house=next(node for node in tree.body if isinstance(node,ast.ClassDef) and node.name=="WarmHouse")
             self.assertEqual(ast.get_source_segment(written,saved_house),original)
             self.assertTrue(list((Path(directory)/".backups").glob("*.py")))
-        self.assertEqual(Path("entities.py").read_text(encoding="utf-8"),source)
+        self.assertEqual(__import__("compiler.generate",fromlist=["generated_source"]).generated_source("entities"),source)
 
     def test_art_coordinates_and_block_colors_are_validated(self):
         with self.assertRaises(ValueError):

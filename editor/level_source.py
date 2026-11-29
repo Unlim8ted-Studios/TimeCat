@@ -1,4 +1,4 @@
-"""Literal-only Python level storage, with surgical edits and atomic backups."""
+"""JSON level storage, plus legacy Python import/export compatibility."""
 
 import ast
 import hashlib
@@ -243,12 +243,19 @@ def update_builders(text, document):
 def level_files(path):
     import re
     path=Path(path)
+    if any(path.glob("level*.timecat")):
+        from content.levels import level_files as json_files
+        return json_files(path)
     return sorted((file for file in path.glob('level*.py') if re.fullmatch(r'level\d+\.py',file.name)),key=lambda file:int(re.search(r'\d+',file.stem).group()))
 
 
 def source_owners(path):
     result={}
     for file in level_files(path):
+        if file.suffix == ".timecat":
+            from content.files import read
+            result[read(file)["level"]["id"]] = file
+            continue
         text=file.read_text(encoding='utf-8')
         try:document=builder_document(text)
         except ValueError as error:
@@ -259,6 +266,9 @@ def source_owners(path):
 
 
 def read_repository(path):
+    if any(Path(path).glob("level*.timecat")):
+        from content.levels import read_document
+        return read_document(path)
     levels=[]
     for file in level_files(path):
         try:document=builder_document(file.read_text(encoding='utf-8'))
@@ -273,6 +283,10 @@ def read_repository(path):
 def save_repository(path,document,expected_revision=None):
     path=Path(path)
     if expected_revision and revision(path)!=expected_revision:raise FileExistsError('A level file changed outside the editor. Reload before saving.')
+    if any(path.glob("level*.timecat")):
+        from content.levels import save_document
+        save_document(path,document)
+        return revision(path)
     owners=source_owners(path)
     next_number=max((int(file.stem[5:]) for file in level_files(path)),default=0)+1
     plans=[]
@@ -314,7 +328,11 @@ def read_source(path):
     if Path(path).is_dir():return read_repository(path)
     text = Path(path).read_text(encoding="utf-8")
     if text.lstrip().startswith("{"):
-        return json.loads(text)
+        data = json.loads(text)
+        if data.get("format") == "timecat" and data.get("kind") == "level":
+            from content.levels import apply_circuits
+            return {"version":1,"levels":[apply_circuits(data)]}
+        return data
     if "LEVEL_DOCUMENT" not in text:
         return builder_document(text)
     return ast.literal_eval(assignment(text))

@@ -341,6 +341,7 @@ export function draw() {
       ctx.font="12px sans-serif";ctx.fillText(`${label} bound: ${edge} (drag)`,x+8,pane.y+22);
     }
     ctx.restore();
+    S.callbacks.nodeWorldOverlay?.(ctx,pane);
     const [spawnX, spawnY] = level().checkpoint;
     if(level().scene==="origin"){
       const fallX=(level().origin_x||0)+432;

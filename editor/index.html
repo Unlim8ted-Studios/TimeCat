@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ASCIICat / Level workshop</title>
     <link rel="stylesheet" href="/editor/editor.css" />
+    <link rel="stylesheet" href="/editor/nodes.css" />
   </head>
   <body>
     <header>
       <strong>ASCIICat / Level workshop</strong
-      ><button id="reload">Reload Python</button
+      ><button id="reload">Reload .timecat</button
       ><button id="importSVG">Import SVG</button
-      ><button class="primary" id="save">Save Python</button
+      ><button class="primary" id="save">Save .timecat</button
       ><button id="play">Save & playtest</button>
       <button id="stopPlay">Stop test</button>
     </header>
@@ -32,7 +33,7 @@
       ><button id="addObjects">+ Add objects</button
       ><button id="terrainTool">Edit terrain</button><label><input type="checkbox" id="gameView" checked />Game view</label><button id="wireTool">Connect circuit</button
       ><button id="undo">Undo</button><button id="redo">Redo</button
-      ><button id="levelSettings">Level width / settings</button>
+      ><button id="nodesView">Nodes</button><button id="levelSettings">Level width / settings</button>
     </nav>
     <main>
       <aside>
@@ -60,14 +61,30 @@
           point</label
         >
         <p class="muted">
-          Save & playtest uses the saved Python source and the selected
+          Save & playtest uses the saved .timecat content and the selected
           timeline. Close the game window to keep editing.
         </p>
-        <h2>Python source</h2>
+        <h2>Content source</h2>
         <p id="source"></p>
       </aside>
       <section class="stage">
         <canvas id="canvas" tabindex="0" aria-label="Level canvas"></canvas>
+        <section id="nodePanel" hidden aria-label="Visual node editor">
+          <div id="nodeResizeHandle" role="separator" aria-label="Resize node panel" aria-orientation="horizontal" tabindex="0"></div>
+          <div class="node-toolbar">
+            <strong id="nodeTitle">Level graph</strong><select id="nodeGroup" aria-label="Node group"></select>
+            <button id="nodeAdd">+ Node</button><button id="nodeNewEvent">+ Event</button><button id="nodeLevel">Level graph</button><button id="nodeNewEntity">+ Entity</button>
+            <button id="nodeUndo" title="Undo graph edit">Undo</button><button id="nodeRedo">Redo</button><button id="nodeFit">Fit</button><button id="nodeArrange">Arrange</button>
+            <span id="nodeZoom">100%</span><span id="nodeSaveState">Saved .timecat</span><button id="nodeSave" class="primary">Save</button><button id="nodeClose" aria-label="Close node editor">?</button>
+          </div>
+          <div class="node-workspace">
+            <div class="node-stage"><canvas id="nodeCanvas" tabindex="0" aria-label="Node graph canvas"></canvas>
+              <div id="nodePalette" hidden><input id="nodeSearch" placeholder="Search nodes?" aria-label="Search nodes"/><div id="nodeOperations"></div></div>
+              <span class="node-help">A: add ? drag sockets: connect ? middle-drag: pan ? wheel: zoom ? double-click: open group</span>
+            </div>
+            <aside id="nodeFields" aria-label="Node inspector"></aside>
+          </div>
+        </section>
         <div class="hint">
           Shift-click / drag empty space: multi-select · Wheel: zoom ·
           Space-drag: pan · [ ]: rotate · Double-click wire: add point
@@ -87,7 +104,7 @@
       </aside>
     </main>
     <footer>
-      <span id="status">Connecting to local Python source…</span
+      <span id="status">Connecting to local Content source…</span
       ><span id="coordinates"></span>
     </footer>
     <input type="file" id="svgFile" accept=".svg,image/svg+xml" hidden />
@@ -131,7 +148,7 @@
       <label>Save artwork as <select id="artSaveMode"><option value="instance">This object only (new class)</option><option value="class">Replace original class drawing</option></select></label>
       <p id="artError" style="color:#eeae91"></p>
       <div class="buttons"><button id="artApply">Apply artwork</button><button onclick="document.getElementById('artDialog').close()">Cancel</button></div>
-      <p>Apply updates the live game view. Save Python writes the drawing commands with a backup.</p>
+      <p>Apply updates the live game view. Save .timecat writes the drawing commands with a backup.</p>
     </dialog>
     <script type="module">
       const report=error=>{const status=document.getElementById("status");status.textContent="Editor startup failed: "+(error?.message||error)+". Reload the editor or restart its launcher.";status.classList.add("error");};

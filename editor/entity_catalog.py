@@ -66,10 +66,12 @@ def catalog():
     import inspect, entities
 
     result = [dict(kind=kind, **entry) for kind, entry in CATALOG.items()]
-    for name in ACTORS:
+    names = list(ACTORS) + [name for name, cls in vars(entities).items() if isinstance(cls,type) and (getattr(cls, "__timecat_graph_entity__", False) or getattr(cls,"__timecat_custom__",False) or getattr(cls,"_editor_art",False)) and name not in ACTORS]
+    for name in names:
         signature = inspect.signature(getattr(entities, name))
         fields = {}
         for key, parameter in signature.parameters.items():
+            if parameter.kind in (inspect.Parameter.VAR_KEYWORD,inspect.Parameter.VAR_POSITIONAL):continue
             if key in ("x", "y", "game", "world", "player", "encounter"):
                 continue
             default = parameter.default
@@ -112,9 +114,11 @@ def create_actor(world, data):
         cls = load_class(name)
     arguments = dict(data.get("settings", {}))
     signature = inspect.signature(cls)
-    for key in ("x", "y", "width", "height"):
+    for key in (signature.parameters if data.get("definition") else ("x","y","width","height")):
         if key in signature.parameters and key in data:
             arguments[key] = data[key]
+    if "floor" in signature.parameters and (data.get("definition") or issubclass(cls,entities.Piston)):arguments.setdefault("floor",data.get("floor",data["y"]+2))
+    if issubclass(cls,entities.PressurePlate) and not arguments.get("name"):arguments["name"]=data.get("id","plate_"+str(id(data)))
     if "world" in signature.parameters:
         arguments["world"] = world
     if "game" in signature.parameters:
@@ -135,7 +139,7 @@ def create_actor(world, data):
         if key in signature.parameters:
             arguments.setdefault(key, 0)
     unknown = set(arguments) - set(signature.parameters)
-    if unknown:
+    if unknown and not any(parameter.kind == inspect.Parameter.VAR_KEYWORD for parameter in signature.parameters.values()):
         raise ValueError("Unknown " + name + " settings: " + ", ".join(unknown))
     item = cls(**arguments)
     item.editor_timelines = tuple(data.get("timelines", ("lab", "moss")))
@@ -144,4 +148,4 @@ def create_actor(world, data):
     if name == "MechanicalSpider":
         item.center_x, item.center_y = data["x"], data["y"]
         item.x, item.y = data["x"] - 60, data["y"] - 15
-    return world.game.add(item)
+    return world.add(item)

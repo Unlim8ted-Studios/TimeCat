@@ -41,12 +41,17 @@ class EditorHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
-        self.wfile.write(data)
+        try:self.wfile.write(data)
+        except (ConnectionResetError,ConnectionAbortedError,BrokenPipeError):pass
 
     def do_GET(self):
         try:
             if self.path in ("/", "/level_editor.html"):
                 self.reply(200, HTML_PATH.read_text(encoding="utf-8"), "text/html")
+            elif self.path.startswith("/api/nodes?"):
+                from editor.node_api import load
+                query=parse_qs(urlsplit(self.path).query)
+                self.reply(200,load(self.server,query.get("kind",["level"])[0],query["id"][0]))
             elif self.path == "/api/revision":
                 self.reply(200, {"revision": revision(self.server.data_path)})
             elif self.path == "/api/level":
@@ -108,11 +113,11 @@ class EditorHandler(BaseHTTPRequestHandler):
                 )
             else:
                 self.reply(404, {"error": "Not found"})
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, KeyError, TypeError) as error:
             self.reply(500, {"error": str(error)})
 
     def do_PUT(self):
-        if self.path != "/api/level":
+        if self.path not in ("/api/level","/api/nodes"):
             return self.reply(404, {"error": "Not found"})
         expected = "http://" + self.headers.get("Host", "")
         if (
@@ -124,7 +129,11 @@ class EditorHandler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 8_000_000:
                 raise ValueError("Level data must be smaller than 8 MB.")
-            document = validate_document(json.loads(self.rfile.read(length)))
+            payload=json.loads(self.rfile.read(length))
+            if self.path=="/api/nodes":
+                from editor.node_api import save
+                return self.reply(200,save(self.server,payload))
+            document = validate_document(payload)
             path = Path(self.server.data_path)
             expected = self.headers.get("If-Match")
             if expected and revision(path) != expected:
@@ -159,7 +168,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             self.reply(200, {"saved": True, "revision": updated, "source": str(path), "document":document})
         except FileExistsError as error:
             self.reply(409, {"error": str(error)})
-        except (ValueError, TypeError, KeyError, OSError) as error:
+        except (ValueError, TypeError, KeyError, OSError, SyntaxError) as error:
             self.reply(400, {"error": str(error)})
 
     def do_POST(self):
@@ -174,6 +183,9 @@ class EditorHandler(BaseHTTPRequestHandler):
             if not 0 < length <= 4_000_000:
                 raise ValueError("Request is too large.")
             data = json.loads(self.rfile.read(length))
+            if self.path=="/api/node-entity":
+                from editor.node_api import create
+                return self.reply(200,create(self.server,data))
             if self.path == "/api/playtest" and data.get("action") == "stop":
                 process = self.server.playtest
                 if process is not None and process.poll() is None:
@@ -222,6 +234,8 @@ class EditorHandler(BaseHTTPRequestHandler):
             if mode not in ("native", "preview", "terminal"):
                 raise ValueError("Unknown playtest renderer.")
             env = os.environ.copy()
+            if Path(self.server.data_path).is_dir() and any(Path(self.server.data_path).glob("*.timecat")):
+                env["TIMECAT_PROJECT_ROOT"]=str(Path(self.server.data_path).parent)
             env["ASCIICAT_EDITOR_LEVEL"] = level["id"]
             env["ASCIICAT_EDITOR_TIMELINE"] = timeline
             env["ASCIICAT_LEVEL_SOURCE"] = str(self.server.data_path)
@@ -241,8 +255,7 @@ class EditorHandler(BaseHTTPRequestHandler):
                 "--scene",
                 "forest" if level.get("scene") == "origin" else "dungeon",
             ]
-            if mode != "terminal":
-                command.append("--pygame")
+            command.append("--terminal" if mode=="terminal" else "--pygame")
             flags = (
                 (
                     subprocess.CREATE_NEW_CONSOLE
@@ -275,14 +288,14 @@ def make_server(port=8765, data_path=DATA_PATH):
     server.renderer = EditorRenderer()
     server.pending_art = {}
     server.art_path = (
-        PROJECT_ROOT / "entities.py"
+        PROJECT_ROOT / "entities"
         if Path(data_path).resolve() == DATA_PATH.resolve()
-        else Path(data_path).parent / "entities.py"
+        else Path(data_path).parent / "entities"
     )
     if not server.art_path.exists():
         import shutil
 
-        shutil.copy2(PROJECT_ROOT / "entities.py", server.art_path)
+        shutil.copytree(PROJECT_ROOT / "entities", server.art_path, dirs_exist_ok=True)
     server.library_path = PROJECT_ROOT / "unused_entities.py" if Path(data_path).resolve() == DATA_PATH.resolve() else server.art_path.parent / "unused_entities.py"
     if not server.library_path.exists() and (PROJECT_ROOT / "unused_entities.py").exists():
         import shutil
@@ -304,7 +317,12 @@ def main():
         help="Use a browser tab instead of the desktop window.",
     )
     options = parser.parse_args()
-    with make_server(options.port) as server:
+    data_path=DATA_PATH
+    if not data_path.exists():
+        from content.projects import release_project,activate
+        root=release_project()
+        if root:activate(root);data_path=root/"levels"
+    with make_server(options.port,data_path) as server:
         url = f"http://127.0.0.1:{server.server_port}"
         if sys.stdout is not None:
             print("ASCIICat level editor: " + url, flush=True)

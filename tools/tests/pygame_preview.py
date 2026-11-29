@@ -231,7 +231,7 @@ class PygameRenderer:
         self.screen.blit(
             pygame.transform.scale(image, self.viewport.size), self.viewport
         )
-        title = f"ASCIICat | TEST PREVIEW | {game.stage.upper()} | {fps:.0f} FPS"
+        title = f"TimeCat | GRID | {game.stage.upper()} | {fps:.0f} FPS"
         self.screen.blit(self.font.render(title, True, (198, 248, 132)), (12, 7))
         controls = (
             "F1 house   F2 collapse   F3 dungeon   P pause   . step   Esc/X exit"
@@ -278,7 +278,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
             ),
             pygame.RESIZABLE,
         )
-        pygame.display.set_caption("ASCIICat - testing preview")
+        pygame.display.set_caption("TimeCat")
         renderer = PygameRenderer(pygame, screen)
         keyboard = PygameInput(pygame)
         from title_screen import pygame_title,configure_game

@@ -1,0 +1,7178 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "FallingSoil",
+  "official": true,
+  "public": {
+    "name": "FallingSoil",
+    "properties": {
+      "left": {
+        "default": null,
+        "type": "any"
+      },
+      "right": {
+        "default": null,
+        "type": "any"
+      },
+      "surface": {
+        "default": null,
+        "type": "any"
+      },
+      "bottom": {
+        "default": -100,
+        "type": "number"
+      },
+      "seed": {
+        "default": 330,
+        "type": "number"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "grain_position",
+      "draw"
+    ]
+  },
+  "logic": {
+    "format": "timecat.syntax",
+    "version": 1,
+    "root": "n0",
+    "nodes": [
+      {
+        "id": "n0",
+        "op": "syntax.ClassDef",
+        "category": "Entities",
+        "output_type": "execution",
+        "fields": {
+          "name": "FallingSoil",
+          "bases": [
+            {
+              "node": "n1"
+            }
+          ],
+          "keywords": [],
+          "body": [
+            {
+              "node": "n3"
+            },
+            {
+              "node": "n5"
+            },
+            {
+              "node": "n272"
+            },
+            {
+              "node": "n339"
+            }
+          ],
+          "decorator_list": []
+        },
+        "editor": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "n1",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "Entity",
+          "ctx": {
+            "node": "n2"
+          }
+        },
+        "editor": {
+          "x": 230,
+          "y": 48
+        }
+      },
+      {
+        "id": "n2",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 460,
+          "y": 96
+        }
+      },
+      {
+        "id": "n3",
+        "op": "syntax.Expr",
+        "category": "Values",
+        "output_type": "execution",
+        "fields": {
+          "value": {
+            "node": "n4"
+          }
+        },
+        "editor": {
+          "x": 230,
+          "y": 144
+        }
+      },
+      {
+        "id": "n4",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "string",
+        "fields": {},
+        "editor": {
+          "x": 460,
+          "y": 192
+        },
+        "value": "A filled soil column loosens into independently falling grains."
+      },
+      {
+        "id": "n5",
+        "op": "syntax.FunctionDef",
+        "category": "Functions",
+        "output_type": "execution",
+        "fields": {
+          "name": "__init__",
+          "args": {
+            "node": "n6"
+          },
+          "body": [
+            {
+              "node": "n17"
+            },
+            {
+              "node": "n36"
+            },
+            {
+              "node": "n42"
+            },
+            {
+              "node": "n48"
+            },
+            {
+              "node": "n58"
+            },
+            {
+              "node": "n62"
+            }
+          ],
+          "decorator_list": [],
+          "returns": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 230,
+          "y": 240
+        }
+      },
+      {
+        "id": "n6",
+        "op": "syntax.arguments",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "posonlyargs": [],
+          "args": [
+            {
+              "node": "n7"
+            },
+            {
+              "node": "n8"
+            },
+            {
+              "node": "n9"
+            },
+            {
+              "node": "n10"
+            },
+            {
+              "node": "n11"
+            },
+            {
+              "node": "n12"
+            }
+          ],
+          "vararg": null,
+          "kwonlyargs": [],
+          "kw_defaults": [],
+          "kwarg": null,
+          "defaults": [
+            {
+              "node": "n13"
+            },
+            {
+              "node": "n16"
+            }
+          ]
+        },
+        "editor": {
+          "x": 460,
+          "y": 288
+        }
+      },
+      {
+        "id": "n7",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "self",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 336
+        }
+      },
+      {
+        "id": "n8",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "left",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 384
+        }
+      },
+      {
+        "id": "n9",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "right",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 432
+        }
+      },
+      {
+        "id": "n10",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "surface",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 480
+        }
+      },
+      {
+        "id": "n11",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "bottom",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 528
+        }
+      },
+      {
+        "id": "n12",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "seed",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 576
+        }
+      },
+      {
+        "id": "n13",
+        "op": "syntax.UnaryOp",
+        "category": "Mathematics",
+        "output_type": "any",
+        "fields": {
+          "op": {
+            "node": "n14"
+          },
+          "operand": {
+            "node": "n15"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 624
+        }
+      },
+      {
+        "id": "n14",
+        "op": "syntax.USub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 672
+        }
+      },
+      {
+        "id": "n15",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 720
+        },
+        "value": 100
+      },
+      {
+        "id": "n16",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 690,
+          "y": 768
+        },
+        "value": 330
+      },
+      {
+        "id": "n17",
+        "op": "syntax.Expr",
+        "category": "Values",
+        "output_type": "execution",
+        "fields": {
+          "value": {
+            "node": "n18"
+          }
+        },
+        "editor": {
+          "x": 460,
+          "y": 816
+        }
+      },
+      {
+        "id": "n18",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n19"
+          },
+          "args": [
+            {
+              "node": "n24"
+            },
+            {
+              "node": "n26"
+            },
+            {
+              "node": "n28"
+            },
+            {
+              "node": "n34"
+            },
+            {
+              "node": "n35"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 690,
+          "y": 864
+        }
+      },
+      {
+        "id": "n19",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n20"
+          },
+          "attr": "__init__",
+          "ctx": {
+            "node": "n23"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 912
+        }
+      },
+      {
+        "id": "n20",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n21"
+          },
+          "args": [],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1150,
+          "y": 960
+        }
+      },
+      {
+        "id": "n21",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "super",
+          "ctx": {
+            "node": "n22"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 1008
+        }
+      },
+      {
+        "id": "n22",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 1056
+        }
+      },
+      {
+        "id": "n23",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 1104
+        }
+      },
+      {
+        "id": "n24",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "left",
+          "ctx": {
+            "node": "n25"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 1152
+        }
+      },
+      {
+        "id": "n25",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 1200
+        }
+      },
+      {
+        "id": "n26",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "bottom",
+          "ctx": {
+            "node": "n27"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 1248
+        }
+      },
+      {
+        "id": "n27",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 1296
+        }
+      },
+      {
+        "id": "n28",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n29"
+          },
+          "op": {
+            "node": "n31"
+          },
+          "right": {
+            "node": "n32"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 1344
+        }
+      },
+      {
+        "id": "n29",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "right",
+          "ctx": {
+            "node": "n30"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 1392
+        }
+      },
+      {
+        "id": "n30",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 1440
+        }
+      },
+      {
+        "id": "n31",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 1488
+        }
+      },
+      {
+        "id": "n32",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "left",
+          "ctx": {
+            "node": "n33"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 1536
+        }
+      },
+      {
+        "id": "n33",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 1584
+        }
+      },
+      {
+        "id": "n34",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 1632
+        },
+        "value": 180
+      },
+      {
+        "id": "n35",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 1680
+        },
+        "value": 5
+      },
+      {
+        "id": "n36",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n37"
+            }
+          ],
+          "value": {
+            "node": "n41"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 1728
+        }
+      },
+      {
+        "id": "n37",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n38"
+          },
+          "attr": "age",
+          "ctx": {
+            "node": "n40"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 1776
+        }
+      },
+      {
+        "id": "n38",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n39"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 1824
+        }
+      },
+      {
+        "id": "n39",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 1872
+        }
+      },
+      {
+        "id": "n40",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 1920
+        }
+      },
+      {
+        "id": "n41",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 690,
+          "y": 1968
+        },
+        "value": 0
+      },
+      {
+        "id": "n42",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n43"
+            }
+          ],
+          "value": {
+            "node": "n47"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 2016
+        }
+      },
+      {
+        "id": "n43",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n44"
+          },
+          "attr": "grains",
+          "ctx": {
+            "node": "n46"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 2064
+        }
+      },
+      {
+        "id": "n44",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n45"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 2112
+        }
+      },
+      {
+        "id": "n45",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 2160
+        }
+      },
+      {
+        "id": "n46",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 2208
+        }
+      },
+      {
+        "id": "n47",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 690,
+          "y": 2256
+        },
+        "value": []
+      },
+      {
+        "id": "n48",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n49"
+            }
+          ],
+          "value": {
+            "node": "n51"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 2304
+        }
+      },
+      {
+        "id": "n49",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "rng",
+          "ctx": {
+            "node": "n50"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 2352
+        }
+      },
+      {
+        "id": "n50",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 2400
+        }
+      },
+      {
+        "id": "n51",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n52"
+          },
+          "args": [
+            {
+              "node": "n56"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 690,
+          "y": 2448
+        }
+      },
+      {
+        "id": "n52",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n53"
+          },
+          "attr": "Random",
+          "ctx": {
+            "node": "n55"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 2496
+        }
+      },
+      {
+        "id": "n53",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "random",
+          "ctx": {
+            "node": "n54"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 2544
+        }
+      },
+      {
+        "id": "n54",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 2592
+        }
+      },
+      {
+        "id": "n55",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 2640
+        }
+      },
+      {
+        "id": "n56",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "seed",
+          "ctx": {
+            "node": "n57"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 2688
+        }
+      },
+      {
+        "id": "n57",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 2736
+        }
+      },
+      {
+        "id": "n58",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n59"
+            }
+          ],
+          "value": {
+            "node": "n61"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 2784
+        }
+      },
+      {
+        "id": "n59",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n60"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 2832
+        }
+      },
+      {
+        "id": "n60",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 2880
+        }
+      },
+      {
+        "id": "n61",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 690,
+          "y": 2928
+        },
+        "value": 1.5
+      },
+      {
+        "id": "n62",
+        "op": "syntax.For",
+        "category": "Control flow",
+        "output_type": "execution",
+        "fields": {
+          "target": {
+            "node": "n63"
+          },
+          "iter": {
+            "node": "n65"
+          },
+          "body": [
+            {
+              "node": "n83"
+            },
+            {
+              "node": "n96"
+            },
+            {
+              "node": "n110"
+            },
+            {
+              "node": "n125"
+            }
+          ],
+          "orelse": [],
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 2976
+        }
+      },
+      {
+        "id": "n63",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "column",
+          "ctx": {
+            "node": "n64"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 3024
+        }
+      },
+      {
+        "id": "n64",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 3072
+        }
+      },
+      {
+        "id": "n65",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n66"
+          },
+          "args": [
+            {
+              "node": "n68"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 690,
+          "y": 3120
+        }
+      },
+      {
+        "id": "n66",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "range",
+          "ctx": {
+            "node": "n67"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 3168
+        }
+      },
+      {
+        "id": "n67",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 3216
+        }
+      },
+      {
+        "id": "n68",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n69"
+          },
+          "args": [
+            {
+              "node": "n73"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 3264
+        }
+      },
+      {
+        "id": "n69",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n70"
+          },
+          "attr": "ceil",
+          "ctx": {
+            "node": "n72"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 3312
+        }
+      },
+      {
+        "id": "n70",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "math",
+          "ctx": {
+            "node": "n71"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 3360
+        }
+      },
+      {
+        "id": "n71",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 3408
+        }
+      },
+      {
+        "id": "n72",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 3456
+        }
+      },
+      {
+        "id": "n73",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n74"
+          },
+          "op": {
+            "node": "n80"
+          },
+          "right": {
+            "node": "n81"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 3504
+        }
+      },
+      {
+        "id": "n74",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n75"
+          },
+          "op": {
+            "node": "n77"
+          },
+          "right": {
+            "node": "n78"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 3552
+        }
+      },
+      {
+        "id": "n75",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "right",
+          "ctx": {
+            "node": "n76"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 3600
+        }
+      },
+      {
+        "id": "n76",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 3648
+        }
+      },
+      {
+        "id": "n77",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 3696
+        }
+      },
+      {
+        "id": "n78",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "left",
+          "ctx": {
+            "node": "n79"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 3744
+        }
+      },
+      {
+        "id": "n79",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 3792
+        }
+      },
+      {
+        "id": "n80",
+        "op": "syntax.Div",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 3840
+        }
+      },
+      {
+        "id": "n81",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n82"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 3888
+        }
+      },
+      {
+        "id": "n82",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 3936
+        }
+      },
+      {
+        "id": "n83",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n84"
+            }
+          ],
+          "value": {
+            "node": "n86"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 3984
+        }
+      },
+      {
+        "id": "n84",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n85"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 4032
+        }
+      },
+      {
+        "id": "n85",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 4080
+        }
+      },
+      {
+        "id": "n86",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n87"
+          },
+          "op": {
+            "node": "n89"
+          },
+          "right": {
+            "node": "n90"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 4128
+        }
+      },
+      {
+        "id": "n87",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "left",
+          "ctx": {
+            "node": "n88"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 4176
+        }
+      },
+      {
+        "id": "n88",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 4224
+        }
+      },
+      {
+        "id": "n89",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 4272
+        }
+      },
+      {
+        "id": "n90",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n91"
+          },
+          "op": {
+            "node": "n93"
+          },
+          "right": {
+            "node": "n94"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 4320
+        }
+      },
+      {
+        "id": "n91",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "column",
+          "ctx": {
+            "node": "n92"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 4368
+        }
+      },
+      {
+        "id": "n92",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 4416
+        }
+      },
+      {
+        "id": "n93",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 4464
+        }
+      },
+      {
+        "id": "n94",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n95"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 4512
+        }
+      },
+      {
+        "id": "n95",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 4560
+        }
+      },
+      {
+        "id": "n96",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n97"
+            }
+          ],
+          "value": {
+            "node": "n99"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 4608
+        }
+      },
+      {
+        "id": "n97",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n98"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 4656
+        }
+      },
+      {
+        "id": "n98",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 4704
+        }
+      },
+      {
+        "id": "n99",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n100"
+          },
+          "args": [
+            {
+              "node": "n102"
+            },
+            {
+              "node": "n104"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 4752
+        }
+      },
+      {
+        "id": "n100",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "min",
+          "ctx": {
+            "node": "n101"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 4800
+        }
+      },
+      {
+        "id": "n101",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 4848
+        }
+      },
+      {
+        "id": "n102",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n103"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 4896
+        }
+      },
+      {
+        "id": "n103",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 4944
+        }
+      },
+      {
+        "id": "n104",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n105"
+          },
+          "op": {
+            "node": "n107"
+          },
+          "right": {
+            "node": "n108"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 4992
+        }
+      },
+      {
+        "id": "n105",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "right",
+          "ctx": {
+            "node": "n106"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 5040
+        }
+      },
+      {
+        "id": "n106",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 5088
+        }
+      },
+      {
+        "id": "n107",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 5136
+        }
+      },
+      {
+        "id": "n108",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n109"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 5184
+        }
+      },
+      {
+        "id": "n109",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 5232
+        }
+      },
+      {
+        "id": "n110",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n111"
+            }
+          ],
+          "value": {
+            "node": "n113"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 5280
+        }
+      },
+      {
+        "id": "n111",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "top",
+          "ctx": {
+            "node": "n112"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 5328
+        }
+      },
+      {
+        "id": "n112",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 5376
+        }
+      },
+      {
+        "id": "n113",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n114"
+          },
+          "args": [
+            {
+              "node": "n116"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 5424
+        }
+      },
+      {
+        "id": "n114",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "surface",
+          "ctx": {
+            "node": "n115"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 5472
+        }
+      },
+      {
+        "id": "n115",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 5520
+        }
+      },
+      {
+        "id": "n116",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n117"
+          },
+          "op": {
+            "node": "n119"
+          },
+          "right": {
+            "node": "n120"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 5568
+        }
+      },
+      {
+        "id": "n117",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n118"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 5616
+        }
+      },
+      {
+        "id": "n118",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 5664
+        }
+      },
+      {
+        "id": "n119",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 5712
+        }
+      },
+      {
+        "id": "n120",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n121"
+          },
+          "op": {
+            "node": "n123"
+          },
+          "right": {
+            "node": "n124"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 5760
+        }
+      },
+      {
+        "id": "n121",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n122"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 5808
+        }
+      },
+      {
+        "id": "n122",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 5856
+        }
+      },
+      {
+        "id": "n123",
+        "op": "syntax.Div",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 5904
+        }
+      },
+      {
+        "id": "n124",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 5952
+        },
+        "value": 2
+      },
+      {
+        "id": "n125",
+        "op": "syntax.For",
+        "category": "Control flow",
+        "output_type": "execution",
+        "fields": {
+          "target": {
+            "node": "n126"
+          },
+          "iter": {
+            "node": "n128"
+          },
+          "body": [
+            {
+              "node": "n146"
+            },
+            {
+              "node": "n159"
+            },
+            {
+              "node": "n173"
+            },
+            {
+              "node": "n211"
+            },
+            {
+              "node": "n234"
+            }
+          ],
+          "orelse": [],
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 6000
+        }
+      },
+      {
+        "id": "n126",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "row",
+          "ctx": {
+            "node": "n127"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 6048
+        }
+      },
+      {
+        "id": "n127",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 6096
+        }
+      },
+      {
+        "id": "n128",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n129"
+          },
+          "args": [
+            {
+              "node": "n131"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 6144
+        }
+      },
+      {
+        "id": "n129",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "range",
+          "ctx": {
+            "node": "n130"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 6192
+        }
+      },
+      {
+        "id": "n130",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 6240
+        }
+      },
+      {
+        "id": "n131",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n132"
+          },
+          "args": [
+            {
+              "node": "n136"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1150,
+          "y": 6288
+        }
+      },
+      {
+        "id": "n132",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n133"
+          },
+          "attr": "ceil",
+          "ctx": {
+            "node": "n135"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 6336
+        }
+      },
+      {
+        "id": "n133",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "math",
+          "ctx": {
+            "node": "n134"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 6384
+        }
+      },
+      {
+        "id": "n134",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 6432
+        }
+      },
+      {
+        "id": "n135",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 6480
+        }
+      },
+      {
+        "id": "n136",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n137"
+          },
+          "op": {
+            "node": "n143"
+          },
+          "right": {
+            "node": "n144"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 6528
+        }
+      },
+      {
+        "id": "n137",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n138"
+          },
+          "op": {
+            "node": "n140"
+          },
+          "right": {
+            "node": "n141"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 6576
+        }
+      },
+      {
+        "id": "n138",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "top",
+          "ctx": {
+            "node": "n139"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 6624
+        }
+      },
+      {
+        "id": "n139",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 6672
+        }
+      },
+      {
+        "id": "n140",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 6720
+        }
+      },
+      {
+        "id": "n141",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "bottom",
+          "ctx": {
+            "node": "n142"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 6768
+        }
+      },
+      {
+        "id": "n142",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 6816
+        }
+      },
+      {
+        "id": "n143",
+        "op": "syntax.Div",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 6864
+        }
+      },
+      {
+        "id": "n144",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n145"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 6912
+        }
+      },
+      {
+        "id": "n145",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 6960
+        }
+      },
+      {
+        "id": "n146",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n147"
+            }
+          ],
+          "value": {
+            "node": "n149"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 920,
+          "y": 7008
+        }
+      },
+      {
+        "id": "n147",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n148"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 7056
+        }
+      },
+      {
+        "id": "n148",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 7104
+        }
+      },
+      {
+        "id": "n149",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n150"
+          },
+          "op": {
+            "node": "n152"
+          },
+          "right": {
+            "node": "n153"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 7152
+        }
+      },
+      {
+        "id": "n150",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "top",
+          "ctx": {
+            "node": "n151"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 7200
+        }
+      },
+      {
+        "id": "n151",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 7248
+        }
+      },
+      {
+        "id": "n152",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 7296
+        }
+      },
+      {
+        "id": "n153",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n154"
+          },
+          "op": {
+            "node": "n156"
+          },
+          "right": {
+            "node": "n157"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 7344
+        }
+      },
+      {
+        "id": "n154",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "row",
+          "ctx": {
+            "node": "n155"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 7392
+        }
+      },
+      {
+        "id": "n155",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 7440
+        }
+      },
+      {
+        "id": "n156",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 7488
+        }
+      },
+      {
+        "id": "n157",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n158"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 7536
+        }
+      },
+      {
+        "id": "n158",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 7584
+        }
+      },
+      {
+        "id": "n159",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n160"
+            }
+          ],
+          "value": {
+            "node": "n162"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 920,
+          "y": 7632
+        }
+      },
+      {
+        "id": "n160",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n161"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 7680
+        }
+      },
+      {
+        "id": "n161",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 7728
+        }
+      },
+      {
+        "id": "n162",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n163"
+          },
+          "args": [
+            {
+              "node": "n165"
+            },
+            {
+              "node": "n167"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1150,
+          "y": 7776
+        }
+      },
+      {
+        "id": "n163",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "min",
+          "ctx": {
+            "node": "n164"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 7824
+        }
+      },
+      {
+        "id": "n164",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 7872
+        }
+      },
+      {
+        "id": "n165",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "spacing",
+          "ctx": {
+            "node": "n166"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 7920
+        }
+      },
+      {
+        "id": "n166",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 7968
+        }
+      },
+      {
+        "id": "n167",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n168"
+          },
+          "op": {
+            "node": "n170"
+          },
+          "right": {
+            "node": "n171"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 8016
+        }
+      },
+      {
+        "id": "n168",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n169"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 8064
+        }
+      },
+      {
+        "id": "n169",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 8112
+        }
+      },
+      {
+        "id": "n170",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 8160
+        }
+      },
+      {
+        "id": "n171",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "bottom",
+          "ctx": {
+            "node": "n172"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 8208
+        }
+      },
+      {
+        "id": "n172",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 8256
+        }
+      },
+      {
+        "id": "n173",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n174"
+            }
+          ],
+          "value": {
+            "node": "n176"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 920,
+          "y": 8304
+        }
+      },
+      {
+        "id": "n174",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "delay",
+          "ctx": {
+            "node": "n175"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 8352
+        }
+      },
+      {
+        "id": "n175",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 8400
+        }
+      },
+      {
+        "id": "n176",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n177"
+          },
+          "op": {
+            "node": "n205"
+          },
+          "right": {
+            "node": "n206"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 8448
+        }
+      },
+      {
+        "id": "n177",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n178"
+          },
+          "op": {
+            "node": "n185"
+          },
+          "right": {
+            "node": "n186"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 8496
+        }
+      },
+      {
+        "id": "n178",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n179"
+          },
+          "args": [
+            {
+              "node": "n183"
+            },
+            {
+              "node": "n184"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1610,
+          "y": 8544
+        }
+      },
+      {
+        "id": "n179",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n180"
+          },
+          "attr": "uniform",
+          "ctx": {
+            "node": "n182"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 8592
+        }
+      },
+      {
+        "id": "n180",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "rng",
+          "ctx": {
+            "node": "n181"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 8640
+        }
+      },
+      {
+        "id": "n181",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 8688
+        }
+      },
+      {
+        "id": "n182",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 8736
+        }
+      },
+      {
+        "id": "n183",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 8784
+        },
+        "value": 0
+      },
+      {
+        "id": "n184",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 8832
+        },
+        "value": 0.16
+      },
+      {
+        "id": "n185",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 8880
+        }
+      },
+      {
+        "id": "n186",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n187"
+          },
+          "op": {
+            "node": "n203"
+          },
+          "right": {
+            "node": "n204"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 8928
+        }
+      },
+      {
+        "id": "n187",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n188"
+          },
+          "args": [
+            {
+              "node": "n190"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1840,
+          "y": 8976
+        }
+      },
+      {
+        "id": "n188",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "abs",
+          "ctx": {
+            "node": "n189"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 9024
+        }
+      },
+      {
+        "id": "n189",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 9072
+        }
+      },
+      {
+        "id": "n190",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n191"
+          },
+          "op": {
+            "node": "n193"
+          },
+          "right": {
+            "node": "n194"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 9120
+        }
+      },
+      {
+        "id": "n191",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n192"
+          }
+        },
+        "editor": {
+          "x": 2300,
+          "y": 9168
+        }
+      },
+      {
+        "id": "n192",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2530,
+          "y": 9216
+        }
+      },
+      {
+        "id": "n193",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 9264
+        }
+      },
+      {
+        "id": "n194",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n195"
+          },
+          "op": {
+            "node": "n201"
+          },
+          "right": {
+            "node": "n202"
+          }
+        },
+        "editor": {
+          "x": 2300,
+          "y": 9312
+        }
+      },
+      {
+        "id": "n195",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n196"
+          },
+          "op": {
+            "node": "n198"
+          },
+          "right": {
+            "node": "n199"
+          }
+        },
+        "editor": {
+          "x": 2530,
+          "y": 9360
+        }
+      },
+      {
+        "id": "n196",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "left",
+          "ctx": {
+            "node": "n197"
+          }
+        },
+        "editor": {
+          "x": 2760,
+          "y": 9408
+        }
+      },
+      {
+        "id": "n197",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2990,
+          "y": 9456
+        }
+      },
+      {
+        "id": "n198",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2760,
+          "y": 9504
+        }
+      },
+      {
+        "id": "n199",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "right",
+          "ctx": {
+            "node": "n200"
+          }
+        },
+        "editor": {
+          "x": 2760,
+          "y": 9552
+        }
+      },
+      {
+        "id": "n200",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2990,
+          "y": 9600
+        }
+      },
+      {
+        "id": "n201",
+        "op": "syntax.Div",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2530,
+          "y": 9648
+        }
+      },
+      {
+        "id": "n202",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 2530,
+          "y": 9696
+        },
+        "value": 2
+      },
+      {
+        "id": "n203",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 9744
+        }
+      },
+      {
+        "id": "n204",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 9792
+        },
+        "value": 0.007
+      },
+      {
+        "id": "n205",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 9840
+        }
+      },
+      {
+        "id": "n206",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n207"
+          },
+          "op": {
+            "node": "n209"
+          },
+          "right": {
+            "node": "n210"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 9888
+        }
+      },
+      {
+        "id": "n207",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "row",
+          "ctx": {
+            "node": "n208"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 9936
+        }
+      },
+      {
+        "id": "n208",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 9984
+        }
+      },
+      {
+        "id": "n209",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 10032
+        }
+      },
+      {
+        "id": "n210",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 10080
+        },
+        "value": 0.002
+      },
+      {
+        "id": "n211",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n212"
+            }
+          ],
+          "value": {
+            "node": "n214"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 920,
+          "y": 10128
+        }
+      },
+      {
+        "id": "n212",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "color",
+          "ctx": {
+            "node": "n213"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 10176
+        }
+      },
+      {
+        "id": "n213",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 10224
+        }
+      },
+      {
+        "id": "n214",
+        "op": "syntax.IfExp",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "test": {
+            "node": "n215"
+          },
+          "body": {
+            "node": "n220"
+          },
+          "orelse": {
+            "node": "n221"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 10272
+        }
+      },
+      {
+        "id": "n215",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n216"
+          },
+          "ops": [
+            {
+              "node": "n218"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n219"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1380,
+          "y": 10320
+        }
+      },
+      {
+        "id": "n216",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "row",
+          "ctx": {
+            "node": "n217"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 10368
+        }
+      },
+      {
+        "id": "n217",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 10416
+        }
+      },
+      {
+        "id": "n218",
+        "op": "syntax.Eq",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 10464
+        }
+      },
+      {
+        "id": "n219",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 10512
+        },
+        "value": 0
+      },
+      {
+        "id": "n220",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 10560
+        },
+        "value": {
+          "$tuple": [
+            91,
+            119,
+            61
+          ]
+        }
+      },
+      {
+        "id": "n221",
+        "op": "syntax.IfExp",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "test": {
+            "node": "n222"
+          },
+          "body": {
+            "node": "n227"
+          },
+          "orelse": {
+            "node": "n228"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 10608
+        }
+      },
+      {
+        "id": "n222",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n223"
+          },
+          "ops": [
+            {
+              "node": "n225"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n226"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1610,
+          "y": 10656
+        }
+      },
+      {
+        "id": "n223",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "row",
+          "ctx": {
+            "node": "n224"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 10704
+        }
+      },
+      {
+        "id": "n224",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 10752
+        }
+      },
+      {
+        "id": "n225",
+        "op": "syntax.Lt",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 10800
+        }
+      },
+      {
+        "id": "n226",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 10848
+        },
+        "value": 2
+      },
+      {
+        "id": "n227",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 10896
+        },
+        "value": {
+          "$tuple": [
+            99,
+            78,
+            51
+          ]
+        }
+      },
+      {
+        "id": "n228",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n229"
+          },
+          "args": [
+            {
+              "node": "n233"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1610,
+          "y": 10944
+        }
+      },
+      {
+        "id": "n229",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n230"
+          },
+          "attr": "choice",
+          "ctx": {
+            "node": "n232"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 10992
+        }
+      },
+      {
+        "id": "n230",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "rng",
+          "ctx": {
+            "node": "n231"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 11040
+        }
+      },
+      {
+        "id": "n231",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 11088
+        }
+      },
+      {
+        "id": "n232",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 11136
+        }
+      },
+      {
+        "id": "n233",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 11184
+        },
+        "value": {
+          "$tuple": [
+            {
+              "$tuple": [
+                70,
+                53,
+                40
+              ]
+            },
+            {
+              "$tuple": [
+                70,
+                53,
+                40
+              ]
+            },
+            {
+              "$tuple": [
+                82,
+                63,
+                44
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "n234",
+        "op": "syntax.Expr",
+        "category": "Values",
+        "output_type": "execution",
+        "fields": {
+          "value": {
+            "node": "n235"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 11232
+        }
+      },
+      {
+        "id": "n235",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n236"
+          },
+          "args": [
+            {
+              "node": "n242"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1150,
+          "y": 11280
+        }
+      },
+      {
+        "id": "n236",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n237"
+          },
+          "attr": "append",
+          "ctx": {
+            "node": "n241"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 11328
+        }
+      },
+      {
+        "id": "n237",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n238"
+          },
+          "attr": "grains",
+          "ctx": {
+            "node": "n240"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 11376
+        }
+      },
+      {
+        "id": "n238",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n239"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 11424
+        }
+      },
+      {
+        "id": "n239",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 11472
+        }
+      },
+      {
+        "id": "n240",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 11520
+        }
+      },
+      {
+        "id": "n241",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 11568
+        }
+      },
+      {
+        "id": "n242",
+        "op": "syntax.Tuple",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "elts": [
+            {
+              "node": "n243"
+            },
+            {
+              "node": "n245"
+            },
+            {
+              "node": "n247"
+            },
+            {
+              "node": "n249"
+            },
+            {
+              "node": "n251"
+            },
+            {
+              "node": "n253"
+            },
+            {
+              "node": "n262"
+            },
+            {
+              "node": "n269"
+            }
+          ],
+          "ctx": {
+            "node": "n271"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 11616
+        }
+      },
+      {
+        "id": "n243",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n244"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 11664
+        }
+      },
+      {
+        "id": "n244",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 11712
+        }
+      },
+      {
+        "id": "n245",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n246"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 11760
+        }
+      },
+      {
+        "id": "n246",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 11808
+        }
+      },
+      {
+        "id": "n247",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n248"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 11856
+        }
+      },
+      {
+        "id": "n248",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 11904
+        }
+      },
+      {
+        "id": "n249",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n250"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 11952
+        }
+      },
+      {
+        "id": "n250",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12000
+        }
+      },
+      {
+        "id": "n251",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "delay",
+          "ctx": {
+            "node": "n252"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 12048
+        }
+      },
+      {
+        "id": "n252",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12096
+        }
+      },
+      {
+        "id": "n253",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n254"
+          },
+          "args": [
+            {
+              "node": "n258"
+            },
+            {
+              "node": "n261"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1610,
+          "y": 12144
+        }
+      },
+      {
+        "id": "n254",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n255"
+          },
+          "attr": "uniform",
+          "ctx": {
+            "node": "n257"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 12192
+        }
+      },
+      {
+        "id": "n255",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "rng",
+          "ctx": {
+            "node": "n256"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 12240
+        }
+      },
+      {
+        "id": "n256",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 12288
+        }
+      },
+      {
+        "id": "n257",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 12336
+        }
+      },
+      {
+        "id": "n258",
+        "op": "syntax.UnaryOp",
+        "category": "Mathematics",
+        "output_type": "any",
+        "fields": {
+          "op": {
+            "node": "n259"
+          },
+          "operand": {
+            "node": "n260"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 12384
+        }
+      },
+      {
+        "id": "n259",
+        "op": "syntax.USub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 12432
+        }
+      },
+      {
+        "id": "n260",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 12480
+        },
+        "value": 1.5
+      },
+      {
+        "id": "n261",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12528
+        },
+        "value": 1.5
+      },
+      {
+        "id": "n262",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n263"
+          },
+          "args": [
+            {
+              "node": "n267"
+            },
+            {
+              "node": "n268"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 1610,
+          "y": 12576
+        }
+      },
+      {
+        "id": "n263",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n264"
+          },
+          "attr": "uniform",
+          "ctx": {
+            "node": "n266"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 12624
+        }
+      },
+      {
+        "id": "n264",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "rng",
+          "ctx": {
+            "node": "n265"
+          }
+        },
+        "editor": {
+          "x": 2070,
+          "y": 12672
+        }
+      },
+      {
+        "id": "n265",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2300,
+          "y": 12720
+        }
+      },
+      {
+        "id": "n266",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 12768
+        }
+      },
+      {
+        "id": "n267",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12816
+        },
+        "value": 27
+      },
+      {
+        "id": "n268",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12864
+        },
+        "value": 43
+      },
+      {
+        "id": "n269",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "color",
+          "ctx": {
+            "node": "n270"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 12912
+        }
+      },
+      {
+        "id": "n270",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 12960
+        }
+      },
+      {
+        "id": "n271",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 13008
+        }
+      },
+      {
+        "id": "n272",
+        "op": "syntax.FunctionDef",
+        "category": "Functions",
+        "output_type": "execution",
+        "fields": {
+          "name": "grain_position",
+          "args": {
+            "node": "n273"
+          },
+          "body": [
+            {
+              "node": "n276"
+            },
+            {
+              "node": "n297"
+            },
+            {
+              "node": "n312"
+            }
+          ],
+          "decorator_list": [],
+          "returns": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 230,
+          "y": 13056
+        }
+      },
+      {
+        "id": "n273",
+        "op": "syntax.arguments",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "posonlyargs": [],
+          "args": [
+            {
+              "node": "n274"
+            },
+            {
+              "node": "n275"
+            }
+          ],
+          "vararg": null,
+          "kwonlyargs": [],
+          "kw_defaults": [],
+          "kwarg": null,
+          "defaults": []
+        },
+        "editor": {
+          "x": 460,
+          "y": 13104
+        }
+      },
+      {
+        "id": "n274",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "self",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 13152
+        }
+      },
+      {
+        "id": "n275",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "grain",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 13200
+        }
+      },
+      {
+        "id": "n276",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n277"
+            }
+          ],
+          "value": {
+            "node": "n295"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 13248
+        }
+      },
+      {
+        "id": "n277",
+        "op": "syntax.Tuple",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "elts": [
+            {
+              "node": "n278"
+            },
+            {
+              "node": "n280"
+            },
+            {
+              "node": "n282"
+            },
+            {
+              "node": "n284"
+            },
+            {
+              "node": "n286"
+            },
+            {
+              "node": "n288"
+            },
+            {
+              "node": "n290"
+            },
+            {
+              "node": "n292"
+            }
+          ],
+          "ctx": {
+            "node": "n294"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 13296
+        }
+      },
+      {
+        "id": "n278",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n279"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13344
+        }
+      },
+      {
+        "id": "n279",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13392
+        }
+      },
+      {
+        "id": "n280",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n281"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13440
+        }
+      },
+      {
+        "id": "n281",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13488
+        }
+      },
+      {
+        "id": "n282",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "_",
+          "ctx": {
+            "node": "n283"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13536
+        }
+      },
+      {
+        "id": "n283",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13584
+        }
+      },
+      {
+        "id": "n284",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "_",
+          "ctx": {
+            "node": "n285"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13632
+        }
+      },
+      {
+        "id": "n285",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13680
+        }
+      },
+      {
+        "id": "n286",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "delay",
+          "ctx": {
+            "node": "n287"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13728
+        }
+      },
+      {
+        "id": "n287",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13776
+        }
+      },
+      {
+        "id": "n288",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "drift",
+          "ctx": {
+            "node": "n289"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13824
+        }
+      },
+      {
+        "id": "n289",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13872
+        }
+      },
+      {
+        "id": "n290",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "gravity",
+          "ctx": {
+            "node": "n291"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 13920
+        }
+      },
+      {
+        "id": "n291",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 13968
+        }
+      },
+      {
+        "id": "n292",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "_",
+          "ctx": {
+            "node": "n293"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 14016
+        }
+      },
+      {
+        "id": "n293",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 14064
+        }
+      },
+      {
+        "id": "n294",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 14112
+        }
+      },
+      {
+        "id": "n295",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "grain",
+          "ctx": {
+            "node": "n296"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 14160
+        }
+      },
+      {
+        "id": "n296",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 14208
+        }
+      },
+      {
+        "id": "n297",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n298"
+            }
+          ],
+          "value": {
+            "node": "n300"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 14256
+        }
+      },
+      {
+        "id": "n298",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "time",
+          "ctx": {
+            "node": "n299"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 14304
+        }
+      },
+      {
+        "id": "n299",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 14352
+        }
+      },
+      {
+        "id": "n300",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n301"
+          },
+          "args": [
+            {
+              "node": "n303"
+            },
+            {
+              "node": "n304"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 690,
+          "y": 14400
+        }
+      },
+      {
+        "id": "n301",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "max",
+          "ctx": {
+            "node": "n302"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 14448
+        }
+      },
+      {
+        "id": "n302",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 14496
+        }
+      },
+      {
+        "id": "n303",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 14544
+        },
+        "value": 0
+      },
+      {
+        "id": "n304",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n305"
+          },
+          "op": {
+            "node": "n309"
+          },
+          "right": {
+            "node": "n310"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 14592
+        }
+      },
+      {
+        "id": "n305",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n306"
+          },
+          "attr": "age",
+          "ctx": {
+            "node": "n308"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 14640
+        }
+      },
+      {
+        "id": "n306",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n307"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 14688
+        }
+      },
+      {
+        "id": "n307",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 14736
+        }
+      },
+      {
+        "id": "n308",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 14784
+        }
+      },
+      {
+        "id": "n309",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 14832
+        }
+      },
+      {
+        "id": "n310",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "delay",
+          "ctx": {
+            "node": "n311"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 14880
+        }
+      },
+      {
+        "id": "n311",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 14928
+        }
+      },
+      {
+        "id": "n312",
+        "op": "syntax.Return",
+        "category": "Functions",
+        "output_type": "execution",
+        "fields": {
+          "value": {
+            "node": "n313"
+          }
+        },
+        "editor": {
+          "x": 460,
+          "y": 14976
+        }
+      },
+      {
+        "id": "n313",
+        "op": "syntax.Tuple",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "elts": [
+            {
+              "node": "n314"
+            },
+            {
+              "node": "n324"
+            }
+          ],
+          "ctx": {
+            "node": "n338"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 15024
+        }
+      },
+      {
+        "id": "n314",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n315"
+          },
+          "op": {
+            "node": "n317"
+          },
+          "right": {
+            "node": "n318"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 15072
+        }
+      },
+      {
+        "id": "n315",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n316"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 15120
+        }
+      },
+      {
+        "id": "n316",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 15168
+        }
+      },
+      {
+        "id": "n317",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 15216
+        }
+      },
+      {
+        "id": "n318",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n319"
+          },
+          "op": {
+            "node": "n321"
+          },
+          "right": {
+            "node": "n322"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 15264
+        }
+      },
+      {
+        "id": "n319",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "drift",
+          "ctx": {
+            "node": "n320"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 15312
+        }
+      },
+      {
+        "id": "n320",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 15360
+        }
+      },
+      {
+        "id": "n321",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 15408
+        }
+      },
+      {
+        "id": "n322",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "time",
+          "ctx": {
+            "node": "n323"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 15456
+        }
+      },
+      {
+        "id": "n323",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 15504
+        }
+      },
+      {
+        "id": "n324",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n325"
+          },
+          "op": {
+            "node": "n327"
+          },
+          "right": {
+            "node": "n328"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 15552
+        }
+      },
+      {
+        "id": "n325",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n326"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 15600
+        }
+      },
+      {
+        "id": "n326",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 15648
+        }
+      },
+      {
+        "id": "n327",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 15696
+        }
+      },
+      {
+        "id": "n328",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n329"
+          },
+          "op": {
+            "node": "n335"
+          },
+          "right": {
+            "node": "n336"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 15744
+        }
+      },
+      {
+        "id": "n329",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n330"
+          },
+          "op": {
+            "node": "n332"
+          },
+          "right": {
+            "node": "n333"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 15792
+        }
+      },
+      {
+        "id": "n330",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "gravity",
+          "ctx": {
+            "node": "n331"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 15840
+        }
+      },
+      {
+        "id": "n331",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 15888
+        }
+      },
+      {
+        "id": "n332",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 15936
+        }
+      },
+      {
+        "id": "n333",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "time",
+          "ctx": {
+            "node": "n334"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 15984
+        }
+      },
+      {
+        "id": "n334",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 16032
+        }
+      },
+      {
+        "id": "n335",
+        "op": "syntax.Mult",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 16080
+        }
+      },
+      {
+        "id": "n336",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "time",
+          "ctx": {
+            "node": "n337"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 16128
+        }
+      },
+      {
+        "id": "n337",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 16176
+        }
+      },
+      {
+        "id": "n338",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 16224
+        }
+      },
+      {
+        "id": "n339",
+        "op": "syntax.FunctionDef",
+        "category": "Functions",
+        "output_type": "execution",
+        "fields": {
+          "name": "draw",
+          "args": {
+            "node": "n340"
+          },
+          "body": [
+            {
+              "node": "n344"
+            }
+          ],
+          "decorator_list": [],
+          "returns": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 230,
+          "y": 16272
+        }
+      },
+      {
+        "id": "n340",
+        "op": "syntax.arguments",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "posonlyargs": [],
+          "args": [
+            {
+              "node": "n341"
+            },
+            {
+              "node": "n342"
+            },
+            {
+              "node": "n343"
+            }
+          ],
+          "vararg": null,
+          "kwonlyargs": [],
+          "kw_defaults": [],
+          "kwarg": null,
+          "defaults": []
+        },
+        "editor": {
+          "x": 460,
+          "y": 16320
+        }
+      },
+      {
+        "id": "n341",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "self",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 16368
+        }
+      },
+      {
+        "id": "n342",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "game",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 16416
+        }
+      },
+      {
+        "id": "n343",
+        "op": "syntax.arg",
+        "category": "Functions",
+        "output_type": "any",
+        "fields": {
+          "arg": "canvas",
+          "annotation": null,
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 16464
+        }
+      },
+      {
+        "id": "n344",
+        "op": "syntax.For",
+        "category": "Control flow",
+        "output_type": "execution",
+        "fields": {
+          "target": {
+            "node": "n345"
+          },
+          "iter": {
+            "node": "n347"
+          },
+          "body": [
+            {
+              "node": "n351"
+            },
+            {
+              "node": "n365"
+            },
+            {
+              "node": "n379"
+            },
+            {
+              "node": "n435"
+            }
+          ],
+          "orelse": [],
+          "type_comment": null
+        },
+        "editor": {
+          "x": 460,
+          "y": 16512
+        }
+      },
+      {
+        "id": "n345",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "grain",
+          "ctx": {
+            "node": "n346"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 16560
+        }
+      },
+      {
+        "id": "n346",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 16608
+        }
+      },
+      {
+        "id": "n347",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n348"
+          },
+          "attr": "grains",
+          "ctx": {
+            "node": "n350"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 16656
+        }
+      },
+      {
+        "id": "n348",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n349"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 16704
+        }
+      },
+      {
+        "id": "n349",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 16752
+        }
+      },
+      {
+        "id": "n350",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 16800
+        }
+      },
+      {
+        "id": "n351",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n352"
+            }
+          ],
+          "value": {
+            "node": "n358"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 16848
+        }
+      },
+      {
+        "id": "n352",
+        "op": "syntax.Tuple",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "elts": [
+            {
+              "node": "n353"
+            },
+            {
+              "node": "n355"
+            }
+          ],
+          "ctx": {
+            "node": "n357"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 16896
+        }
+      },
+      {
+        "id": "n353",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n354"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 16944
+        }
+      },
+      {
+        "id": "n354",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 16992
+        }
+      },
+      {
+        "id": "n355",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n356"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17040
+        }
+      },
+      {
+        "id": "n356",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17088
+        }
+      },
+      {
+        "id": "n357",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 17136
+        }
+      },
+      {
+        "id": "n358",
+        "op": "syntax.Call",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n359"
+          },
+          "args": [
+            {
+              "node": "n363"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 17184
+        }
+      },
+      {
+        "id": "n359",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n360"
+          },
+          "attr": "grain_position",
+          "ctx": {
+            "node": "n362"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17232
+        }
+      },
+      {
+        "id": "n360",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "self",
+          "ctx": {
+            "node": "n361"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 17280
+        }
+      },
+      {
+        "id": "n361",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 17328
+        }
+      },
+      {
+        "id": "n362",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17376
+        }
+      },
+      {
+        "id": "n363",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "grain",
+          "ctx": {
+            "node": "n364"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17424
+        }
+      },
+      {
+        "id": "n364",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17472
+        }
+      },
+      {
+        "id": "n365",
+        "op": "syntax.Assign",
+        "category": "Variables",
+        "output_type": "execution",
+        "fields": {
+          "targets": [
+            {
+              "node": "n366"
+            }
+          ],
+          "value": {
+            "node": "n372"
+          },
+          "type_comment": null
+        },
+        "editor": {
+          "x": 690,
+          "y": 17520
+        }
+      },
+      {
+        "id": "n366",
+        "op": "syntax.Tuple",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "elts": [
+            {
+              "node": "n367"
+            },
+            {
+              "node": "n369"
+            }
+          ],
+          "ctx": {
+            "node": "n371"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 17568
+        }
+      },
+      {
+        "id": "n367",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n368"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17616
+        }
+      },
+      {
+        "id": "n368",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17664
+        }
+      },
+      {
+        "id": "n369",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n370"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17712
+        }
+      },
+      {
+        "id": "n370",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17760
+        }
+      },
+      {
+        "id": "n371",
+        "op": "syntax.Store",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 17808
+        }
+      },
+      {
+        "id": "n372",
+        "op": "syntax.Subscript",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n373"
+          },
+          "slice": {
+            "node": "n375"
+          },
+          "ctx": {
+            "node": "n378"
+          }
+        },
+        "editor": {
+          "x": 920,
+          "y": 17856
+        }
+      },
+      {
+        "id": "n373",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "grain",
+          "ctx": {
+            "node": "n374"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 17904
+        }
+      },
+      {
+        "id": "n374",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 17952
+        }
+      },
+      {
+        "id": "n375",
+        "op": "syntax.Slice",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "lower": {
+            "node": "n376"
+          },
+          "upper": {
+            "node": "n377"
+          },
+          "step": null
+        },
+        "editor": {
+          "x": 1150,
+          "y": 18000
+        }
+      },
+      {
+        "id": "n376",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 18048
+        },
+        "value": 2
+      },
+      {
+        "id": "n377",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 18096
+        },
+        "value": 4
+      },
+      {
+        "id": "n378",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 18144
+        }
+      },
+      {
+        "id": "n379",
+        "op": "syntax.If",
+        "category": "Control flow",
+        "output_type": "execution",
+        "fields": {
+          "test": {
+            "node": "n380"
+          },
+          "body": [
+            {
+              "node": "n434"
+            }
+          ],
+          "orelse": []
+        },
+        "editor": {
+          "x": 690,
+          "y": 18192
+        }
+      },
+      {
+        "id": "n380",
+        "op": "syntax.BoolOp",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "op": {
+            "node": "n381"
+          },
+          "values": [
+            {
+              "node": "n382"
+            },
+            {
+              "node": "n394"
+            },
+            {
+              "node": "n408"
+            },
+            {
+              "node": "n416"
+            }
+          ]
+        },
+        "editor": {
+          "x": 920,
+          "y": 18240
+        }
+      },
+      {
+        "id": "n381",
+        "op": "syntax.Or",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1150,
+          "y": 18288
+        }
+      },
+      {
+        "id": "n382",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n383"
+          },
+          "ops": [
+            {
+              "node": "n389"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n390"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1150,
+          "y": 18336
+        }
+      },
+      {
+        "id": "n383",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n384"
+          },
+          "op": {
+            "node": "n386"
+          },
+          "right": {
+            "node": "n387"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 18384
+        }
+      },
+      {
+        "id": "n384",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n385"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 18432
+        }
+      },
+      {
+        "id": "n385",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 18480
+        }
+      },
+      {
+        "id": "n386",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 18528
+        }
+      },
+      {
+        "id": "n387",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n388"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 18576
+        }
+      },
+      {
+        "id": "n388",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 18624
+        }
+      },
+      {
+        "id": "n389",
+        "op": "syntax.Lt",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 18672
+        }
+      },
+      {
+        "id": "n390",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "number",
+        "fields": {
+          "value": {
+            "node": "n391"
+          },
+          "attr": "x",
+          "ctx": {
+            "node": "n393"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 18720
+        }
+      },
+      {
+        "id": "n391",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n392"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 18768
+        }
+      },
+      {
+        "id": "n392",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 18816
+        }
+      },
+      {
+        "id": "n393",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 18864
+        }
+      },
+      {
+        "id": "n394",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n395"
+          },
+          "ops": [
+            {
+              "node": "n397"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n398"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1150,
+          "y": 18912
+        }
+      },
+      {
+        "id": "n395",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n396"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 18960
+        }
+      },
+      {
+        "id": "n396",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 19008
+        }
+      },
+      {
+        "id": "n397",
+        "op": "syntax.Gt",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 19056
+        }
+      },
+      {
+        "id": "n398",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n399"
+          },
+          "op": {
+            "node": "n403"
+          },
+          "right": {
+            "node": "n404"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 19104
+        }
+      },
+      {
+        "id": "n399",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "number",
+        "fields": {
+          "value": {
+            "node": "n400"
+          },
+          "attr": "x",
+          "ctx": {
+            "node": "n402"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 19152
+        }
+      },
+      {
+        "id": "n400",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n401"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 19200
+        }
+      },
+      {
+        "id": "n401",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 19248
+        }
+      },
+      {
+        "id": "n402",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 19296
+        }
+      },
+      {
+        "id": "n403",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 19344
+        }
+      },
+      {
+        "id": "n404",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n405"
+          },
+          "attr": "world_width",
+          "ctx": {
+            "node": "n407"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 19392
+        }
+      },
+      {
+        "id": "n405",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n406"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 19440
+        }
+      },
+      {
+        "id": "n406",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 19488
+        }
+      },
+      {
+        "id": "n407",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 19536
+        }
+      },
+      {
+        "id": "n408",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n409"
+          },
+          "ops": [
+            {
+              "node": "n411"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n412"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1150,
+          "y": 19584
+        }
+      },
+      {
+        "id": "n409",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n410"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 19632
+        }
+      },
+      {
+        "id": "n410",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 19680
+        }
+      },
+      {
+        "id": "n411",
+        "op": "syntax.Lt",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 19728
+        }
+      },
+      {
+        "id": "n412",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "number",
+        "fields": {
+          "value": {
+            "node": "n413"
+          },
+          "attr": "y",
+          "ctx": {
+            "node": "n415"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 19776
+        }
+      },
+      {
+        "id": "n413",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n414"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 19824
+        }
+      },
+      {
+        "id": "n414",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 19872
+        }
+      },
+      {
+        "id": "n415",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 19920
+        }
+      },
+      {
+        "id": "n416",
+        "op": "syntax.Compare",
+        "category": "Logic",
+        "output_type": "boolean",
+        "fields": {
+          "left": {
+            "node": "n417"
+          },
+          "ops": [
+            {
+              "node": "n423"
+            }
+          ],
+          "comparators": [
+            {
+              "node": "n424"
+            }
+          ]
+        },
+        "editor": {
+          "x": 1150,
+          "y": 19968
+        }
+      },
+      {
+        "id": "n417",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n418"
+          },
+          "op": {
+            "node": "n420"
+          },
+          "right": {
+            "node": "n421"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 20016
+        }
+      },
+      {
+        "id": "n418",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n419"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 20064
+        }
+      },
+      {
+        "id": "n419",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 20112
+        }
+      },
+      {
+        "id": "n420",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 20160
+        }
+      },
+      {
+        "id": "n421",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n422"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 20208
+        }
+      },
+      {
+        "id": "n422",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 20256
+        }
+      },
+      {
+        "id": "n423",
+        "op": "syntax.Gt",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 20304
+        }
+      },
+      {
+        "id": "n424",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n425"
+          },
+          "op": {
+            "node": "n429"
+          },
+          "right": {
+            "node": "n430"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 20352
+        }
+      },
+      {
+        "id": "n425",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "number",
+        "fields": {
+          "value": {
+            "node": "n426"
+          },
+          "attr": "y",
+          "ctx": {
+            "node": "n428"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 20400
+        }
+      },
+      {
+        "id": "n426",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n427"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 20448
+        }
+      },
+      {
+        "id": "n427",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 20496
+        }
+      },
+      {
+        "id": "n428",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 20544
+        }
+      },
+      {
+        "id": "n429",
+        "op": "syntax.Add",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 20592
+        }
+      },
+      {
+        "id": "n430",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n431"
+          },
+          "attr": "world_height",
+          "ctx": {
+            "node": "n433"
+          }
+        },
+        "editor": {
+          "x": 1610,
+          "y": 20640
+        }
+      },
+      {
+        "id": "n431",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n432"
+          }
+        },
+        "editor": {
+          "x": 1840,
+          "y": 20688
+        }
+      },
+      {
+        "id": "n432",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 2070,
+          "y": 20736
+        }
+      },
+      {
+        "id": "n433",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1840,
+          "y": 20784
+        }
+      },
+      {
+        "id": "n434",
+        "op": "syntax.Continue",
+        "category": "Control flow",
+        "output_type": "execution",
+        "fields": {},
+        "editor": {
+          "x": 920,
+          "y": 20832
+        }
+      },
+      {
+        "id": "n435",
+        "op": "syntax.Expr",
+        "category": "Values",
+        "output_type": "execution",
+        "fields": {
+          "value": {
+            "node": "n436"
+          }
+        },
+        "editor": {
+          "x": 690,
+          "y": 20880
+        }
+      },
+      {
+        "id": "n436",
+        "op": "syntax.Call",
+        "category": "Drawing",
+        "output_type": "any",
+        "fields": {
+          "func": {
+            "node": "n437"
+          },
+          "args": [
+            {
+              "node": "n441"
+            },
+            {
+              "node": "n443"
+            },
+            {
+              "node": "n449"
+            },
+            {
+              "node": "n451"
+            },
+            {
+              "node": "n453"
+            }
+          ],
+          "keywords": []
+        },
+        "editor": {
+          "x": 920,
+          "y": 20928
+        }
+      },
+      {
+        "id": "n437",
+        "op": "syntax.Attribute",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n438"
+          },
+          "attr": "rectangle",
+          "ctx": {
+            "node": "n440"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 20976
+        }
+      },
+      {
+        "id": "n438",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "canvas",
+          "ctx": {
+            "node": "n439"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 21024
+        }
+      },
+      {
+        "id": "n439",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21072
+        }
+      },
+      {
+        "id": "n440",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 21120
+        }
+      },
+      {
+        "id": "n441",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "x",
+          "ctx": {
+            "node": "n442"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 21168
+        }
+      },
+      {
+        "id": "n442",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 21216
+        }
+      },
+      {
+        "id": "n443",
+        "op": "syntax.BinOp",
+        "category": "Mathematics",
+        "output_type": "number",
+        "fields": {
+          "left": {
+            "node": "n444"
+          },
+          "op": {
+            "node": "n446"
+          },
+          "right": {
+            "node": "n447"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 21264
+        }
+      },
+      {
+        "id": "n444",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "y",
+          "ctx": {
+            "node": "n445"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 21312
+        }
+      },
+      {
+        "id": "n445",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21360
+        }
+      },
+      {
+        "id": "n446",
+        "op": "syntax.Sub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 21408
+        }
+      },
+      {
+        "id": "n447",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n448"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 21456
+        }
+      },
+      {
+        "id": "n448",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21504
+        }
+      },
+      {
+        "id": "n449",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "width",
+          "ctx": {
+            "node": "n450"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 21552
+        }
+      },
+      {
+        "id": "n450",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 21600
+        }
+      },
+      {
+        "id": "n451",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "height",
+          "ctx": {
+            "node": "n452"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 21648
+        }
+      },
+      {
+        "id": "n452",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 21696
+        }
+      },
+      {
+        "id": "n453",
+        "op": "syntax.Subscript",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {
+          "value": {
+            "node": "n454"
+          },
+          "slice": {
+            "node": "n456"
+          },
+          "ctx": {
+            "node": "n459"
+          }
+        },
+        "editor": {
+          "x": 1150,
+          "y": 21744
+        }
+      },
+      {
+        "id": "n454",
+        "op": "syntax.Name",
+        "category": "Variables",
+        "output_type": "any",
+        "fields": {
+          "id": "grain",
+          "ctx": {
+            "node": "n455"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 21792
+        }
+      },
+      {
+        "id": "n455",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21840
+        }
+      },
+      {
+        "id": "n456",
+        "op": "syntax.UnaryOp",
+        "category": "Mathematics",
+        "output_type": "any",
+        "fields": {
+          "op": {
+            "node": "n457"
+          },
+          "operand": {
+            "node": "n458"
+          }
+        },
+        "editor": {
+          "x": 1380,
+          "y": 21888
+        }
+      },
+      {
+        "id": "n457",
+        "op": "syntax.USub",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21936
+        }
+      },
+      {
+        "id": "n458",
+        "op": "literal",
+        "category": "Values",
+        "output_type": "number",
+        "fields": {},
+        "editor": {
+          "x": 1610,
+          "y": 21984
+        },
+        "value": 1
+      },
+      {
+        "id": "n459",
+        "op": "syntax.Load",
+        "category": "Values",
+        "output_type": "any",
+        "fields": {},
+        "editor": {
+          "x": 1380,
+          "y": 22032
+        }
+      }
+    ],
+    "groups": {
+      "FallingSoil": "n0",
+      "FallingSoil.__init__": "n5",
+      "FallingSoil.grain_position": "n272",
+      "FallingSoil.draw": "n339"
+    }
+  },
+  "editor": {
+    "groups": {
+      "FallingSoil": "n0",
+      "FallingSoil.__init__": "n5",
+      "FallingSoil.grain_position": "n272",
+      "FallingSoil.draw": "n339"
+    }
+  }
+}

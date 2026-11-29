@@ -257,11 +257,18 @@ def _point(value, label):
 
 
 def read_document(path=DATA_PATH):
+    import os
+    if os.environ.get("TIMECAT_PROJECT_ROOT") and Path(path)==Path(__file__).resolve().parents[1]/"levels":path=Path(os.environ["TIMECAT_PROJECT_ROOT"])/"levels"
     from editor.level_source import read_source
     import os
 
     if Path(path) == DATA_PATH:
         path = os.environ.get("ASCIICAT_LEVEL_SOURCE", path)
+    if not Path(path).exists():
+        from content.native import release_manifest
+        if release_manifest():
+            from content.levels import read_document as native_document
+            return validate_document(native_document(path))
     return validate_document(read_source(path))
 
 
@@ -275,7 +282,10 @@ def load_level(world, document, level_id):
         timelines = data.get("timelines", BOTH)
         if kind == "wire":
             continue
-        if kind == "color_block":
+        if data.get("definition"):
+            from editor.entity_catalog import create_actor
+            item=create_actor(world,dict(data,entity_class=data["definition"]))
+        elif kind == "color_block":
             from entities import ColorBlock
             item=world.game.add(ColorBlock(world,x,y,data["width"],data["height"],data.get("color",[161,126,87]),data.get("opacity",1),data.get("layer",1),timelines))
         elif kind == "terrain":
