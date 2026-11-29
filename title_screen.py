@@ -76,10 +76,21 @@ def configure_game(game,choice):
     game.save_slot=choice["slot"];game.preferences=choice["settings"]
     saved=choice.get("saved")
     if saved and saved.get("section"):
-        game.start_scene("dungeon")
+        game.story_iteration = saved.get("iteration", 1)
+        game.loop_message = saved.get("loop_message")
+        game.warning_seen = saved.get("warning_seen", False)
+        game.rat_encounters = saved.get("rat_encounters", [])
+        game.finale_progress = saved.get("finale_progress", {})
+        if game.story_iteration == 2:
+            from editor.level_data import read_document
+            from story_chase import second_iteration_document
+            from levels.level2 import enter
+            enter(game, document=second_iteration_document(read_document()))
+        else:
+            game.start_scene("dungeon")
         game.dungeon.preview_level(game,saved["section"])
         if game.dungeon.timeline!=saved.get("timeline","moss"):
-            game.dungeon.puzzles.switch()
+            game.dungeon.puzzles.reset_level(game.dungeon.active_data, saved.get("timeline", "moss"))
     game._last_saved_checkpoint=None
 
 
@@ -88,9 +99,9 @@ def autosave_checkpoint(game):
     scene=game.dungeon
     if scene:
         data=scene.active_data
-        checkpoint={"section":data["id"],"timeline":scene.timeline,"label":data["name"]}
+        checkpoint={"section":data["id"],"timeline":scene.timeline,"label":data["name"], "iteration":getattr(game,"story_iteration",1), "loop_message":getattr(game,"loop_message",None), "warning_seen":getattr(game,"warning_seen",False), "rat_encounters":getattr(game,"rat_encounters",[]), "finale_progress":getattr(game,"finale_progress",{})}
     else:checkpoint={"section":None,"timeline":"moss","label":"House and forest"}
-    key=(checkpoint["section"],checkpoint["timeline"])
+    key=(checkpoint["section"],checkpoint["timeline"],checkpoint.get("iteration",1))
     if getattr(game,"_last_saved_checkpoint",None)==key:return
     profile=read_profile();profile["settings"]=game.preferences;profile["saves"][game.save_slot]=checkpoint
     try:write_profile(profile);game._last_saved_checkpoint=key

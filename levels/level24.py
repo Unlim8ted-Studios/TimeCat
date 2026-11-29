@@ -25,6 +25,7 @@ def build_loop_restoration(level):
         floor=-188,
         checkpoint=[4866, -188],
         replay_source='restoration',
+        refs={'warning_escape': 'loop_warning_escape'},
     )
     level.block('loop_object_035', x=4855, y=-231, width=134, height=43, timelines=['lab', 'moss'])
     level.block('loop_object_036', x=4856, y=-159, width=133, height=5, timelines=['lab', 'moss'], layer=4)
@@ -76,3 +77,5 @@ def build_loop_restoration(level):
     level.decoration('loop_restoration_desk_0', kind='desk', x=4881, y=-188, timelines=['lab'], seed=0)
     level.decoration('loop_restoration_fern_1', kind='plant', x=4917, y=-188, timelines=['moss'], seed=3)
     level.decoration('loop_restoration_fern_2', kind='plant', x=4954, y=-188, timelines=['moss'], seed=6)
+
+    level.mark("loop_warning_escape", x=4919, y=-176)

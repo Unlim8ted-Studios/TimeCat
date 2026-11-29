@@ -191,6 +191,11 @@ class PuzzleWorld:
         for swing in self.swings:
             swing.reset_timeline()
         self.message = ""
+        if getattr(self.scene, "chase", None) is not None:
+            self.scene.chase.timeline_changed()
+        if getattr(self.scene, "finale", None) is not None and self.scene.finale.fight is not None and self.scene.finale.active:
+            self.scene.finale.fight.attack_clock = 0
+            self.scene.finale.fight.invulnerability = .5
         return True
 
     def interact(self):
@@ -560,7 +565,7 @@ class SoftlockWatch:
             return
         elapsed, self.sample_time = self.sample_time, 0
         scene = game.dungeon
-        if scene is None or game.controls_locked or scene.completed:
+        if scene is None or game.controls_locked or scene.completed or (getattr(scene, "finale", None) is not None and scene.finale.intentional_trap):
             self.blocked_time = 0
             return
         player = game.player
@@ -669,7 +674,7 @@ class RecoverySequence:
             if self.reason == "fall":
                 player.y = self.origin[1] - t * t * 9
                 player.tilt = t * 2.5
-            elif self.reason in ("spikes", "boss"):
+            elif self.reason in ("spikes", "boss", "rat"):
                 player.x = self.origin[0] - math.sin(t * 2) * 2
                 player.y = self.origin[1] + math.sin(t * math.pi) * 3
                 player.tilt = t * (3 if self.variant % 2 else -3)
@@ -814,6 +819,8 @@ class LevelSession:
 
         document = read_document() if document is None else document
         self.layout = [section for section in document["levels"] if section.get("scene") != "origin"]
+        present_ids = {section["id"] for section in self.layout}
+        handlers = {name: handler for name, handler in handlers.items() if name in present_ids}
         self.handlers = handlers
         self.chambers = {}
         self.levels = []
@@ -850,13 +857,17 @@ class LevelSession:
         game.world_left = min(data["left"] for data in self.layout)
         game.world_right = max(data["right"] for data in self.layout)
         self.puzzles.refresh()
+        from story_chase import ChaseStory
+        self.chase = ChaseStory(self, game, document)
+        from story_finale import FinaleStory
+        self.finale = FinaleStory(self, game)
         for handler in handlers.values():
             if hasattr(handler, "add_effects"):
                 handler.add_effects(self, game)
 
     @property
     def story_locked(self):
-        return any(
+        return (getattr(self, "finale", None) is not None and self.finale.locked) or (getattr(self, "chase", None) is not None and self.chase.locked) or any(
             handler.locked(self)
             for handler in self.handlers.values()
             if hasattr(handler, "locked")
@@ -940,6 +951,8 @@ class LevelSession:
             )
 
     def can_time_travel(self):
+        if getattr(self, "finale", None) is not None and not self.finale.can_time_travel():
+            return False
         handler = self.handlers.get(self.active_data["id"])
         return (
             not (
@@ -969,6 +982,10 @@ class LevelSession:
                 self.arrival.update(game, delta_time)
             return
         self.locate(game)
+        if self.finale.update(delta_time):
+            return
+        if self.chase.update(delta_time):
+            return
         self.room_time += delta_time
         handler = self.handlers.get(self.active_data["id"])
         if handler and hasattr(handler, "before_update"):
@@ -1047,11 +1064,14 @@ class LevelSession:
             draw_dungeon_materials(self, game, canvas)
         if handler and hasattr(handler, "draw_background"):
             handler.draw_background(self, game, canvas)
+        self.finale.draw_background(canvas)
 
     def draw_overlay(self, game, canvas):
         handler = self.handlers.get(self.active_data["id"])
         if handler and hasattr(handler, "draw_overlay"):
             handler.draw_overlay(self, game, canvas)
+        self.chase.draw_overlay(canvas)
+        self.finale.draw_overlay(canvas)
 
     def popup_text(self):
         if self.dialogue is not None:
@@ -1064,6 +1084,8 @@ class LevelSession:
         )
 
     def hint(self):
+        if getattr(self, "finale", None) is not None and self.finale.active:
+            return self.finale.hint()
         if self.acquiring or self.popup or self.story_locked:
             return ""
         if self.completed:

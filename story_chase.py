@@ -9,6 +9,7 @@ from helpers import PAST, PRESENT, clamp, follow_camera
 from mechanics import Dialogue
 from rat_poses import draw_running_rat
 from render import lettering
+from rig import blood_strokes, writing_target, solve_limb
 from scene_audio import SceneAudio
 
 
@@ -72,8 +73,21 @@ class ChaseStory:
                                  if room["id"] == ("restoration" if self.iteration == 2 else "loop_restoration")), None)
         self.drop_room = next((room for room in scene.layout if room["id"] == "rat_chase_6"), None)
         self.message_progress = 1 if self.iteration == 2 else 0
+        self.ink = []
         self.wounded = self.extracted = False
+        self.button_position = None
+        self.wound_position = None
         self.message = getattr(game, "loop_message", None)
+        if self.message:
+            self.ink = blood_strokes(*self.message)
+        self.distrust = None
+        if self.iteration == 2:
+            from story_distrust import DistrustStory
+            self.distrust = DistrustStory(scene, game, self.message)
+        if self.return_room:
+            marker_id = self.return_room.get("refs", {}).get("warning_escape")
+            if marker_id:
+                scene.puzzles.level_objects[marker_id].dead = True
         self.stage = game.add(ChaseStage(self))
         if self.drop_room:
             marker = scene.puzzles.level_objects[self.drop_room["refs"]["drop"]]
@@ -81,6 +95,8 @@ class ChaseStory:
 
     @property
     def locked(self):
+        if self.distrust is not None:
+            return self.distrust.locked
         return self.state not in ("dormant", "chase")
 
     def change(self, state):
@@ -90,7 +106,7 @@ class ChaseStory:
 
     def sound(self, name):
         self.events.append((name, self.time))
-        self.audio.play(name)
+        self.audio.play(name, loops=-1 if name in ("chase_pulse", "muffled_heartbeat") else 0)
 
     def begin_chase(self):
         if self.started or self.iteration != 1:
@@ -99,7 +115,8 @@ class ChaseStory:
         self.scene.rat_hostile = self.scene.rat_can_time_travel = True
         self.rat = self.scene.betrayal.rat
         self.rat.width, self.rat.height = 11, 7
-        self.rat.x, self.rat.y = self.game.player.x - 38, self.game.player.y
+        if self.scene.betrayal.state != "finished":
+            self.rat.x, self.rat.y = self.game.player.x - 38, self.game.player.y
         self.grace = 3
         self.change("chase")
         barrier = self.scene.puzzles.level_objects.get("final_arena_end")
@@ -145,6 +162,8 @@ class ChaseStory:
         self.sound("chase_pulse")
 
     def update(self, delta_time):
+        if self.distrust is not None:
+            return self.distrust.update(delta_time)
         self.time += delta_time
         self.state_time += delta_time
         player, scene = self.game.player, self.scene
@@ -164,7 +183,7 @@ class ChaseStory:
             self.pursue(delta_time)
             if self.drop_room and scene.active_data["id"] == self.drop_room["id"]:
                 marker = scene.puzzles.level_objects[self.drop_room["refs"]["drop"]]
-                if player.x >= marker.x - 4 and player.y <= marker.y + 20:
+                if scene.timeline == PRESENT and player.x >= marker.x - 4 and player.y <= marker.y + 20:
                     self.begin_fall(marker)
                     return True
             if self.grace == 0 and abs(player.x - (self.rat.x + 9)) < 4 and abs(player.y - self.rat.y) < 5:
@@ -198,7 +217,8 @@ class ChaseStory:
         self.fall_origin = (self.game.player.x, self.game.player.y)
         self.drop_x = marker.x
         self.return_y = self.return_room["floor"]
-        self.message = (marker.x - 13, self.return_y + 1)
+        self.landing_x = self.return_room["left"] + min(50, (self.return_room["right"] - self.return_room["left"]) * .45)
+        self.message = (self.landing_x - 13, self.return_y - 2)
         self.change("collapse")
 
     def cinematic(self, delta_time):
@@ -209,17 +229,20 @@ class ChaseStory:
             player.tilt = math.sin(t * 40) * .1
             if t >= .7:
                 floor = self.scene.puzzles.level_objects[self.drop_room["refs"]["collapse"]]
-                floor.enabled, floor.timelines = False, ()
+                floor.enabled = False
+                floor.timelines = tuple(phase for phase in floor.timelines if phase != PRESENT)
                 # The drop punches through the copied room's ceiling. The reset
                 # rebuilds its pristine authored roof along with everything else.
                 for record in self.return_room["objects"]:
-                    if record["type"] == "block" and record["x"] <= self.drop_x <= record["x"] + record["width"] and self.return_y + 15 < record["y"] < self.return_y + 50:
+                    if record["type"] == "block" and record["x"] <= self.landing_x <= record["x"] + record["width"] and self.return_y + 15 < record["y"] < self.return_y + 50:
                         roof = self.scene.puzzles.level_objects[record["id"]]
-                        roof.enabled, roof.timelines = False, ()
+                        roof.enabled = False
+                        roof.timelines = tuple(phase for phase in roof.timelines if phase != PRESENT)
                 self.visible = False
                 self.fall_origin = (player.x, player.y)
                 self.change("fall")
         elif self.state == "fall":
+            player.x = self.fall_origin[0] + (self.landing_x - self.fall_origin[0]) * clamp(t / 1.8, 0, 1)
             player.y = max(self.return_y, self.fall_origin[1] - 36 * t * t)
             player.tilt = -.7 * min(1, t)
             if player.y <= self.return_y:
@@ -239,6 +262,7 @@ class ChaseStory:
                 rat.y = self.return_y
                 player.tilt = -1
                 self.sound("rat_gag")
+                self.sound("muffled_heartbeat")
                 self.change("dying")
         elif self.state == "dying":
             player.x += delta_time * .7
@@ -256,30 +280,60 @@ class ChaseStory:
                 if self.scene.timeline != PAST:
                     self.scene.puzzles.switch()
                 self.visible = False
+                self.ink = blood_strokes(*self.message)
                 self.change("write")
         elif self.state == "write":
-            self.message_progress = clamp(t / 6, 0, 1)
-            player.x = self.message[0] + self.message_progress * 25
+            self.message_progress = clamp(t / 9, 0, 1)
+            target = writing_target(self.ink, self.message_progress)
+            player.x, player.y = target[0] - 2, target[1] + 1
             player.facing_direction = 1
-            player.tilt = -.6 + math.sin(t * 8) * .04
-            if t >= 6:
+            player.tilt = -.2
+            player.paw_targets = {1: target}
+            if t >= 9:
+                self.message_progress = 1
                 self.game.loop_message = self.message
-                rat.x, rat.y = player.x - 34, self.return_y
+                player.paw_targets = {}
+                player.y = self.return_y
+                rat.x, rat.y = self.message[0] - 25, self.return_y
                 self.visible = True
                 self.change("approach")
         elif self.state == "approach":
-            rat.x = min(player.x - 12, rat.x + delta_time * 6)
+            rat.x = min(self.message[0] - 17, rat.x + delta_time * 3)
             if t >= 3.7:
                 self.change("last_words")
-                self.scene.dialogue = Dialogue([("Rat", "Now I have it all.")], lambda: self.change("extract"))
+                self.scene.dialogue = Dialogue([("Rat", "Now I have it all.")], lambda: self.change("extract_pin"))
                 self.scene.popup = True
-        elif self.state == "extract":
-            rat.x += (player.x - 6 - rat.x) * min(1, delta_time * 6)
-            if t >= .9:
+        elif self.state == "extract_pin":
+            if t <= delta_time + .001:
+                self.pin_origin = (rat.x, rat.y)
+                self.pin_target = player.x - 16
+            p = clamp(t / .65, 0, 1)
+            rat.x = self.pin_origin[0] + (self.pin_target - self.pin_origin[0]) * p
+            rat.y = self.return_y + math.sin(p * math.pi) * 5
+            player.tilt = -.7
+            if p >= 1:
+                rat.y = self.return_y
+                self.wound_position = player.transform_point(.3, .7)
+                self.button_position = self.wound_position
+                self.sound("rat_land")
+                self.change("extract_grip")
+        elif self.state == "extract_grip":
+            player.tilt = -.7 + math.sin(t * 26) * .035
+            if t >= .7:
+                self.sound("component_extract")
+                self.pull_origin = self.wound_position
+                self.pull_target = (player.x - 1, self.return_y + 9)
+                self.change("extract_pull")
+        elif self.state == "extract_pull":
+            p = clamp(t / 1.15, 0, 1)
+            player.tilt = -.7 + math.sin(t * 24) * .025 * (1 - p)
+            self.button_position = tuple(a + (b - a) * p for a, b in zip(self.pull_origin, self.pull_target))
+            if p >= 1:
                 self.scene.button.eaten = self.scene.button_eaten = self.scene.time_unlocked = False
                 self.extracted = self.frozen = True
                 self.game.camera.shake_time = 0
                 self.audio.stop()
+                SceneAudio.freeze_world()
                 self.change("freeze")
         elif self.state == "freeze" and t >= 2.6:
             self.restart_iteration()
@@ -287,13 +341,15 @@ class ChaseStory:
     def restart_iteration(self):
         from levels.level2 import enter
         self.audio.stop()
+        SceneAudio.release_world()
         document = second_iteration_document(self.document)
         self.game.story_iteration = 2
         self.game.loop_message = self.message
         enter(self.game, document=document)
         scene, player = self.game.dungeon, self.game.player
         self.game.enter_stage("dungeon")
-        player.x, player.y = scene.button.button_x - 4, scene.button.y
+        offset_x, offset_y = getattr(self.game, "first_swallow_offset", None) or (-4, 0)
+        player.x, player.y = scene.button.x + offset_x, scene.button.y + offset_y
         player.velocity_x = player.velocity_y = player.tilt = player.sleep_amount = 0
         player.facing_direction = 1
         scene.pickup_origin = (player.x, player.y)
@@ -303,6 +359,8 @@ class ChaseStory:
         self.game.camera.y = player.y - 8
 
     def camera(self, camera, delta_time):
+        if self.distrust is not None:
+            return self.distrust.camera(camera, delta_time)
         reduced = getattr(self.game, "preferences", {}).get("reduced_motion", False)
         if self.state == "chase":
             camera.shake_time = 0 if not self.visible or reduced else .22
@@ -311,31 +369,101 @@ class ChaseStory:
             return False
         if self.frozen:
             return True
-        follow_camera(self.game, camera, delta_time, zoom=.75, height=.35)
+        if self.state in ("extract_pin", "extract_grip", "extract_pull"):
+            camera.zoom += (.36 - camera.zoom) * min(1, delta_time * 5)
+            focus = self.game.player.x + 1
+            camera.x += (focus - camera.visible_width * .5 - camera.x) * min(1, delta_time * 5)
+            camera.y += (self.return_y - 5 - camera.y) * min(1, delta_time * 5)
+        elif self.state in ("write", "approach", "last_words") and self.message:
+            camera.zoom += (.75 - camera.zoom) * min(1, delta_time * 3)
+            camera.x += (self.message[0] + 18.5 - camera.visible_width * .5 - camera.x) * min(1, delta_time * 4)
+            camera.y += (self.return_y - 10 - camera.y) * min(1, delta_time * 4)
+        else:
+            follow_camera(self.game, camera, delta_time, zoom=.75, height=.35)
         camera.shake_time = .6 if self.state == "collapse" and not reduced else 0
         return True
 
     def draw_stage(self, canvas):
+        if self.distrust is None:
+            from vents import draw_vent
+            for room in self.scene.layout:
+                if room["id"] in ("restoration", "loop_restoration"):
+                    draw_vent(canvas, room["left"] + 63, room["floor"] + 12)
+        if self.state == "collapse":
+            for index in range(5):
+                x = self.drop_x - 9 + index * 4
+                depth = self.state_time / .7 * (2 + index % 3)
+                canvas.line(x, self.fall_origin[1], x + 1, self.fall_origin[1] - depth, (38, 42, 42))
+        elif self.state == "fall":
+            for index in range(7):
+                x = self.drop_x - 10 + index * 3 + math.sin(index) * self.state_time
+                y = self.fall_origin[1] - 4 - (26 + index) * self.state_time ** 2
+                canvas.polygon([(x, y), (x + 2, y + 1), (x + 3, y - 1), (x + .5, y - 2)], (100, 112, 109))
         if self.message and self.message_progress > 0:
-            x, y = self.message
-            count = int(28 * self.message_progress)
-            lettering(canvas, "DON'T TRUST HIM."[:count], x, y + 3, (134, 31, 35), .4)
-            lettering(canvas, "KEEP IT ALIVE."[:max(0, count - 15)], x, y, (134, 31, 35), .4)
+            if not self.ink:
+                self.ink = blood_strokes(*self.message)
+            count = int(self.message_progress * len(self.ink)) if self.state == "write" else len(self.ink)
+            for start, end in self.ink[:count]:
+                canvas.rectangle(start[0], start[1], .34, .34, (134, 31, 35))
+            if self.state == "write":
+                start, end = self.ink[min(count, len(self.ink) - 1)]
+                paw = writing_target(self.ink, self.message_progress)
+                canvas.line(*start, *paw, (153, 38, 39))
         if self.wounded:
             player = self.game.player
             canvas.ellipse(player.x + 1, self.return_y + .2, 2.5, .4, (107, 24, 29))
         if self.visible and self.started:
-            draw_running_rat(canvas, self.rat.x, self.rat.y, self.run_clock,
-                             self.state == "chase" or self.state == "fatal_attack")
-        if self.state == "extract":
+            draw_running_rat(canvas, self.rat.x, self.rat.y, self.state_time if self.state == "extract_pin" else self.run_clock,
+                             self.state in ("chase", "fatal_attack", "extract_pin"),
+                             direction=1 if self.game.player.x >= self.rat.x else -1)
+        if self.state in ("extract_grip", "extract_pull") or self.extracted:
             player = self.game.player
-            t = clamp(self.state_time / .9, 0, 1)
-            canvas.line(self.rat.x + 12, self.rat.y + 3, player.x + 1, player.y + 1, (136, 96, 65))
-            canvas.circle(player.x + 1 - t * 4, player.y + 1 + t * 3, .7, (151, 231, 196))
+            wound = self.wound_position
+            button = self.button_position
+            # One paw pins the cat; the other unmistakably draws the component
+            # from its abdomen to an outstretched hand, away from the fur.
+            for shoulder, target, bend in (((self.rat.x + 10, self.rat.y + 4), (player.x + 1, player.y + 2.2), 1),
+                                            ((self.rat.x + 12, self.rat.y + 4.5), button, -1)):
+                elbow, hand = solve_limb(shoulder, target, 4.5, 4.5, bend=bend)
+                for start, end, color in ((shoulder, elbow, (145, 105, 73)), (elbow, hand, (172, 126, 87))):
+                    dx, dy = end[0] - start[0], end[1] - start[1]
+                    length = max(.001, math.hypot(dx, dy))
+                    nx, ny = -dy / length * .18, dx / length * .18
+                    canvas.polygon([(start[0] + nx, start[1] + ny), (end[0] + nx, end[1] + ny),
+                                    (end[0] - nx, end[1] - ny), (start[0] - nx, start[1] - ny)], color)
+                canvas.circle(*elbow, .24, (172, 126, 87))
+            canvas.circle(*button, .4, (183, 132, 92))
+            canvas.line(wound[0] - .5, wound[1], wound[0] + .6, wound[1] + .2, (138, 24, 30))
+            if self.state == "extract_pull" or self.extracted:
+                if self.state == "extract_pull" and self.state_time < .45:
+                    canvas.line(*wound, *button, (127, 28, 32), .7)
+                canvas.circle(*button, 1.7, (91, 219, 187), .16)
+                canvas.circle(*button, .95, (29, 79, 72))
+                canvas.circle(*button, .7, (157, 250, 208))
+                canvas.line(button[0] - .5, button[1], button[0] + .5, button[1], (237, 255, 231))
+                for side in (-1, 1):
+                    canvas.line(button[0] + side * .85, button[1] - .35,
+                                button[0] + side * .45, button[1] - .8, (201, 150, 105))
+            else:
+                canvas.circle(*button, .65, (143, 232, 187), .25)
+
+        if self.distrust is not None:
+            self.distrust.draw(canvas)
 
     def draw_overlay(self, canvas):
+        if self.distrust is not None:
+            self.distrust.draw_overlay(canvas)
         if self.frozen:
+            if self.state_time < .7:
+                return
             if not getattr(self.game, "preferences", {}).get("reduced_motion"):
-                canvas.distort_rows(self.state_time * 12)
-            alpha = clamp((self.state_time - 1.2) / 1, 0, 1)
+                canvas.distort_rows(self.state_time * 3, strength=clamp((self.state_time - .7) / .8, 0, 1))
+            t = self.state_time
+            if t < 1.8:
+                for index in range(7):
+                    y = canvas.y + canvas.world_height * ((index * .137 + t * .04) % 1)
+                    offset = math.sin(index * 17 + t * 9) * t * .5
+                    canvas.line(canvas.x, y, canvas.x + canvas.world_width, y + offset, (197, 223, 217), min(.35, t * .15))
+                canvas.tint((13, 22, 26), min(.5, t * .25))
+            alpha = clamp((t - 1.5) / .85, 0, 1)
             canvas.rectangle(canvas.x, canvas.y, canvas.world_width, canvas.world_height, (0, 0, 0), alpha)

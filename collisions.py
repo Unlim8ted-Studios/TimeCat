@@ -49,11 +49,15 @@ def support_height(game, x, width, maximum_y=None):
         solid.y + solid.height
         for solid in nearby_solids(game, x, width)
         if not solid.dead
+        and not hasattr(solid, "surface_height")
         and getattr(solid, "enabled", True)
         and not getattr(solid, "carried", False)
         and x + width - inset > solid.x
         and x + inset < solid.x + solid.width
     )
+    for solid in nearby_solids(game, x, width):
+        if hasattr(solid, "surface_height") and not solid.dead and getattr(solid, "enabled", True):
+            heights.extend(value for position in positions if (value := solid.surface_height(position)) is not None)
     if maximum_y is not None:
         heights = [
             height for height in heights if height is not None and height <= maximum_y
@@ -65,6 +69,10 @@ def overlap_depth(game, x, y, width, height, foot_clearance=0.6):
     """Measure solid overlap across the body, including ragged cliff edges."""
     depth = 0
     for solid in nearby_solids(game, x, width):
+        if hasattr(solid, "body_overlap"):
+            if not solid.dead and getattr(solid, "enabled", True):
+                depth = max(depth, solid.body_overlap(x, y, width, height, min(foot_clearance, height / 2)))
+            continue
         if (
             not solid.dead
             and getattr(solid, "enabled", True)

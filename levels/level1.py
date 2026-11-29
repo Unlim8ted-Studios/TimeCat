@@ -674,6 +674,8 @@ class GroundCollapse:
 
 
 def initialize(game, document=None):
+    from scene_audio import SceneAudio
+    SceneAudio(game).music("BeachDanceIntro-full-mysterious.wav", .35)
     from types import SimpleNamespace
     from entities import HouseProp
     from mechanics import PuzzleWorld

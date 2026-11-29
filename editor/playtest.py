@@ -26,6 +26,16 @@ def apply_editor_checkpoint(game):
         game.camera.x = game.player.x-game.camera.visible_width*.36
         game.camera.y = game.player.y-game.camera.visible_height*.2
         return
+    if identifier in ("interference", "temporal_core", "surveillance") or identifier.startswith("experimental_lab_"):
+        from story_finale import preview_finale
+        preview_finale(game, identifier)
+    if identifier.startswith("independent_lab_"):
+        from story_distrust import preview_branch
+        preview_branch(game, identifier)
+    elif identifier == "loop_restoration":
+        from story_distrust import preview_warning
+        preview_warning(game)
+        identifier = "restoration"
     scene = game.dungeon
     scene.button_eaten = scene.button.eaten = scene.time_unlocked = scene.gap_seen = (
         scene.power_hint_shown

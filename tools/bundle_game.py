@@ -17,14 +17,38 @@ if __package__ in (None, ""):
 
 # Dependency order for definitions needed when classes and defaults are evaluated.
 FILES = (
-    "helpers.py", "vector.py", "collisions.py", "render.py", "entities.py",
+    "helpers.py", "vector.py", "collisions.py", "render.py", "rig.py", "entities.py",
     "particles.py", "effects.py", "keyboard.py", "UI.py", "title_screen.py",
     "tools/__init__.py", "editor/__init__.py", "editor/art_library.py", "editor/entity_catalog.py",
-    "editor/level_data.py", "mechanics.py", "levels/__init__.py",
+    "editor/level_data.py", "timelapse.py", "mechanics.py", "levels/__init__.py",
     "levels/level1.py", "levels/level2.py", "levels/level3.py", "levels/level4.py",
     "levels/level5.py", "levels/level6.py", "levels/level7.py", "levels/level8.py",
-    "scene_audio.py", "levels/level9.py", "levels/level10.py", "levels/level11.py",
+    "scene_audio.py", "rat_poses.py", "story_chase.py", "vents.py", "story_distrust.py", "story_art.py", "story_finale.py", "levels/level9.py", "levels/level10.py", "levels/level11.py",
     "levels/level12.py", "levels/level13.py", "levels/level14.py",
+    "levels/level15.py",
+    "levels/level16.py",
+    "levels/level17.py",
+    "levels/level18.py",
+    "levels/level19.py",
+    "levels/level20.py",
+    "levels/level21.py",
+    "levels/level22.py",
+    "levels/level23.py",
+    "levels/level24.py",
+    "levels/level25.py",
+    "levels/level26.py",
+    "levels/level27.py",
+    "levels/level28.py",
+    "levels/level29.py",
+    "levels/level30.py",
+    "levels/level31.py",
+    "levels/level32.py",
+    "levels/level33.py",
+    "levels/level34.py",
+    "levels/level35.py",
+    "levels/level36.py",
+    "levels/level37.py",
+    "levels/level38.py",
     "game.py", "editor/playtest.py", "tools/tests/__init__.py",
     "tools/tests/pygame_preview.py", "tools/pygame_full.py", "main.py",
 )
@@ -236,7 +260,7 @@ def main():
     print("Exported: %s (%s bytes)" % (result, format(result.stat().st_size, ",")))
 
 
-CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss", "final_boss"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
+CHECK_SOURCE = '\ndef _bundle_check():\n    """Exercise all bundled levels and renderers without opening a window."""\n\n    class Input:\n        mouse_world = None\n        shift_held = False\n        def down(self, key): return False\n        def just_pressed(self, key): return False\n\n    count = 0\n    for name in ("forest", "collapse", "dungeon", "restoration", "timebox", "archive", "boss", "final_boss", "rat_chase_1", "warning", "independent_lab_2", "interference", "temporal_core", "surveillance"):\n        game = Game(Input(), 80, 36)\n        game.start_scene(name)\n        game.update(1 / 120)\n        canvas, hint = game.render_frame()\n        assert canvas.width == 80 and canvas.height == 36\n        count += 1\n    print("Bundle OK: %d scenes; %d authored sections." % (count, len(read_document()["levels"])))\n\n'
 
 if __name__ == "__main__":
     main()

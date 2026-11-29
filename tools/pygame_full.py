@@ -268,13 +268,14 @@ class NativeCanvas(VectorCommands):
         layer.fill((*color, round(clamp(amount, 0, 1) * 255)))
         self.surface.blit(layer, (0, 0))
 
-    def distort_rows(self, time):
+    def distort_rows(self, time, strength=1):
         source = self.surface.copy()
         for y in range(0, self.height, 3):
             offset = round(
                 math.sin(y * 0.06 - time * 18)
                 * (1.5 + math.sin(time * 9))
                 * self.scale
+                * strength
                 * 0.6
             )
             self.surface.blit(source, (offset, y), (0, y, self.width, 3))

@@ -43,3 +43,5 @@ def build_rat_chase_6(level):
     level.block('chase_last_floor_right', x=4918, y=-80, width=71, height=12)
     level.mark('chase_return_drop', x=4906, y=-68)
     level.block('rat_chase_6_ceiling', x=4749, y=-28, width=240, height=5)
+
+    level.block("chase_return_past_wall", x=4904, y=-68, width=5, height=40, timelines=["lab"])

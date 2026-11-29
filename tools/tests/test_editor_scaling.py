@@ -30,9 +30,9 @@ class ScalingTests(unittest.TestCase):
         self.assertTrue(world.switch())
         self.assertFalse(blocker.enabled)
 
-    def test_all_eight_levels_are_authorable_and_origin_stays_out_of_dungeon(self):
+    def test_all_sections_are_authorable_and_origin_stays_out_of_dungeon(self):
         document = read_document()
-        self.assertEqual(len(document["levels"]), 8)
+        self.assertTrue({"rat_chase_6", "loop_restoration"}.issubset({room["id"] for room in document["levels"]}))
         origin = next(level for level in document["levels"] if level["id"] == "origin")
         self.assertGreater(len(origin["objects"]), 200)
         origin["checkpoint"] = [-105, 0]
@@ -40,7 +40,7 @@ class ScalingTests(unittest.TestCase):
             game = Game(Keyboard())
             self.assertEqual(game.player.x, -105)
             game.enter_dungeon()
-            self.assertEqual(len(game.dungeon.layout), 7)
+            self.assertEqual(len(game.dungeon.layout), len(document["levels"]) - 1)
 
     def test_scaled_box_draw_matches_collision_size_and_restores_dimensions(self):
         box = Box(SimpleNamespace(timeline="moss"), 2, 2)

@@ -21,6 +21,12 @@ class Game(UI):
         from mechanics import SoftlockWatch
 
         self.recovery = None
+        self.story_iteration = 1
+        self.loop_message = None
+        self.first_swallow_offset = None
+        self.warning_seen = False
+        self.rat_encounters = []
+        self.finale_progress = {}
         self.softlock_watch = SoftlockWatch()
         self.entities = []
         self.terrain = []
@@ -132,13 +138,22 @@ class Game(UI):
             if sequence.finished:
                 self.recovery = None
             return
+        chase = getattr(self.dungeon, "chase", None)
+        if chase is not None and chase.frozen:
+            chase.update(delta_time)
+            return
         boss = getattr(self.dungeon, "boss", None)
         if boss is not None and boss.active and boss.hit_pause > 0:
             boss.hit_pause = max(0, boss.hit_pause - delta_time)
             return
         self.elapsed_time += delta_time
         self.flash_time = max(0, self.flash_time - delta_time)
+        previous_scene = self.dungeon
         self.update_story(delta_time)
+        if self.dungeon is not previous_scene:
+            return
+        if self.dungeon is not None and self.dungeon.chase.frozen:
+            return
         for entity in self.entities[:]:
             if not entity.dead and self.cutscene is None:
                 entity.update(self, delta_time)

@@ -6,6 +6,8 @@ def level_handlers():
         level9, level10, level11, level12, level13, level14,
         level15, level16, level17, level18, level19, level20,
         level21, level22, level23, level24,
+        level25, level26, level27, level28, level29, level30,
+        level31, level32, level33, level34, level35, level36, level37, level38,
     )
     return {
         "dungeon_intro": level2,
@@ -31,6 +33,21 @@ def level_handlers():
         "loop_collapsed_light": level22,
         "loop_past_gate": level23,
         "loop_restoration": level24,
+        "independent_lab_1": level25,
+        "independent_lab_2": level26,
+        "independent_lab_3": level27,
+        "independent_lab_4": level28,
+        "independent_lab_5": level29,
+        "independent_lab_6": level30,
+        "interference": level31,
+        "experimental_lab_1": level32,
+        "experimental_lab_2": level33,
+        "experimental_lab_3": level34,
+        "experimental_lab_4": level35,
+        "experimental_lab_5": level36,
+        "temporal_core": level37,
+        "surveillance": level38,
+
     }
 
 
@@ -49,6 +66,14 @@ def current_level(game):
 
 def start_scene(game, name):
     from levels import level1, level2
+    if name in ("truth", "ending"):
+        from story_finale import preview_finale
+        preview_finale(game, "surveillance", ending=name == "ending")
+        return
+    if name == "warning":
+        from story_distrust import preview_warning
+        preview_warning(game)
+        return
     if name in ("forest", "house", "origin", "hike", "eruption", "collapse"):
         level1.start(game, name)
     else:

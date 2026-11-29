@@ -49,7 +49,7 @@ def build_loop_dungeon_intro(level):
     level.prop('loop_object_015', x=4432, y=-160, seed=5)
     level.block('loop_block_mxpwscf', x=4456, y=-140, width=6, height=13, timelines=['lab'])
     level.block('loop_block_gj2medx', x=4456, y=-140, width=7, height=13, timelines=['moss'])
-    level.loop_rat('loop_rat', x=4278, y=-160, sleeping=True, hidden_until_button=True)
+    level.rat('loop_rat', x=4278, y=-160, sleeping=True, hidden_until_button=True)
     level.decoration('loop_rat_lever', kind='lever', x=4290, y=-160)
     level.door(
         'loop_rat_exit',

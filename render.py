@@ -164,10 +164,10 @@ class Canvas(VectorCommands):
             [mix(pixel, color, amount) for pixel in row] for row in self.pixels
         ]
 
-    def distort_rows(self, time):
+    def distort_rows(self, time, strength=1):
         for row_index, row in enumerate(self.pixels):
             offset = round(
-                math.sin(row_index * 0.7 - time * 18) * (1.5 + math.sin(time * 9))
+                math.sin(row_index * 0.7 - time * 18) * (1.5 + math.sin(time * 9)) * strength
             )
             if offset:
                 self.pixels[row_index] = row[-offset:] + row[:-offset]
@@ -221,6 +221,12 @@ class Camera:
         self.shake_time = 0
 
     def update(self, game, delta_time):
+        finale = getattr(game.dungeon, "finale", None)
+        if finale is not None and finale.camera(self, delta_time):
+            return
+        chase = getattr(game.dungeon, "chase", None)
+        if chase is not None and chase.camera(self, delta_time):
+            return
         from levels import current_level
         current_level(game).update_camera(game, self, delta_time)
 
@@ -713,7 +719,7 @@ class RotatedCanvas(VectorCommands):
 
 
 def draw_dungeon_materials(scene, game, canvas):
-    laboratory = scene.timeline == "lab"
+    laboratory = scene.timeline == "lab" or getattr(scene, "restored", False)
     draw_masonry(
         canvas,
         (canvas.x, canvas.y, canvas.world_width, canvas.world_height),

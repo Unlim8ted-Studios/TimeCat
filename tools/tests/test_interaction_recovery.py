@@ -93,7 +93,7 @@ class InteractionRecoveryTests(unittest.TestCase):
         self.assertTrue(self.game.recovery.softlock)
         self.game.update(2)
         self.assertFalse(self.game.recovery.restored)
-        self.game.update(1.7)
+        self.game.update(self.game.recovery.cover_at - 2 + .1)
         self.assertTrue(self.game.recovery.restored)
         self.game.update(1.2)
         self.assertIsNone(self.game.recovery)
@@ -132,7 +132,7 @@ class InteractionRecoveryTests(unittest.TestCase):
         self.assertTrue(self.game.recovery.softlock)
         self.game.update(2)
         self.assertFalse(self.game.recovery.restored)
-        self.game.update(1.7)
+        self.game.update(self.game.recovery.cover_at - 2 + .1)
         self.assertTrue(self.game.recovery.restored)
 
     def test_pocket_with_open_alternate_timeline_does_not_recover(self):

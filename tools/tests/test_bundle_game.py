@@ -57,7 +57,7 @@ print("Native export OK")
                 cwd=directory, capture_output=True, text=True, timeout=60,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn("Bundle OK: 8 scenes; 14 authored sections.", result.stdout)
+            self.assertIn("Bundle OK: 14 scenes; 38 authored sections.", result.stdout)
             self.assertEqual([path.name for path in Path(directory).iterdir()], ["game.py"])
 
     def test_includes_native_preview_but_no_editor_or_tests(self):

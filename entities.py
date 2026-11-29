@@ -487,7 +487,7 @@ class DungeonBlock(Entity):
     def draw(self, game, canvas):
         from render import draw_masonry
 
-        laboratory = game.dungeon is not None and game.dungeon.timeline == "lab"
+        laboratory = game.dungeon is not None and (game.dungeon.timeline == "lab" or getattr(game.dungeon, "restored", False))
         if getattr(self, "material", "slab") == "dirt":
             from render import draw_dirt
 
@@ -1749,6 +1749,15 @@ class Player(Entity):
                 art.path([('M', 0.46875, 0.25), ('L', 0.53125, 0.25), ('L', 0.53125, 0.21875), ('L', 0.59375, 0.21875), ('L', 0.59375, 0.1875), ('L', 0.53125, 0.1875), ('L', 0.53125, 0.21875), ('L', 0.46875, 0.21875), ('L', 0.46875, 0.1875), ('L', 0.40625, 0.1875), ('L', 0.40625, 0.21875), ('L', 0.46875, 0.21875), ('Z',)], (109, 72, 55))
                 art.path([('M', 0, 0.375), ('L', 0.09375, 0.375), ('L', 0.09375, 0.34375), ('L', 0.21875, 0.34375), ('L', 0.21875, 0.3125), ('L', 0.09375, 0.3125), ('L', 0.09375, 0.34375), ('L', 0, 0.34375), ('Z',), ('M', 0.03125, 0.21875), ('L', 0.125, 0.21875), ('L', 0.125, 0.25), ('L', 0.21875, 0.25), ('L', 0.21875, 0.21875), ('L', 0.125, 0.21875), ('L', 0.125, 0.1875), ('L', 0.03125, 0.1875), ('Z',), ('M', 0.78125, 0.34375), ('L', 0.90625, 0.34375), ('L', 0.90625, 0.375), ('L', 1, 0.375), ('L', 1, 0.34375), ('L', 0.90625, 0.34375), ('L', 0.90625, 0.3125), ('L', 0.78125, 0.3125), ('Z',), ('M', 0.78125, 0.25), ('L', 0.90625, 0.25), ('L', 0.90625, 0.21875), ('L', 0.96875, 0.21875), ('L', 0.96875, 0.1875), ('L', 0.875, 0.1875), ('L', 0.875, 0.21875), ('L', 0.78125, 0.21875), ('Z',)], (243, 212, 163))
             return
+        recovery = getattr(game, "recovery", None)
+        if getattr(self, "curl_amount", 0) > .75:
+            from timelapse import draw_curled_cat
+            draw_curled_cat(canvas, self, game.elapsed_time)
+            return
+        if recovery is not None and recovery.softlock and not recovery.restored and self.sleep_amount > .75:
+            from timelapse import draw_curled_cat
+            draw_curled_cat(canvas, self, recovery.time, recovery.timelapse.behavior != "still")
+            return
         moving = self.grounded and abs(self.velocity_x) > 2
         cadence = 22 if self.sprinting else 16
         phase = game.elapsed_time * cadence
@@ -1789,7 +1798,14 @@ class Player(Entity):
         canvas.pixel(*transform_point(3, 1.6), (65, 42, 36))
         for index, local_x in enumerate((-1.5, 1.4)):
             hip = transform_point(local_x, 0)
-            if self.wall_contact:
+            paw_target = getattr(self, "paw_targets", {}).get(index)
+            if paw_target is not None:
+                from rig import solve_limb
+                knee, foot = solve_limb(hip, paw_target, bend=-1 if index else 1)
+                canvas.line(*hip, *knee, self.color)
+                canvas.line(*knee, *foot, self.color)
+                canvas.circle(*foot, .18, self.fur_color((231, 178, 116)))
+            elif self.wall_contact:
                 wall_x = (
                     self.x + self.width + 0.05
                     if self.wall_contact > 0
@@ -1906,6 +1922,11 @@ class Tail(Entity):
                     node[1] = max(node[1], floor + 0.5)
 
     def draw(self, game, canvas):
+        recovery = getattr(game, "recovery", None)
+        if getattr(self.player, "curl_amount", 0) > .75:
+            return
+        if recovery is not None and recovery.softlock and not recovery.restored and self.player.sleep_amount > .75:
+            return
         if self.nodes:
             for index, (start, end) in enumerate(zip(self.nodes, self.nodes[1:])):
                 canvas.line(

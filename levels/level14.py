@@ -264,7 +264,7 @@ class RatBetrayal:
         x, y = rat.x, rat.y
         if low:
             from rat_poses import draw_running_rat
-            draw_running_rat(canvas, x, y, time, self.state == "lunge")
+            draw_running_rat(canvas, x, y, time, self.state == "lunge", direction=1 if self.game.player.x >= x else -1)
             return
         reduced = getattr(self.game, "preferences", {}).get("reduced_motion", False)
         if self.state == "laughter" and not reduced:
@@ -324,6 +324,8 @@ def start(game):
 
 def reset(scene, game):
     scene.betrayal.reset()
+    scene.chase.started = scene.chase.visible = False
+    scene.chase.change("dormant")
 
 
 def update_game(game, delta_time):

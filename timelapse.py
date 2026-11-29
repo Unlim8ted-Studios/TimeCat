@@ -7,6 +7,24 @@ from entities import Decoration, Tail
 from helpers import clamp
 
 
+def draw_curled_cat(canvas, player, time, breathing=True):
+    x, y = player.x, player.y
+    breath = math.sin(time * 3) * .07 if breathing else 0
+    fur = player.color
+    light = player.fur_color((213, 145, 83))
+    dark = player.fur_color((133, 79, 43))
+    canvas.ellipse(x + 1.8, y + 1.35, 2.5, 1.35 + breath, fur)
+    canvas.ellipse(x + 1.8, y + 1.1, 1.7, .8 + breath, light)
+    for index in range(20):
+        angle = .25 + index / 19 * math.pi * 1.65
+        canvas.circle(x + 1.5 + math.cos(angle) * 2.2,
+                      y + 1.1 + math.sin(angle) * .85, .35, dark)
+    canvas.ellipse(x + 3.3, y + 1.35, 1.1, .95, light)
+    canvas.polygon([(x + 2.6, y + 1.8), (x + 2.7, y + 2.8), (x + 3.3, y + 2)], fur)
+    canvas.line(x + 3.3, y + 1.6, x + 3.9, y + 1.5, (77, 46, 31))
+    canvas.line(x + 2.9, y + .3, x + 4, y + .3, light)
+
+
 class TrappedTimelapse:
     duration = 9.0
 
@@ -66,11 +84,14 @@ class TrappedTimelapse:
         floor = support_height(game, player.x + allowed, player.width, player.y + .7)
         edge = floor is None or abs(floor - player.y) > 1
         far = abs(player.x + allowed - self.origin[0]) > 26
-        if edge or far or abs(allowed) < abs(desired) * .2:
+        if abs(allowed) < abs(desired) * .2:
             self.scratching = 1.1
             wall_x = player.x + (player.width if self.direction > 0 else 0)
             self.marks.append((wall_x, player.y + 1.5))
             self.marks = self.marks[-12:]
+        elif edge or far:
+            self.direction *= -1
+            player.velocity_x = 0
         else:
             player.move(allowed, 0)
             player.velocity_x = self.direction * 7

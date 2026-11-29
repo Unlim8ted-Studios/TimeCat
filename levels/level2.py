@@ -148,6 +148,8 @@ class IntroLevel(ButtonEating):
             and abs(game.player.y - self.button.y) < 5
         )
         if self.button_in_reach:
+            if getattr(game, "first_swallow_offset", None) is None:
+                game.first_swallow_offset = (game.player.x - self.button.x, game.player.y - self.button.y)
             self.pickup_time = 0
             self.pickup_origin = (game.player.x, game.player.y)
             game.player.velocity_x = game.player.velocity_y = 0
@@ -380,6 +382,8 @@ def build_dungeon_intro(level):
 
 
 def enter(game, arrival_delay=0, document=None):
+    from scene_audio import SceneAudio
+    SceneAudio.stop_music()
     from entities import Tail
     from levels import create_session
     for system in game.particle_systems:

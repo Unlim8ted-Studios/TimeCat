@@ -93,7 +93,7 @@ class UI:
     def render_frame(self, canvas=None):
         """Produce pixels and HUD text independently of the output backend."""
         background = (
-            ((115, 137, 149) if self.dungeon.timeline == "lab" else (13, 24, 18))
+            ((115, 137, 149) if (self.dungeon.timeline == "lab" or getattr(self.dungeon, "restored", False)) else (13, 24, 18))
             if self.dungeon is not None
             else (65, 112, 125)
         )
@@ -143,9 +143,12 @@ class UI:
                     (12, 17, 23),
                     1 - self.elapsed_time,
                 )
-        if self.dungeon is not None:
+        finale = getattr(self.dungeon, "finale", None)
+        hide_hud = finale is not None and finale.active and finale.state in ("recording", "trapped", "ending", "credits", "done")
+        if self.dungeon is not None and not self.dungeon.chase.frozen and not hide_hud:
             date = "November 11" if self.dungeon.timeline == "lab" else "November 12"
-            hint = date + (" | " + hint if hint else "")
+            power = " [F]" if self.dungeon.button_eaten and self.dungeon.time_unlocked else ""
+            hint = date + power + (" | " + hint if hint else "")
         if self.recovery is not None:
             self.recovery.draw(self, canvas)
             hint = (
