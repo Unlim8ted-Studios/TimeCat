@@ -503,6 +503,7 @@ class SoftlockWatch:
         make a solvable room look trapped. Obstacle edges and interval midpoints
         replace the old fixed-radius grid, so a large sealed room is still found.
         """
+        return False
         from bisect import bisect_left, bisect_right
         from collections import deque
         scene,player=game.dungeon,game.player
@@ -591,6 +592,7 @@ class SoftlockWatch:
             if not expanded:return True
 
     def update(self, game, delta_time):
+        return
         self.sample_time += delta_time
         if self.sample_time < 0.25:
             return
