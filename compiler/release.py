@@ -73,9 +73,9 @@ def stage(destination,root=ROOT):
         if data["level"].get("scene")!="origin":levels[data["level"]["id"]]=module
         target=source/"levels"/(path.stem+".py");target.parent.mkdir(exist_ok=True)
         target.write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
-    engine_files=["main.py","game.py","mechanics.py","helpers.py","collisions.py","vector.py","render.py","rig.py","effects.py","particles.py","keyboard.py","UI.py","title_screen.py","scene_audio.py"]
-    engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor") for path in (Path(root)/package).glob("*.py")]
-    engine_files += ["entities/__init__.py","levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/tests/__init__.py","tools/tests/pygame_preview.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
+    engine_files=["main.py","game.py","mechanics.py","helpers.py","collisions.py","vector.py","rig.py","effects.py","particles.py","keyboard.py","UI.py","title_screen.py","scene_audio.py"]
+    engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render") for path in (Path(root)/package).glob("*.py")]
+    engine_files += ["entities/__init__.py","levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
     for filename in engine_files:
         path=source/filename;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
@@ -164,9 +164,56 @@ def compile_content(source,destination,manifest,workers=2):
 
 
 def compile_engine(source,destination,manifest):
-    extra=["--mode=standalone","--output-filename=TimeCat.exe" if os.name=="nt" else "--output-filename=TimeCat",
-           "--include-package=pygame","--include-package=pygame_gui","--include-package-data=pygame_gui","--include-package-data=i18n","--include-package=cryptography","--include-package=editor","--include-module=compiler.generate","--include-module=compiler.audio","--include-package=content",
-           "--include-data-file="+str(source/"editor/index.html")+"=editor/index.html","--include-data-dir="+str(source/"editor/web")+"=editor/web","--include-data-dir="+str(source/"editor/docs")+"=editor/docs","--include-module=_release_manifest","--include-module=tools.release_smoke","--nofollow-import-to=entities_impl","--nofollow-import-to=compiler.release","--nofollow-import-to=compiler.__main__","--nofollow-import-to=nuitka","--nofollow-import-to=pygame.tests","--nofollow-import-to=pygame.examples"]
+    pyg = True  # Change to your logic
+
+    extra = [
+        "--mode=standalone",
+    ]
+
+    # Windows-specific options
+    if os.name == "nt":
+        extra.append("--output-filename=TimeCat.exe")
+        extra.append(f"--windows-icon-from-ico={source / 'compiler/icon.ico'}")
+        if pyg:
+            extra.append("--windows-console-mode=disable")
+        else:
+            extra.append("--windows-console-mode=enable")
+    else:
+        extra.append("--output-filename=TimeCat")
+        if not pyg:
+            #handle non-windows console behavior?
+            pass
+
+    if pyg:
+        extra.extend(
+        [
+        "--include-package=pygame",
+        "--include-package=pygame_gui",
+        "--include-package-data=pygame_gui",
+        ])
+
+    # Cross-platform packages, modules, and data files
+    extra.extend([
+        "--include-package-data=i18n",
+        "--include-package=cryptography",
+        "--include-package=editor",
+        "--include-package=render",
+        "--include-module=compiler.generate",
+        "--include-module=compiler.audio",
+        "--include-package=content",
+        f"--include-data-file={source / 'editor/index.html'}=editor/index.html",
+        f"--include-data-files={source / 'compiler/icon-4.png'}=compiler/icon-4.png",
+        f"--include-data-dir={source / 'editor/web'}=editor/web",
+        f"--include-data-dir={source / 'editor/docs'}=editor/docs",
+        "--include-module=_release_manifest",
+        "--include-module=tools.release_smoke",
+        "--nofollow-import-to=entities_impl",
+        "--nofollow-import-to=compiler.release",
+        "--nofollow-import-to=compiler.__main__",
+        "--nofollow-import-to=nuitka",
+        "--nofollow-import-to=pygame.tests",
+        "--nofollow-import-to=pygame.examples",
+    ])
     from content.modules import LIBRARIES
     extra += ["--include-module="+name for name in LIBRARIES]
     # Dependencies imported only by .tcat modules are invisible to engine analysis.

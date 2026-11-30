@@ -1,3 +1,10 @@
+import os
+
+os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
+if os.name == "nt":
+    import ctypes
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("timecat.game.1.0")
+    
 import sys, time
 import argparse
 from game import Game
@@ -91,7 +98,7 @@ def main(arguments=None):
             parser.error("Choose --pygame or --pygame-full.")
         if options.window_width < 640 or options.window_height < 360:
             parser.error("Full-resolution windows must be at least 640 x 360.")
-        from tools.pygame_full import run
+        from render.render_full import run
 
         run(options.scene or "forest", options.window_width, options.window_height, show_title=options.scene is None)
         return
@@ -102,7 +109,7 @@ def main(arguments=None):
             )
         try:
             import pygame
-            from tools.tests.pygame_preview import run_preview
+            from render.render_pygame import run_preview
             run_preview(options.scene or "forest", options.width, options.height, options.scale, show_title=options.scene is None)
             return
         except (ImportError, pygame.error if "pygame" in locals() else ImportError) as error:

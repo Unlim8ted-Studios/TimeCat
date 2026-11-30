@@ -12,7 +12,7 @@ if importlib.util.find_spec("pygame"):
 else:
     pygame = None
 
-from tools.tests.pygame_preview import PygameInput, PygameRenderer, create_game, run_preview
+from render.render_pygame import PygameInput, PygameRenderer, create_game, run_preview
 from render import Canvas
 
 
@@ -119,7 +119,7 @@ class PygamePreviewTests(unittest.TestCase):
         clock.tick.return_value = 16
         clock.get_fps.return_value = 60
         with patch(
-            "tools.tests.pygame_preview.create_game", side_effect=[first, second]
+            "render.render_pygame.create_game", side_effect=[first, second]
         ) as create, patch.object(PygameRenderer, "draw"), patch.object(
             pygame.event, "get", side_effect=frames
         ), patch.object(

@@ -32,7 +32,8 @@ def write_profile(data):
 
 
 class TitleMenu:
-    def __init__(self,profile=None):
+    def __init__(self,terminal=False,profile=None):
+        self.terminal=terminal
         self.profile=read_profile() if profile is None else profile
         self.page="title";self.index=0;self.message="";self.result=None;self.done=False
         self.settings=self.profile.setdefault("settings",{})
@@ -45,7 +46,7 @@ class TitleMenu:
     def entries(self):
         if self.page=="settings":return ["Frame limit: "+str(self.settings["fps"]),"Dialogue speed: "+str(self.settings["text_speed"]),"Reduced motion: "+("On" if self.settings["reduced_motion"] else "Off"),"Back"]
         if self.page=="saves":return ["Slot "+str(i)+": "+self.profile["saves"].get(str(i),{}).get("label","Empty") for i in range(1,4)]+["Back"]
-        return ["Start","Saves","Settings","Level editor (coming soon)","Quit"]
+        return ["Start","Saves","Settings","Level editor" + "" if not self.terminal else "(not available in terminal)","Quit"]
 
     def key(self,key):
         if key in ("up","w"):self.index=(self.index-1)%len(self.entries())
@@ -120,7 +121,7 @@ def terminal_title(keyboard):
         keyboard.update()
         keys=set(getattr(keyboard,"pressed_keys",()))
         for key in keys:menu.key(key)
-        rows=["", "             A S C I I C A T", "", "             "+menu.page.upper(),""]
+        rows=["", "             TimeCat", "", "             "+menu.page.upper(),""]
         rows += [("          > " if i==menu.index else "            ")+entry for i,entry in enumerate(menu.entries())]
         rows += ["", "       W/S or arrows: select | Enter: confirm", "       A/D: change setting | Esc: back", "", "       Saves resume at the chamber checkpoint."]
         frame="\x1b[H"+"\r\n".join(line.ljust(72) for line in rows)
@@ -149,13 +150,13 @@ def pygame_title(pygame,screen):
         screen.fill((12,23,25));w,h=screen.get_size()
         # Warm window light against a quiet laboratory silhouette.
         for i in range(12):pygame.draw.rect(screen,(17+i*2,31+i*2,31+i),(w//2-210+i*8,0,420-i*16,h))
-        screen.blit(large.render("ASCIICat",True,(244,218,155)),(w//2-140,max(15,h//2-200)))
+        screen.blit(large.render("TimeCat",True,(244,218,155)),(w//2-140,max(15,h//2-200)))
         title=small.render(menu.page.upper(),True,(166,198,185));screen.blit(title,(w//2-title.get_width()//2,h//2-115))
         rects=[]
         for i,entry in enumerate(menu.entries()):
             rect=pygame.Rect(w//2-200,h//2-80+i*45,400,38);rects.append(rect)
             selected=i==menu.index;pygame.draw.rect(screen,(92,106,74) if selected else (23,39,39),rect,border_radius=5)
-            color=(128,141,131) if menu.page=="title" and i==3 else (249,236,198) if selected else (197,218,207)
+            color=(249,236,198) if selected else (197,218,207)
             label=font.render(entry,True,color);screen.blit(label,(rect.x+15,rect.y+8))
         label=small.render("Arrows / W,S: select   Enter: confirm   Esc: back",True,(173,193,180));screen.blit(label,(w//2-label.get_width()//2,h-42))
         pygame.display.flip();clock.tick(60)

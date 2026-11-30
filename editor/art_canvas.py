@@ -199,7 +199,7 @@ class ArtCanvas:
     def draw(self):
         if self.closed:return
         from render import Camera
-        from tools.pygame_full import NativeCanvas,ArtworkCache
+        from render.render_full import NativeCanvas,ArtworkCache
         if self.changed:
             from editor.object_art import compile_art
             result=compile_art({"shapes":self.shapes,"aspect":self.aspect});namespace={};exec(compile(result["code"],"<art-preview>","exec"),namespace)

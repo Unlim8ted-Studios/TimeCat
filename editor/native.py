@@ -17,9 +17,9 @@ COLORS={"execution":(235,235,235),"number":(119,213,142),"boolean":(220,95,106),
 
 
 class Editor:
-    def __init__(self, pygame, path, size=(1600,1000)):
+    def __init__(self, pygame, path, size=(1600,1000), screen=None):
         self.pg=pygame;pygame.display.init();pygame.font.init()
-        self.screen=pygame.display.set_mode(size,pygame.RESIZABLE)
+        self.screen=screen if screen is not None else pygame.display.set_mode(size,pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat | World + Nodes")
         self.font=pygame.font.SysFont('segoeui',14);self.small=pygame.font.SysFont('segoeui',12)
         path=Path(path)
@@ -44,7 +44,7 @@ class Editor:
             from editor.widgets import Widgets
             self.ui=Widgets(self)
         except ImportError:pass
-        from tools.tests.pygame_preview import PygameInput, PygameRenderer
+        from render.render_pygame import PygameInput, PygameRenderer
         self.keyboard=PygameInput(pygame);self.renderer=PygameRenderer(pygame,self.screen)
         self.camera=None;self.rebuild()
         if self.project.level and self.project.level['id']=='rat_chase_6':self.open_path(path)
@@ -653,8 +653,9 @@ class Editor:
         if self.ui:self.ui.draw()
         pg.display.flip()
 
-    def tick(self):
-        elapsed=min(.1,self.clock.tick(60)/1000);events=self.pg.event.get()
+    def tick(self, events=None, elapsed=None):
+        if elapsed is None:elapsed=min(.1,self.clock.tick(60)/1000)
+        if events is None:events=self.pg.event.get()
         for event in events:
             if event.type==self.pg.MOUSEBUTTONDOWN and event.button==1:
                 previous=getattr(self,"_last_click",None);now=self.pg.time.get_ticks()
@@ -672,7 +673,7 @@ class Editor:
                 try:self.timeline_panel.tick(elapsed)
                 except Exception as error:self.timeline_panel.playing=False;self.status='Timeline: '+str(error)
         self.keyboard.update(events if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None) else [])
-        if self.playing:
+        if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None):
             self.accumulator+=elapsed
             while self.accumulator>=1/120:
                 try:self.game.update(1/120,self.keyboard.pressed_keys)

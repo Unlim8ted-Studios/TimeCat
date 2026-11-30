@@ -49,8 +49,8 @@ FILES = (
     "levels/level36.py",
     "levels/level37.py",
     "levels/level38.py",
-    "game.py", "editor/playtest.py", "tools/tests/__init__.py",
-    "tools/tests/pygame_preview.py", "tools/pygame_full.py", "main.py",
+    "game.py", "editor/playtest.py",
+    "render/render_pygame.py", "render/render_full.py", "main.py",
 )
 
 
@@ -197,12 +197,16 @@ def runtime_sources():
     sources = {}
     for file in FILES:
         module = module_name(file)
+        if file == "render.py":
+            sources[module] = (ROOT / "render/render.py").read_text(encoding="utf-8") + "\n" + (ROOT / "render/render_terminal.py").read_text(encoding="utf-8")
+            continue
         try:
             sources[module] = generated_source(module)
         except KeyError:
             sources[module] = (ROOT / file).read_text(encoding="utf-8-sig")
     # Generated official graphs are compiled away in the portable Python export.
     sources["content"] = ""
+    sources["content.operations"] = (ROOT / "content/operations.py").read_text(encoding="utf-8")
     sources["content.graph"] = (ROOT / "content/graph.py").read_text(encoding="utf-8")
     # Editing and filesystem discovery do not belong in the playable export.
     sources["editor.art_library"] = """
@@ -228,7 +232,7 @@ def load_class(name):
     lines=sources["levels"].splitlines(keepends=True);lines[function.lineno-1:function.end_lineno]=[replacement];sources["levels"]="".join(lines)
     sources["compiler"]=""
     sources["compiler.audio"]="def official_audio(name):\n    return None\n"
-    sources["content.files"]="from pathlib import Path\nROOT=Path('.')\n"
+    sources["content.files"]="from pathlib import Path\nROOT=Path('.')\nENGINE_ROOT=ROOT\n"
     sources["editor.playtest"] = "def apply_editor_checkpoint(game):\n    pass\n"
     source = sources["editor.level_data"]
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "read_document")
@@ -264,7 +268,7 @@ def build(output=ROOT / "dist/asciicat_single.py"):
         if "." in module:
             parent, name = module.rsplit(".", 1)
             chunks.append("_file_" + prefix(parent) + "." + name + " = _file_" + prefix(module) + "\n")
-    chunks.append("\nGame = game_Game\nmain = main_main\nread_document = editor_level_data_read_document\nNativeCanvas = tools_pygame_full_NativeCanvas\nArtworkCache = tools_pygame_full_ArtworkCache\ncreate_game = tools_tests_pygame_preview_create_game\n")
+    chunks.append("\nGame = game_Game\nmain = main_main\nread_document = editor_level_data_read_document\nNativeCanvas = render_render_full_NativeCanvas\nArtworkCache = render_render_full_ArtworkCache\ncreate_game = render_render_pygame_create_game\n")
     chunks.append(CHECK_SOURCE)
     chunks.append('\nif __name__ == "__main__":\n    import sys\n    if "--bundle-check" in sys.argv:\n        _bundle_check()\n    else:\n        main()\n')
     text = "".join(chunks)

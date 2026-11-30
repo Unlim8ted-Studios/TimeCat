@@ -172,7 +172,8 @@ class Game(UI):
                         callback=getattr(handler,"timecat_graph_spawn",None)
                         if callback:callback(self.dungeon,self,delta_time,payload={"entity":entity})
                 entity.update(self, delta_time)
-                if hasattr(entity,"timecat_event") and self.dungeon is not None:
+                if (getattr(entity,"_graph_collision",None) is not None or
+                    getattr(entity,"__timecat_graph_entity__",False)) and self.dungeon is not None:
                     from helpers import overlaps
                     from collisions import nearby_solids
                     candidates=[self.player]+list(nearby_solids(self,entity.x,entity.width))

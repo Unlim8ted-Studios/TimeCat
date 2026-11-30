@@ -1,8 +1,6 @@
 # TimeCat Editor
 
-Create worlds, puzzles, characters, animations and cutscenes using a single visual programming environment. Levels and custom entities are editable `.timecat` projects; you do not need to write Python to create game content.
-
-![The world and node workspace](assets/workspace.svg)
+Create worlds, puzzles, characters, animations and cutscenes using a single visual programming environment. Levels and custom entities are editable `.timecat` projects;
 
 ## Documentation
 
