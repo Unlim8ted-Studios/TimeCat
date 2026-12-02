@@ -752,6 +752,10 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
         from title_screen import pygame_title,configure_game
         choice=pygame_title(pygame,screen) if show_title and max_frames is None else None
         if show_title and max_frames is None and choice is None:return
+        if choice and choice.get("action") == "editor":
+            from editor.native import run_in_window
+            run_in_window(pygame, screen)
+            return
         screen=pygame.display.get_surface();renderer.screen=screen
         keyboard = PygameInput(pygame)
         viewport_height = max(

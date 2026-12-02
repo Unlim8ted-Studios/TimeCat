@@ -46,7 +46,7 @@ class TitleMenu:
     def entries(self):
         if self.page=="settings":return ["Frame limit: "+str(self.settings["fps"]),"Dialogue speed: "+str(self.settings["text_speed"]),"Reduced motion: "+("On" if self.settings["reduced_motion"] else "Off"),"Back"]
         if self.page=="saves":return ["Slot "+str(i)+": "+self.profile["saves"].get(str(i),{}).get("label","Empty") for i in range(1,4)]+["Back"]
-        return ["Start","Saves","Settings","Level editor" + "" if not self.terminal else "(not available in terminal)","Quit"]
+        return ["Start","Saves","Settings","Level editor" if not self.terminal else "Level editor (graphical only)","Quit"]
 
     def key(self,key):
         if key in ("up","w"):self.index=(self.index-1)%len(self.entries())
@@ -72,8 +72,9 @@ class TitleMenu:
             elif self.index==0:self.result={"slot":"1","saved":None,"settings":dict(self.settings)};self.done=True
             elif self.index==1:self.page="saves";self.index=0
             elif self.index==2:self.page="settings";self.index=0
+            elif self.index==3 and not self.terminal:self.result={"action":"editor","settings":dict(self.settings)};self.done=True
             elif self.index==4:self.done=True
-        # The editor button deliberately has no action yet.
+
 
 
 def configure_game(game,choice):

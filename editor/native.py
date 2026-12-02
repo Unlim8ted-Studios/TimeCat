@@ -12,14 +12,17 @@ from content.ir import unpack_literal
 from editor.project import Project, definition_path, create_entity
 from content.ids import new_id
 
-COLORS={"execution":(235,235,235),"number":(119,213,142),"boolean":(220,95,106),"string":(204,128,211),
-        "vector":(227,203,101),"color":(132,174,241),"entity":(96,196,220),"geometry":(232,155,93),"any":(160,169,180)}
+COLORS={"execution":(230,237,232),"number":(164,212,129),"boolean":(236,129,148),"string":(204,155,229),
+        "color":(142,185,245),"vector":(230,203,123),"entity":(122,209,215),"geometry":(233,169,113),
+        "any":(179,191,196),"array":(159,183,231),"dictionary":(189,166,223)}
 
 
 class Editor:
     def __init__(self, pygame, path, size=(1600,1000), screen=None):
         self.pg=pygame;pygame.display.init();pygame.font.init()
         self.screen=screen if screen is not None else pygame.display.set_mode(size,pygame.RESIZABLE)
+        if screen is not None and (screen.get_width()<1100 or screen.get_height()<720):
+            self.screen=pygame.display.set_mode((max(1100,screen.get_width()),max(720,screen.get_height())),pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat | World + Nodes")
         self.font=pygame.font.SysFont('segoeui',14);self.small=pygame.font.SysFont('segoeui',12)
         path=Path(path)
@@ -27,16 +30,18 @@ class Editor:
             from content.projects import activate
             activate(path.parent.parent)
         self.project=Project(path);self.projects={self.project.path.resolve():self.project};self.stack=[];self.group='graph' if self.project.level else 'logic' if self.project.data.get('logic') else 'update';self.syntax_root=None
+        self.world_owner=self.project if self.project.level else None
         self.preview_timeline="moss"
-        self.game_view=True;self.preview_audio=False;self.nodes_visible=True
-        self.node_ratio=.46;self.sidebar_width=220;self.inspector_width=280
+        self.game_view=True;self.preview_audio=False;self.nodes_visible=False
+        self.snap=1.;self.selection=set();self.node_selection=set();self.play_from_cursor=False;self.play_mode="Pygame / terminal pixels";self.last_world_click=None;self.timeline_view="stacked"
+        self.node_ratio=.52;self.sidebar_width=215;self.inspector_width=295
         self.toolbar_bottom=68
         self.pan=[20,20];self.zoom=1.;self.node_scroll=0;self.selected=None;self.object_id=None
         self.drag=None;self.wire=None;self.playing=False;self.status="Ready";self.running=True
         self.palette=None;self.palette_filter="";self.palette_scroll=0
         self.timeline_panel=None
         self.input_text=None;self.input_callback=None;self.input_label="";self.input_multiline=False
-        self.clock=pygame.time.Clock();self.accumulator=0
+        self.clock=pygame.time.Clock();self.accumulator=0;self.watch_elapsed=0
         from editor.world_tools import SpatialTools
         self.spatial=SpatialTools(self)
         self.ui=None
@@ -49,15 +54,27 @@ class Editor:
         self.camera=None;self.rebuild()
         if self.project.level and self.project.level['id']=='rat_chase_6':self.open_path(path)
 
+    @property
+    def display_level(self):
+        return self.project.level or (self.world_owner.level if self.world_owner else None)
+
+    def activate_world(self):
+        if self.project.level or not self.world_owner:return
+        self.stack.append((self.project,self.group,self.syntax_root))
+        self.project=self.world_owner;self.group='graph';self.syntax_root=None;self.selected=None
+        if self.ui:self.ui.refresh_panels(force=True)
+
     def regions(self):
         w,h=self.screen.get_size()
         left=self.sidebar_width;right=w-self.inspector_width
         top=self.toolbar_bottom+33;width=max(250,right-left);height=h-top-35;split=top+int(height*(1-self.node_ratio))
         if not self.nodes_visible:return self.pg.Rect(left,top,width,max(120,height)),self.pg.Rect(left,h-32,width,0)
         reserve=235 if self.timeline_panel and self.group==self.timeline_panel.path else 0
-        return self.pg.Rect(left,top,width,max(120,split-top)),self.pg.Rect(left,split+26,width,max(60,h-split-58-reserve))
+        node_inspector=175 if w<1150 else 220
+        return self.pg.Rect(left,top,width,max(120,split-top)),self.pg.Rect(left,split+(68 if width<760 else 36),max(150,width-node_inspector),max(60,h-split-(100 if width<760 else 68)-reserve))
 
     def rebuild(self):
+        self._preview_dirty=False
         from scene_audio import SceneAudio
         SceneAudio.stop_music()
         if self.pg.mixer.get_init():self.pg.mixer.stop()
@@ -93,7 +110,7 @@ class Editor:
         definition=None
         if level is None:
             definition=self.project.data.get("id")
-            parent=next((project for project,_,_ in reversed(self.stack) if project.level),None)
+            parent=next((project for project,_,_ in reversed(self.stack) if project.level),None) or self.world_owner
             if parent:level=parent.level
             else:
                 from editor.entity_catalog import CATALOG
@@ -120,11 +137,44 @@ class Editor:
                 actor=create_actor(scene.puzzles,{"entity_class":definition,"x":level["checkpoint"][0]+10,"y":level["floor"],"settings":{}})
                 actor.editor_id="entity_preview";actor.level_id=level["id"];scene.puzzles.level_objects[actor.editor_id]=actor
         self.game.cutscene=None
+        if level.get('scene')=='origin':self.game.player.sleep_amount=0;self.game.enter_stage('hike')
         self.game._timecat_debug_enabled=True
         self.game.camera.x=level["checkpoint"][0]-30;self.game.camera.y=level["checkpoint"][1]-10
         if self.camera:self.game.camera.x,self.game.camera.y,self.game.camera.zoom=self.camera
         self.status="Engine preview rebuilt"
+        if self.selected:self.selected=next((node for node in self.graph().get('nodes',[]) if node['id']==self.selected['id']),None)
         if self.ui:self.ui.refresh_panels(force=True)
+
+    def follow_game(self,game):
+        """Keep the workshop on the room currently being played without dropping drafts."""
+        from content.files import ROOT as root
+        level=getattr(getattr(game,'dungeon',None),'active_data',None)
+        identifier=level['id'] if level else 'origin'
+        if self.display_level and self.display_level['id']==identifier:return
+        from content.levels import level_files
+        path=next((path for path in level_files(root/'levels') if read(path)['level']['id']==identifier),None)
+        if path:self.open_path(path)
+
+    def watch_files(self,elapsed):
+        self.watch_elapsed+=elapsed
+        blocked=self.ui and (self.ui.modal is not None or self.ui.art is not None and not self.ui.art.closed)
+        if self.watch_elapsed<1 or self.playing or blocked:return
+        self.watch_elapsed=0
+        from content.files import revision
+        projects=[self.project]
+        if self.world_owner and self.world_owner is not self.project:projects.append(self.world_owner)
+        for project in projects:
+            stamp=revision(project.path)
+            if stamp==project.revision:continue
+            if project.dirty:
+                self.status='External .timecat edits detected; Save merges independent changes.'
+                continue
+            replacement=Project(project.path);self.projects[project.path.resolve()]=replacement
+            if project is self.project:self.project=replacement
+            if project is self.world_owner:self.world_owner=replacement
+            self.camera=(self.game.camera.x,self.game.camera.y,self.game.camera.zoom);self.rebuild()
+            if self.selected:self.selected=next((node for node in self.graph()['nodes'] if node['id']==self.selected['id']),None)
+            self.status='Reloaded external changes: '+project.path.name
 
     def save_all(self):
         self.projects[self.project.path.resolve()]=self.project
@@ -183,15 +233,27 @@ class Editor:
         if not self.syntax():
             result=ports(node,output)
             if node.get("op")=="entity.instance":
-                keep={"entity","position","x","y"}
-                definition=node.get("definition","")
-                if definition in ("plate","PressurePlate","ExampleButton"):keep.add("pressed")
-                if definition in ("door","Door","ExampleDoor"):keep.add("open")
-                if definition in ("piston","Piston"):keep.add("powered" if output else "signal")
-                for link in self.graph().get("links",[]):
-                    endpoint=link["from" if output else "to"]
-                    if endpoint[0]==node["id"]:keep.add(endpoint[1])
-                result={key:value for key,value in result.items() if key in keep}
+                from content.graph import ENTITY_PORTS
+                signature=getattr(self,'_entity_stamp',None)
+                if getattr(self,'_port_stamp',None)!=signature:
+                    from editor.node_api import catalog
+                    from types import SimpleNamespace
+                    self._port_definitions={item['id']:item for item in catalog(SimpleNamespace(art_path=self.project.path.parent.parent/'entities'))}
+                    self._port_stamp=signature
+                definition=self._port_definitions.get(node.get('definition'),{})
+                edited=next((project.data for project in self.projects.values() if project.data.get('id')==node.get('definition')),None)
+                if edited:definition={**definition,'properties':edited.get('properties',edited.get('public',{}).get('properties',{}))}
+                result={'entity':'entity','position':'vector','x':'number','y':'number'}
+                for name,property in {**definition.get('properties',{}),**node.get('sockets',{})}.items():
+                    if name not in ('game','world','encounter','player'):
+                        result[name]=ENTITY_PORTS.get(name,property if isinstance(property,str) else property.get('type','any'))
+                base=definition.get('base_definition') or node.get('definition')
+                if base in ('plate','PressurePlate','ExampleButton'):result['pressed']='boolean'
+                if base in ('door','Door','ExampleDoor'):result['open']='boolean'
+                if base in ('piston','Piston'):result['powered' if output else 'signal']='boolean'
+                for link in self.graph().get('links',[]):
+                    endpoint=link['from' if output else 'to']
+                    if endpoint[0]==node['id']:result[endpoint[1]]=ENTITY_PORTS.get(endpoint[1],'any')
             return result
         if output:return {"value":node.get("output_type","any")}
         result={}
@@ -209,18 +271,54 @@ class Editor:
             x,y=(index%3)*255,(index//3)*210
             x,y=pos.get("native_x",x),pos.get("native_y",y)
         else:
-            if node.get("op")=="entity.instance" and not pos.get("native_layout"):
-                pos["y"]=pos.get("y",0)*1.5;pos["x"]=pos.get("x",0)*1.1;pos["native_layout"]=True
-            x,y=pos.get("x",0),pos.get("y",0)
-        height=max(84,46+max(len(self.node_ports(node)),len(self.node_ports(node,True)))*19)
-        return self.pg.Rect(area.x+(x+self.pan[0])*self.zoom,area.y+(y+self.pan[1])*self.zoom,230*self.zoom,height*self.zoom)
+            x,y=pos.get("x",0),pos.get("web_y",pos.get("y",0))
+        height=max(92,58+max(len(self.node_ports(node)),len(self.node_ports(node,True)))*22)
+        return self.pg.Rect(area.x+(x+self.pan[0])*self.zoom,area.y+(y+self.pan[1])*self.zoom,250*self.zoom,height*self.zoom)
 
     def socket_positions(self,node,rect,output):
-        return {name:(rect.right if output else rect.left,rect.y+(43+index*19)*self.zoom)
+        return {name:(rect.right if output else rect.left,rect.y+(49+index*22)*self.zoom)
                 for index,name in enumerate(self.node_ports(node,output))}
 
-    def label(self,text,pos,color=(210,218,225),small=False):
-        self.screen.blit((self.small if small else self.font).render(str(text),True,color),pos)
+    def copy_nodes(self):
+        graph=self.graph();identifiers=set(self.node_selection or ({self.selected['id']} if self.selected else set()))
+        chosen=[n for n in graph['nodes'] if n['id'] in identifiers]
+        scopes={n['body_scope'] for n in chosen if 'body_scope' in n}
+        while scopes:
+            added=[n for n in graph['nodes'] if n.get('scope') in scopes and n['id'] not in identifiers]
+            if not added:break
+            chosen.extend(added);identifiers.update(n['id'] for n in added);scopes.update(n['body_scope'] for n in added if 'body_scope' in n)
+        self.node_clipboard=copy.deepcopy({'nodes':chosen,'links':[edge for edge in graph.get('links',[]) if edge['from'][0] in identifiers and edge['to'][0] in identifiers],'program':self.program()})
+
+    def paste_nodes(self):
+        clipboard=getattr(self,'node_clipboard',None)
+        if not clipboard or clipboard['program']!=self.program():return
+        nodes=copy.deepcopy(clipboard['nodes']);identifiers={n['id']:new_id('node') for n in nodes}
+        identifiers.update({n['body_scope']:new_id('scope') for n in nodes if 'body_scope' in n})
+        def remap(value):
+            if isinstance(value,dict):return {k:remap(v) for k,v in value.items()}
+            if isinstance(value,list):return [remap(v) for v in value]
+            if isinstance(value,str):return identifiers.get(value,value)
+            return value
+        nodes=remap(nodes);self.project.checkpoint()
+        for node in nodes:
+            position=node.setdefault('editor',{});position['x']=position.get('x',0)+30;position['y']=position.get('web_y',position.get('y',0))+30
+            position['web_y']=position['y'];position['in_graph']=True
+        self.graph()['nodes'].extend(nodes);self.graph().setdefault('links',[]).extend(remap(clipboard['links']))
+        self.node_selection={n['id'] for n in nodes};self.selected=nodes[0] if nodes else None
+
+    def draw_link(self,start,end,color):
+        distance=max(45,abs(end[0]-start[0])*.5)
+        a=(start[0]+distance,start[1]);b=(end[0]-distance,end[1])
+        vertices=[]
+        for index in range(25):
+            t=index/24;u=1-t
+            vertices.append((u**3*start[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t**3*end[0],u**3*start[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t**3*end[1]))
+        self.pg.draw.lines(self.screen,color,False,vertices,2)
+
+    def label(self,text,pos,color=(210,218,225),small=False,scale=1):
+        image=(self.small if small else self.font).render(str(text),True,color)
+        if scale!=1:image=self.pg.transform.smoothscale(image,(max(1,round(image.get_width()*scale)),max(1,round(image.get_height()*scale))))
+        self.screen.blit(image,pos)
 
     def arrange_nodes(self,record=True):
         from editor.project import arrange_graph
@@ -235,12 +333,12 @@ class Editor:
                     value=node["fields"]
                     for part in socket.split("/"):value=value[int(part)] if isinstance(value,list) else value[part]
                     graph["links"].append({"from":[value["node"],"value"],"to":[node["id"],socket]})
-        heights={node["id"]:max(84,46+max(len(self.node_ports(node)),len(self.node_ports(node,True)))*19) for node in visible}
+        heights={node["id"]:max(92,58+max(len(self.node_ports(node)),len(self.node_ports(node,True)))*22) for node in visible}
         arrange_graph(graph,heights=heights)
         if self.syntax():
             for node in visible:node["editor"].update(native_x=node["editor"]["x"],native_y=node["editor"]["y"])
         area=self.regions()[1]
-        right=max(node["editor"]["x"]+230 for node in visible);top=max(node["editor"]["y"]+heights[node["id"]] for node in visible)
+        right=max(node["editor"]["x"]+250 for node in visible);top=max(node["editor"]["y"]+heights[node["id"]] for node in visible)
         self.zoom=max(.12,min(1,(area.w-50)/max(1,right),(area.h-45)/max(1,top)))
         self.pan=[20/self.zoom,20/self.zoom]
 
@@ -272,7 +370,7 @@ class Editor:
         self.prompt("Instance properties (JSON)",json.dumps(record,ensure_ascii=False),apply,True)
 
     def selected_object(self):
-        return next((record for record in (self.project.level or {}).get("objects",[]) if record["id"]==self.object_id),None)
+        return next((record for record in (self.display_level or {}).get("objects",[]) if record["id"]==self.object_id),None)
 
     def open_definition(self,record):
         from editor.entity_catalog import CATALOG
@@ -281,15 +379,19 @@ class Editor:
         if path is None:raise ValueError("No editable definition for "+str(name))
         self.stack.append((self.project,self.group,self.syntax_root))
         self.projects[self.project.path.resolve()]=self.project
-        self.project=self.projects.setdefault(path.resolve(),Project(path));self.group="logic" if self.project.data.get("logic") else "update"
+        if self.project.level:self.world_owner=self.project
+        self.project=self.projects.setdefault(path.resolve(),Project(path));
+        if self.project.level:self.world_owner=self.project
+        self.group="logic" if self.project.data.get("logic") else "update"
         self.syntax_root=None;self.pan=[20,20];self.selected=None
 
     def pick_world(self,pos):
-        area=self.regions()[0];camera=self.game.camera
+        area,timeline=self.pane_at(pos);camera=self.game.camera
+        self.preview_timeline=timeline
         return camera.x+(pos[0]-area.x)/area.w*camera.visible_width,camera.y+(area.bottom-pos[1])/area.h*camera.visible_height
 
     def world_screen(self,x,y):
-        area=self.regions()[0];camera=self.game.camera
+        area=getattr(self,'_pane_area',None) or self.pane_at(self.pg.mouse.get_pos())[0];camera=self.game.camera
         return area.x+(x-camera.x)/camera.visible_width*area.w,area.bottom-(y-camera.y)/camera.visible_height*area.h
 
     def handle(self,event):
@@ -320,14 +422,21 @@ class Editor:
         if self.spatial.process(event):return
         if event.type==pg.KEYDOWN:
             ctrl=event.mod&pg.KMOD_CTRL
-            if ctrl and event.key==pg.K_s:self.save_all()
+            if ctrl and event.key==pg.K_c and getattr(self,'focus','world')=='nodes':self.copy_nodes()
+            elif ctrl and event.key==pg.K_v and getattr(self,'focus','world')=='nodes':self.paste_nodes()
+            elif ctrl and event.key==pg.K_a and getattr(self,'focus','world')=='nodes':self.node_selection={n['id'] for n in self.visible_nodes()}
+            elif ctrl and event.key==pg.K_a and self.project.level:
+                self.selection={r['id'] for r in self.project.level['objects']};self.object_id=next(iter(self.selection),None)
+            elif ctrl and event.key==pg.K_s:self.save_all()
             elif ctrl and event.key==pg.K_b and self.selected and not self.syntax():
                 self.project.checkpoint();self.selected['breakpoint']=not self.selected.get('breakpoint',False);self.status='Breakpoint '+('enabled' if self.selected['breakpoint'] else 'disabled')+'; F5 saves and starts debugging'
             elif ctrl and event.key==pg.K_z:self.project.undo()
             elif ctrl and event.key==pg.K_y:self.project.redo()
             elif ctrl and event.key==pg.K_o:
                 self.prompt("Open .timecat path",str(self.project.path),lambda text:self.open_path(text))
-            elif event.key==pg.K_F5:self.project.save();self.rebuild();self.playing=not self.playing
+            elif event.key==pg.K_F5:
+                if self.ui:self.ui.stop() if self.playing else self.ui.play()
+                else:self.project.save();self.rebuild();self.playing=not self.playing
             elif event.key==pg.K_F6:self.rebuild()
             elif event.key==pg.K_TAB:
                 choices=(["graph"] if self.project.level else list(self.project.data.get("graphs",{})))+(["logic"] if self.project.data.get("logic") else [])
@@ -353,24 +462,33 @@ class Editor:
             elif event.key==pg.K_n and ctrl:self.prompt("New entity name","CustomEntity",self.new_entity)
             elif event.key==pg.K_l and ctrl:self.new_level()
             elif event.key==pg.K_DELETE and not self.syntax():
-                if self.selected:
+                if self.object_id and getattr(self,'focus','world')=='world':self.spatial.delete()
+                elif self.selected:
                     self.project.checkpoint();graph=self.graph();identifier=self.selected["id"]
-                    graph["nodes"]=[node for node in graph["nodes"] if node["id"]!=identifier]
-                    graph["links"]=[link for link in graph["links"] if identifier not in (link["from"][0],link["to"][0])];self.selected=None
+                    identifiers=self.node_selection or {identifier}
+                    graph["nodes"]=[node for node in graph["nodes"] if node["id"] not in identifiers]
+                    graph["links"]=[link for link in graph["links"] if not identifiers.intersection((link["from"][0],link["to"][0]))];self.selected=None;self.node_selection=set()
                 elif self.object_id:
                     self.project.checkpoint();self.project.level["objects"]=[r for r in self.project.level["objects"] if r["id"]!=self.object_id]
                     from content.levels import placement_graph
                     self.project.data["graph"]=placement_graph(self.project.level,self.graph());self.object_id=None;self.rebuild()
             elif event.key==pg.K_ESCAPE:
+                self.wire=None;self.drag=None
                 if self.stack:self.project,self.group,self.syntax_root=self.stack.pop();self.pan=[20,20];self.selected=None
                 else:self.playing=False
         if self.playing:return
         world,graph_area=self.regions()
         if event.type==pg.MOUSEWHEEL:
-            if graph_area.collidepoint(pg.mouse.get_pos()):self.zoom=max(.3,min(1.5,self.zoom*(1.1**event.y)))
-            elif world.collidepoint(pg.mouse.get_pos()):self.game.camera.zoom=max(.1,min(12,self.game.camera.zoom*(.9**event.y)))
+            mouse=pg.mouse.get_pos()
+            if graph_area.collidepoint(mouse):
+                before=self.zoom;self.zoom=max(.12,min(2,self.zoom*(1.1**event.y)))
+                self.pan[0]+=(mouse[0]-graph_area.x)*(1/self.zoom-1/before)
+                self.pan[1]+=(mouse[1]-graph_area.y)*(1/self.zoom-1/before)
+            elif world.collidepoint(mouse):
+                before=self.pick_world(mouse);self.game.camera.zoom=max(.1,min(12,self.game.camera.zoom*(.9**event.y)));after=self.pick_world(mouse)
+                self.game.camera.x+=before[0]-after[0];self.game.camera.y+=before[1]-after[1]
         if event.type==pg.MOUSEBUTTONDOWN:
-            if event.button==1 and world.bottom<=event.pos[1]<=graph_area.top and world.left<=event.pos[0]<=world.right:
+            if self.nodes_visible and event.button==1 and world.bottom<=event.pos[1]<=graph_area.top and world.left<=event.pos[0]<=world.right:
                 self.drag=("split",);return
             if event.button==3:
                 self.palette="objects" if world.collidepoint(event.pos) else "nodes";self.palette_filter="";self.palette_scroll=0;self.place_at=self.pick_world(event.pos);return
@@ -388,15 +506,19 @@ class Editor:
                                     else:self.project.connect(self.wire,(node["id"],socket),self.group)
                                     self.wire=None
                                 elif not output and not self.syntax():
-                                    self.project.checkpoint()
-                                    for link in self.graph().get('links',[]):
-                                        if link['to']==[node['id'],socket]:
-                                            for endpoint in (link['from'][0],link['to'][0]):
-                                                item=next((n for n in self.graph()['nodes'] if n['id']==endpoint),None)
-                                                if item and item['op']=='entity.instance':item.setdefault('editor',{})['in_graph']=True
-                                    self.graph()["links"]=[link for link in self.graph().get("links",[]) if link["to"]!=[node["id"],socket]]
+                                    if self.ui:
+                                        for link in list(self.graph().get('links',[])):
+                                            if link['to']==[node['id'],socket]:self.ui.disconnect_node_link(link)
+                                    else:
+                                        self.project.checkpoint()
+                                        self.graph()['links']=[link for link in self.graph().get('links',[]) if link['to']!=[node['id'],socket]]
                                 return
                     if rect.collidepoint(event.pos):
+                        self.focus='nodes'
+                        if pg.key.get_mods()&pg.KMOD_SHIFT:
+                            if node['id'] in self.node_selection:self.node_selection.remove(node['id'])
+                            else:self.node_selection.add(node['id'])
+                        elif node['id'] not in self.node_selection:self.node_selection={node['id']}
                         self.selected=node;self.object_id=node.get("entity",node["id"]) if node["op"]=="entity.instance" else None
                         if getattr(event,"clicks",1)>=2:
                             if self.syntax() or self.program() and 'body_scope' in node:self.syntax_root=node["id"];self.pan=[20,20];self.arrange_nodes(False)
@@ -407,7 +529,9 @@ class Editor:
                             else:self.properties(node)
                         else:self.project.checkpoint();self.drag=("node",node,event.pos)
                         return
-                self.selected=None
+                self.focus='nodes';self.selected=None
+                if not pg.key.get_mods()&pg.KMOD_SHIFT:self.node_selection=set()
+                self.drag=('node_marquee',event.pos,event.pos,set(self.node_selection))
             elif world.collidepoint(event.pos):
                 wx,wy=self.pick_world(event.pos)
                 if self.selected and self.selected.get("editor",{}).get("spatial"):
@@ -428,16 +552,28 @@ class Editor:
                 self.game.camera.x-=event.rel[0]/world.w*self.game.camera.visible_width
                 self.game.camera.y+=event.rel[1]/world.h*self.game.camera.visible_height
             elif mode=="node":
-                pos=self.drag[1].setdefault("editor",{});xkey,ykey=("native_x","native_y") if self.syntax() else ("x","y")
-                if xkey not in pos:
-                    index=self.visible_nodes().index(self.drag[1]);pos[xkey]=(index%3)*255;pos[ykey]=(index//3)*210
-                pos[xkey]+=event.rel[0]/self.zoom;pos[ykey]+=event.rel[1]/self.zoom
+                for item in self.visible_nodes():
+                    if item['id'] not in self.node_selection:continue
+                    pos=item.setdefault('editor',{});xkey,ykey=('native_x','native_y') if self.syntax() else ('x','y')
+                    pos[xkey]=pos.get(xkey,0)+event.rel[0]/self.zoom;pos[ykey]=pos.get('web_y',pos.get(ykey,0))+event.rel[1]/self.zoom
+                    if not self.syntax():pos['web_y']=pos[ykey]
+            elif mode=='node_marquee':
+                start,_,originals=self.drag[1:];self.drag=('node_marquee',start,event.pos,originals)
+                rectangle=pg.Rect(min(start[0],event.pos[0]),min(start[1],event.pos[1]),abs(start[0]-event.pos[0]),abs(start[1]-event.pos[1]))
+                self.node_selection=originals|{node['id'] for index,node in enumerate(self.visible_nodes()) if rectangle.contains(self.node_rect(node,index))}
             elif mode=="object":
                 wx,wy=self.pick_world(event.pos);self.drag[1]["x"]=round(wx-self.drag[2],2);self.drag[1]["y"]=round(wy-self.drag[3],2)
             elif mode=="boundary":
                 wx,wy=self.pick_world(event.pos);axis=self.selected["editor"]["spatial"]["axis"]
                 self.selected["inputs"]["b"]=round(wx if axis=="x" else wy,3)
         if event.type==pg.MOUSEBUTTONUP:
+            if self.wire and event.button==1 and graph_area.collidepoint(event.pos):
+                for index,node in enumerate(self.visible_nodes()):
+                    for socket,point in self.socket_positions(node,self.node_rect(node,index),False).items():
+                        if math.dist(point,event.pos)<10:
+                            if self.syntax():self.syntax_connect(node,socket,self.wire[0])
+                            else:self.project.connect(self.wire,(node['id'],socket),self.group)
+                            self.wire=None;self.drag=None;return
             if self.drag and self.drag[0]=="object":self.camera=(self.game.camera.x,self.game.camera.y,self.game.camera.zoom);self.rebuild()
             self.drag=None
 
@@ -480,12 +616,10 @@ class Editor:
         elif self.palette=="objects":
             entry=next(e for e in self.catalog if e["label"]==item)
             x,y=getattr(self,"place_at",self.project.level["checkpoint"])
-            record={"id":new_id('entity'),"type":entry["kind"],"x":round(x,2),"y":round(y,2),"width":8,"height":8,"timelines":["lab","moss"]}
-            if record["type"]=="spawn":self.project.checkpoint();self.project.level["checkpoint"]=[x,y];return
-            if record["type"]=="actor":record.update(entity_class=entry["class"],settings=copy.deepcopy(entry.get("defaults",{})))
-            if record["type"]=="plate":record["name"]=record["id"]
-            if record["type"]=="door":record.update(inputs=[],mode="any")
-            self.project.add_object(record);self.object_id=record["id"];self.rebuild()
+            if entry['kind']=='spawn':self.project.checkpoint();self.project.level['checkpoint']=[x,y];return
+            from editor.object_factory import make_object
+            record=make_object(entry,self.spatial.snap(x),self.spatial.snap(y),self.preview_timeline,self.project.level)
+            self.project.add_object(record);self.spatial.select(record);self.rebuild()
         elif self.program():
             from content.program import templates,insert_template
             self.project.checkpoint();root=next((n for n in self.graph()['nodes'] if n['id']==self.syntax_root),None)
@@ -541,7 +675,7 @@ class Editor:
         write(path,{"format":"timecat","version":1,"kind":"level","module":"levels."+path.stem,"level":level,"graph":{"nodes":[],"links":[]},"editor":{}})
         self.open_path(path)
 
-    def open_path(self,path):
+    def open_path(self,path,rebuild=True):
         path=Path(path)
         if path.parent.name in ("levels","entities"):
             from content.files import ROOT as current_root
@@ -549,9 +683,16 @@ class Editor:
                 from content.projects import activate
                 activate(path.parent.parent)
         self.projects[self.project.path.resolve()]=self.project
-        self.project=self.projects.setdefault(path.resolve(),Project(path));self.group="graph" if self.project.level else "logic" if self.project.data.get("logic") else "update"
-        self.syntax_root=None;self.selected=None;self.object_id=None;self.pan=[20,20];self.camera=None;self.rebuild()
-        if self.project.level and self.project.level['id']=='rat_chase_6':
+        if self.project.level:self.world_owner=self.project
+        self.project=self.projects.setdefault(path.resolve(),Project(path));
+        if self.project.level:self.world_owner=self.project
+        self.group="graph" if self.project.level else "logic" if self.project.data.get("logic") else "update"
+        self.syntax_root=None;self.selected=None;self.object_id=None;self.selection=set();self.pan=[20,20]
+        if rebuild:self.camera=None;self.rebuild()
+        else:
+            self._preview_dirty=True
+            if self.ui:self.ui.refresh_panels(force=True)
+        if rebuild and self.project.level and self.project.level['id']=='rat_chase_6':
             from content.ownership import sources
             related=sources(self.project.level,self.project.path.parent)
             if related:
@@ -571,76 +712,138 @@ class Editor:
                 self.prompt('Unsaved changes: save or discard','',finish)
         else:self.running=False
 
-    def draw(self):
-        pg=self.pg;world,area=self.regions();self.screen.fill((19,24,32))
-        self.label("TimeCat  |  "+self.project.path.name+(" *" if self.project.dirty else "")+"  |  "+self.group,(12,7))
-        if not self.ui:self.label("Ctrl+S save | Ctrl+O open | Tab graph | G groups | A nodes | E values | F5 play | F6 rebuild | Esc back",(12,30),small=True)
+    def world_panes(self):
+        area=self.regions()[0]
+        if self.timeline_view=='stacked' and not self.playing:
+            half=area.h//2
+            return [(self.pg.Rect(area.x,area.y,area.w,half-1),'moss'),
+                    (self.pg.Rect(area.x,area.y+half+1,area.w,area.h-half-1),'lab')]
+        return [(area,self.preview_timeline)]
+
+    def pane_at(self,pos):
+        return next(((area,timeline) for area,timeline in self.world_panes() if area.collidepoint(pos)),self.world_panes()[0])
+
+    def apply_preview_timeline(self,timeline):
+        if self.playing:return
+        scene=self.game.dungeon
+        if scene is None:return
+        scene.timeline=timeline
+        for block in scene.puzzles.blocks:block.enabled=timeline in block.timelines
+        for box in scene.puzzles.boxes:box.enabled=not box.timebox or box.timeline==timeline
+        for piston in scene.puzzles.pistons:
+            piston.enabled=timeline in piston.timelines;piston.x,piston.y=piston.target_pose()
+        scene.puzzles.refresh()
+
+    def draw_viewport(self,world,timeline):
+        pg=self.pg
         oldclip=self.screen.get_clip();self.screen.set_clip(world)
+        self._pane_area=world;self.preview_timeline=timeline
+        self.apply_preview_timeline(timeline)
         self.game.camera.viewport_width=max(30,world.w//6)
         self.game.camera.viewport_height=max(18,world.h//6)
         if self.game_view or self.playing:
-            canvas,hint=self.game.render_frame();image=self.renderer.pixel_surface(canvas)
+            # HTML refreshes the live engine preview at 180 ms intervals. Keep
+            # expensive scene lighting out of ordinary UI-only redraws here too.
+            key=(id(self.game),timeline,self.game.camera.x,self.game.camera.y,self.game.camera.zoom,self.game.camera.viewport_width,self.game.camera.viewport_height)
+            cache=getattr(self,'_game_images',{})
+            previous=cache.get(timeline);now=pg.time.get_ticks()
+            if not self.playing and previous and previous[0]==key and now-previous[1]<180:
+                image=previous[2]
+            else:
+                elapsed=self.game.elapsed_time
+                if not self.playing:self.game.elapsed_time=now/1000
+                try:
+                    canvas,hint=self.game.render_frame();image=self.renderer.pixel_surface(canvas)
+                finally:
+                    if not self.playing:self.game.elapsed_time=elapsed
+                cache[timeline]=(key,now,image);self._game_images=cache
             self.screen.blit(pg.transform.scale(image,world.size),world)
         else:
-            self.screen.fill((17,31,35),world)
-            for x in range(world.x,world.right,24):pg.draw.line(self.screen,(29,45,49),(x,world.y),(x,world.bottom))
-            for y in range(world.y,world.bottom,24):pg.draw.line(self.screen,(29,45,49),(world.x,y),(world.right,y))
-        if not self.playing and self.project.level:
-            for record in self.project.level["objects"]:
-                if "x" not in record:continue
+            from editor.scene_view import draw_scene
+            draw_scene(self, world)
+        if not self.playing and self.display_level:
+            for record in self.display_level["objects"]:
+                if "x" not in record or self.preview_timeline not in record.get("timelines",["lab","moss"]):continue
                 x,y=self.world_screen(record["x"],record["y"]+record.get("height",5));right,bottom=self.world_screen(record["x"]+record.get("width",5),record["y"])
                 rect=pg.Rect(x,y,max(3,right-x),max(3,bottom-y))
-                if not self.game_view or record['id']==self.object_id:pg.draw.rect(self.screen,(255,211,113) if record["id"]==self.object_id else (81,130,151),rect,2 if record["id"]==self.object_id else 1)
+                if record['id']==self.object_id:pg.draw.rect(self.screen,(255,211,113) if record["id"]==self.object_id else (81,130,151),rect,2 if record["id"]==self.object_id else 1)
                 if record["id"]==self.object_id:self.label(record["id"],(rect.x,rect.y-17),small=True)
         if self.selected and self.selected.get("editor",{}).get("spatial"):
             axis=self.selected["editor"]["spatial"]["axis"];value=self.selected.get("inputs",{}).get("b",0);point=self.world_screen(value if axis=="x" else 0,value if axis=="y" else 0)
             pg.draw.line(self.screen,(100,185,255),(point[0],world.top) if axis=="x" else (world.left,point[1]),(point[0],world.bottom) if axis=="x" else (world.right,point[1]),3)
         self.screen.set_clip(oldclip)
         self.spatial.draw()
-        if self.playing or self.timeline_panel and self.timeline_panel.preview and getattr(self.timeline_panel.preview.scene,'dialogue',None) is not None:
+        if self.playing:
             self.renderer.screen=self.screen;self.renderer.viewport=world;self.renderer._popup(self.game)
-        self.screen.set_clip(area);self.screen.fill((18,30,36),area)
-        if not self.visible_nodes():self.label("Drag a world object here, or press A to add a node",(area.x+20,area.y+25),(140,172,159))
-        visible=self.visible_nodes();rects={node["id"]:self.node_rect(node,index) for index,node in enumerate(visible)}
-        links=self.graph().get("links",[])
-        if self.syntax():
-            links=[]
-            for node in visible:
-                for socket in self.node_ports(node):
-                    value=node["fields"]
-                    for part in socket.split("/"):value=value[int(part)] if isinstance(value,list) else value[part]
-                    links.append({"from":[value["node"],"value"],"to":[node["id"],socket]})
-        byid={node["id"]:node for node in visible}
-        for link in links:
-            a,b=link["from"][0],link["to"][0]
-            if a in rects and b in rects:
-                start=self.socket_positions(byid[a],rects[a],True).get(link["from"][1]);end=self.socket_positions(byid[b],rects[b],False).get(link["to"][1])
-                if start and end:
-                    color=COLORS.get(self.node_ports(byid[a],True).get(link["from"][1]),COLORS["any"])
-                    mid=(start[0]+end[0])/2;pg.draw.lines(self.screen,color,False,[start,(mid,start[1]),(mid,end[1]),end],2)
-        debug_active,debug_values=self.graph_debug()
-        for node in visible:
-            rect=rects[node["id"]]
-            if not rect.colliderect(area):continue
-            pg.draw.rect(self.screen,(48,56,71),rect,border_radius=5)
-            pg.draw.rect(self.screen,(242,200,100) if node is self.selected else (128,223,156) if node['id'] in debug_active else (88,103,122),rect,2,border_radius=5)
-            if node.get('breakpoint'):pg.draw.circle(self.screen,(235,105,113),(rect.right-12,rect.top+12),5)
-            self.label(node.get('name',node["id"] if node["op"]=="entity.instance" else node["op"]).replace("syntax.","")[:27],(rect.x+8,rect.y+7),small=True)
-            for output in (False,True):
-                for socket,point in self.socket_positions(node,rect,output).items():
-                    pg.draw.circle(self.screen,COLORS.get(self.node_ports(node,output)[socket],COLORS["any"]),(int(point[0]),int(point[1])),5)
-                    text=socket[:18]
-                    if output and (node['id'],socket) in debug_values:text=str(debug_values[(node['id'],socket)])[:18]
-                    self.label(text,(point[0]-min(110,len(text)*7)-7 if output else point[0]+8,point[1]-7),small=True)
+        self.screen.set_clip(world)
+        if not self.playing:
+            self.label('November 11 / Past' if timeline=='lab' else 'November 12 / Present',(world.x+10,world.y+8),(217,231,223),small=True)
         self.screen.set_clip(oldclip)
-        self.pg.draw.rect(self.screen,(31,48,52),(area.x,world.bottom,area.w,26))
-        self.label("NODES  /  "+self.group,(area.x+10,world.bottom+5),small=True)
-        self.pg.draw.line(self.screen,(97,132,118),(area.centerx-25,world.bottom+2),(area.centerx+25,world.bottom+2),3)
-        if self.wire and self.wire[0] in rects:
-            start=self.socket_positions(byid[self.wire[0]],rects[self.wire[0]],True).get(self.wire[1])
-            if start:pg.draw.line(self.screen,(235,210,140),start,pg.mouse.get_pos(),2)
-        self.label(("PLAY | " if self.playing else "EDIT | ")+self.status,(12,self.screen.get_height()-26),small=True)
-        if self.palette is not None:
+        self._pane_area=None
+
+    def draw(self):
+        pg=self.pg;world,area=self.regions();oldclip=self.screen.get_clip();self.screen.fill((17,27,29))
+        self.label("TimeCat / Level workshop",(16,16),(217,231,223))
+        if not self.ui:self.label("Ctrl+S save | Ctrl+O open | Tab graph | G groups | A nodes | E values | F5 play | F6 rebuild | Esc back",(12,30),small=True)
+        if self.spatial.map:
+            self.spatial.draw()
+        else:
+            if getattr(self,'_preview_dirty',False):self.rebuild()
+            active=self.preview_timeline
+            for pane,timeline in self.world_panes():self.draw_viewport(pane,timeline)
+            self.preview_timeline=active;self.apply_preview_timeline(active)
+        if self.nodes_visible:
+            self.screen.set_clip(area);self.screen.fill((16,27,32),area)
+            if self.nodes_visible:
+                step=max(5,round(24*self.zoom))
+                for x in range(area.x+round(self.pan[0]*self.zoom)%step,area.right,step):
+                    for y in range(area.y+round(self.pan[1]*self.zoom)%step,area.bottom,step):self.screen.set_at((x,y),(40,57,64))
+            if not self.visible_nodes():self.label("Drag a world object here, or press A to add a node",(area.x+20,area.y+25),(140,172,159))
+            visible=self.visible_nodes();rects={node["id"]:self.node_rect(node,index) for index,node in enumerate(visible)}
+            links=self.graph().get("links",[])
+            if self.syntax():
+                links=[]
+                for node in visible:
+                    for socket in self.node_ports(node):
+                        value=node["fields"]
+                        for part in socket.split("/"):value=value[int(part)] if isinstance(value,list) else value[part]
+                        links.append({"from":[value["node"],"value"],"to":[node["id"],socket]})
+            byid={node["id"]:node for node in visible}
+            for link in links:
+                a,b=link["from"][0],link["to"][0]
+                if a in rects and b in rects:
+                    start=self.socket_positions(byid[a],rects[a],True).get(link["from"][1]);end=self.socket_positions(byid[b],rects[b],False).get(link["to"][1])
+                    if start and end:
+                        color=COLORS.get(self.node_ports(byid[a],True).get(link["from"][1]),COLORS["any"])
+                        self.draw_link(start,end,color)
+            debug_active,debug_values=self.graph_debug()
+            for node in visible:
+                rect=rects[node["id"]]
+                if not rect.colliderect(area):continue
+                pg.draw.rect(self.screen,(41,63,69) if node is self.selected or node['id'] in self.node_selection else (29,46,52),rect,border_radius=7)
+                pg.draw.rect(self.screen,(213,220,164) if node is self.selected or node['id'] in self.node_selection else (128,223,156) if node['id'] in debug_active else (65,88,94),rect,2 if node is self.selected else 1,border_radius=7)
+                if node.get('breakpoint'):pg.draw.circle(self.screen,(235,105,113),(rect.right-12,rect.top+12),5)
+                category=node.get('category',node.get('definition',node['op'].split('.')[0]))
+                self.label(str(category).upper()[:31],(rect.x+12*self.zoom,rect.y+6*self.zoom),(135,183,176),small=True,scale=self.zoom)
+                self.label(node.get('name',node["id"] if node["op"]=="entity.instance" else node["op"]).replace("syntax.","")[:31],(rect.x+12*self.zoom,rect.y+22*self.zoom),(228,238,231),small=True,scale=self.zoom)
+                for output in (False,True):
+                    for socket,point in self.socket_positions(node,rect,output).items():
+                        pg.draw.circle(self.screen,COLORS.get(self.node_ports(node,output)[socket],COLORS["any"]),(int(point[0]),int(point[1])),max(2,round(5*self.zoom)))
+                        text=node.get('socket_labels',{}).get(socket,socket)[:18]
+                        if output and (node['id'],socket) in debug_values:text=str(debug_values[(node['id'],socket)])[:18]
+                        self.label(text,(point[0]-(self.small.size(text)[0]+11)*self.zoom if output else point[0]+11*self.zoom,point[1]-7*self.zoom),(189,207,200),small=True,scale=self.zoom)
+            if self.drag and self.drag[0]=='node_marquee':
+                a,b=self.drag[1:3];pg.draw.rect(self.screen,(189,218,163),(min(a[0],b[0]),min(a[1],b[1]),abs(a[0]-b[0]),abs(a[1]-b[1])),1)
+            self.screen.set_clip(oldclip)
+            if self.nodes_visible:
+                self.pg.draw.rect(self.screen,(26,43,48),(area.x,world.bottom,world.w,(68 if world.w<760 else 36)))
+                if not self.ui:self.label("Level graph / "+self.group,(area.x+10,world.bottom+5),small=True)
+                self.pg.draw.line(self.screen,(144,181,165),(area.centerx-25,world.bottom+2),(area.centerx+25,world.bottom+2),3)
+            if self.wire and self.wire[0] in rects:
+                start=self.socket_positions(byid[self.wire[0]],rects[self.wire[0]],True).get(self.wire[1])
+                if start:pg.draw.line(self.screen,(235,210,140),start,pg.mouse.get_pos(),2)
+        self.label(self.project.path.name+(" * | " if self.project.dirty else " | ")+("PLAY | " if self.playing else "EDIT | ")+self.status,(12,self.screen.get_height()-26),small=True)
+        if self.palette is not None and not self.ui:
             panel=pg.Rect(70,88,self.screen.get_width()-140,self.screen.get_height()-150);pg.draw.rect(self.screen,(32,40,52),panel)
             self.label(self.palette+" > "+self.palette_filter,(90,102))
             for index,item in enumerate(self.palette_items()[self.palette_scroll:self.palette_scroll+(panel.h-55)//24]):self.label(item,(90,140+index*24))
@@ -656,6 +859,17 @@ class Editor:
     def tick(self, events=None, elapsed=None):
         if elapsed is None:elapsed=min(.1,self.clock.tick(60)/1000)
         if events is None:events=self.pg.event.get()
+        # Input devices can enqueue hundreds of motions between displayed frames.
+        # Preserve button/key ordering and accumulated deltas, using the last pose.
+        compact=[]
+        for event in events:
+            if (compact and event.type==self.pg.MOUSEMOTION and compact[-1].type==event.type
+                    and getattr(event,'buttons',None)==getattr(compact[-1],'buttons',None)):
+                previous=compact.pop();fields=dict(event.dict)
+                fields['rel']=tuple(a+b for a,b in zip(previous.rel,event.rel))
+                event=self.pg.event.Event(event.type,fields)
+            compact.append(event)
+        events=compact
         for event in events:
             if event.type==self.pg.MOUSEBUTTONDOWN and event.button==1:
                 previous=getattr(self,"_last_click",None);now=self.pg.time.get_ticks()
@@ -664,6 +878,7 @@ class Editor:
             try:
                 if not self.ui or not self.ui.process(event):self.handle(event)
             except Exception as error:self.status=type(error).__name__+": "+str(error)
+        self.watch_files(elapsed)
         if self.ui:self.ui.update(elapsed)
         if self.timeline_panel:
             if self.group!=self.timeline_panel.path:
@@ -685,6 +900,15 @@ class Editor:
         if self.playing and self.regions()[0].collidepoint(self.pg.mouse.get_pos()):self.keyboard.mouse_world=self.pick_world(self.pg.mouse.get_pos())
         else:self.keyboard.mouse_world=None
         self.draw()
+
+
+def run_in_window(pygame, screen, path=None):
+    """Open the native workshop on the existing display, including from the title."""
+    from content.files import ROOT as root
+    path=Path(path) if path else root / "levels/level2.timecat"
+    app=Editor(pygame,path,screen=screen)
+    while app.running:app.tick()
+    return app
 
 
 def main(arguments=None):

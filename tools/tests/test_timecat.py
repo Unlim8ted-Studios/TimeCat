@@ -205,7 +205,7 @@ class ContentTests(unittest.TestCase):
 
     def test_default_grid_renderer_and_terminal_prompt_order(self):
         import main
-        with patch("tools.tests.pygame_preview.run_preview") as run,patch("main.KeyboardInput") as keyboard:
+        with patch("render.render_pygame.run_preview") as run,patch("main.KeyboardInput") as keyboard:
             main.main([]);run.assert_called_once_with("forest",100,42,8,show_title=True);keyboard.assert_not_called()
         order=[]
         keyboard=SimpleNamespace(close=lambda:None)

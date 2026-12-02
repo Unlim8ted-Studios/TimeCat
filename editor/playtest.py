@@ -4,8 +4,9 @@ import json
 import os
 
 
-def apply_editor_checkpoint(game):
-    source = os.environ.get("ASCIICAT_ART_SOURCE")
+def apply_editor_checkpoint(game,identifier=None,timeline=None,spawn=None):
+    explicit=identifier is not None
+    source = None if explicit else os.environ.get("ASCIICAT_ART_SOURCE")
     if source:
         import ast, pathlib, entities
         source_path=pathlib.Path(source)
@@ -16,11 +17,11 @@ def apply_editor_checkpoint(game):
         for node in ast.parse(text).body:
             if isinstance(node, ast.ClassDef) and any(isinstance(item, ast.Assign) and any(isinstance(target, ast.Name) and target.id in ("_editor_art", "_asset_entry") for target in item.targets) for item in node.body):
                 exec(compile(ast.Module(body=[node], type_ignores=[]), source, "exec"), entities.__dict__)
-    identifier = os.environ.get("ASCIICAT_EDITOR_LEVEL")
+    identifier = identifier or os.environ.get("ASCIICAT_EDITOR_LEVEL")
     if not identifier:
         return
     if identifier == "origin":
-        point = json.loads(os.environ.get("ASCIICAT_EDITOR_SPAWN", "null"))
+        point = spawn if explicit else json.loads(os.environ.get("ASCIICAT_EDITOR_SPAWN", "null"))
         if point is not None:
             game.cutscene = None
             game.player.sleep_amount = 0
@@ -54,10 +55,10 @@ def apply_editor_checkpoint(game):
         scene.enter_chamber(game, 2 if identifier == "collapsed_light" else 3)
     else:
         scene.puzzles.respawn(game, tuple(data["checkpoint"]))
-    point = json.loads(os.environ.get("ASCIICAT_EDITOR_SPAWN", "null"))
+    point = spawn if explicit else json.loads(os.environ.get("ASCIICAT_EDITOR_SPAWN", "null"))
     if point is not None:
         scene.puzzles.respawn(game, tuple(point))
-    scene.timeline = os.environ.get("ASCIICAT_EDITOR_TIMELINE", "moss")
+    scene.timeline = timeline or os.environ.get("ASCIICAT_EDITOR_TIMELINE", "moss")
     for block in scene.puzzles.blocks:
         block.enabled = scene.timeline in block.timelines
     for box in scene.puzzles.boxes:
@@ -66,3 +67,15 @@ def apply_editor_checkpoint(game):
     scene.locate(game)
     game.camera.x = game.player.x - game.camera.visible_width * 0.36
     game.camera.y = game.player.y - 8
+
+def launch_terminal(project,level,timeline='moss',spawn=None):
+    """Launch the selected saved project in its terminal fallback for playtesting."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    from content.files import ENGINE_ROOT
+    root=Path(project.path).parent.parent
+    env=os.environ.copy();env.update(TIMECAT_PROJECT_ROOT=str(root),ASCIICAT_LEVEL_SOURCE=str(root/'levels'),ASCIICAT_ART_SOURCE=str(root/'entities'),ASCIICAT_EDITOR_LEVEL=level['id'],ASCIICAT_EDITOR_TIMELINE=timeline,ASCIICAT_EDITOR_SPAWN=json.dumps(spawn))
+    source=ENGINE_ROOT/'main.py'
+    command=[sys.executable]+([str(source)] if source.exists() else [])+['--terminal','--scene','forest' if level.get('scene')=='origin' else 'dungeon']
+    return subprocess.Popen(command,cwd=ENGINE_ROOT,env=env,creationflags=subprocess.CREATE_NEW_CONSOLE if os.name=='nt' else 0)

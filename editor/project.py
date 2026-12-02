@@ -224,5 +224,5 @@ def arrange_graph(graph,visible=None,heights=None):
     for column,keys in sorted(columns.items()):
         y=0
         for key in sorted(keys):
-            node=records[key];node.setdefault("editor",{}).update(x=column*300,y=y,native_layout=True)
+            node=records[key];node.setdefault("editor",{}).update(x=column*300,y=y,web_y=y,native_layout=True,web_layout=True)
             y+=(heights or {}).get(key,max(90,46+max(len(ports(node)),len(ports(node,True)))*19))+40

@@ -291,6 +291,10 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
         from title_screen import pygame_title,configure_game
         choice=pygame_title(pygame,screen) if show_title else None
         if show_title and choice is None:return
+        if choice and choice.get("action") == "editor":
+            from editor.native import run_in_window
+            run_in_window(pygame, screen)
+            return
         screen=pygame.display.get_surface();renderer.screen=screen
         game = create_game(keyboard, width, height, scene)
         configure_game(game,choice)
@@ -318,6 +322,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
                                  if read(path).get("level", {}).get("id") == scene_data.get("id")), ROOT / "levels/level2.timecat")
                     workspace = Editor(pygame, path, screen=screen)
                 editing = not editing
+                if editing:workspace.follow_game(game)
                 keyboard.clear();pending_presses.clear();accumulator = 0
                 from scene_audio import SceneAudio
                 SceneAudio.stop_music()

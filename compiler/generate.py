@@ -144,7 +144,10 @@ def _{name}_draw(self,game,canvas,*args,**kwargs):
     if 'draw' in data.get('graph_overrides',[]):
         source+=f'''
 def _{name}_visual_draw(self,game,canvas,*args,**kwargs):
-    game=game if game is not None else self.world.game
+    game=game if game is not None else getattr(self.world,'game',None)
+    if game is None:
+        from types import SimpleNamespace
+        game=SimpleNamespace(dungeon=getattr(self,'world',None),elapsed_time=0)
     return self.timecat_event('draw',game,0,canvas=canvas)
 {name}.draw=_{name}_visual_draw
 '''

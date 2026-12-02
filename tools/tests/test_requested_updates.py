@@ -64,15 +64,13 @@ class RequestedUpdateTests(unittest.TestCase):
                     self.assertEqual(result["slot"],"1")
             finally:pygame.quit()
 
-    def test_title_keyboard_navigation_settings_and_inactive_editor(self):
-        menu=TitleMenu({"settings":{},"saves":{}})
+    def test_title_keyboard_navigation_settings_and_editor(self):
+        menu=TitleMenu(profile={"settings":{},"saves":{}})
         menu.key("down");menu.key("down");menu.key("enter")
         self.assertEqual(menu.page,"settings")
         menu.key("left");self.assertEqual(menu.settings["fps"],30)
         menu.key("escape");menu.key("down");menu.key("down");menu.key("down");menu.key("enter")
-        self.assertFalse(menu.done);self.assertEqual(menu.page,"title")
-        menu.key("up");menu.key("up");menu.key("up");menu.key("enter")
-        self.assertTrue(menu.done);self.assertEqual(menu.result["slot"],"1")
+        self.assertTrue(menu.done);self.assertEqual(menu.result['action'],'editor')
 
     def test_saves_load_the_selected_chamber_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory,patch.dict("os.environ",{"ASCIICAT_PROFILE":str(Path(directory)/"profile.json")}):

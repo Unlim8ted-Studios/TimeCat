@@ -30,6 +30,7 @@ class ArtCanvas:
         from editor.object_art import ArtCapture
         from render import draw_entity
         actor=next(item for item in self.editor.game.entities if getattr(item,"editor_id",None)==record["id"])
+        self.initial_timeline=self.editor.preview_timeline;self.active_timeline=self.initial_timeline;self.drafts={};self.base_class=type(actor).__name__
         self.width,self.height=max(.1,actor.width),max(.1,actor.height);self.aspect=self.width/self.height
         capture=ArtCapture(actor.x,actor.y,self.width,self.height);draw_entity(self.editor.game,actor,capture)
         self.shapes=copy.deepcopy(capture.shapes);self.selected=set();self.history=[];self.future=[];self.drag=None
@@ -45,6 +46,16 @@ class ArtCanvas:
         self.caption=gui.elements.UILabel(pg.Rect(210,45,max(100,w-365),26),"Shift: multi-select | Alt: vertices | Wheel: zoom | Middle-drag: pan",widgets.manager,container=self.window)
         self.shader=gui.elements.UISelectionList(pg.Rect(max(50,w-330),85,205,max(120,h-370)),[],widgets.manager,container=self.window)
         self.update_list();self.function=None;self.fit_bounds=None
+        records=[item for item in (self.editor.display_level or {}).get('objects',[]) if any(getattr(actor,'editor_id',None)==item['id'] for actor in self.editor.game.entities)]
+        self.object_choices={item.get('name',item.get('entity_class',item['id']))+' / '+item['id']:item for item in records}
+        selected=next(label for label,item in self.object_choices.items() if item['id']==record['id'])
+        self.object_menu=gui.elements.UIDropDownMenu(list(self.object_choices),selected,pg.Rect(8,80,220,27),widgets.manager,container=self.window)
+        self.timeline_menu=gui.elements.UIDropDownMenu(['Past','Present'],'Past' if self.active_timeline=='lab' else 'Present',pg.Rect(235,80,110,27),widgets.manager,container=self.window)
+        self.save_mode=gui.elements.UIDropDownMenu(['This object only (new class)','Replace original class drawing'],'This object only (new class)',pg.Rect(352,80,245,27),widgets.manager,container=self.window)
+        self.outline=gui.elements.UITextEntryLine(pg.Rect(210,44,120,28),widgets.manager,container=self.window);self.outline.set_text('#000000')
+        self.outline.tool_tip_text='Outline color';self.color.tool_tip_text='Shape color';self.opacity.tool_tip_text='Opacity'
+        self.caption.set_text('Shift: multi-select | Alt: vertices | Wheel: zoom')
+        self.caption.set_relative_position((340,45));self.caption.set_dimensions((max(100,w-495),26))
         self.window.set_blocking(True)
 
     def update_list(self):
@@ -93,23 +104,50 @@ class ArtCanvas:
         else:shape.update(commands=[["M",.2,.6],["C",.3,.2,.7,.9,.8,.3]],fill=False,stroke_width=.006)
         self.shapes.append(shape);self.selected={len(self.shapes)-1};self.changed=True;self.update_list()
 
+    def stash(self):
+        self.drafts[(self.record['id'],self.active_timeline)]={'record':self.record,'class':self.base_class,'shapes':copy.deepcopy(self.shapes),'aspect':self.aspect,'width':self.width,'height':self.height}
+
+    def switch_artwork(self,record,timeline):
+        self.stash();self.record=record;self.active_timeline=timeline
+        self.editor.preview_timeline=timeline;self.editor.apply_preview_timeline(timeline)
+        actor=next(actor for actor in self.editor.game.entities if getattr(actor,'editor_id',None)==record['id'])
+        self.base_class=type(actor).__name__
+        draft=self.drafts.get((record['id'],timeline))
+        if draft:
+            self.width,self.height,self.aspect=draft['width'],draft['height'],draft['aspect'];self.shapes=copy.deepcopy(draft['shapes'])
+        else:
+            from editor.object_art import ArtCapture
+            from render import draw_entity
+            self.width,self.height=max(.1,actor.width),max(.1,actor.height);self.aspect=self.width/self.height
+            capture=ArtCapture(actor.x,actor.y,self.width,self.height);draw_entity(self.editor.game,actor,capture);self.shapes=copy.deepcopy(capture.shapes)
+        self.selected=set();self.history=[];self.future=[];self.zoom=1;self.pan=[0,0];self.fit_bounds=None;self.changed=True;self.update_list()
+
     def apply(self):
         from editor.object_art import compile_art
-        from editor.python_artwork import save_artwork
-        result=compile_art({"shapes":self.shapes,"aspect":self.aspect})
-        name="ArtEdited"+uuid.uuid4().hex[:10]
+        from editor.python_artwork import save_artwork,replace_class_artwork
         from content.files import ROOT
-        save_artwork({name:result},ROOT/"entities")
-        self.editor.project.checkpoint()
-        self.record["artwork_past" if self.editor.preview_timeline=="lab" else "artwork_present"]=name
-        self.record["art_width"]=self.width;self.record["art_height"]=self.height
+        self.stash();owner=self.editor.world_owner or self.editor.project;owner.checkpoint()
+        for (identifier,timeline),draft in self.drafts.items():
+            result=compile_art({'shapes':draft['shapes'],'aspect':draft['aspect']})
+            name='ArtEdited'+uuid.uuid4().hex[:10]
+            if self.save_mode.selected_option=='Replace original class drawing':
+                result.update(replace_class=draft['class'],timeline=timeline)
+                replace_class_artwork({name:result},ROOT/'entities')
+            else:
+                save_artwork({name:result},ROOT/'entities')
+                draft['record']['artwork_past' if timeline=='lab' else 'artwork_present']=name
+                draft['record']['art_width']=draft['width'];draft['record']['art_height']=draft['height']
         self.close();self.editor.rebuild()
 
-    def close(self):self.window.kill();self.closed=True
+    def close(self):
+        self.window.kill();self.closed=True
+        self.editor.preview_timeline=self.initial_timeline;self.editor.apply_preview_timeline(self.initial_timeline)
 
     def process(self,event):
         pg=self.pg;gui=self.gui
         if event.type==gui.UI_WINDOW_CLOSE and event.ui_element==self.window:self.close();return True
+        if event.type==gui.UI_DROP_DOWN_MENU_CHANGED and event.ui_element==self.object_menu:self.switch_artwork(self.object_choices[event.text],self.active_timeline);return True
+        if event.type==gui.UI_DROP_DOWN_MENU_CHANGED and event.ui_element==self.timeline_menu:self.switch_artwork(self.record,'lab' if event.text=='Past' else 'moss');return True
         if event.type==gui.UI_BUTTON_PRESSED and event.ui_element in self.buttons:
             action=self.buttons[event.ui_element]
             if action in ("Rectangle","Polygon","Ellipse","Curve"):
@@ -127,8 +165,8 @@ class ArtCanvas:
                 self.shapes[index],self.shapes[target]=self.shapes[target],self.shapes[index];self.selected={target};self.changed=True;self.update_list()
             return True
         if event.type==gui.UI_SELECTION_LIST_NEW_SELECTION and event.ui_element==self.shader:self.selected={int(event.text.split(" /")[0])-1};return True
-        if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in (self.color,self.opacity):
-            if event.ui_element==self.color:
+        if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in (self.color,self.outline,self.opacity):
+            if event.ui_element in (self.color,self.outline):
                 value=event.text.lstrip("#")
                 if len(value)!=6:raise ValueError("Enter a six-digit RGB color, such as #b4cc91")
                 replacement=[int(value[part:part+2],16) for part in (0,2,4)]
@@ -139,6 +177,8 @@ class ArtCanvas:
             self.remember()
             for index in self.selected:
                 if event.ui_element==self.color:self.shapes[index]["color"]=replacement[:]
+                elif event.ui_element==self.outline:
+                    if self.shapes[index].get('stroke') is not None:self.shapes[index]['stroke']=replacement[:]
                 else:self.shapes[index]["opacity"]=replacement
             self.changed=True;return True
         if event.type==pg.KEYDOWN and event.key==pg.K_ESCAPE:self.close();return True

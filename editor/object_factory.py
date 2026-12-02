@@ -1,0 +1,31 @@
+"""Object defaults shared by native palette placement and drag/drop."""
+import copy
+from content.ids import new_id
+
+
+def make_object(entry,x,y,timeline,level):
+    from editor.world_tools import sync_terrain
+    kind=entry['kind'];record={'id':new_id(kind),'type':kind,'x':x,'y':y}
+    if kind=='terrain':
+        record.update(points=[[x,y],[x+8,y+1],[x+16,y-1],[x+24,y]],bottom=y-12,roughness=0);sync_terrain(record)
+    if kind in ('block','color_block','collision','python_art'):record.update(width=12,height=8)
+    if kind=='python_art':record.update(type='decoration',kind='art')
+    if kind=='block':record['material']='slab'
+    if kind=='color_block':record.update(color=[161,126,87],opacity=1,layer=1)
+    if kind=='box':record.update(timebox=bool(entry.get('timebox')),timeline=timeline,trapped_region=None)
+    if kind=='plate':record.update(name=record['id'],weight_mode='any')
+    if kind=='door':record.update(inputs=[],normally_open=False,broken=False,latch=False)
+    if kind=='piston':
+        record.update(floor=y+2,axis='vertical',rotation=0,travel=15,speed=12,starts_extended=False,active_timelines=['lab'])
+        plate=next((r for r in level['objects'] if r['type']=='plate'),None)
+        if plate:record['source']=plate['name']
+        else:record.update(inputs=[],source=None)
+    if kind=='swing':record.update(trigger_x=x-30,checkpoint=[x-30,level['floor']])
+    if kind=='decoration':record.update(kind='plant',seed=0,text='')
+    if kind=='rat':record['sleeping']=True
+    if kind=='collapse':record.update(width=5,height=8,trigger_x=x+12)
+    if kind=='tunnel':record.update(width=40,height=8,roughness=1,seed=17)
+    if kind=='particles':record.update(rate=6,burst=0,max_particles=150,particle_class='Particle',particle_settings={'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
+    if kind=='actor':record.update(entity_class=entry.get('entity_class',entry.get('class')),settings={k:copy.deepcopy(v) for k,v in entry.get('defaults',{}).items() if v is not None})
+    if kind not in ('box','wire'):record['timelines']=[timeline]
+    return record
