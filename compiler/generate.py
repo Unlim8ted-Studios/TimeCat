@@ -19,9 +19,23 @@ def builder_source(level):
     return "\n".join(lines) + "\n"
 
 
+def implementation_tree(data):
+    body = decode(data["logic"]).body if data.get("logic") else []
+    # Cutscene definitions on the level graph own the actual implementation.
+    for node in sorted(data.get("graph",{}).get("nodes",[]),key=lambda node:node.get("source_position",10**9)):
+        if node.get("op")=="cutscene.definition":
+            implementation=decode(node["implementation"])
+            parts=implementation.body if isinstance(implementation,ast.Module) else [implementation]
+            names={part.name for part in parts if isinstance(part,(ast.ClassDef,ast.FunctionDef))}
+            body=[part for part in body if not isinstance(part,(ast.ClassDef,ast.FunctionDef)) or part.name not in names]
+            insertion=node.get("source_position",next((i for i,part in enumerate(body) if isinstance(part,ast.ClassDef)),len(body)))
+            body[insertion:insertion]=parts
+    return ast.fix_missing_locations(ast.Module(body=body,type_ignores=[]))
+
+
 def module_tree(data, release=False):
     from content.levels import apply_circuits
-    body = decode(data["logic"]).body if data.get("logic") else []
+    body=implementation_tree(data).body
     if data["kind"] == "level":
         if data.get("official_module") and not data.get("logic"):
             module=data["official_module"]
@@ -35,13 +49,13 @@ def module_tree(data, release=False):
             template = '''
 def build(scene, document):
     from editor.level_data import load_level
-    from mechanics import PuzzleLevel
+    from engine.mechanics import PuzzleLevel
     data, objects = load_level(scene.puzzles, document, LEVEL_ID)
     return PuzzleLevel(data['name'], data['left'], data['right'], data['floor'], tuple(data['checkpoint']))
 def update_game(game, dt):
     game.dungeon.update(game, dt)
 def update_camera(game, camera, dt):
-    from helpers import follow_camera
+    from engine.helpers import follow_camera
     follow_camera(game, camera, dt)
 '''.replace("LEVEL_ID", repr(level["id"]))
             body.extend(ast.parse(template).body)
@@ -71,7 +85,10 @@ def entities_tree(root=ROOT, release=False):
     body = decode(index["logic"]).body
     for filename in index["definitions"]:
         data = read(Path(root) / "entities" / filename)
-        if data.get("logic"):
+        if data.get('blueprint'):
+            from compiler.blueprints import entity_tree
+            body.extend(entity_tree(data))
+        elif data.get("logic"):
             node = decode(data["logic"])
             parts = node.body if isinstance(node, ast.Module) else [node]
             for item in parts:
@@ -91,6 +108,15 @@ def entities_tree(root=ROOT, release=False):
                             if isinstance(statement,ast.Assign) and any(isinstance(target,ast.Attribute) and target.attr=="powered" for target in statement.targets):
                                 method.body[index:index]=ast.parse("if getattr(self, '_graph_signal', None) is not None:\n    powered = self.world.timeline in self.active_timelines and bool(self._graph_signal)").body
                                 break
+            # Hand-authored method graphs replace implementation methods.
+            for cls in (part for part in parts if isinstance(part,ast.ClassDef)):
+                for method_name,graph in data.get('graphs',{}).items():
+                    if graph.get('method')!=method_name:continue
+                    from content.graph import compile_function
+                    callback_name='_nodes_'+cls.name+'_'+method_name
+                    body.append(compile_function(graph,callback_name,event=method_name))
+                    wrapper=ast.parse('def '+method_name+'(self,game):\n    return '+callback_name+'(self.world.scene,game,0,owner=self)').body[0]
+                    cls.body=[method for method in cls.body if not isinstance(method,ast.FunctionDef) or method.name!=method_name]+[wrapper]
             body.extend(parts)
             if data.get("properties"):
                 for cls in (part for part in parts if isinstance(part,ast.ClassDef)):

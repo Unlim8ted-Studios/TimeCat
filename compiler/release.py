@@ -63,6 +63,12 @@ def work_root(destination):
 
 def stage(destination,root=ROOT):
     destination=Path(destination);source=work_root(destination)/"source";source.mkdir(parents=True,exist_ok=True)
+    # Existing build directories may still contain the retired browser editor.
+    for relative in ('editor/index.html','editor/server.py','editor/window.py','editor/web'):
+        obsolete=(source/relative).resolve()
+        if not obsolete.is_relative_to(source.resolve()):raise ValueError('Invalid staging cleanup path')
+        if obsolete.is_dir():shutil.rmtree(obsolete)
+        elif obsolete.exists():obsolete.unlink()
     modules={"entities_impl":"entities.tcat"};levels={};all_levels=[]
     from content.modules import LIBRARIES
     for module in ("entities_impl",*LIBRARIES):
@@ -73,14 +79,13 @@ def stage(destination,root=ROOT):
         if data["level"].get("scene")!="origin":levels[data["level"]["id"]]=module
         target=source/"levels"/(path.stem+".py");target.parent.mkdir(exist_ok=True)
         target.write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
-    engine_files=["main.py","game.py","mechanics.py","helpers.py","collisions.py","vector.py","rig.py","effects.py","particles.py","keyboard.py","UI.py","title_screen.py","scene_audio.py"]
-    engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render") for path in (Path(root)/package).glob("*.py")]
+    engine_files=["main.py","game.py"]
+    engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render","UI","engine") for path in (Path(root)/package).glob("*.py")]
     engine_files += ["entities/__init__.py","levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
     for filename in engine_files:
         path=source/filename;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
-    shutil.copy2(Path(root)/"editor/index.html",source/"editor/index.html")
-    shutil.copytree(Path(root)/"editor/web",source/"editor/web",dirs_exist_ok=True)
+    shutil.copytree(Path(root)/"assets/icons",source/"assets/icons",dirs_exist_ok=True)
     shutil.copytree(Path(root)/"editor/docs",source/"editor/docs",dirs_exist_ok=True)
     (source/"tools/release_smoke.py").write_text('''
 def run():
@@ -100,10 +105,10 @@ def run():
     print("Native release smoke passed: 9 scenes and authenticated audio")
 ''',encoding="utf-8")
     main=source/"main.py"
-    text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.server import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
+    text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.native import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
     main.write_text(text,encoding="utf-8")
-    manifest={"version":1,"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
-              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
+    manifest={"version":1,"editor":{"allow_official_project":False},"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
+              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","content/cache.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
               "public_entities":[read(Path(root)/"entities"/filename).get("public",{"name":read(Path(root)/"entities"/filename)["id"]}) for filename in read(Path(root)/"entities/_index.timecat")["definitions"]]}
     (work_root(destination)/"plan.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     return source,manifest
@@ -173,7 +178,7 @@ def compile_engine(source,destination,manifest):
     # Windows-specific options
     if os.name == "nt":
         extra.append("--output-filename=TimeCat.exe")
-        extra.append(f"--windows-icon-from-ico={source / 'compiler/icon.ico'}")
+        extra.append(f"--windows-icon-from-ico={source / 'assets/icons/timecat.ico'}")
         if pyg:
             extra.append("--windows-console-mode=disable")
         else:
@@ -200,10 +205,9 @@ def compile_engine(source,destination,manifest):
         "--include-package=render",
         "--include-module=compiler.generate",
         "--include-module=compiler.audio",
+        "--include-package=resvg_py",
         "--include-package=content",
-        f"--include-data-file={source / 'editor/index.html'}=editor/index.html",
-        f"--include-data-files={source / 'compiler/icon-4.png'}=compiler/icon-4.png",
-        f"--include-data-dir={source / 'editor/web'}=editor/web",
+        f"--include-data-files={source / 'assets/icons/timecat.png'}=assets/icons/timecat.png",
         f"--include-data-dir={source / 'editor/docs'}=editor/docs",
         "--include-module=_release_manifest",
         "--include-module=tools.release_smoke",
@@ -272,7 +276,7 @@ def build(destination,generate_only=False,workers=2):
     if generate_only:return source
     compile_content(source,destination,manifest,workers)
     from compiler.audio import pack
-    audio_key=os.urandom(32);pack(ROOT/"audio",destination/"audio.tcat",audio_key)
+    audio_key=os.urandom(32);pack(ROOT/"assets",destination/"audio.tcat",audio_key)
     manifest["files"]["audio.tcat"]={"sha256":hashlib.sha256((destination/"audio.tcat").read_bytes()).hexdigest()}
     sign(source,manifest,audio_key)
     compile_engine(source,destination,manifest)

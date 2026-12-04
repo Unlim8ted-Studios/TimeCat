@@ -1,10 +1,11 @@
 """Readable views for implementation graphs; execution and data remain untouched."""
 import copy
+import re
 from content.ir import unpack_literal
 
 
 def organize(graph):
-    if graph.get('format')!='timecat.program' or graph.get('editor',{}).get('readable_views')==1:return graph
+    if graph.get('format')!='timecat.program' or graph.get('editor',{}).get('readable_views')==2:return graph
     records={n['id']:n for n in graph['nodes']};incoming={tuple(l['to']):l['from'][0] for l in graph['links']}
     outgoing={}
     for link in graph['links']:outgoing.setdefault(tuple(link['from']),[]).append(link['to'][0])
@@ -24,7 +25,7 @@ def organize(graph):
     # Collect all phase bodies first, before assigning view scopes.
     phases=[]
     for node in list(records.values()):
-        if node['op']!='control.if':continue
+        if node['op']!='control.if' or node.get('body_scope'):continue
         state=state_value(source(node,'condition'))
         if not state:continue
         scope=node.get('scope','');members=set();queue=list(outgoing.get((node['id'],'then'),[]))
@@ -66,12 +67,16 @@ def organize(graph):
             if name:node['name']=('Set ' if op=='variable.assign' else 'Change ')+name.replace('_',' ')
         elif op=='function.invoke':
             function=source(node,'function');method=function.get('inputs',{}).get('property') if function else None
+            if method:
+                node['name']='Call '+method.replace('_',' ')
             if method in ('rectangle','line','circle','ellipse','polygon','path'):
                 node['name']='Draw '+method;node['category']='Drawing'
                 labels={'rectangle':['X','Y','Width','Height','Color','Opacity'],'line':['X','Y','End X','End Y','Color','Opacity'],'circle':['X','Y','Radius','Color','Opacity'],'ellipse':['X','Y','Radius X','Radius Y','Color','Opacity'],'polygon':['Points','Color','Opacity'],'path':['Path','Color','Opacity']}[method]
                 node['socket_labels']={'argument:'+str(i):label for i,label in enumerate(labels)}
+        elif op in ('function.define','entity.define'):
+            node['name']=re.sub(r'(?<=[a-z])(?=[A-Z])',' ',node['inputs']['name']).replace('_',' ')
         elif op.startswith('math.'):node['name']=op.split('.')[1].replace('_',' ').capitalize()
-    graph.setdefault('editor',{})['readable_views']=1
+    graph.setdefault('editor',{})['readable_views']=2
     return graph
 
 

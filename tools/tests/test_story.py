@@ -3,7 +3,7 @@ import re
 import unittest
 from unittest.mock import patch
 
-from collisions import overlap_depth, support_height
+from engine.collisions import overlap_depth, support_height
 from entities import DungeonBlock
 from entities import Terrain
 from game import Game

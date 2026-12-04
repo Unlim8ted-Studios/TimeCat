@@ -5,7 +5,7 @@ import keyword
 from pathlib import Path
 from types import SimpleNamespace
 from entities import Box, Door, Piston, SwingingPlatform, Wire
-from helpers import BOTH
+from engine.helpers import BOTH
 from entities import LooseObject, ButtonPedestal
 from entities import LightFixture, PlacementMark
 from entities import Decoration, Rat, Collapse
@@ -136,32 +136,33 @@ def validate_document(document):
                 for point in item.get("route", []):
                     _point(point, "wire point")
             objects.append(item)
-    if not {
-        "dungeon_intro",
-        "collapsed_light",
-        "past_gate",
-        "restoration",
-        "timebox",
-        "archive",
-        "boss",
-    }.issubset(level_ids):
-        raise ValueError("Keep the story level IDs; their geometry is freely editable.")
-    for level in document["levels"]:
-        for name, reference in level.get("refs", {}).items():
-            if reference not in ids:
-                raise ValueError("Missing story reference: " + name)
-    intro = next(
-        level for level in document["levels"] if level["id"] == "dungeon_intro"
-    )
-    by_intro = {item["id"]: item for item in intro["objects"]}
-    for role, expected in (
-        ("bridge", "block"),
-        ("gate", "door"),
-        ("button", "pedestal"),
-    ):
-        ref = intro.get("refs", {}).get(role)
-        if ref not in by_intro or by_intro[ref]["type"] != expected:
-            raise ValueError("Keep the introductory " + role + " story object.")
+    if document.get('campaign')!='custom':
+        if not {
+            "dungeon_intro",
+            "collapsed_light",
+            "past_gate",
+            "restoration",
+            "timebox",
+            "archive",
+            "boss",
+        }.issubset(level_ids):
+            raise ValueError("Keep the story level IDs; their geometry is freely editable.")
+        for level in document["levels"]:
+            for name, reference in level.get("refs", {}).items():
+                if reference not in ids:
+                    raise ValueError("Missing story reference: " + name)
+        intro = next(
+            level for level in document["levels"] if level["id"] == "dungeon_intro"
+        )
+        by_intro = {item["id"]: item for item in intro["objects"]}
+        for role, expected in (
+            ("bridge", "block"),
+            ("gate", "door"),
+            ("button", "pedestal"),
+        ):
+            ref = intro.get("refs", {}).get(role)
+            if ref not in by_intro or by_intro[ref]["type"] != expected:
+                raise ValueError("Keep the introductory " + role + " story object.")
     by_id = {item["id"]: item for item in objects}
     for item in objects:
         if "rotation" in item:
@@ -174,7 +175,7 @@ def validate_document(document):
             if not isinstance(item.get("settings", {}), dict):
                 raise ValueError("Actor settings must be an object.")
         if item["type"] == "particles":
-            from particles import ParticleSystem
+            from engine.particles import ParticleSystem
             import entities
 
             name = item.get("particle_class", "Particle")
@@ -298,7 +299,7 @@ def load_level(world, document, level_id):
         elif kind == "block":
             item = world.block(x, y, data["width"], data["height"], timelines)
         elif kind == "tunnel":
-            from helpers import build_burrow
+            from engine.helpers import build_burrow
 
             item = build_burrow(world, data)
         elif kind == "box":
@@ -355,7 +356,7 @@ def load_level(world, document, level_id):
                 )
             )
         elif kind == "particles":
-            from particles import ParticleSystem
+            from engine.particles import ParticleSystem
             import entities
 
             particle_class = getattr(entities, data.get("particle_class", "Particle"))
@@ -412,7 +413,7 @@ def load_level(world, document, level_id):
                 and entry["x"] <= x < entry["x"] + entry["width"]
             ]
             if tunnels:
-                from helpers import tunnel_profile
+                from engine.helpers import tunnel_profile
 
                 tunnel = tunnels[0]
                 item.y = (

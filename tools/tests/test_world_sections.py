@@ -9,7 +9,6 @@ from unittest.mock import patch
 from game import Game
 from tools.tests.test_story import Keyboard
 from editor.level_data import read_document
-from editor.window import find_engine,window_command
 from tools.convert_svg import convert
 from render import Canvas
 
@@ -36,11 +35,12 @@ class WorldSectionTests(unittest.TestCase):
     def test_moved_boss_fight_uses_its_new_floor_and_world_position(self):
         document=read_document();data=next(l for l in document['levels'] if l['id']=='boss');translate(data,500,120)
         game=self.game(document);scene=game.dungeon;scene.preview_level(game,'boss');boss=scene.boss
-        self.assertEqual((game.player.x,game.player.y),(2432,52))
-        game.player.x=2442;game.update(.02)
+        self.assertEqual((game.player.x,game.player.y),tuple(data['checkpoint']))
+        shift=data['checkpoint'][0]-2432
+        game.player.x=2442+shift;game.update(.02)
         for _ in range(220):game.update(.02)
         self.assertEqual(boss.state,'combat');self.assertAlmostEqual(boss.actor.center_y,112,delta=1)
-        game.player.x,game.player.y=2460,52
+        game.player.x,game.player.y=2460+shift,data['floor']
         self.assertTrue(scene.switch_timeline(game))
         self.assertEqual(boss.phase,2);self.assertEqual(boss.actor.center_y,69)
         for index in range(4):
@@ -50,22 +50,25 @@ class WorldSectionTests(unittest.TestCase):
         self.assertTrue(scene.switch_timeline(game));self.assertEqual(boss.phase,3)
         for _ in range(110):game.update(.02)
         boss.begin_attack('acid');boss.resolve_attack();self.assertGreater(boss.acid,0)
-        boss.draw_background(Canvas(100,44,2430,44,(0,0,0),1.5))
-        boss.draw_overlay(Canvas(100,44,2430,44,(0,0,0),1.5))
+        boss.draw_background(Canvas(100,44,2430+shift,data['floor']-8,(0,0,0),1.5))
+        boss.draw_overlay(Canvas(100,44,2430+shift,data['floor']-8,(0,0,0),1.5))
         boss.change_state('escape')
         for _ in range(200):game.update(.02)
+        for _ in range(80):
+            if boss.state=='aftermath':break
+            game.update(.2,{'enter'})
         self.assertEqual(boss.state,'aftermath');self.assertFalse(boss.wall.enabled)
-        game.player.x,game.player.y=2725,52;game.update(.02)
-        self.assertTrue(scene.completed)
+        game.player.x,game.player.y=data['right']-15,data['floor'];game.update(.02)
+        self.assertTrue(boss.rat_conversation_done);self.assertFalse(boss.wall.enabled)
 
     def test_vertical_room_selection_and_archive_lock_follow_moved_section(self):
         document=read_document();archive=next(l for l in document['levels'] if l['id']=='archive');translate(archive,-1000,150)
         game=self.game(document);scene=game.dungeon;scene.preview_level(game,'archive')
-        game.player.x,game.player.y=scene.return_rat.x-20,82
+        game.player.x,game.player.y=scene.return_rat.x-20,archive['floor']
         scene.locate(game)
         self.assertEqual(scene.active_data['id'],'archive')
         self.assertFalse(scene.can_time_travel());self.assertFalse(scene.boss.active)
-        self.assertEqual(scene.return_rat.x,860)
+        self.assertEqual(scene.return_rat.x,next(item['x'] for item in archive['objects'] if item['id']==archive['refs']['rat']))
 
     def test_intro_arrival_and_button_acquisition_follow_new_origin(self):
         document=read_document();translate(document['levels'][0],100,100)
@@ -84,7 +87,7 @@ class WorldSectionTests(unittest.TestCase):
         self.assertFalse(Path('story/levels').exists());self.assertFalse(Path('story/cutscenes').exists())
         for name in ('edit_levels.cmd','preview.cmd','pygame_full.py'):
             self.assertTrue((Path('tools')/name).exists());self.assertFalse(Path(name).exists())
-        self.assertTrue(Path('editor/server.py').exists());self.assertTrue(Path('editor/index.html').exists())
+        self.assertTrue(Path('editor/native.py').exists());self.assertFalse(Path('editor/index.html').exists())
         boss=__import__('compiler.generate',fromlist=['generated_source']).generated_source('levels.level8');self.assertIn('class SpiderBossEncounter',boss)
         self.assertNotIn('class SpiderBossEncounter',Path('mechanics.py').read_text())
 
@@ -98,8 +101,7 @@ class WorldSectionTests(unittest.TestCase):
         self.assertFalse(any(Path('assets').rglob('*.svg')))
         self.assertFalse((Path('assets')/'rat'/'rat_sprites.json').exists())
 
-    def test_desktop_window_is_an_app_not_a_browser_tab(self):
-        command=window_command(Path('edge.exe'),'http://127.0.0.1:1234',Path('profile'))
-        self.assertIn('--app=http://127.0.0.1:1234',command)
-        self.assertTrue(any(arg.startswith('--user-data-dir=') for arg in command))
-        self.assertIn('--disable-background-mode',command)
+    def test_launcher_uses_native_editor(self):
+        from editor.__main__ import main
+        with patch('editor.native.main') as launch:main([])
+        launch.assert_called_once_with([])

@@ -34,7 +34,7 @@ class TimelinePreview:
         finally:self.random_state=random.getstate();random.setstate(previous)
 
     def reset(self):
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         SceneAudio.stop_music();self.random_state=random.Random(0).getstate()
         with self.rng():
             self.scene,self.game,self.owner=self.factory()
@@ -68,5 +68,5 @@ class TimelinePreview:
         if remainder>1e-10:self.advance(remainder,True)
 
     def close(self):
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         SceneAudio.stop_music();self.game._timecat_preview_seeking=False

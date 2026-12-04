@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from editor.level_data import read_document, validate_document
 from game import Game
-from helpers import PAST, PRESENT
+from engine.helpers import PAST, PRESENT
 from story_distrust import RAT_ENCOUNTERS
 from tools.tests.test_story import Keyboard
 
@@ -138,7 +138,7 @@ class DistrustStoryTests(unittest.TestCase):
             self.assertEqual(game.dungeon.active_data["id"], expected)
 
     def test_save_resume_preserves_warning_and_conversations(self):
-        from title_screen import configure_game
+        from UI.title_screen import configure_game
         game = Game(Keyboard(), 100, 44)
         configure_game(game, {"slot": "1", "settings": {}, "saved": {
             "section": "independent_lab_4", "timeline": PRESENT, "iteration": 2,

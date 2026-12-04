@@ -10,8 +10,8 @@ from game import Game
 from tools.tests.test_story import Keyboard
 from editor.level_data import read_document
 from render import Canvas
-from collisions import overlap_depth
-from helpers import PAST, PRESENT
+from engine.collisions import overlap_depth
+from engine.helpers import PAST, PRESENT
 
 
 class LatestTests(unittest.TestCase):

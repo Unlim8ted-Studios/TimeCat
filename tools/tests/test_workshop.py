@@ -2,15 +2,12 @@
 
 import ast
 import copy
-import http.client
 import json
 from pathlib import Path
 import tempfile
-import threading
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
-from editor.server import make_server
 from editor.level_data import DATA_PATH, read_document, load_level, validate_document
 from editor.level_source import (
     read_source,
@@ -30,29 +27,7 @@ class WorkshopTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.path = Path(self.directory.name) / "levels.py"
         self.path.write_text(generate_builders(read_document()), encoding="utf-8")
-        self.server = make_server(0, self.path)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
-
-    def tearDown(self):
-        self.server.shutdown()
-        self.server.server_close()
-        self.thread.join()
-        self.directory.cleanup()
-
-    def api(self, method, path, data=None, headers=None):
-        client = http.client.HTTPConnection("127.0.0.1", self.server.server_port)
-        client.request(
-            method,
-            path,
-            json.dumps(data) if data is not None else None,
-            {"Content-Type": "application/json", **(headers or {})},
-        )
-        response = client.getresponse()
-        body = response.read()
-        status = response.status
-        client.close()
-        return status, body
+    def tearDown(self):self.directory.cleanup()
 
     def test_python_source_preserves_unrelated_text_and_makes_backups(self):
         text = self.path.read_text()
@@ -118,21 +93,15 @@ class WorkshopTests(unittest.TestCase):
             game.dungeon.preview_level(game, "custom")
         self.assertEqual(game.player.x, 2268)
 
-    def test_revision_conflict_returns_409_without_overwriting(self):
-        document = read_document(self.path)
-        status, body = self.api("GET", "/api/meta")
-        self.assertEqual(status, 200)
-        version = json.loads(body)["revision"]
-        self.path.write_text(self.path.read_text() + "\n# External editor change.\n")
-        status, _ = self.api("PUT", "/api/level", document, {"If-Match": version})
-        self.assertEqual(status, 409)
-        self.assertIn("External editor change.", self.path.read_text())
+    def test_revision_conflict_does_not_overwrite(self):
+        document=read_document(self.path);version=revision(self.path)
+        self.path.write_text(self.path.read_text()+'\n# External editor change.\n')
+        with self.assertRaises(FileExistsError):save_source(self.path,document,version)
+        self.assertIn('External editor change.',self.path.read_text())
 
     def test_svg_import_uses_primitives_with_transforms_curves_and_gradients(self):
         svg = '<svg viewBox="0 0 20 20"><defs><linearGradient id="g"><stop stop-color="#ff0000"/><stop offset="1" stop-color="#0000ff"/></linearGradient></defs><g transform="translate(2 1)"><rect width="8" height="10" fill="url(#g)"/><path d="M0 0 Q8 0 8 8 A4 4 0 0 1 0 8 Z" fill="none" stroke="#ffffff"/></g></svg>'
-        status, body = self.api("POST", "/api/svg", {"svg": svg})
-        self.assertEqual(status, 200)
-        result = json.loads(body)
+        result=compile_svg(svg)
         self.assertGreater(len(result["shapes"]), 2)
         self.assertEqual(
             {shape["kind"] for shape in result["shapes"]}, {"polygon", "line"}
@@ -252,42 +221,16 @@ class WorkshopTests(unittest.TestCase):
         self.assertEqual(box.artwork, "avatar")
 
     def test_playtest_launch_passes_source_timeline_and_spawn(self):
-        process = SimpleNamespace(pid=42, poll=lambda: None)
-        with patch(
-            "editor.server.subprocess.Popen", return_value=process
-        ) as launch:
-            status, _ = self.api(
-                "POST",
-                "/api/playtest",
-                {
-                    "level": "timebox",
-                    "timeline": "lab",
-                    "spawn": [1100, -28],
-                    "mode": "native",
-                },
-            )
-        self.assertEqual(status, 200)
-        arguments = launch.call_args
-        self.assertIn("--pygame", arguments.args[0])
-        self.assertNotIn("--pygame-full", arguments.args[0])
-        self.assertEqual(arguments.kwargs["env"]["ASCIICAT_EDITOR_TIMELINE"], "lab")
-        self.assertEqual(
-            arguments.kwargs["env"]["ASCIICAT_LEVEL_SOURCE"], str(self.path)
-        )
-        self.assertEqual(
-            json.loads(arguments.kwargs["env"]["ASCIICAT_EDITOR_SPAWN"]), [1100, -28]
-        )
+        from editor.playtest import launch_terminal
+        project=SimpleNamespace(path=self.path.parent/'levels/level1.timecat')
+        with patch('subprocess.Popen') as launch:
+            launch_terminal(project,{'id':'timebox'},'lab',[1100,-28])
+        arguments=launch.call_args
+        self.assertIn('--terminal',arguments.args[0])
+        self.assertEqual(arguments.kwargs['env']['ASCIICAT_EDITOR_TIMELINE'],'lab')
+        self.assertEqual(arguments.kwargs['env']['ASCIICAT_LEVEL_SOURCE'],str(self.path.parent/'levels'))
+        self.assertEqual(json.loads(arguments.kwargs['env']['ASCIICAT_EDITOR_SPAWN']),[1100,-28])
 
-    def test_modular_editor_assets_and_vector_rat_endpoint(self):
-        for path in (
-            "/editor/app.js",
-            "/editor/state.js",
-            "/editor/scene.js",
-            "/editor/inspector.js",
-            "/editor/editor.css",
-        ):
-            self.assertEqual(self.api("GET", path)[0], 200)
-        status, body = self.api("GET", "/api/art?name=sleep")
-        self.assertEqual(status, 200)
-        self.assertGreater(len(json.loads(body)["shapes"]), 10)
-        self.assertEqual(self.api("GET", "/editor/../../game.py")[0], 404)
+    def test_vector_rat_capture_remains_available_natively(self):
+        from editor.python_artwork import preview
+        self.assertGreater(len(preview('sleep',0)['shapes']),10)

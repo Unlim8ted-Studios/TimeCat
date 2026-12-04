@@ -21,7 +21,10 @@ def read_document(path):
             import importlib
             levels = [importlib.import_module(name).timecat_level_data() for name in manifest["all_levels"]]
     levels.sort(key=lambda section: section.get("scene") == "origin")
-    return {"version": 1, "levels": levels}
+    document={"version":1,"levels":levels}
+    project=Path(path).parent/'project.timecat'
+    if project.exists() and not read(project).get('official',False):document['campaign']='custom'
+    return document
 
 
 def save_document(path, document):
@@ -47,7 +50,7 @@ def placement_graph(level, previous=None):
     old = {node["id"]: node for node in previous.get("nodes", [])}
     nodes = []
     from content.files import ROOT
-    paths=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((ROOT/"entities").glob("*.timecat")) if not path.name.startswith("_"))
+    paths=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((ROOT/"entities").rglob("*.timecat")) if not path.name.startswith("_"))
     custom_sockets=_custom_sockets(paths)
     names = {record.get("name"): record["id"] for record in level["objects"] if record["type"] == "plate"}
     links = []

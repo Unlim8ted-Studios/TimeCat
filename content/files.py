@@ -37,6 +37,15 @@ def install_root():
     return Path(os.environ.get("TIMECAT_INSTALL_ROOT", ROOT)).resolve()
 
 
+def project_root(path):
+    """Find an authoring root even inside a categorized entity directory."""
+    path=Path(path).resolve()
+    for candidate in (path,*path.parents):
+        if (candidate/'levels').is_dir() and (candidate/'entities').is_dir():
+            return candidate
+    return None
+
+
 def user_root():
     return Path(os.environ.get("TIMECAT_USER_ROOT", Path.home() / ".timecat"))
 
@@ -54,7 +63,7 @@ def read_with_revision(path):
     if not isinstance(data,dict):raise ValueError('Content document must be an object')
     if data.get("format") != FORMAT or data.get("version") != VERSION:
         raise ValueError("Unsupported .timecat file: " + str(path))
-    if data.get("kind") not in ("level", "entity", "library", "entity_index"):
+    if data.get("kind") not in ("level", "entity", "library", "entity_index", "project"):
         raise ValueError("Unknown .timecat content kind")
     return data,hashlib.sha256(raw).hexdigest()
 

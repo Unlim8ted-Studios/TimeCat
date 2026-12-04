@@ -123,7 +123,7 @@ class HouseIntroTests(unittest.TestCase):
             draw.assert_called_once()
 
     def test_sludge_beads_cover_body_and_have_negligible_sideways_velocity(self):
-        from effects import sludge_wash_system
+        from engine.effects import sludge_wash_system
         system = sludge_wash_system(self.game.player)
         points = [system.position(self.game) for _ in range(16)]
         self.assertGreater(max(x for x,y in points)-min(x for x,y in points), 3)

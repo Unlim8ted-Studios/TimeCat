@@ -13,24 +13,24 @@ ROOT=Path(__file__).with_name('docs')
 
 def svg_image(source,native=False,width=620):
     tree=ET.fromstring(source)
-    allowed={'svg','g','rect','path','text','tspan','defs','linearGradient','radialGradient','stop','circle','ellipse','line','polyline','polygon','pattern','clipPath','title','desc'}
+    allowed={'svg','g','rect','path','text','tspan','defs','linearGradient','radialGradient','stop','circle','ellipse','line','polyline','polygon','pattern','clipPath','mask','symbol','use','title','desc'}
     def clean(node):
         for child in list(node):
             if child.tag.rsplit('}',1)[-1] not in allowed:node.remove(child)
             else:clean(child)
         for key,value in list(node.attrib.items()):
             name=key.rsplit('}',1)[-1]
-            if name.lower().startswith('on') or name=='style' or name in ('href','src') and not value.startswith('#') or 'url(' in value and not re.fullmatch(r'url\(#[\w-]+\)',value):del node.attrib[key]
+            if name.lower().startswith('on')  or name in ('href','src') and not value.startswith('#') or 'url(' in value and not re.fullmatch(r'url\(#[\w-]+\)',value):del node.attrib[key]
     clean(tree);ET.register_namespace('','http://www.w3.org/2000/svg');data=ET.tostring(tree,encoding='utf-8')
     if not native:return '<img class="docs-diagram" alt="'+html.escape(tree.attrib.get('aria-label','Documentation diagram'),quote=True)+'" src="data:image/svg+xml;base64,'+base64.b64encode(data).decode()+'">'
     from content.files import user_root
     import pygame
     width=max(100,min(1200,int(width)))
-    path=user_root()/'cache/docs'/(hashlib.sha256(data+str(width).encode()).hexdigest()+'.png')
+    path=user_root()/'cache/docs'/(hashlib.sha256(b"resvg-v2"+data+str(width).encode()).hexdigest()+'.png')
     if not path.exists():
-        surface=pygame.image.load(io.BytesIO(data),'svg')
-        if surface.get_width()>width:surface=pygame.transform.smoothscale(surface,(width,max(1,round(surface.get_height()*width/surface.get_width()))))
-        path.parent.mkdir(parents=True,exist_ok=True);pygame.image.save(surface,str(path))
+        from editor.svg_renderer import png_bytes
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(png_bytes(data.decode('utf-8'),width))
     return '<br><img src="'+html.escape(str(path),quote=True)+'"><br>'
 
 
@@ -53,7 +53,7 @@ def inline(text,page='README.md',native=False,image_width=620):
     tokens=[]
     def token(value):tokens.append(value);return '\x00'+str(len(tokens)-1)+'\x00'
     text=html.escape(text,quote=True)
-    text=re.sub(r'`([^`]+)`',lambda m:token('<code>'+m[1]+'</code>' if not native else '<b>'+m[1]+'</b>'),text)
+    text=re.sub(r'`([^`]+)`',lambda m:token('<code>'+m[1]+'</code>' if not native else '<font face="workshop_code" pixel_size="13" color="#e3c68f">'+m[1]+'</font>'),text)
     def image(match):
         label,url=match.groups();path=(ROOT/Path(page).parent/html.unescape(url)).resolve()
         if not path.is_relative_to(ROOT.resolve()) or path.suffix.lower() not in ('.svg','.png','.jpg','.jpeg','.webp','.gif'):return label
@@ -81,24 +81,30 @@ def inline(text,page='README.md',native=False,image_width=620):
 
 
 def render(text,page='README.md',native=False,image_width=620):
+    diagrams={}
+    def diagram(match):
+        key='TIMECAT_DIAGRAM_'+str(len(diagrams))
+        diagrams[key]=match[0]
+        return '\n\n'+key+'\n\n'
+    text=''.join(part if index%2 else re.sub(r'<svg\b.*?</svg>',diagram,part,flags=re.S) for index,part in enumerate(re.split(r'(```.*?```)',text,flags=re.S)))
     result=[];paragraph=[];code=None;listing=None;table=False
     def flush():
-        if paragraph:result.append(('<br>' if native else '<p>')+inline(' '.join(paragraph),page,native,image_width)+('<br>' if native else '</p>'));paragraph.clear()
+        if paragraph:result.append(('' if native else '<p>')+inline(' '.join(paragraph),page,native,image_width)+('<br><br>' if native else '</p>'));paragraph.clear()
     def close_list():
         nonlocal listing
         if listing and not native:result.append('</'+listing+'>')
         listing=None
     for line in text.splitlines():
-        if code is None and line.lstrip().startswith('<svg'):
+        if code is None and line.strip() in diagrams:
             flush();close_list()
-            try:result.append(svg_image(line.strip(),native,image_width))
+            try:result.append(svg_image(diagrams[line.strip()],native,image_width))
             except (ValueError,ET.ParseError,ImportError,RuntimeError):result.append('<br><i>Documentation diagram</i><br>')
             continue
         if line.startswith('```'):
             flush();close_list()
             if code is None:code=[]
             else:
-                escaped=html.escape('\n'.join(code));result.append(('<br>'+escaped.replace('\n','<br>')+'<br>') if native else '<pre><code>'+escaped+'</code></pre>');code=None
+                escaped=html.escape('\n'.join(code));result.append(('<br><font face="workshop_code" pixel_size="13">'+escaped.replace(' ','&nbsp;').replace('\n','<br>')+'</font><br>') if native else '<pre><code>'+escaped+'</code></pre>');code=None
             continue
         if code is not None:code.append(line);continue
         if not line.strip():flush();close_list();table=False;continue
@@ -106,7 +112,7 @@ def render(text,page='README.md',native=False,image_width=620):
         if heading:
             flush();close_list();level=len(heading[1]);label=inline(heading[2],page,native,image_width)
             slug=re.sub(r'[^\w\s-]','',heading[2].lower());slug=re.sub(r'\s+','-',slug)
-            result.append('<br><font size="'+str(max(3,7-level))+'"><b>'+label+'</b></font><br>' if native else '<h'+str(level)+' id="'+html.escape(slug,quote=True)+'">'+label+'</h'+str(level)+'>');continue
+            result.append('<font pixel_size="'+str({1:24,2:20,3:17}.get(level,15))+'"><b>'+label+'</b></font><br><br>' if native else '<h'+str(level)+' id="'+html.escape(slug,quote=True)+'">'+label+'</h'+str(level)+'>');continue
         if line.strip().startswith('|'):
             flush();close_list()
             cells=[cell.strip() for cell in line.strip().strip('|').split('|')]
@@ -123,7 +129,7 @@ def render(text,page='README.md',native=False,image_width=620):
         paragraph.append(line.strip())
     flush();close_list()
     if code is not None:result.append('<pre>'+html.escape('\n'.join(code))+'</pre>')
-    return '\n'.join(result)
+    return ''.join(result) if native else '\n'.join(result)
 
 
 def page(name='README.md',native=False):

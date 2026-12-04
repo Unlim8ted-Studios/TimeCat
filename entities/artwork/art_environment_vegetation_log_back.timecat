@@ -1,0 +1,2285 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "ArtEnvironmentVegetationLogBack",
+  "official": true,
+  "public": {
+    "name": "ArtEnvironmentVegetationLogBack",
+    "properties": {},
+    "entry_points": [
+      "draw"
+    ]
+  },
+  "logic": {
+    "format": "timecat.program",
+    "version": 1,
+    "root": "program_d8bff21396a342b3919d1b78e9425b5d",
+    "root_kind": "definition",
+    "nodes": [
+      {
+        "id": "program_d8bff21396a342b3919d1b78e9425b5d",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_3937b5d8fce2436da8f61142cff39273",
+        "op": "entity.define",
+        "inputs": {
+          "name": "ArtEnvironmentVegetationLogBack"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Art Environment Vegetation Log Back",
+        "body_scope": "ArtEnvironmentVegetationLogBack",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_e7ddcc56ffbc474bb101c587b74abae4",
+        "op": "variable.read",
+        "inputs": {
+          "name": "ArtworkEntity"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "ArtworkEntity"
+      },
+      {
+        "id": "program_01dd980762e1426097caa1c95d06288f",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1,
+        "name": "Set  asset entry"
+      },
+      {
+        "id": "program_95e3c02cb27541a2b7132dad5438f82b",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$dict": [
+              [
+                "label",
+                "Environment\\Vegetation\\log_back"
+              ],
+              [
+                "source",
+                "Environment/Vegetation/log_back.png.svg"
+              ],
+              [
+                "frames",
+                1
+              ],
+              [
+                "animated",
+                false
+              ],
+              [
+                "aspect",
+                1.853932584269663
+              ]
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_4b3ddc4af7aa4ebebf83f651dff6e4a5",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "_asset_entry"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "_asset_entry"
+      },
+      {
+        "id": "program_0f162adca31345d2bcf444a4e0463abc",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "draw",
+        "body_scope": "ArtEnvironmentVegetationLogBack.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_51e753e84c2f4963aae97e60cb5419ba",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1
+      },
+      {
+        "id": "program_8cc7f94276d643719203bf09bb29d0e3",
+        "op": "collection.tuple",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 372,
+          "web_y": 372,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_23a373275ed749b0911c5cee81d69f85",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get x"
+      },
+      {
+        "id": "program_ef1c54fbf0374e11a7ce9071a78f9275",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3564,
+          "web_y": 3564,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_ff9cb9908773427ab4d51d2a0cd75bf8",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 1180,
+          "web_y": 1180,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get y"
+      },
+      {
+        "id": "program_225e5a55b1574a71a438e3eca4742dfa",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 924,
+          "web_y": 924,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_51259c15f1f044438eaad4f96c7ce1f0",
+        "op": "property.read",
+        "inputs": {
+          "property": "width"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 470,
+          "web_y": 470,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get width"
+      },
+      {
+        "id": "program_0860a0900fad4e04b3f6281a5a5f2ae1",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_f3e46cf087304be3b134e834392a0a4e",
+        "op": "property.read",
+        "inputs": {
+          "property": "height"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 1038,
+          "web_y": 1038,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get height"
+      },
+      {
+        "id": "program_1bb362f509194561988adc6ff63ab955",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 792,
+          "web_y": 792,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_4a6abc11d3ab4f14abe12a239911b748",
+        "op": "collection.unpack_tuple",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "item:0": "any",
+            "item:1": "any",
+            "item:2": "any",
+            "item:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 284,
+          "web_y": 284,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "item_count": 4
+      },
+      {
+        "id": "program_00e2d1b81b3341a69020ba8344de0d4c",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_0f28711d559f419c9aef176029237ea5",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 264,
+          "web_y": 264,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_cbf7e52017c9418fb239db2223f54a9c",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2904,
+          "web_y": 2904,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_b4c4b0e26cba47b0b08ddab14e6f83b9",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2508,
+          "web_y": 2508,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_95a8d8554b5e43bcb6b51235b0b54315",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1,
+        "name": "Set art"
+      },
+      {
+        "id": "program_4df294878383436584baaeece88589a3",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 164,
+          "web_y": 164,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "Call local",
+        "argument_count": 4
+      },
+      {
+        "id": "program_ea07870fc6b649c9b785a46e2eb56e90",
+        "op": "property.read",
+        "inputs": {
+          "property": "local"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 896,
+          "web_y": 896,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get local"
+      },
+      {
+        "id": "program_e1c4c857b7c345a787351d1eefb24a66",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3432,
+          "web_y": 3432,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_37292ee2c63c4ad0b43539c8692da312",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1188,
+          "web_y": 1188,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_d4d4013be363459d9f8e580401ff1c05",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3168,
+          "web_y": 3168,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_33b3dc319812402390ea97e840ef5aef",
+        "op": "variable.read",
+        "inputs": {
+          "name": "width"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1056,
+          "web_y": 1056,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "width"
+      },
+      {
+        "id": "program_148968b0dcca46d6ac7bfacf7d4e1e88",
+        "op": "variable.read",
+        "inputs": {
+          "name": "height"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 528,
+          "web_y": 528,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "height"
+      },
+      {
+        "id": "program_6d2f586f52d544df9d8982a3d3b4101c",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1980,
+          "web_y": 1980,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_ec88f7e6d4b045cd817a1e5d880ea637",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1500,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1,
+        "name": "Set gradient 1"
+      },
+      {
+        "id": "program_6b1b9b0e4d914019937bb3f5c640853a",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$dict": [
+              [
+                "stops",
+                [
+                  {
+                    "$tuple": [
+                      0.0,
+                      [
+                        188,
+                        145,
+                        73
+                      ]
+                    ]
+                  },
+                  {
+                    "$tuple": [
+                      0.5,
+                      [
+                        138,
+                        89,
+                        44
+                      ]
+                    ]
+                  },
+                  {
+                    "$tuple": [
+                      1.0,
+                      [
+                        79,
+                        50,
+                        30
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                "axis",
+                {
+                  "$tuple": [
+                    0.0,
+                    0.0,
+                    0.3,
+                    1.0
+                  ]
+                }
+              ]
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1848,
+          "web_y": 1848,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Value"
+      },
+      {
+        "id": "program_877f4c50b0df4ed6948b0cca29aa5c2c",
+        "op": "variable.reference",
+        "inputs": {
+          "name": "gradient_1"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2244,
+          "web_y": 2244,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "gradient_1"
+      },
+      {
+        "id": "program_1c602e2d64be42beadcdb71f8aeb45dd",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1800,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_ee2cba63720843ee8261e5c0d4e9102e",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any",
+            "keyword:1": "any",
+            "keyword:2": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 766,
+          "web_y": 766,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [
+          "gradient",
+          "stroke",
+          "stroke_width"
+        ],
+        "name": "Draw path",
+        "argument_count": 2,
+        "category": "Drawing",
+        "socket_labels": {
+          "argument:0": "Path",
+          "argument:1": "Color",
+          "argument:2": "Opacity"
+        }
+      },
+      {
+        "id": "program_93ba31b807eb4871b71ecb2b8924f341",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 612,
+          "web_y": 612,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get path"
+      },
+      {
+        "id": "program_466150ddfb5d4295b2a019552bf65abb",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1320,
+          "web_y": 1320,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_ad2ec955c36c46acb6c461137395c6e5",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
+            {
+              "$tuple": [
+                "M",
+                0.06181818,
+                0.8876404
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1421818,
+                0.8876404
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1875152,
+                0.7683146
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.204,
+                0.5097753
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1689697,
+                0.284382
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1174545,
+                0.2247191
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.04327273,
+                0.284382
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0,
+                0.4434831
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0,
+                0.7152809
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            }
+          ]
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2376,
+          "web_y": 2376,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Values (10)"
+      },
+      {
+        "id": "program_e029dbea290e4375bcdb055d5d8ae494",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              138,
+              89,
+              44
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3300,
+          "web_y": 3300,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Color / 138, 89, 44"
+      },
+      {
+        "id": "program_d1d79b43c5644d7f95bd74cab45e86d0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "gradient_1"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3036,
+          "web_y": 3036,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "gradient 1"
+      },
+      {
+        "id": "program_158f14ff5e5446698d0bc0484ac5c1e6",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              59,
+              48,
+              35
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 660,
+          "web_y": 660,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Color / 59, 48, 35"
+      },
+      {
+        "id": "program_b64e04771ffc4436ad7981db49936a90",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.005913553
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2640,
+          "web_y": 2640,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "0.005913553"
+      },
+      {
+        "id": "program_ba2a59a3cd144e39bedc6f71fa23a702",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 2100,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_36df5ed61586449086352c11914ac778",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "Draw path",
+        "argument_count": 2,
+        "category": "Drawing",
+        "socket_labels": {
+          "argument:0": "Path",
+          "argument:1": "Color",
+          "argument:2": "Opacity"
+        }
+      },
+      {
+        "id": "program_d5bb99d900a049438f52fecee894a6dd",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 754,
+          "web_y": 754,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get path"
+      },
+      {
+        "id": "program_47b8d03646a64ae780231830d47151cf",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1584,
+          "web_y": 1584,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_53028653e42c4ad696108c5f7ba47924",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
+            {
+              "$tuple": [
+                "M",
+                0.06387879,
+                0.7550562
+              ]
+            },
+            {
+              "$tuple": [
+                "Q",
+                0.1339394,
+                0.8213483,
+                0.1607273,
+                0.6489888
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1586667,
+                0.3838202
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1030303,
+                0.284382
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.04533333,
+                0.4169663
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.04327273,
+                0.6489888
+              ]
+            },
+            {
+              "$tuple": [
+                "Z"
+              ]
+            }
+          ]
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1716,
+          "web_y": 1716,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Values (7)"
+      },
+      {
+        "id": "program_806c83d634c14f28bbddf3482181ea21",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              24,
+              31,
+              26
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2112,
+          "web_y": 2112,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Color / 24, 31, 26"
+      },
+      {
+        "id": "program_529489e69d2d4ed49a5cd1ee44c74606",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 2400,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_b1c42589886e47c2851810f229654ddd",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any",
+            "keyword:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 558,
+          "web_y": 558,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [
+          "fill",
+          "stroke_width"
+        ],
+        "name": "Draw path",
+        "argument_count": 2,
+        "category": "Drawing",
+        "socket_labels": {
+          "argument:0": "Path",
+          "argument:1": "Color",
+          "argument:2": "Opacity"
+        }
+      },
+      {
+        "id": "program_11bff036527843aaae818f11c495fb01",
+        "op": "property.read",
+        "inputs": {
+          "property": "path"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get path"
+      },
+      {
+        "id": "program_c8943c987902415caed81cddd18880f3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "art"
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 2772,
+          "web_y": 2772,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "art"
+      },
+      {
+        "id": "program_f975141c5a224ea3946e6c4567b14e54",
+        "op": "value.literal",
+        "inputs": {
+          "value": [
+            {
+              "$tuple": [
+                "M",
+                0.0350303,
+                0.7417978
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.05563636,
+                0.7683146
+              ]
+            },
+            {
+              "$tuple": [
+                "M",
+                0.1339394,
+                0.8346067
+              ]
+            },
+            {
+              "$tuple": [
+                "L",
+                0.1648485,
+                0.748427
+              ]
+            }
+          ]
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3696,
+          "web_y": 3696,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Values (4)"
+      },
+      {
+        "id": "program_fd764b967e7741d0a252533a1ca6203c",
+        "op": "value.literal",
+        "inputs": {
+          "value": {
+            "$tuple": [
+              173,
+              148,
+              101
+            ]
+          }
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 3828,
+          "web_y": 3828,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Color / 173, 148, 101"
+      },
+      {
+        "id": "program_4796b83797e24a1da480f4c32d1647a0",
+        "op": "value.literal",
+        "inputs": {
+          "value": false
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1452,
+          "web_y": 1452,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "False"
+      },
+      {
+        "id": "program_13e8e2e4b60642378deddee9f2f091c6",
+        "op": "value.literal",
+        "inputs": {
+          "value": 0.007391941
+        },
+        "scope": "ArtEnvironmentVegetationLogBack.draw",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 396,
+          "web_y": 396,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "0.007391941"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_e7ddcc56ffbc474bb101c587b74abae4",
+          "value"
+        ],
+        "to": [
+          "program_3937b5d8fce2436da8f61142cff39273",
+          "base:0"
+        ]
+      },
+      {
+        "from": [
+          "program_95e3c02cb27541a2b7132dad5438f82b",
+          "value"
+        ],
+        "to": [
+          "program_01dd980762e1426097caa1c95d06288f",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_4b3ddc4af7aa4ebebf83f651dff6e4a5",
+          "value"
+        ],
+        "to": [
+          "program_01dd980762e1426097caa1c95d06288f",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_3937b5d8fce2436da8f61142cff39273",
+          "body"
+        ],
+        "to": [
+          "program_01dd980762e1426097caa1c95d06288f",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_ef1c54fbf0374e11a7ce9071a78f9275",
+          "value"
+        ],
+        "to": [
+          "program_23a373275ed749b0911c5cee81d69f85",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_23a373275ed749b0911c5cee81d69f85",
+          "value"
+        ],
+        "to": [
+          "program_8cc7f94276d643719203bf09bb29d0e3",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_225e5a55b1574a71a438e3eca4742dfa",
+          "value"
+        ],
+        "to": [
+          "program_ff9cb9908773427ab4d51d2a0cd75bf8",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_ff9cb9908773427ab4d51d2a0cd75bf8",
+          "value"
+        ],
+        "to": [
+          "program_8cc7f94276d643719203bf09bb29d0e3",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_0860a0900fad4e04b3f6281a5a5f2ae1",
+          "value"
+        ],
+        "to": [
+          "program_51259c15f1f044438eaad4f96c7ce1f0",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_51259c15f1f044438eaad4f96c7ce1f0",
+          "value"
+        ],
+        "to": [
+          "program_8cc7f94276d643719203bf09bb29d0e3",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_1bb362f509194561988adc6ff63ab955",
+          "value"
+        ],
+        "to": [
+          "program_f3e46cf087304be3b134e834392a0a4e",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_f3e46cf087304be3b134e834392a0a4e",
+          "value"
+        ],
+        "to": [
+          "program_8cc7f94276d643719203bf09bb29d0e3",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_8cc7f94276d643719203bf09bb29d0e3",
+          "value"
+        ],
+        "to": [
+          "program_51e753e84c2f4963aae97e60cb5419ba",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_00e2d1b81b3341a69020ba8344de0d4c",
+          "value"
+        ],
+        "to": [
+          "program_4a6abc11d3ab4f14abe12a239911b748",
+          "item:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0f28711d559f419c9aef176029237ea5",
+          "value"
+        ],
+        "to": [
+          "program_4a6abc11d3ab4f14abe12a239911b748",
+          "item:1"
+        ]
+      },
+      {
+        "from": [
+          "program_cbf7e52017c9418fb239db2223f54a9c",
+          "value"
+        ],
+        "to": [
+          "program_4a6abc11d3ab4f14abe12a239911b748",
+          "item:2"
+        ]
+      },
+      {
+        "from": [
+          "program_b4c4b0e26cba47b0b08ddab14e6f83b9",
+          "value"
+        ],
+        "to": [
+          "program_4a6abc11d3ab4f14abe12a239911b748",
+          "item:3"
+        ]
+      },
+      {
+        "from": [
+          "program_4a6abc11d3ab4f14abe12a239911b748",
+          "value"
+        ],
+        "to": [
+          "program_51e753e84c2f4963aae97e60cb5419ba",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_0f162adca31345d2bcf444a4e0463abc",
+          "body"
+        ],
+        "to": [
+          "program_51e753e84c2f4963aae97e60cb5419ba",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e1c4c857b7c345a787351d1eefb24a66",
+          "value"
+        ],
+        "to": [
+          "program_ea07870fc6b649c9b785a46e2eb56e90",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_ea07870fc6b649c9b785a46e2eb56e90",
+          "value"
+        ],
+        "to": [
+          "program_4df294878383436584baaeece88589a3",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_37292ee2c63c4ad0b43539c8692da312",
+          "value"
+        ],
+        "to": [
+          "program_4df294878383436584baaeece88589a3",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d4d4013be363459d9f8e580401ff1c05",
+          "value"
+        ],
+        "to": [
+          "program_4df294878383436584baaeece88589a3",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_33b3dc319812402390ea97e840ef5aef",
+          "value"
+        ],
+        "to": [
+          "program_4df294878383436584baaeece88589a3",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_148968b0dcca46d6ac7bfacf7d4e1e88",
+          "value"
+        ],
+        "to": [
+          "program_4df294878383436584baaeece88589a3",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_4df294878383436584baaeece88589a3",
+          "value"
+        ],
+        "to": [
+          "program_95a8d8554b5e43bcb6b51235b0b54315",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_6d2f586f52d544df9d8982a3d3b4101c",
+          "value"
+        ],
+        "to": [
+          "program_95a8d8554b5e43bcb6b51235b0b54315",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_51e753e84c2f4963aae97e60cb5419ba",
+          "exec"
+        ],
+        "to": [
+          "program_95a8d8554b5e43bcb6b51235b0b54315",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_6b1b9b0e4d914019937bb3f5c640853a",
+          "value"
+        ],
+        "to": [
+          "program_ec88f7e6d4b045cd817a1e5d880ea637",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_877f4c50b0df4ed6948b0cca29aa5c2c",
+          "value"
+        ],
+        "to": [
+          "program_ec88f7e6d4b045cd817a1e5d880ea637",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_95a8d8554b5e43bcb6b51235b0b54315",
+          "exec"
+        ],
+        "to": [
+          "program_ec88f7e6d4b045cd817a1e5d880ea637",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_466150ddfb5d4295b2a019552bf65abb",
+          "value"
+        ],
+        "to": [
+          "program_93ba31b807eb4871b71ecb2b8924f341",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_93ba31b807eb4871b71ecb2b8924f341",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_ad2ec955c36c46acb6c461137395c6e5",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_e029dbea290e4375bcdb055d5d8ae494",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_d1d79b43c5644d7f95bd74cab45e86d0",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "keyword:0"
+        ]
+      },
+      {
+        "from": [
+          "program_158f14ff5e5446698d0bc0484ac5c1e6",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "keyword:1"
+        ]
+      },
+      {
+        "from": [
+          "program_b64e04771ffc4436ad7981db49936a90",
+          "value"
+        ],
+        "to": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "keyword:2"
+        ]
+      },
+      {
+        "from": [
+          "program_ee2cba63720843ee8261e5c0d4e9102e",
+          "value"
+        ],
+        "to": [
+          "program_1c602e2d64be42beadcdb71f8aeb45dd",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_ec88f7e6d4b045cd817a1e5d880ea637",
+          "exec"
+        ],
+        "to": [
+          "program_1c602e2d64be42beadcdb71f8aeb45dd",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_47b8d03646a64ae780231830d47151cf",
+          "value"
+        ],
+        "to": [
+          "program_d5bb99d900a049438f52fecee894a6dd",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_d5bb99d900a049438f52fecee894a6dd",
+          "value"
+        ],
+        "to": [
+          "program_36df5ed61586449086352c11914ac778",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_53028653e42c4ad696108c5f7ba47924",
+          "value"
+        ],
+        "to": [
+          "program_36df5ed61586449086352c11914ac778",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_806c83d634c14f28bbddf3482181ea21",
+          "value"
+        ],
+        "to": [
+          "program_36df5ed61586449086352c11914ac778",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_36df5ed61586449086352c11914ac778",
+          "value"
+        ],
+        "to": [
+          "program_ba2a59a3cd144e39bedc6f71fa23a702",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_1c602e2d64be42beadcdb71f8aeb45dd",
+          "exec"
+        ],
+        "to": [
+          "program_ba2a59a3cd144e39bedc6f71fa23a702",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_c8943c987902415caed81cddd18880f3",
+          "value"
+        ],
+        "to": [
+          "program_11bff036527843aaae818f11c495fb01",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_11bff036527843aaae818f11c495fb01",
+          "value"
+        ],
+        "to": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_f975141c5a224ea3946e6c4567b14e54",
+          "value"
+        ],
+        "to": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_fd764b967e7741d0a252533a1ca6203c",
+          "value"
+        ],
+        "to": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_4796b83797e24a1da480f4c32d1647a0",
+          "value"
+        ],
+        "to": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "keyword:0"
+        ]
+      },
+      {
+        "from": [
+          "program_13e8e2e4b60642378deddee9f2f091c6",
+          "value"
+        ],
+        "to": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "keyword:1"
+        ]
+      },
+      {
+        "from": [
+          "program_b1c42589886e47c2851810f229654ddd",
+          "value"
+        ],
+        "to": [
+          "program_529489e69d2d4ed49a5cd1ee44c74606",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_ba2a59a3cd144e39bedc6f71fa23a702",
+          "exec"
+        ],
+        "to": [
+          "program_529489e69d2d4ed49a5cd1ee44c74606",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_01dd980762e1426097caa1c95d06288f",
+          "exec"
+        ],
+        "to": [
+          "program_0f162adca31345d2bcf444a4e0463abc",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_d8bff21396a342b3919d1b78e9425b5d",
+          "body"
+        ],
+        "to": [
+          "program_3937b5d8fce2436da8f61142cff39273",
+          "exec"
+        ]
+      }
+    ],
+    "groups": {
+      "ArtEnvironmentVegetationLogBack": "program_3937b5d8fce2436da8f61142cff39273",
+      "ArtEnvironmentVegetationLogBack.draw": "program_0f162adca31345d2bcf444a4e0463abc"
+    },
+    "views": {},
+    "editor": {
+      "readable_views": 2
+    }
+  },
+  "editor": {
+    "groups": {
+      "ArtEnvironmentVegetationLogBack": "n0",
+      "ArtEnvironmentVegetationLogBack.draw": "n7"
+    }
+  }
+}

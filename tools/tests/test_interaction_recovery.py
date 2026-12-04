@@ -4,8 +4,8 @@ from game import Game
 from tools.tests.test_story import Keyboard
 from render import Canvas
 from entities import Box
-from helpers import overlaps
-from mechanics import SoftlockWatch
+from engine.helpers import overlaps
+from engine.mechanics import SoftlockWatch
 
 
 class InteractionRecoveryTests(unittest.TestCase):
@@ -190,6 +190,36 @@ class InteractionRecoveryTests(unittest.TestCase):
             self.world.door(x,100,inputs=["remote_past_exit"])
             self.world.block(x,107,5,17)
         self.scene.timeline="moss";self.world.refresh()
+        watch=SoftlockWatch()
+        for _ in range(18):watch.update(self.game,.25)
+        self.assertIsNone(self.game.recovery)
+
+    def test_open_graph_gate_does_not_prove_a_softlock(self):
+        self.player.x,self.player.y=747,100
+        self.world.block(738,96,40,4);self.world.block(738,124,40,4)
+        self.world.block(738,100,4,24)
+        door=self.world.door(766,100);door._graph_open=True
+        self.world.block(766,107,5,17);self.world.refresh()
+        watch=SoftlockWatch()
+        for _ in range(18):watch.update(self.game,.25)
+        self.assertIsNone(self.game.recovery)
+
+    def test_closed_graph_gate_still_detects_unreachable_plate_trap(self):
+        self.player.x,self.player.y=747,100
+        self.world.block(738,96,40,4);self.world.block(738,124,40,4)
+        self.world.block(738,100,4,24)
+        self.world.plate('outside_graph_exit',730,100)
+        door=self.world.door(766,100,inputs=['outside_graph_exit']);door._graph_open=False
+        self.world.block(766,107,5,17);self.world.refresh()
+        watch=SoftlockWatch()
+        for _ in range(18):watch.update(self.game,.25)
+        self.assertIsNotNone(self.game.recovery)
+
+    def test_pending_first_rat_scene_suspends_softlock_detection(self):
+        self.game=Game(self.keyboard,100,42);self.game.enter_dungeon()
+        self.scene=self.game.dungeon;self.world=self.scene.puzzles;self.player=self.game.player
+        self.scene.rat_spoken=False
+        self.world.block(self.player.x-1,self.player.y-1,10,10)
         watch=SoftlockWatch()
         for _ in range(18):watch.update(self.game,.25)
         self.assertIsNone(self.game.recovery)

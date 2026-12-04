@@ -1,10 +1,10 @@
 from render import Camera
-from collisions import horizontal_limit
-from UI import UI
+from engine.collisions import horizontal_limit
+from UI.GUI import UI
 from entities import Earth, Terrain
 from entities import Player, Tail
 from entities import Particle
-from particles import ParticleSystem
+from engine.particles import ParticleSystem
 
 
 class Game(UI):
@@ -18,7 +18,7 @@ class Game(UI):
         self.reset()
 
     def reset(self):
-        from mechanics import SoftlockWatch
+        from engine.softlock import SoftlockWatch
 
         self.recovery = None
         self.node_globals = {}
@@ -53,8 +53,17 @@ class Game(UI):
         self.camera.reset()
         self.camera.zoom = 1
         if self.level_builder is None:
-            from levels.level1 import initialize
-            initialize(self)
+            from content.files import ROOT
+            document=None
+            if (ROOT/'project.timecat').exists():
+                from content.campaign import project_document
+                document=project_document()
+            if document is not None:
+                from content.campaign import initialize_game
+                initialize_game(self,document)
+            else:
+                from levels.level1 import initialize
+                initialize(self)
         else:
             self.level_builder(self)
 
@@ -174,8 +183,8 @@ class Game(UI):
                 entity.update(self, delta_time)
                 if (getattr(entity,"_graph_collision",None) is not None or
                     getattr(entity,"__timecat_graph_entity__",False)) and self.dungeon is not None:
-                    from helpers import overlaps
-                    from collisions import nearby_solids
+                    from engine.helpers import overlaps
+                    from engine.collisions import nearby_solids
                     candidates=[self.player]+list(nearby_solids(self,entity.x,entity.width))
                     touching={other for other in candidates if other is not entity and not other.dead and getattr(other,"enabled",True) and overlaps(entity,other)}
                     previous=getattr(entity,"_node_contacts",set())
@@ -202,7 +211,7 @@ class Game(UI):
         self.softlock_watch.update(self, delta_time)
         if getattr(self,"preferences",{}).get("reduced_motion"):self.camera.shake_time=0
         if hasattr(self,"save_slot"):
-            from title_screen import autosave_checkpoint
+            from UI.title_screen import autosave_checkpoint
             autosave_checkpoint(self)
 
     def _draw_entities(self, canvas, include_particles=True):

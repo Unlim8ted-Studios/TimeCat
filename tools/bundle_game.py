@@ -17,13 +17,13 @@ if __package__ in (None, ""):
 
 # Dependency order for definitions needed when classes and defaults are evaluated.
 FILES = (
-    "helpers.py", "vector.py", "collisions.py", "render.py", "rig.py", "entities.py",
-    "particles.py", "effects.py", "keyboard.py", "UI.py", "title_screen.py",
+    "engine/helpers.py", "render/vector.py", "engine/collisions.py", "render.py", "engine/rig.py", "entities.py",
+    "engine/particles.py", "engine/effects.py", "UI/keyboard.py", "UI/GUI.py", "UI/title_screen.py",
     "tools/__init__.py", "editor/__init__.py", "editor/art_library.py", "editor/entity_catalog.py",
-    "editor/level_data.py", "timelapse.py", "mechanics.py", "levels/__init__.py",
+    "editor/level_data.py", "timelapse.py", "engine/softlock.py", "engine/mechanics.py", "levels/__init__.py",
     "levels/level1.py", "levels/level2.py", "levels/level3.py", "levels/level4.py",
     "levels/level5.py", "levels/level6.py", "levels/level7.py", "levels/level8.py",
-    "scene_audio.py", "rat_poses.py", "story_chase.py", "vents.py", "story_distrust.py", "story_art.py", "story_finale.py", "levels/level9.py", "levels/level10.py", "levels/level11.py",
+    "engine/scene_audio.py", "rat_poses.py", "story_chase.py", "vents.py", "story_distrust.py", "story_art.py", "story_finale.py", "levels/level9.py", "levels/level10.py", "levels/level11.py",
     "levels/level12.py", "levels/level13.py", "levels/level14.py",
     "levels/level15.py",
     "levels/level16.py",
@@ -206,6 +206,8 @@ def runtime_sources():
             sources[module] = (ROOT / file).read_text(encoding="utf-8-sig")
     # Generated official graphs are compiled away in the portable Python export.
     sources["content"] = ""
+    sources["UI"]=""
+    sources["engine"]=""
     sources["content.operations"] = (ROOT / "content/operations.py").read_text(encoding="utf-8")
     sources["content.graph"] = (ROOT / "content/graph.py").read_text(encoding="utf-8")
     # Editing and filesystem discovery do not belong in the playable export.
@@ -233,6 +235,7 @@ def load_class(name):
     sources["compiler"]=""
     sources["compiler.audio"]="def official_audio(name):\n    return None\n"
     sources["content.files"]="from pathlib import Path\nROOT=Path('.')\nENGINE_ROOT=ROOT\n"
+    sources["content.assets"]=(ROOT/"content/assets.py").read_text(encoding="utf-8")
     sources["editor.playtest"] = "def apply_editor_checkpoint(game):\n    pass\n"
     source = sources["editor.level_data"]
     node = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == "read_document")

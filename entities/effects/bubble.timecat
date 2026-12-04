@@ -1,0 +1,2179 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Bubble",
+  "official": true,
+  "public": {
+    "name": "Bubble",
+    "properties": {
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "radius": {
+        "default": 1.5,
+        "type": "number"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "update",
+      "draw"
+    ]
+  },
+  "logic": {
+    "format": "timecat.program",
+    "version": 1,
+    "root": "program_bee1ff78a53542cda81c1fdac71a82b4",
+    "root_kind": "definition",
+    "nodes": [
+      {
+        "id": "program_bee1ff78a53542cda81c1fdac71a82b4",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_236fb91f25f54687a0997157e204a60e",
+        "op": "entity.define",
+        "inputs": {
+          "name": "Bubble"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "base:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Bubble",
+        "body_scope": "Bubble",
+        "decorator_count": 0,
+        "base_count": 1,
+        "keyword_names": []
+      },
+      {
+        "id": "program_b95538ef9f084bcd9c80fe01d666ec3e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "Particle"
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Particle"
+      },
+      {
+        "id": "program_5442b1777aad476b88d3af1f3b481363",
+        "op": "function.define",
+        "inputs": {
+          "name": "__init__"
+        },
+        "scope": "Bubble",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "default:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "  init  ",
+        "body_scope": "Bubble.__init__",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "x",
+            "y",
+            "radius"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": "settings"
+        },
+        "default_count": 1,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_d6aea7cfc9c040f9872ab2c35ab7bd5f",
+        "op": "value.literal",
+        "inputs": {
+          "value": 1.5
+        },
+        "scope": "Bubble",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "1.5"
+      },
+      {
+        "id": "program_46ac8edc9dd041fb8e8e869e03ad1ad0",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_ca8f8670ea844a099c68d44969a76fda",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "keyword:0": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [
+          null
+        ],
+        "name": "Call   init  ",
+        "argument_count": 2
+      },
+      {
+        "id": "program_fbfd21b56e55458db35c28ae73123d94",
+        "op": "property.read",
+        "inputs": {
+          "property": "__init__"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get   init  "
+      },
+      {
+        "id": "program_76cc91bfaa724f8dbcc1a413d2927b3c",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_32c59e8a41354744bc8a8d1c23760ea2",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 396,
+          "web_y": 396,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_0eab4c090d4844f986cdd820707bec8f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "x"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "x"
+      },
+      {
+        "id": "program_fbf2737d8bdf4003b375642b1b65c29e",
+        "op": "variable.read",
+        "inputs": {
+          "name": "y"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 660,
+          "web_y": 660,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "y"
+      },
+      {
+        "id": "program_02f5981041544547aeda457ce4453fc0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "settings"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "settings"
+      },
+      {
+        "id": "program_e94822f04ecd46c2959947b74a7593b5",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1500,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1,
+        "name": "Set radius"
+      },
+      {
+        "id": "program_e04a8a2917de44f19c655a1205bd8e8f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "radius"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 528,
+          "web_y": 528,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "radius"
+      },
+      {
+        "id": "program_e7f46ecf22224a79aacb514d0cfc6439",
+        "op": "property.reference",
+        "inputs": {
+          "property": "radius"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "radius"
+      },
+      {
+        "id": "program_19a383b042644592b1d371f05c9cd1c6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.__init__",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 264,
+          "web_y": 264,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_e7e52986104f46b09cc17a710fe77586",
+        "op": "function.define",
+        "inputs": {
+          "name": "update"
+        },
+        "scope": "Bubble",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "update",
+        "body_scope": "Bubble.update",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "delta_time"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_f8d9499371644b27a1c362dfeb5a0b9e",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_ebd4abb1e0d64ae391dbfe7827ddd111",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "Call update",
+        "argument_count": 2
+      },
+      {
+        "id": "program_5de72ab9ba3f45eeb22e94fe21afe73f",
+        "op": "property.read",
+        "inputs": {
+          "property": "update"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get update"
+      },
+      {
+        "id": "program_479818d3bb564de7ae1f3ad3258f00af",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "function": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 274,
+          "web_y": 274,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "super",
+        "argument_count": 0
+      },
+      {
+        "id": "program_ae5c11f1c24b4400bfb1e70a85a1dc8d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "super"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 396,
+          "web_y": 396,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "super"
+      },
+      {
+        "id": "program_3c6e0f1b405749e39e69fc7c097a36f0",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_b11f4775deb0421d84478585500fc9e9",
+        "op": "variable.read",
+        "inputs": {
+          "name": "delta_time"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 528,
+          "web_y": 528,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "delta time"
+      },
+      {
+        "id": "program_ab7e455a74a2466288dea21c4ecafdb4",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1500,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_e7d305c6f1894a9abec31784dcb33953",
+        "op": "logic.and",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "operand:0": "any",
+            "operand:1": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "operand_count": 2
+      },
+      {
+        "id": "program_6eadee32daa345e9a6281caa12cb6887",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "comparisons": [
+          "greater"
+        ],
+        "operand_count": 1
+      },
+      {
+        "id": "program_aff1de5b1ba1446bb575f99359ae8100",
+        "op": "property.read",
+        "inputs": {
+          "property": "water_level"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 690,
+          "web_y": 690,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get water level"
+      },
+      {
+        "id": "program_f9e0f563f96c4c94b41efa9daade2f92",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 1056,
+          "web_y": 1056,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_1c4e4de3314b40839e6b7f225c2e3ee4",
+        "op": "math.negate",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Negate"
+      },
+      {
+        "id": "program_bb75ba82e86b447199d3916b3c41ab8c",
+        "op": "value.literal",
+        "inputs": {
+          "value": 90
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "value": "number"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 660,
+          "web_y": 660,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "90"
+      },
+      {
+        "id": "program_83faae642716488dbd03e66adaa1746f",
+        "op": "logic.compare",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "a": "any",
+            "operand:0": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 284,
+          "web_y": 284,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "comparisons": [
+          "greater_equal"
+        ],
+        "operand_count": 1
+      },
+      {
+        "id": "program_3969c8281cdc49568b9506135807801f",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get y"
+      },
+      {
+        "id": "program_cd3e9ff5d15242fc90a6d2a1c68e7416",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 792,
+          "web_y": 792,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_6eaa533a6f4e46e08cdd915779b9db52",
+        "op": "property.read",
+        "inputs": {
+          "property": "water_level"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 406,
+          "web_y": 406,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get water level"
+      },
+      {
+        "id": "program_a2910817c56444aabec298a9c7dd3702",
+        "op": "variable.read",
+        "inputs": {
+          "name": "game"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 264,
+          "web_y": 264,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "game"
+      },
+      {
+        "id": "program_8ed83189ff3644d58971c9e17d871f4d",
+        "op": "variable.assign",
+        "inputs": {},
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "target:0": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1800,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "target_count": 1,
+        "name": "Set dead"
+      },
+      {
+        "id": "program_df104db8af7d4a389fe1d12581573729",
+        "op": "value.literal",
+        "inputs": {
+          "value": true
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "value": "boolean"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 924,
+          "web_y": 924,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "True"
+      },
+      {
+        "id": "program_8fc241fea7954feb9595e4f37fe5b0e9",
+        "op": "property.reference",
+        "inputs": {
+          "property": "dead"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 548,
+          "web_y": 548,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "dead"
+      },
+      {
+        "id": "program_64e95d852bc5454893345934177764de",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.update",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_46a765ac94db4e9b8f337264de12e524",
+        "op": "function.define",
+        "inputs": {
+          "name": "draw"
+        },
+        "scope": "Bubble",
+        "interface": {
+          "inputs": {
+            "name": "string",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "body": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "draw",
+        "body_scope": "Bubble.draw",
+        "decorator_count": 0,
+        "parameters": {
+          "positional_only": [],
+          "positional": [
+            "self",
+            "game",
+            "canvas"
+          ],
+          "keyword_only": [],
+          "variadic": null,
+          "keywords": null
+        },
+        "default_count": 0,
+        "keyword_default_count": 0
+      },
+      {
+        "id": "program_30bb2c8e80af44e6b99c32452fde5398",
+        "op": "control.if",
+        "inputs": {},
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "condition": "boolean",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "then": "execution",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_53c36b049c89441399f89ff7f52fec28",
+        "op": "logic.not",
+        "inputs": {},
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "value": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 230,
+          "web_y": 230,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_26602b9e114c4a8a844d3c9976c77305",
+        "op": "property.read",
+        "inputs": {
+          "property": "dead"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "boolean"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get dead"
+      },
+      {
+        "id": "program_57d4e9cfe6034606939f8e961c5947f6",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 528,
+          "web_y": 528,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_abaf5e67f9c1427cafd6667330e36acd",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_3870e2ac980448309525e40a2e882ce4",
+        "op": "function.invoke",
+        "inputs": {},
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "function": "any",
+            "argument:0": "any",
+            "argument:1": "any",
+            "argument:2": "any",
+            "argument:3": "any",
+            "argument:4": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "keyword_names": [],
+        "name": "Draw circle",
+        "argument_count": 5,
+        "category": "Drawing",
+        "socket_labels": {
+          "argument:0": "X",
+          "argument:1": "Y",
+          "argument:2": "Radius",
+          "argument:3": "Color",
+          "argument:4": "Opacity"
+        }
+      },
+      {
+        "id": "program_39600fb683ed426c9785de75ff217bed",
+        "op": "property.read",
+        "inputs": {
+          "property": "circle"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 284,
+          "web_y": 284,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get circle"
+      },
+      {
+        "id": "program_473e8040b1334b55a6b63cc1f522c9c3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "canvas"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 264,
+          "web_y": 264,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "canvas"
+      },
+      {
+        "id": "program_84054c8b203e4b7fa399789767813f25",
+        "op": "property.read",
+        "inputs": {
+          "property": "x"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 426,
+          "web_y": 426,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get x"
+      },
+      {
+        "id": "program_a34eb4ef44be4d1793623b13674b101f",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 660,
+          "web_y": 660,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_f66e2b8c03164ae9b5e5ee3e52907f13",
+        "op": "property.read",
+        "inputs": {
+          "property": "y"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "number"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 852,
+          "web_y": 852,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get y"
+      },
+      {
+        "id": "program_534ce3e9eac748a1a012967273400aab",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 396,
+          "web_y": 396,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_ea0979182a4d472190cf8ac6bee9be2b",
+        "op": "property.read",
+        "inputs": {
+          "property": "radius"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 710,
+          "web_y": 710,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get radius"
+      },
+      {
+        "id": "program_cb7d9d52f23a4fcd8e0e367e8dfe83a3",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 792,
+          "web_y": 792,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_33d15b898b994e98bfa53a3c66b7def8",
+        "op": "property.read",
+        "inputs": {
+          "property": "color"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "color"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get color"
+      },
+      {
+        "id": "program_3833f98b88e54a2da856fa7386bd0d5c",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      },
+      {
+        "id": "program_b7cd5ff518384967a73f2a42a8a68284",
+        "op": "property.read",
+        "inputs": {
+          "property": "opacity"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "property": "string",
+            "object": "any"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 568,
+          "web_y": 568,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Get opacity"
+      },
+      {
+        "id": "program_3181b90924ba429eaa3ec5c0e56d639d",
+        "op": "variable.read",
+        "inputs": {
+          "name": "self"
+        },
+        "scope": "Bubble.draw",
+        "interface": {
+          "inputs": {
+            "name": "string"
+          },
+          "outputs": {
+            "value": "any"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "Self"
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_b95538ef9f084bcd9c80fe01d666ec3e",
+          "value"
+        ],
+        "to": [
+          "program_236fb91f25f54687a0997157e204a60e",
+          "base:0"
+        ]
+      },
+      {
+        "from": [
+          "program_d6aea7cfc9c040f9872ab2c35ab7bd5f",
+          "value"
+        ],
+        "to": [
+          "program_5442b1777aad476b88d3af1f3b481363",
+          "default:0"
+        ]
+      },
+      {
+        "from": [
+          "program_32c59e8a41354744bc8a8d1c23760ea2",
+          "value"
+        ],
+        "to": [
+          "program_76cc91bfaa724f8dbcc1a413d2927b3c",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_76cc91bfaa724f8dbcc1a413d2927b3c",
+          "value"
+        ],
+        "to": [
+          "program_fbfd21b56e55458db35c28ae73123d94",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_fbfd21b56e55458db35c28ae73123d94",
+          "value"
+        ],
+        "to": [
+          "program_ca8f8670ea844a099c68d44969a76fda",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_0eab4c090d4844f986cdd820707bec8f",
+          "value"
+        ],
+        "to": [
+          "program_ca8f8670ea844a099c68d44969a76fda",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_fbf2737d8bdf4003b375642b1b65c29e",
+          "value"
+        ],
+        "to": [
+          "program_ca8f8670ea844a099c68d44969a76fda",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_02f5981041544547aeda457ce4453fc0",
+          "value"
+        ],
+        "to": [
+          "program_ca8f8670ea844a099c68d44969a76fda",
+          "keyword:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ca8f8670ea844a099c68d44969a76fda",
+          "value"
+        ],
+        "to": [
+          "program_46ac8edc9dd041fb8e8e869e03ad1ad0",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_5442b1777aad476b88d3af1f3b481363",
+          "body"
+        ],
+        "to": [
+          "program_46ac8edc9dd041fb8e8e869e03ad1ad0",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e04a8a2917de44f19c655a1205bd8e8f",
+          "value"
+        ],
+        "to": [
+          "program_e94822f04ecd46c2959947b74a7593b5",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_19a383b042644592b1d371f05c9cd1c6",
+          "value"
+        ],
+        "to": [
+          "program_e7f46ecf22224a79aacb514d0cfc6439",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_e7f46ecf22224a79aacb514d0cfc6439",
+          "value"
+        ],
+        "to": [
+          "program_e94822f04ecd46c2959947b74a7593b5",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_46ac8edc9dd041fb8e8e869e03ad1ad0",
+          "exec"
+        ],
+        "to": [
+          "program_e94822f04ecd46c2959947b74a7593b5",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_236fb91f25f54687a0997157e204a60e",
+          "body"
+        ],
+        "to": [
+          "program_5442b1777aad476b88d3af1f3b481363",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_ae5c11f1c24b4400bfb1e70a85a1dc8d",
+          "value"
+        ],
+        "to": [
+          "program_479818d3bb564de7ae1f3ad3258f00af",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_479818d3bb564de7ae1f3ad3258f00af",
+          "value"
+        ],
+        "to": [
+          "program_5de72ab9ba3f45eeb22e94fe21afe73f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_5de72ab9ba3f45eeb22e94fe21afe73f",
+          "value"
+        ],
+        "to": [
+          "program_ebd4abb1e0d64ae391dbfe7827ddd111",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_3c6e0f1b405749e39e69fc7c097a36f0",
+          "value"
+        ],
+        "to": [
+          "program_ebd4abb1e0d64ae391dbfe7827ddd111",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_b11f4775deb0421d84478585500fc9e9",
+          "value"
+        ],
+        "to": [
+          "program_ebd4abb1e0d64ae391dbfe7827ddd111",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_ebd4abb1e0d64ae391dbfe7827ddd111",
+          "value"
+        ],
+        "to": [
+          "program_f8d9499371644b27a1c362dfeb5a0b9e",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_e7e52986104f46b09cc17a710fe77586",
+          "body"
+        ],
+        "to": [
+          "program_f8d9499371644b27a1c362dfeb5a0b9e",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_f9e0f563f96c4c94b41efa9daade2f92",
+          "value"
+        ],
+        "to": [
+          "program_aff1de5b1ba1446bb575f99359ae8100",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_aff1de5b1ba1446bb575f99359ae8100",
+          "value"
+        ],
+        "to": [
+          "program_6eadee32daa345e9a6281caa12cb6887",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_bb75ba82e86b447199d3916b3c41ab8c",
+          "value"
+        ],
+        "to": [
+          "program_1c4e4de3314b40839e6b7f225c2e3ee4",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_1c4e4de3314b40839e6b7f225c2e3ee4",
+          "value"
+        ],
+        "to": [
+          "program_6eadee32daa345e9a6281caa12cb6887",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_6eadee32daa345e9a6281caa12cb6887",
+          "value"
+        ],
+        "to": [
+          "program_e7d305c6f1894a9abec31784dcb33953",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_cd3e9ff5d15242fc90a6d2a1c68e7416",
+          "value"
+        ],
+        "to": [
+          "program_3969c8281cdc49568b9506135807801f",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_3969c8281cdc49568b9506135807801f",
+          "value"
+        ],
+        "to": [
+          "program_83faae642716488dbd03e66adaa1746f",
+          "a"
+        ]
+      },
+      {
+        "from": [
+          "program_a2910817c56444aabec298a9c7dd3702",
+          "value"
+        ],
+        "to": [
+          "program_6eaa533a6f4e46e08cdd915779b9db52",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_6eaa533a6f4e46e08cdd915779b9db52",
+          "value"
+        ],
+        "to": [
+          "program_83faae642716488dbd03e66adaa1746f",
+          "operand:0"
+        ]
+      },
+      {
+        "from": [
+          "program_83faae642716488dbd03e66adaa1746f",
+          "value"
+        ],
+        "to": [
+          "program_e7d305c6f1894a9abec31784dcb33953",
+          "operand:1"
+        ]
+      },
+      {
+        "from": [
+          "program_e7d305c6f1894a9abec31784dcb33953",
+          "value"
+        ],
+        "to": [
+          "program_ab7e455a74a2466288dea21c4ecafdb4",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_df104db8af7d4a389fe1d12581573729",
+          "value"
+        ],
+        "to": [
+          "program_8ed83189ff3644d58971c9e17d871f4d",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_64e95d852bc5454893345934177764de",
+          "value"
+        ],
+        "to": [
+          "program_8fc241fea7954feb9595e4f37fe5b0e9",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_8fc241fea7954feb9595e4f37fe5b0e9",
+          "value"
+        ],
+        "to": [
+          "program_8ed83189ff3644d58971c9e17d871f4d",
+          "target:0"
+        ]
+      },
+      {
+        "from": [
+          "program_ab7e455a74a2466288dea21c4ecafdb4",
+          "then"
+        ],
+        "to": [
+          "program_8ed83189ff3644d58971c9e17d871f4d",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_f8d9499371644b27a1c362dfeb5a0b9e",
+          "exec"
+        ],
+        "to": [
+          "program_ab7e455a74a2466288dea21c4ecafdb4",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_5442b1777aad476b88d3af1f3b481363",
+          "exec"
+        ],
+        "to": [
+          "program_e7e52986104f46b09cc17a710fe77586",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_57d4e9cfe6034606939f8e961c5947f6",
+          "value"
+        ],
+        "to": [
+          "program_26602b9e114c4a8a844d3c9976c77305",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_26602b9e114c4a8a844d3c9976c77305",
+          "value"
+        ],
+        "to": [
+          "program_53c36b049c89441399f89ff7f52fec28",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_53c36b049c89441399f89ff7f52fec28",
+          "value"
+        ],
+        "to": [
+          "program_30bb2c8e80af44e6b99c32452fde5398",
+          "condition"
+        ]
+      },
+      {
+        "from": [
+          "program_473e8040b1334b55a6b63cc1f522c9c3",
+          "value"
+        ],
+        "to": [
+          "program_39600fb683ed426c9785de75ff217bed",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_39600fb683ed426c9785de75ff217bed",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "function"
+        ]
+      },
+      {
+        "from": [
+          "program_a34eb4ef44be4d1793623b13674b101f",
+          "value"
+        ],
+        "to": [
+          "program_84054c8b203e4b7fa399789767813f25",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_84054c8b203e4b7fa399789767813f25",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "argument:0"
+        ]
+      },
+      {
+        "from": [
+          "program_534ce3e9eac748a1a012967273400aab",
+          "value"
+        ],
+        "to": [
+          "program_f66e2b8c03164ae9b5e5ee3e52907f13",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_f66e2b8c03164ae9b5e5ee3e52907f13",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "argument:1"
+        ]
+      },
+      {
+        "from": [
+          "program_cb7d9d52f23a4fcd8e0e367e8dfe83a3",
+          "value"
+        ],
+        "to": [
+          "program_ea0979182a4d472190cf8ac6bee9be2b",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_ea0979182a4d472190cf8ac6bee9be2b",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "argument:2"
+        ]
+      },
+      {
+        "from": [
+          "program_3833f98b88e54a2da856fa7386bd0d5c",
+          "value"
+        ],
+        "to": [
+          "program_33d15b898b994e98bfa53a3c66b7def8",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_33d15b898b994e98bfa53a3c66b7def8",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "argument:3"
+        ]
+      },
+      {
+        "from": [
+          "program_3181b90924ba429eaa3ec5c0e56d639d",
+          "value"
+        ],
+        "to": [
+          "program_b7cd5ff518384967a73f2a42a8a68284",
+          "object"
+        ]
+      },
+      {
+        "from": [
+          "program_b7cd5ff518384967a73f2a42a8a68284",
+          "value"
+        ],
+        "to": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "argument:4"
+        ]
+      },
+      {
+        "from": [
+          "program_3870e2ac980448309525e40a2e882ce4",
+          "value"
+        ],
+        "to": [
+          "program_abaf5e67f9c1427cafd6667330e36acd",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_30bb2c8e80af44e6b99c32452fde5398",
+          "then"
+        ],
+        "to": [
+          "program_abaf5e67f9c1427cafd6667330e36acd",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_46a765ac94db4e9b8f337264de12e524",
+          "body"
+        ],
+        "to": [
+          "program_30bb2c8e80af44e6b99c32452fde5398",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e7e52986104f46b09cc17a710fe77586",
+          "exec"
+        ],
+        "to": [
+          "program_46a765ac94db4e9b8f337264de12e524",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_bee1ff78a53542cda81c1fdac71a82b4",
+          "body"
+        ],
+        "to": [
+          "program_236fb91f25f54687a0997157e204a60e",
+          "exec"
+        ]
+      }
+    ],
+    "groups": {
+      "Bubble": "program_236fb91f25f54687a0997157e204a60e",
+      "Bubble.__init__": "program_5442b1777aad476b88d3af1f3b481363",
+      "Bubble.update": "program_e7e52986104f46b09cc17a710fe77586",
+      "Bubble.draw": "program_46a765ac94db4e9b8f337264de12e524"
+    },
+    "views": {},
+    "editor": {
+      "readable_views": 2
+    }
+  },
+  "editor": {
+    "groups": {
+      "Bubble": "n0",
+      "Bubble.__init__": "n3",
+      "Bubble.update": "n32",
+      "Bubble.draw": "n76"
+    }
+  }
+}

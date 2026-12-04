@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import main
 import render
-from keyboard import KeyboardInput
+from UI.keyboard import KeyboardInput
 
 
 class ScriptedKeyboard:
@@ -75,7 +75,7 @@ class StartupTests(unittest.TestCase):
     def test_pygame_mode_bypasses_terminal_input_and_setup(self):
         with patch("main.KeyboardInput") as keyboard, patch(
             "main.choose_viewport_size"
-        ) as setup, patch("tools.tests.pygame_preview.run_preview") as preview:
+        ) as setup, patch("render.render_pygame.run_preview") as preview:
             main.main(
                 [
                     "--pygame",
@@ -119,7 +119,7 @@ class StartupTests(unittest.TestCase):
         keyboard._escape_deadline = 0
         chunks = iter(["\x1b[", "C\x1b[A\r"])
         keyboard._read_characters = lambda: iter(next(chunks))
-        with patch("keyboard.time.monotonic", return_value=10):
+        with patch("UI.keyboard.time.monotonic", return_value=10):
             self.assertEqual(list(keyboard._read_keys()), [])
             self.assertEqual(list(keyboard._read_keys()), ["right", "up", "enter"])
 

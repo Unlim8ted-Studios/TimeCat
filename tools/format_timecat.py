@@ -6,7 +6,7 @@ from content.files import read, write, formatted, revision
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths",nargs="*",type=Path,default=[Path("levels"),Path("entities"),Path("examples")])
+    parser.add_argument("paths",nargs="*",type=Path,default=[Path("levels"),Path("entities"),Path("editor/examples")])
     parser.add_argument("--check",action="store_true")
     options=parser.parse_args();files=set()
     for path in options.paths:

@@ -3,9 +3,9 @@
 import unittest
 from game import Game
 from tools.tests.test_story import Keyboard
-from helpers import PAST, PRESENT, overlaps
+from engine.helpers import PAST, PRESENT, overlaps
 from editor.level_data import read_document
-from collisions import support_height
+from engine.collisions import support_height
 
 
 class ExpansionTests(unittest.TestCase):

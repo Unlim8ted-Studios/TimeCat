@@ -14,7 +14,7 @@ import math
 import os
 import random
 from collections import OrderedDict
-from helpers import clamp, mix
+from engine.helpers import clamp, mix
 
 
 class ArtworkCache:
@@ -50,7 +50,7 @@ class ArtworkCache:
         return surface
 
 
-from vector import VectorCommands
+from render.vector import VectorCommands
 
 
 class NativeCanvas(VectorCommands):
@@ -733,15 +733,11 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
         ) from error
     from render.render_pygame import PygameInput, PygameRenderer, create_game
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    icon_path = os.path.join(base_dir, "icon.ico")
-
-    icon = pygame.image.load(icon_path)
-
     pygame.display.init()
     pygame.font.init()
     try:
-        pygame.display.set_icon(icon)
+        from content.assets import set_window_icon
+        set_window_icon(pygame)
         screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat")
         artwork = ArtworkCache(pygame)
@@ -749,13 +745,15 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
         renderer.art_surfaces = {
             name: artwork.get(name, 0, 64) for name in ("avatar", "player_avatar")
         }
-        from title_screen import pygame_title,configure_game
+        from UI.title_screen import pygame_title,configure_game
         choice=pygame_title(pygame,screen) if show_title and max_frames is None else None
         if show_title and max_frames is None and choice is None:return
-        if choice and choice.get("action") == "editor":
+        while choice and choice.get('action')=='editor':
             from editor.native import run_in_window
-            run_in_window(pygame, screen)
-            return
+            result=run_in_window(pygame,screen)
+            if result is not None:return
+            choice=pygame_title(pygame,pygame.display.get_surface())
+            if choice is None:return
         screen=pygame.display.get_surface();renderer.screen=screen
         keyboard = PygameInput(pygame)
         viewport_height = max(

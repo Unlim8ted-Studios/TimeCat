@@ -161,8 +161,8 @@ class ContentTests(unittest.TestCase):
         import entities
         from editor.project import clone_definition
         from editor.entity_catalog import create_actor
-        from mechanics import PuzzleWorld
-        data=clone_definition(read(ROOT/"entities/box.timecat"),"TestBoxCopy")
+        from engine.mechanics import PuzzleWorld
+        data=clone_definition(read(ROOT/"entities/puzzles/box.timecat"),"TestBoxCopy")
         namespace=dict(vars(entities))
         exec(compile(ast.fix_missing_locations(ast.Module(body=[decode(data["logic"])],type_ignores=[])),"<unique-box>","exec"),namespace)
         game,scene,_=world();scene.timeline="moss";puzzle=PuzzleWorld(scene,game);scene.puzzles=puzzle
@@ -209,7 +209,7 @@ class ContentTests(unittest.TestCase):
             main.main([]);run.assert_called_once_with("forest",100,42,8,show_title=True);keyboard.assert_not_called()
         order=[]
         keyboard=SimpleNamespace(close=lambda:None)
-        with patch("main.KeyboardInput",return_value=keyboard),patch("main.choose_viewport_size",side_effect=lambda key:order.append("size") or (80,36)),patch("title_screen.terminal_title",side_effect=lambda key:order.append("title")),patch("main.sys.stdout"):
+        with patch("main.KeyboardInput",return_value=keyboard),patch("main.choose_viewport_size",side_effect=lambda key:order.append("size") or (80,36)),patch("UI.title_screen.terminal_title",side_effect=lambda key:order.append("title")),patch("main.sys.stdout"):
             main.main(["--terminal"])
         self.assertEqual(order,["size","title"])
 

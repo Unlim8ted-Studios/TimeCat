@@ -1,6 +1,7 @@
 """pygame_gui widgets around the engine viewport and node canvas."""
 import json
 import io
+from editor.search import matches,object_matches
 from pathlib import Path
 
 
@@ -11,17 +12,12 @@ class Widgets:
         pygame.freetype.init()
         self.gui=pygame_gui;self.editor=editor;self.pg=editor.pg
         self.manager=pygame_gui.UIManager(editor.screen.get_size())
-        self.manager.get_theme().load_theme(io.StringIO(json.dumps({"defaults":{"font":{"name":"workshop","size":"13","regular_path":self.pg.font.match_font("segoeui") or self.pg.font.match_font("arial")},"colours":{
-            "normal_bg":"#243537","hovered_bg":"#3b5350","disabled_bg":"#172326",
-            "selected_bg":"#bddaa3","active_bg":"#bddaa3","selected_text":"#17251c","active_text":"#17251c","normal_text":"#d9e7df",
-            "hovered_text":"#f0f6e5","normal_border":"#405b59","hovered_border":"#99baa1"}},
-            "button":{"misc":{"shape":"rounded_rectangle","shape_corner_radius":"4","border_width":"1"}}})))
-        font={"name":"workshop","size":"13","regular_path":self.pg.font.match_font("segoeui") or self.pg.font.match_font("arial")}
-        self.manager.get_theme().load_theme(io.StringIO(json.dumps({kind:{"font":font,"misc":{"text_horiz_alignment_padding":"6"}} for kind in ('button','label','text_entry_line','text_box','drop_down_menu','selection_list')})))
+        from editor.theme import apply_theme
+        apply_theme(self.pg,self.manager)
         self.modal=None;self.apply=None;self.entry=None;self.callback=None;self.file_callback=None
         self.modal_actions={}
         self.panel_widgets=[];self.inspector_widgets=[];self.panel_stamp=None;self.inspector_stamp=None;self.field_actions={};self.object_drag=None;self.entity_drag=None;self.art=None
-        self.docs=None
+        self.docs=None;self.publishing=None
         self.node_widgets=[];self.node_stamp=None;self.node_actions={}
         self.entity_filter="";self.object_filter="";self.palette_mode="Thumbnails"
         self.palette_widgets=[];self.palette_tiles={};self.thumbnail_images=[]
@@ -31,6 +27,7 @@ class Widgets:
 
     def refresh_panels(self,force=False):
         editor=self.editor;pg=self.pg;gui=self.gui
+        if not force and editor.spatial.map and editor.spatial.drag:return
         if editor.palette is not None and self.modal is None:self.open_palette()
         w,h=editor.screen.get_size();level=editor.project.level
         owner=editor.project if level else editor.world_owner or next((project for project,_,_ in reversed(editor.stack) if project.level),None)
@@ -41,8 +38,8 @@ class Widgets:
             for item in self.panel_widgets:item.kill()
             self.panel_widgets=[];self.panel_stamp=stamp
             def keep(item):self.panel_widgets.append(item);return item
-            keep(gui.elements.UIPanel(pg.Rect(0,panel_y,editor.sidebar_width,h-panel_y-29),manager=self.manager))
-            keep(gui.elements.UIPanel(pg.Rect(w-editor.inspector_width,panel_y,editor.inspector_width,h-panel_y-29),manager=self.manager))
+            keep(gui.elements.UIPanel(pg.Rect(0,panel_y,editor.sidebar_width,h-panel_y-29),manager=self.manager,starting_layer_height=0))
+            keep(gui.elements.UIPanel(pg.Rect(w-editor.inspector_width,panel_y,editor.inspector_width,h-panel_y-29),manager=self.manager,starting_layer_height=0))
             keep(gui.elements.UILabel(pg.Rect(10,panel_y+6,editor.sidebar_width-20,23),"ADD OBJECTS",self.manager))
             self.palette_views={}
             for index,label in enumerate(('Thumbnails','List')):
@@ -51,7 +48,9 @@ class Widgets:
             self.entity_search=keep(gui.elements.UITextEntryLine(pg.Rect(10,panel_y+62,editor.sidebar_width-20,27),self.manager))
             self.entity_search.set_text(self.entity_filter);self.entity_search.set_text_length_limit(120)
             from editor.entity_catalog import catalog
-            self.entity_catalog=catalog()
+            catalog_key=(editor.project.path.parent.parent,getattr(editor,'_entity_stamp',None))
+            if getattr(self,'_catalog_key',None)!=catalog_key:
+                self.entity_catalog=catalog();self._catalog_key=catalog_key
             palette_height=min(180,max(80,(h-panel_y)*.25))
             self.palette_rect=pg.Rect(8,panel_y+95,editor.sidebar_width-16,palette_height)
             self.rebuild_entity_palette()
@@ -59,7 +58,7 @@ class Widgets:
             keep(gui.elements.UILabel(pg.Rect(10,objects_y,editor.sidebar_width-20,23),"OBJECTS",self.manager))
             self.object_search=keep(gui.elements.UITextEntryLine(pg.Rect(10,objects_y+28,editor.sidebar_width-20,27),self.manager))
             self.object_search.set_text(self.object_filter)
-            records=[record for record in (level or {}).get('objects',[]) if self.object_filter.lower() in (record.get('name',record['id'])+' '+record['type']).lower()]
+            records=[record for record in (level or {}).get('objects',[]) if object_matches(self.object_filter,record)]
             labels=[record.get("name",record["id"])+" / "+record["type"] for record in records]
             self.object_labels={label:record['id'] for label,record in zip(labels,records)}
             self.objects=keep(gui.elements.UISelectionList(pg.Rect(8,objects_y+61,editor.sidebar_width-16,max(45,h-objects_y-223)),labels,self.manager))
@@ -69,7 +68,7 @@ class Widgets:
             keep(gui.elements.UILabel(pg.Rect(8,h-62,editor.sidebar_width-16,27),"Double-click: definition",self.manager))
             keep(gui.elements.UILabel(pg.Rect(w-editor.inspector_width+10,panel_y+6,editor.inspector_width-20,25),"INSPECTOR",self.manager))
             from content.levels import level_files
-            self.level_paths={read_level_name(path):path for path in level_files(owner.path.parent if owner else editor.project.path.parent.parent/'levels')}
+            self.level_paths={data['name']:path for path,data in editor.spatial.sections()}
             if self.level_paths:
                 current=next((name for name,path in self.level_paths.items() if path==(owner.path if owner else editor.project.path)),next(iter(self.level_paths)))
                 self.level_menu=keep(gui.elements.UIDropDownMenu(list(self.level_paths),current,pg.Rect(editor.sidebar_width+8,panel_y-1,min(320,editor.regions()[0].w-16),27),self.manager))
@@ -91,7 +90,7 @@ class Widgets:
         for widget in self.palette_widgets:widget.kill()
         self.palette_widgets=[];self.palette_tiles={};self.thumbnail_images=[];self.entity_list=None
         gui=self.gui;pg=self.pg
-        entries=[entry for entry in self.entity_catalog if self.entity_filter.lower() in entry['label'].lower()]
+        entries=[entry for entry in self.entity_catalog if matches(self.entity_filter,*(entry.get(key) for key in ('label','kind','class','entity_class','category')))]
         if self.palette_mode=='List':
             self.entity_list=gui.elements.UISelectionList(self.palette_rect,[entry['label'] for entry in entries],self.manager)
             self.palette_widgets.append(self.entity_list);return
@@ -242,7 +241,7 @@ class Widgets:
         self.inspector_widgets.append(button);self.full_properties=button
         if editor.nodes_visible:
             world,area=editor.regions();node_width=world.right-area.right
-            panel=gui.elements.UIPanel(pg.Rect(area.right,area.y,node_width,area.h),manager=self.manager)
+            panel=gui.elements.UIPanel(pg.Rect(area.right,area.y,node_width,area.h),manager=self.manager,starting_layer_height=0)
             self.inspector_widgets.append(panel)
             title=gui.elements.UILabel(pg.Rect(area.right+8,area.y+5,node_width-16,25),node.get('name',node['op']) if node else 'Node inspector',self.manager)
             self.inspector_widgets.append(title)
@@ -326,8 +325,8 @@ class Widgets:
             item=gui.elements.UIButton(pg.Rect(x,y,width,29),label,self.manager)
             self.buttons[item]=action
             return item
-        header=[('Open',self.open,60),('Save .timecat',self.save,104),
-                ('Save & playtest',self.play,119),('Stop test',self.stop,77),('Docs F1',self.open_docs,75)]
+        header=[('Main menu',editor.main_menu,93),('Open',self.open,60),('Save .timecat',self.save,104),
+                ('Save & playtest',self.play,119),('Stop test',self.stop,77),('Docs F1',self.open_docs,75),('Publish',self.open_publish,70)]
         x=max(228,w-sum(width+6 for _,_,width in header)-16)
         for label,action,width in header:
             button(label,action,x,10,width);x+=width+6
@@ -400,7 +399,7 @@ class Widgets:
     def toggle_game_view(self):self.editor.game_view=not self.editor.game_view;self.build_toolbar()
     def toggle_nodes(self):self.editor.nodes_visible=not self.editor.nodes_visible;self.build_toolbar()
     def toggle_audio(self):
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         self.editor.preview_audio=not self.editor.preview_audio;self.editor.game._editor_muted=not self.editor.preview_audio
         if not self.editor.preview_audio:
             SceneAudio.stop_music()
@@ -409,6 +408,11 @@ class Widgets:
 
     def tool(self,name):
         self.editor.spatial.mode=name;self.editor.status=name.title()+" tool";self.build_toolbar()
+
+    def open_publish(self):
+        from editor.publish_dialog import PublishDialog
+        self.editor.playing=False
+        self.publishing=PublishDialog(self)
 
     def open_docs(self):
         from editor.docs_viewer import DocsViewer
@@ -506,6 +510,10 @@ class Widgets:
         self.callback=callback
         self.entry.focus()
 
+    def cancel_exit(self):
+        self.editor.exit_to_menu=False
+        self.close()
+
     def confirm_unsaved(self,projects):
         self.close();self.editor.playing=False;pg=self.pg;w,h=self.editor.screen.get_size()
         self.modal=self.gui.elements.UIWindow(pg.Rect((w-480)//2,(h-215)//2,480,215),self.manager,window_display_title='Unsaved changes')
@@ -515,7 +523,7 @@ class Widgets:
             if save:
                 for project in projects:project.save()
             self.close();self.editor.running=False
-        for index,(label,action) in enumerate((('Save and exit',lambda:finish(True)),('Discard',lambda:finish(False)),('Cancel',self.close))):
+        for index,(label,action) in enumerate((('Save and exit',lambda:finish(True)),('Discard',lambda:finish(False)),('Cancel',self.cancel_exit))):
             button=self.gui.elements.UIButton(pg.Rect(10+index*145,105,135,34),label,self.manager,container=self.modal);self.modal_actions[button]=action
 
     def level_settings(self):
@@ -556,6 +564,7 @@ class Widgets:
             return True
         consumed=self.manager.process_events(event)
         if event.type==self.pg.KEYDOWN and event.key==self.pg.K_F1:self.open_docs();return True
+        if self.publishing is not None and not self.publishing.closed:return self.publishing.process(event)
         if self.docs is not None and not self.docs.closed:
             if event.type==self.pg.QUIT:self.docs.close();self.editor.close();return True
             return self.docs.process(event)
@@ -613,7 +622,7 @@ class Widgets:
             self.rebuild_entity_palette();return True
         if event.type==gui.UI_TEXT_ENTRY_CHANGED and event.ui_element==getattr(self,"object_search",None):
             self.object_filter=event.text
-            records=[r for r in (self.editor.project.level or {}).get('objects',[]) if event.text.lower() in (r.get('name',r['id'])+' '+r['type']).lower()]
+            records=[r for r in (self.editor.project.level or {}).get('objects',[]) if object_matches(event.text,r)]
             labels=[r.get('name',r['id'])+' / '+r['type'] for r in records]
             self.object_labels={label:r['id'] for label,r in zip(labels,records)};self.objects.set_item_list(labels);return True
         if event.type==gui.UI_SELECTION_LIST_NEW_SELECTION and event.ui_element==getattr(self,"entity_list",None):
@@ -684,9 +693,11 @@ class Widgets:
                 return True
         if event.type==gui.UI_FILE_DIALOG_PATH_PICKED and event.ui_element==self.modal:
             callback=self.file_callback;self.close();callback(event.text);return True
-        if event.type==gui.UI_WINDOW_CLOSE and event.ui_element==self.modal:self.close();return True
+        if event.type==gui.UI_WINDOW_CLOSE and event.ui_element==self.modal:
+            self.cancel_exit() if self.editor.exit_to_menu else self.close();return True
         if self.modal is not None:
-            if event.type==self.pg.KEYDOWN and event.key==self.pg.K_ESCAPE:self.close()
+            if event.type==self.pg.KEYDOWN and event.key==self.pg.K_ESCAPE:
+                self.cancel_exit() if self.editor.exit_to_menu else self.close()
             if event.type==self.pg.QUIT:self.close();self.editor.close()
             return True
         if event.type in (self.pg.KEYDOWN,self.pg.TEXTINPUT) and any(getattr(entry,"is_focused",False) for entry in [*self.field_actions,getattr(self,"entity_search",None),getattr(self,"object_search",None),getattr(self,"snap_entry",None)]):
@@ -695,6 +706,9 @@ class Widgets:
         return bool(consumed)
 
     def update(self,elapsed):
+        from editor.theme import update_windows
+        update_windows(self.manager)
+        if self.docs is not None and not self.docs.closed:self.docs.layout()
         self.manager.update(elapsed)
         self.update_palette_rows()
         # Render only visible thumbnail cells, bounded to keep editing responsive.

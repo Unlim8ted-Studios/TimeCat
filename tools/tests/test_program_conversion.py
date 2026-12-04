@@ -14,15 +14,36 @@ from content.merge import merge
 from editor import documentation
 
 
+class NormalizeImports(ast.NodeTransformer):
+    def visit_ImportFrom(self,node):
+        if node.module=='engine':return ast.Import(names=node.names)
+        if node.module and node.module.startswith('engine.'):node.module=node.module[7:]
+        return node
+    def visit_Import(self,node):
+        for alias in node.names:
+            if alias.name.startswith('engine.'):
+                alias.name=alias.name[7:]
+                if alias.asname==alias.name:alias.asname=None
+        return node
+
+
+def normalize_imports(tree):return NormalizeImports().visit(copy.deepcopy(tree))
+
+
 class ProgramConversionTests(unittest.TestCase):
-    def test_all_307_programs_match_original_compiler_structures(self):
+    def test_retained_programs_preserve_compiler_structures(self):
         references=json.loads((ROOT/'tools/tests/fixtures/program_reference.json').read_text())['programs']
         self.assertEqual(len(references),307)
         for name,expected in references.items():
-            data=read(ROOT/name);graph=data['logic']
+            data=read(ROOT/name)
+            if data.get('blueprint'):
+                self.assertNotIn('logic',data);self.assertEqual(data['blueprint']['authoring'],'manual');continue
+            graph=data['logic']
             self.assertEqual(graph['format'],'timecat.program',name)
             self.assertTrue(all(not n['op'].startswith('syntax.') and 'fields' not in n for n in graph['nodes']),name)
-            digest=hashlib.sha256(ast.dump(decode(graph)).encode()).hexdigest()
+            from compiler.generate import implementation_tree
+            tree=implementation_tree(data) if data['kind'] in ('level','library') else decode(graph)
+            digest=hashlib.sha256(ast.dump(normalize_imports(tree)).encode()).hexdigest()
             self.assertEqual(digest,expected,name)
 
     def test_closures_comprehensions_unpacking_and_short_circuit(self):

@@ -1,7 +1,7 @@
 """Compile the source sheet's text-on-path to the existing pixel lettering glyphs."""
 import math
 from render import FONT
-from vector import flatten_path
+from render.vector import flatten_path
 from tools.svg_paths import path_commands
 
 

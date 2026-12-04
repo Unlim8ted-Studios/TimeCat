@@ -4,13 +4,13 @@ import unittest
 from unittest.mock import patch
 
 from game import Game
-from rig import blood_strokes, solve_limb, writing_target
+from engine.rig import blood_strokes, solve_limb, writing_target
 from tools.tests.test_story import Keyboard
 
 
 class StoryAnimationTests(unittest.TestCase):
     def test_warning_is_a_single_complete_line(self):
-        from rig import WARNING_TEXT
+        from engine.rig import WARNING_TEXT
         self.assertEqual(WARNING_TEXT, "DON'T TRUST HIM. KEEP IT ALIVE.")
         points = [start for start, end in blood_strokes(0, 0)]
         self.assertLessEqual(max(y for x, y in points) - min(y for x, y in points), 1.21)

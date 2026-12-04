@@ -27,8 +27,10 @@ def draw_scene(editor, area):
         polygon=[project(p) for p in [(x,y),(x+w,y),(x+w,y+h),(x,y+h)]]
         if color:
             if alpha<1:
-                layer=pg.Surface(area.size,pg.SRCALPHA);paint=pg.Color(color);paint.a=round(255*alpha)
-                pg.draw.polygon(layer,paint,[(px-area.x,py-area.y) for px,py in polygon]);surface.blit(layer,area)
+                extent=pg.Rect(min(p[0] for p in polygon),min(p[1] for p in polygon),max(p[0] for p in polygon)-min(p[0] for p in polygon)+2,max(p[1] for p in polygon)-min(p[1] for p in polygon)+2).clip(area)
+                if extent.w and extent.h:
+                    layer=pg.Surface(extent.size,pg.SRCALPHA);paint=pg.Color(color);paint.a=round(255*alpha)
+                    pg.draw.polygon(layer,paint,[(px-extent.x,py-extent.y) for px,py in polygon]);surface.blit(layer,extent)
             else:pg.draw.polygon(surface,color,polygon)
         if border:pg.draw.polygon(surface,border,polygon,1)
     x0,y0=camera.x,camera.y;x1=x0+camera.visible_width;y1=y0+camera.visible_height

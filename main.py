@@ -8,7 +8,7 @@ if os.name == "nt":
 import sys, time
 import argparse
 from game import Game
-from keyboard import KeyboardInput
+from UI.keyboard import KeyboardInput
 from render import choose_viewport_size
 
 
@@ -124,7 +124,7 @@ def main(arguments=None):
         if viewport_size is None:
             return
         width, height = viewport_size
-        from title_screen import terminal_title,configure_game
+        from UI.title_screen import terminal_title,configure_game
         choice=terminal_title(keyboard) if options.scene is None else None
         if options.scene is None and choice is None:return
         sys.stdout.write("\x1b[2J")

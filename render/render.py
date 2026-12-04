@@ -1,13 +1,13 @@
-from vector import VectorCommands
+from render.vector import VectorCommands
 import math
 import random
 import shutil
 import sys
 import time
-from helpers import mix
+from engine.helpers import mix
 
 
-from vector import VectorCommands
+from render.vector import VectorCommands
 
 
 class Canvas(VectorCommands):

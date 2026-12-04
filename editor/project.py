@@ -13,7 +13,7 @@ from content.ids import new_id
 
 
 def definitions(root=ROOT):
-    return [(path, read(path)) for path in (Path(root)/"entities").glob("*.timecat")
+    return [(path, read(path)) for path in (Path(root)/"entities").rglob("*.timecat")
             if not path.name.startswith("_")]
 
 
@@ -32,30 +32,56 @@ def store_class(node, root=None):
     write(path,data)
     index_path = Path(root)/"entities/_index.timecat"
     index = read(index_path)
-    if path.name not in index["definitions"]:
-        index["definitions"].append(path.name)
+    relative=path.relative_to(Path(root)/"entities").as_posix()
+    if relative not in index["definitions"]:
+        index["definitions"].append(relative)
         write(index_path,index)
     return path
 
 
+class LevelSnapshot:
+    """Geometry-only undo entry; moving a room never copies its story graphs."""
+    def __init__(self,level):self.level=copy.deepcopy(level)
+
+
 class Project:
-    def __init__(self, path):
-        self.path = Path(path)
-        self.data,self.revision = read_with_revision(path)
-        if self.data["kind"]=="level":
+    def __init__(self,path,geometry_only=False):
+        self.path=Path(path);self.data,self.revision=read_with_revision(path)
+        self.history,self.future=[],[];self.dirty=False;self.edit_version=0
+        self._materialized=not (geometry_only and self.data['kind']=='level')
+        if self._materialized:
+            self.normalize();self.base=copy.deepcopy(self.data)
+        else:
+            self.base=self.data;self.data=dict(self.data)
+            self.data['level']=copy.deepcopy(self.base['level'])
+
+    def normalize(self):
+        if self.data['kind']=='level':
             from content.levels import placement_graph
-            self.data["graph"]=placement_graph(self.data["level"],self.data.get("graph"))
+            self.data['graph']=placement_graph(self.data['level'],self.data.get('graph'))
         if self.data.get('logic',{}).get('format')=='timecat.program':
             from content.organization import organize
             organize(self.data['logic'])
-        self.history, self.future = [], []
-        self.base=copy.deepcopy(self.data)
-        self.dirty = False
+
+    def materialize(self):
+        if self._materialized:return
+        level=self.data['level']
+        self.data=copy.deepcopy(self.base);self.normalize();self.base=copy.deepcopy(self.data)
+        self.data['level']=level;self._materialized=True
+
+    @property
+    def root(self):
+        from content.files import project_root
+        return project_root(self.path) or self.path.parent
 
     @property
     def level(self): return self.data.get("level")
 
     def graph(self, name="graph"):
+        self.materialize()
+        if name.startswith('cutscene:'):
+            identifier=name.split(':',1)[1]
+            return next(n for n in self.data['graph']['nodes'] if n['id']==identifier)['implementation']
         if name.startswith('timeline:'):
             parts=name.split(':')[1:];group=self.graph(parts.pop(0))
             for identifier in parts:
@@ -71,20 +97,33 @@ class Project:
         return self.data.setdefault("graph",{"nodes":[],"links":[],"variables":{}})
 
     def checkpoint(self):
+        self.edit_version+=1
+        self.materialize()
         self.history.append(copy.deepcopy(self.data))
         self.history = self.history[-40:]
         self.future.clear()
         self.dirty = True
 
+    def checkpoint_level(self):
+        self.edit_version+=1
+        self.history.append(LevelSnapshot(self.level));self.history=self.history[-40:]
+        self.future.clear();self.dirty=True
+
+    def restore(self,snapshot):
+        if isinstance(snapshot,LevelSnapshot):
+            inverse=LevelSnapshot(self.level);self.data['level']=snapshot.level;return inverse
+        inverse=self.data;self.data=snapshot;return inverse
+
     def undo(self):
-        if self.history:
-            self.future.append(self.data); self.data=self.history.pop(); self.dirty=True
+        self.edit_version+=1
+        if self.history:self.future.append(self.restore(self.history.pop()));self.dirty=True
 
     def redo(self):
-        if self.future:
-            self.history.append(self.data); self.data=self.future.pop(); self.dirty=True
+        self.edit_version+=1
+        if self.future:self.history.append(self.restore(self.future.pop()));self.dirty=True
 
     def save(self):
+        self.materialize()
         current,stamp=read_with_revision(self.path)
         if current.get('logic',{}).get('format')=='timecat.program':
             from content.organization import organize
@@ -101,6 +140,9 @@ class Project:
             if not isinstance(tree,ast.Module):tree=ast.fix_missing_locations(ast.Module(body=[tree],type_ignores=[]))
             compile(tree,str(self.path),"exec")
         for graph in ([self.data["graph"]] if "graph" in self.data else self.data.get("graphs",{}).values()): validate(graph)
+        if self.data.get('blueprint'):
+            from compiler.blueprints import entity_tree
+            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(self.data),type_ignores=[])),str(self.path),'exec')
         if self.level:
             from content.levels import apply_circuits
             self.data["level"]=apply_circuits(self.data)
@@ -219,10 +261,21 @@ def arrange_graph(graph,visible=None,heights=None):
         for child in outgoing[key]:
             rank[child]=max(rank[child],rank[key]+1);counts[child]-=1
             if not counts[child]:queue.append(child)
+    # Unwired story cards and group overviews read as a compact shelf.
+    if records and not any(outgoing.values()):
+        y=0;keys=sorted(records,key=lambda key:records[key].get('name',key).casefold())
+        for offset in range(0,len(keys),3):
+            row=keys[offset:offset+3];row_height=0
+            for column,key in enumerate(row):
+                node=records[key];height=(heights or {}).get(key,max(92,58+max(len(ports(node)),len(ports(node,True)))*22))
+                node.setdefault('editor',{}).update(x=column*300,y=y,web_y=y,native_layout=True,web_layout=True)
+                row_height=max(row_height,height)
+            y+=row_height+40
+        return
     columns={}
     for key in records:columns.setdefault(rank[key],[]).append(key)
     for column,keys in sorted(columns.items()):
         y=0
         for key in sorted(keys):
             node=records[key];node.setdefault("editor",{}).update(x=column*300,y=y,web_y=y,native_layout=True,web_layout=True)
-            y+=(heights or {}).get(key,max(90,46+max(len(ports(node)),len(ports(node,True)))*19))+40
+            y+=(heights or {}).get(key,max(92,58+max(len(ports(node)),len(ports(node,True)))*22))+40

@@ -12,6 +12,9 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 
 REGISTRY={}
+REGISTRY['physics.supports']=spec('Physics',{'support':'entity','item':'entity','inset':'number','tolerance':'number'},{'value':'boolean'},{'inset':.5,'tolerance':.9})
+REGISTRY['signal.any']=spec('Signals',{'names':'array'},{'value':'boolean'})
+
 for name in ('clamp','map_range'):
     REGISTRY['math.'+name]=spec('Mathematics',{'value':'number','min':'number','max':'number',**({'out_min':'number','out_max':'number'} if name=='map_range' else {})},{'value':'number'},{'min':0,'max':1,'out_min':0,'out_max':1})
 for name in ('round','degrees','radians','normalize_angle'):
@@ -118,7 +121,11 @@ def execute(ctx,key,op,args):
         if op=='input.held':return keyboard.down(key)
         return key in getattr(ctx.game,'node_released_keys',set())
     if op=='input.enable':ctx.game.node_input_locked=not get('enabled',True);return
-    if op=='era.current':return ctx.scene.timeline
+    if op=='physics.supports':
+        support,item=get('support'),get('item')
+        return bool(support is not None and item is not None and item.x+item.width>support.x+get('inset',.5) and item.x<support.x+support.width-get('inset',.5) and abs(item.y-support.y)<get('tolerance',.9))
+    if op=='signal.any':return any(ctx.scene.puzzles.signal(name) for name in get('names',[]))
+    if op=='era.current':return getattr(ctx.owner,'world',ctx.scene).timeline
     if op=='era.enable':ctx.scene.node_time_locked=not get('enabled',True);return
     if op=='era.change':
         era=get('era','moss')
@@ -131,7 +138,7 @@ def execute(ctx,key,op,args):
         key=get('id') or (ctx.timeline_stack[-1] if ctx.timeline_stack else '')
         state=ctx.timelines[key];ctx.timeline_command(key,get('command','pause'),get('time',0),state.speed,state.reverse,state.loop);return
     if op=='dialogue.show':
-        from mechanics import Dialogue
+        from engine.mechanics import Dialogue
         ctx.scene.dialogue=Dialogue([(get('speaker',''),get('text',''))]);ctx.scene.popup=True;return
     if op=='dialogue.hide':ctx.scene.dialogue=None;ctx.scene.popup=False;return
     if op=='dialogue.completed':return getattr(ctx.scene,'dialogue',None) is None

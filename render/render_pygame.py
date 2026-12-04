@@ -257,6 +257,11 @@ class PygameRenderer:
 
 
 def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False):
+    while _run_preview_session(scene,width,height,scale,show_title)=='main_menu':
+        show_title=True
+
+
+def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_title=False):
     try:
         import pygame
     except ImportError as error:
@@ -269,12 +274,9 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
     pygame.display.init()
     pygame.font.init()
 
-    base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-    icon_path = os.path.join(base_dir, "compiler", "icon-4.png")
-    if os.path.isfile(icon_path):
-        pygame.display.set_icon(pygame.image.load(icon_path))
+    from content.assets import set_window_icon
+    set_window_icon(pygame)
 
-    
     try:
         screen = pygame.display.set_mode(
             (
@@ -288,13 +290,15 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
         pygame.display.set_caption("TimeCat")
         renderer = PygameRenderer(pygame, screen)
         keyboard = PygameInput(pygame)
-        from title_screen import pygame_title,configure_game
+        from UI.title_screen import pygame_title,configure_game
         choice=pygame_title(pygame,screen) if show_title else None
         if show_title and choice is None:return
-        if choice and choice.get("action") == "editor":
+        while choice and choice.get('action')=='editor':
             from editor.native import run_in_window
-            run_in_window(pygame, screen)
-            return
+            result=run_in_window(pygame,screen)
+            if result is not None:return
+            choice=pygame_title(pygame,pygame.display.get_surface())
+            if choice is None:return
         screen=pygame.display.get_surface();renderer.screen=screen
         game = create_game(keyboard, width, height, scene)
         configure_game(game,choice)
@@ -324,7 +328,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
                 editing = not editing
                 if editing:workspace.follow_game(game)
                 keyboard.clear();pending_presses.clear();accumulator = 0
-                from scene_audio import SceneAudio
+                from engine.scene_audio import SceneAudio
                 SceneAudio.stop_music()
                 if pygame.mixer.get_init():pygame.mixer.stop()
                 pygame.display.set_caption("TimeCat | World + Nodes | F4 to play" if editing else "TimeCat")
@@ -341,6 +345,7 @@ def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False)
                 workspace.screen = pygame.display.get_surface()
                 workspace.tick(events, elapsed)
                 if not workspace.running:
+                    if workspace.exit_to_menu:return "main_menu"
                     running = False
                 continue
             step = False

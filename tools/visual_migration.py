@@ -175,7 +175,7 @@ class Converter:
 
 def audit(root=ROOT):
     result={'files':0,'legacy_files':[],'syntax_operations':Counter(),'draw_candidates':[],'blocked_draws':[]}
-    for path in sorted(list((Path(root)/'entities').glob('*.timecat'))+list((Path(root)/'levels').glob('*.timecat'))):
+    for path in sorted(list((Path(root)/'entities').rglob('*.timecat'))+list((Path(root)/'levels').rglob('*.timecat'))):
         data=read(path);result['files']+=1
         if not data.get('logic'):continue
         if data['logic'].get('format')=='timecat.syntax':result['legacy_files'].append(str(path.relative_to(root)))
@@ -191,7 +191,7 @@ def audit(root=ROOT):
 
 
 def backup(root=ROOT):
-    files=sorted(list((Path(root)/'entities').glob('*.timecat'))+list((Path(root)/'levels').glob('*.timecat')))
+    files=sorted(list((Path(root)/'entities').rglob('*.timecat'))+list((Path(root)/'levels').rglob('*.timecat')))
     digest=hashlib.sha256(b''.join(str(p.relative_to(root)).encode()+p.read_bytes() for p in files)).hexdigest()
     target=user_root()/'private-migration-backups'/digest
     for path in files:
@@ -245,7 +245,7 @@ def main():
         from content.program import encode as visual_program,decode as compile_program
         plans=[]
         for directory in ('entities','levels'):
-            for path in sorted((ROOT/directory).glob('*.timecat')):
+            for path in sorted((ROOT/directory).rglob('*.timecat')):
                 data,stamp=read_with_revision(path)
                 if data.get('logic',{}).get('format')!='timecat.syntax':continue
                 original=decode(data['logic']);converted=visual_program(original);rebuilt=compile_program(converted)

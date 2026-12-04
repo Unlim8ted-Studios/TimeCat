@@ -1,5 +1,17 @@
 # Projects and publishing
 
+## Open or create a project
+
+Choose **Level editor** on the title screen, or run `python -m editor`. The **Projects** screen lists the official campaign and your projects. **Create project** starts a blank chamber with a floor and editable example entities. **Open folder** opens another project's folder and remembers it for next time.
+
+TimeCat's official campaign is editable in development. Release builds disable that entry and prevent opening its source through the editor. Your own projects remain editable.
+
+## Publish a draft
+
+**Publish** opens the project's sharing preferences: title, description, Private/Unlisted/Public visibility, whether other people may edit or remix it, whether they may share copies, and whether attribution is required. Existing publication records show **Update** instead.
+
+This dialog is currently a placeholder. Submitting saves the preferences in `project.timecat` locally. It does not upload the campaign, publish an update, or create a share link.
+
 ## Content files
 
 TimeCat uses editable JSON-based `.timecat` files for levels and custom entity definitions. A level contains terrain, placements, era-specific configuration, node graphs, timelines, dialogue, references and editor metadata. Entity definitions contain behavior, artwork, animation, properties and reusable graphs.
@@ -8,13 +20,15 @@ The editor handles the file format. You do not need to edit JSON manually. Keep 
 
 ```text
 Project/
-├── levels/
-│   ├── level1.timecat
-│   └── level2.timecat
-├── entities/
-│   ├── custom_door.timecat
-│   └── custom_enemy.timecat
-└── audio/
+|-- levels/
+|   |-- level1.timecat
+|   `-- level2.timecat
+|-- entities/
+|   |-- custom_door.timecat
+|   `-- custom_enemy.timecat
+`-- assets/
+    |-- audio/
+    `-- icons/
 ```
 
 ## Identity and versioning

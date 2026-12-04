@@ -20,5 +20,9 @@ def sources(level,directory):
         path=directory/filename
         if not path.exists():continue
         data=read(path)
-        if group in data.get('logic',{}).get('groups',{}):result.append({'path':str(path),'module':data['module'],'kind':data['kind'],'id':data.get('level',{}).get('id',data['module']),'group':group,'root':data['logic']['groups'][group]})
+        implementation=data.get('logic',{});cutscene=None
+        for node in data.get('graph',{}).get('nodes',[]):
+            if node.get('op')=='cutscene.definition' and group in node['implementation'].get('groups',{}):
+                implementation=node['implementation'];cutscene=node['id'];break
+        if group in implementation.get('groups',{}):result.append({'path':str(path),'module':data['module'],'kind':data['kind'],'id':data.get('level',{}).get('id',data['module']),'group':group,'root':implementation['groups'][group],'cutscene':cutscene})
     return result

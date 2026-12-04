@@ -69,6 +69,92 @@ class NativeWorkshopTests(unittest.TestCase):
         self.assertIn('checkpoint_x',keys);self.assertIn('checkpoint_y',keys)
         self.assertTrue(any(key.startswith('ref:') for key in keys))
 
+    def test_mouse_motion_coalescing_preserves_click_order_and_deltas(self):
+        app=self.app;pg=self.pg
+        events=[pg.event.Event(pg.MOUSEMOTION,pos=(250,200),rel=(1,2),buttons=(0,0,0)),
+                pg.event.Event(pg.MOUSEMOTION,pos=(253,204),rel=(3,4),buttons=(0,0,0)),
+                pg.event.Event(pg.KEYDOWN,key=pg.K_a,mod=0),
+                pg.event.Event(pg.MOUSEMOTION,pos=(256,207),rel=(3,3),buttons=(0,0,0))]
+        with patch.object(app.ui,'process',return_value=False),patch.object(app,'handle') as handle:
+            app.tick(events,1/60)
+        received=[call.args[0] for call in handle.call_args_list]
+        self.assertEqual(len(received),3)
+        self.assertEqual(received[0].rel,(4,6));self.assertEqual(received[0].pos,(253,204))
+        self.assertEqual(received[1].type,pg.KEYDOWN)
+        self.assertEqual(received[2].rel,(3,3))
+
+    def test_world_map_double_click_enters_room_without_dirtying_it(self):
+        app=self.app;spatial=app.spatial;spatial.toggle_map()
+        data=app.project.level;point=spatial.map_screen(data['left']+10,data['floor']+20)
+        before=len(app.project.history)
+        spatial.process(self.pg.event.Event(self.pg.MOUSEBUTTONDOWN,pos=point,button=1,clicks=1))
+        spatial.process(self.pg.event.Event(self.pg.MOUSEBUTTONUP,pos=point,button=1))
+        self.assertEqual(len(app.project.history),before);self.assertFalse(app.project.dirty)
+        spatial.process(self.pg.event.Event(self.pg.MOUSEBUTTONDOWN,pos=point,button=1,clicks=2))
+        self.assertFalse(spatial.map)
+
+    def test_room_move_undo_never_copies_story_graph(self):
+        app=self.app
+        class NoCopy:
+            def __deepcopy__(self,memo):raise AssertionError('Room movement must not copy story implementation')
+        marker=NoCopy();app.project.data['logic']={'large_story':marker}
+        left=app.project.level['left']
+        app.project.checkpoint_level();app.project.level['left']+=10
+        app.project.undo();self.assertEqual(app.project.level['left'],left)
+        app.project.redo();self.assertEqual(app.project.level['left'],left+10)
+        self.assertIs(app.project.data['logic']['large_story'],marker)
+
+    def test_room_drag_with_nodes_open_keeps_story_lazy(self):
+        from editor.project import Project
+        app=self.app;spatial=app.spatial;spatial.toggle_map()
+        path=next(path for path,data in spatial.sections() if data['id']=='archive')
+        project=Project(path,geometry_only=True)
+        app.projects[path.resolve()]=project;app.project=project;app.world_owner=project
+        app.nodes_visible=True;spatial.drag=('section',copy.deepcopy(project.level),(0,0),False)
+        app.draw()
+        self.assertFalse(project._materialized)
+
+    def test_world_map_uses_cached_files_and_draws_level_interiors(self):
+        app=self.app;spatial=app.spatial
+        spatial.toggle_map();spatial.sections(force=True)
+        with patch('editor.world_tools.read',side_effect=AssertionError('Map redraw must not parse level files')):
+            for _ in range(5):spatial.sections()
+        app.project.level['objects']=[{'id':'solid','type':'block','x':10,'y':0,'width':5,'height':5},
+                                      {'id':'crate','type':'box','x':30,'y':0,'width':5,'height':5},
+                                      {'id':'cable','type':'wire','x':20,'y':0,'route':[[20,0],[20,10],[30,10]]}]
+        spatial._map_geometry={};spatial.map_zoom=4;spatial.map_origin=[0,-20]
+        app.draw()
+        def sample(x,y):return tuple(app.screen.get_at(tuple(map(round,spatial.map_screen(x,y)))))[:3]
+        self.assertEqual(sample(12.5,2.5),(123,146,149))
+        self.assertEqual(sample(32.5,2.5),(197,162,105))
+        self.assertEqual(sample(25,10),(119,169,155))
+
+    def test_palette_virtualizes_offscreen_items(self):
+        app=self.app;ui=app.ui
+        ui.palette_mode='Thumbnails';ui.refresh_panels(force=True)
+        self.assertLessEqual(len(ui.palette_tiles),2*(int(ui.palette_rect.h)//77+4))
+        ui.palette_scroll.scrollable_container.set_relative_position((0,-770))
+        ui.update_palette_rows()
+        self.assertGreaterEqual(ui.palette_range[0],18)
+        self.assertLessEqual(len(ui.palette_tiles),2*(int(ui.palette_rect.h)//77+4))
+
+    def test_world_map_drag_does_not_rebuild_engine_and_preserves_routes(self):
+        app=self.app;spatial=app.spatial;spatial.toggle_map()
+        original=copy.deepcopy(app.project.level);start=app.regions()[0].center
+        spatial.drag=('section',original,spatial.map_point(start))
+        old_wire=next((r for r in original['objects'] if r.get('route')),None)
+        destination=(start[0]+20,start[1]-10)
+        with patch.object(app,'rebuild') as rebuild:
+            spatial.process(self.pg.event.Event(self.pg.MOUSEMOTION,pos=destination,rel=(20,-10),buttons=(1,0,0)))
+            spatial.process(self.pg.event.Event(self.pg.MOUSEBUTTONUP,pos=destination,button=1))
+        rebuild.assert_not_called()
+        moved=app.project.level;dx=moved['left']-original['left'];dy=moved['floor']-original['floor']
+        self.assertEqual(moved['checkpoint'],[original['checkpoint'][0]+dx,original['checkpoint'][1]+dy])
+        if old_wire:
+            wire=next(r for r in moved['objects'] if r['id']==old_wire['id'])
+            self.assertEqual(wire['route'],[[x+dx,y+dy] for x,y in old_wire['route']])
+        self.assertTrue(app._preview_dirty)
+
     def test_library_keeps_current_world_context(self):
         from content.files import ROOT
         app=self.app;identifier=app.project.level['id']
@@ -157,14 +243,72 @@ class NativeWorkshopTests(unittest.TestCase):
         self.assertTrue(box['timebox']);self.assertEqual(box['timeline'],'moss')
 
 
+    def type_into(self,entry,text):
+        pg=self.pg;app=self.app;pos=entry.rect.center
+        app.tick([pg.event.Event(pg.MOUSEBUTTONDOWN,button=1,pos=pos),pg.event.Event(pg.MOUSEBUTTONUP,button=1,pos=pos)],.016)
+        self.assertTrue(entry.is_focused)
+        for char in text:
+            app.tick([pg.event.Event(pg.KEYDOWN,key=ord(char),unicode=char,mod=0)],.016)
+            app.tick(pg.event.get(),.016)
+
+    def test_search_fields_accept_real_clicks_and_keystrokes(self):
+        app=self.app
+        self.type_into(app.ui.entity_search,'piston')
+        self.assertEqual(app.ui.entity_filter,'piston')
+        self.assertTrue(app.ui.palette_entries)
+        self.assertTrue(all('piston' in entry['label'].casefold() for entry in app.ui.palette_entries))
+        query=app.project.level['objects'][0]['type']
+        self.type_into(app.ui.object_search,query)
+        self.assertEqual(app.ui.object_filter,query)
+        self.assertTrue(app.ui.object_labels)
+        self.assertTrue(all(query in label.casefold() for label in app.ui.object_labels))
+
+    def test_node_and_docs_search_accept_real_clicks(self):
+        app=self.app;app.palette='nodes';app.ui.open_palette()
+        self.type_into(app.ui.palette_search,'logic and')
+        self.assertIn('logic.and',app.palette_items())
+        app.ui.close();app.ui.open_docs()
+        self.type_into(app.ui.docs.search,'cutscene')
+        self.assertTrue(app.ui.docs.pages)
+        app.ui.docs.close()
+
+
+class MapCacheTests(unittest.TestCase):
+    def test_external_edits_and_live_undo_invalidate_cached_geometry(self):
+        import tempfile
+        from pathlib import Path
+        from content.files import write
+        from editor.world_tools import SpatialTools
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'levels/level1.timecat';path.parent.mkdir()
+            level={'id':'test','name':'Room','left':0,'right':100,'floor':0,'checkpoint':[10,0],
+                   'objects':[{'id':'box','type':'box','x':20,'y':0}]}
+            document={'format':'timecat','version':1,'kind':'level','level':level}
+            write(path,document)
+            editor=SimpleNamespace(project=SimpleNamespace(path=path),projects={},world_owner=None)
+            tools=SpatialTools(editor)
+            first=tools.sections(force=True)[0][1]
+            self.assertEqual(tools.section_bounds(first)[0],0)
+            document['level']['objects'][0]['x']=-25;write(path,document)
+            second=tools.sections(force=True)[0][1]
+            self.assertEqual(tools.section_bounds(second)[0],-25)
+            live=SimpleNamespace(level=copy.deepcopy(second))
+            editor.projects[path.resolve()]=live
+            self.assertIs(tools.sections()[0][1],live.level)
+            live.level=copy.deepcopy(first)
+            self.assertIs(tools.sections()[0][1],live.level)
+            self.assertEqual(tools.section_bounds(live.level)[0],0)
+
+
+
 class TitleEditorTests(unittest.TestCase):
     def test_graphical_title_opens_editor_on_existing_display(self):
         import pygame
-        from title_screen import TitleMenu
+        from UI.title_screen import TitleMenu
         from render.render_pygame import run_preview
         menu=TitleMenu(profile={'settings':{},'saves':{}});menu.index=3;menu.key('enter')
         self.assertTrue(menu.done);self.assertEqual(menu.result['action'],'editor')
-        with patch('title_screen.pygame_title',return_value=menu.result),patch('editor.native.run_in_window') as open_editor:
+        with patch('UI.title_screen.pygame_title',return_value=menu.result),patch('editor.native.run_in_window') as open_editor:
             run_preview(show_title=True)
         self.assertEqual(open_editor.call_count,1)
         self.assertIs(open_editor.call_args.args[0],pygame)
@@ -188,6 +332,6 @@ class TitleEditorTests(unittest.TestCase):
         self.assertEqual(environment['ASCIICAT_EDITOR_SPAWN'],'[20, 5]')
 
     def test_terminal_editor_entry_is_inactive_and_labelled(self):
-        from title_screen import TitleMenu
+        from UI.title_screen import TitleMenu
         menu=TitleMenu(terminal=True,profile={'settings':{},'saves':{}});menu.index=3;menu.key('enter')
         self.assertFalse(menu.done);self.assertIn('graphical only',menu.entries()[3])

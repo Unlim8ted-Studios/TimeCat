@@ -4,10 +4,10 @@ import importlib.util
 import os
 from unittest.mock import patch
 
-from collisions import support_height
+from engine.collisions import support_height
 from editor.level_data import read_document
 from game import Game
-from helpers import PRESENT
+from engine.helpers import PRESENT
 from tools.tests.test_story import Keyboard
 
 
@@ -245,7 +245,7 @@ class FinaleTests(unittest.TestCase):
         self.assertGreater(self.game.camera.x + self.game.camera.visible_width, self.game.player.x)
 
     def test_cold_save_resume_keeps_expulsed_button_and_date(self):
-        from title_screen import configure_game
+        from UI.title_screen import configure_game
         game = Game(Keyboard(), 100, 44)
         configure_game(game, {"slot": "1", "settings": {}, "saved": {
             "section": "surveillance", "timeline": PRESENT, "iteration": 2,
@@ -312,7 +312,7 @@ class NativeFinaleTests(unittest.TestCase):
         self.render(game)
 
     def test_scene_music_and_freeze_use_dummy_audio_device(self):
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         game = Game(Keyboard(), 100, 44)
         audio = SceneAudio(game)
         audio.play("vent_break")
@@ -323,9 +323,9 @@ class NativeFinaleTests(unittest.TestCase):
         self.assertFalse(self.pg.mixer.music.get_busy())
 
     def test_standalone_music_fallback_stops_between_scenes(self):
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         audio = SceneAudio(Game(Keyboard(), 100, 44))
-        with patch("scene_audio.Path.is_file", return_value=False):
+        with patch("engine.scene_audio.Path.is_file", return_value=False):
             audio.music("BeachDanceIntro-full-mysterious.wav")
         channel = SceneAudio._music_channel
         self.assertIsNotNone(channel)

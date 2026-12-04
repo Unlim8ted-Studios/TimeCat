@@ -13,7 +13,7 @@ from render import artwork_metadata, draw_artwork
 ROOT = Path(__file__).resolve().parents[1]
 
 
-from vector import VectorCommands
+from render.vector import VectorCommands
 
 
 class DrawingPreview(VectorCommands):

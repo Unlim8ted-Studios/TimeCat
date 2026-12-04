@@ -14,7 +14,7 @@ from tools.tests.test_story import Keyboard
 
 class ScalingTests(unittest.TestCase):
     def test_invisible_collision_is_solid_without_drawing_and_obeys_timeline(self):
-        from mechanics import PuzzleWorld
+        from engine.mechanics import PuzzleWorld
         from editor.level_data import load_level
         game = Game(Keyboard(), level_builder=lambda game: None)
         world = PuzzleWorld(SimpleNamespace(timeline="moss", can_time_travel=lambda: True), game)

@@ -3,7 +3,7 @@
 import copy
 import math
 import uuid
-from vector import VectorCommands
+from render.vector import VectorCommands
 
 
 class ArtCapture(VectorCommands):

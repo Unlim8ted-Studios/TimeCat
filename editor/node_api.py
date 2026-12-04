@@ -1,4 +1,4 @@
-"""Revision-checked JSON node editing shared with the browser workshop."""
+"""Graph metadata and revision-checked JSON content editing helpers."""
 import ast
 import copy
 import keyword
@@ -16,7 +16,7 @@ def locate(server,kind,identifier):
     if kind=="level":
         path=next((path for path in level_files(directory) if read(path)["level"]["id"]==identifier),None)
     elif kind=="entity":
-        path=next((path for path in server.art_path.glob("*.timecat") if not path.name.startswith("_") and read(path).get("id")==identifier),None)
+        path=next((path for path in server.art_path.rglob("*.timecat") if not path.name.startswith("_") and read(path).get("id")==identifier),None)
     elif kind=="library":
         path=next((path for folder in (directory,server.art_path) for path in folder.glob("_*.timecat") if read(path).get("module")==identifier and read(path).get("logic")),None)
     else:raise ValueError("Unknown node content kind")
@@ -26,7 +26,7 @@ def locate(server,kind,identifier):
 
 def catalog(server):
     result=[]
-    for path in server.art_path.glob("*.timecat"):
+    for path in server.art_path.rglob("*.timecat"):
         if path.name.startswith("_"):continue
         data=read(path)
         result.append({"id":data["id"],"official":data.get("official",False),
@@ -82,7 +82,10 @@ def save(server,payload):
         validate(current.get("graph",{}));compile(module_tree(current),str(path),"exec")
     elif payload["kind"]=="entity":
         for graph in current.get("graphs",{}).values():validate(graph)
-        if not current.get("logic"):compile(compile_entity(current),str(path),"exec")
+        if current.get('blueprint'):
+            from compiler.blueprints import entity_tree
+            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(current),type_ignores=[])),str(path),'exec')
+        elif not current.get("logic"):compile(compile_entity(current),str(path),"exec")
     saved_revision=write(path,current,stamp)
     from editor.level_source import revision as repository_revision
     return {"saved":True,"revision":saved_revision,"repository_revision":repository_revision(server.data_path),"source":str(path),'content':current}

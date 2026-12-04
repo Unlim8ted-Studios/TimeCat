@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from editor.level_data import read_document, validate_document
 from game import Game
-from helpers import PRESENT, PAST
+from engine.helpers import PRESENT, PAST
 from levels.level2 import INTRO_DIALOGUE
 from story_chase import second_iteration_document
 from tools.tests.test_story import Keyboard
@@ -98,7 +98,7 @@ class ChaseStoryTests(unittest.TestCase):
         self.assertLess(self.story.message_progress, .6)
         self.until("last_words")
         self.assertEqual(self.story.message_progress, 1)
-        from rig import blood_strokes
+        from engine.rig import blood_strokes
         self.assertEqual(self.story.ink, blood_strokes(*self.story.message))
         self.assertEqual(self.scene.dialogue.lines, [("Rat", "Now I have it all.")])
         while self.scene.dialogue is not None:
@@ -141,7 +141,7 @@ class ChaseStoryTests(unittest.TestCase):
         self.assertTrue(self.scene.puzzles.level_objects["chase_return_past_wall"].enabled)
 
     def test_saved_second_iteration_resumes_in_copies_with_warning(self):
-        from title_screen import configure_game
+        from UI.title_screen import configure_game
         game = Game(Keyboard(), 100, 44)
         configure_game(game, {"slot": "1", "settings": {}, "saved": {
             "section": "restoration", "timeline": PRESENT, "iteration": 2,

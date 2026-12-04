@@ -12,7 +12,7 @@ from tools.convert_svg import convert
 from tools.import_art_library import SOURCE, frames
 from editor.python_artwork import DrawingPreview
 from tools.svg_paths import path_commands
-from vector import flatten_path
+from render.vector import flatten_path
 
 
 class VectorTests(unittest.TestCase):

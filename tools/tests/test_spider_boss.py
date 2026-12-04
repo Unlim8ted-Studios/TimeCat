@@ -3,7 +3,7 @@
 import unittest
 from game import Game
 from tools.tests.test_story import Keyboard
-from helpers import PAST, PRESENT
+from engine.helpers import PAST, PRESENT
 from render import Canvas
 from entities import WebStrand
 

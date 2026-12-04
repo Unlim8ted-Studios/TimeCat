@@ -14,8 +14,9 @@ MAGIC=b'TCAT-AUDIO\x01'
 def pack(directory, destination, key, encoder="ffmpeg"):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     cipher=AESGCM(key);index={};payload=io.BytesIO()
-    for path in sorted(Path(directory).glob("*")):
+    for path in sorted(Path(directory).rglob("*")):
         if path.suffix.lower() not in (".wav",".ogg",".mp3",".flac"):continue
+        if path.name in index:raise ValueError('Duplicate audio filename: '+path.name)
         encoded=subprocess.run([encoder,"-v","error","-i",str(path),"-c:a","libvorbis","-q:a","5","-f","ogg","pipe:1"],check=True,capture_output=True).stdout
         nonce=os.urandom(12);associated=(path.name+":ogg").encode()
         encrypted=cipher.encrypt(nonce,encoded,associated)

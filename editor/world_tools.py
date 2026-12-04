@@ -162,14 +162,21 @@ class SpatialTools:
             for path in level_files(root):
                 stamp=(path.stat().st_mtime_ns,path.stat().st_size)
                 previous=cached.get(path)
-                if path.resolve() in editor.projects:updated[path]=(stamp,None)
+                canonical=path.resolve();project=editor.projects.get(canonical)
+                if project:
+                    if previous and previous[0]!=stamp and not project.dirty and project is not editor.project:
+                        from editor.project import Project
+                        replacement=Project(path);editor.projects[canonical]=replacement
+                        if editor.world_owner is project:editor.world_owner=replacement
+                    updated[path]=(stamp,None)
                 elif previous and previous[0]==stamp and previous[1] is not None:updated[path]=previous
                 else:updated[path]=(stamp,read(path)['level'])
             self._section_cache=updated
-        return [(path,editor.projects[path.resolve()].level if path.resolve() in editor.projects else value[1]) for path,value in self._section_cache.items()]
+            self._section_keys={path:path.resolve() for path in updated}
+        return [(path,editor.projects[self._section_keys[path]].level if self._section_keys[path] in editor.projects else value[1]) for path,value in self._section_cache.items()]
 
     @staticmethod
-    def section_bounds(data):
+    def raw_section_bounds(data):
         offset=180 if data.get('scene')=='origin' else 0
         left,right=data['left'],data['right'];bottom,top=data['floor']-12,data['floor']+36
         for record in data['objects']:
@@ -177,14 +184,33 @@ class SpatialTools:
             if record['type']=='piston':bottom=min(bottom,record.get('floor',record['y']+2)-20)
         return left,bottom+offset,right-left,top-bottom
 
+    def map_geometry(self,data):
+        key=(id(data),id(data['objects']),data['left'],data['right'],data['floor'],len(data['objects']))
+        cache=getattr(self,'_map_geometry',{})
+        previous=cache.get(data['id'])
+        if previous and previous[0]==key:return previous[1]
+        offset=180 if data.get('scene')=='origin' else 0;records=[]
+        for record in data['objects']:
+            if record['type']=='wire':records.append(('wire',tuple((x,y+offset) for x,y in record.get('route',[]))))
+            else:
+                x,y,w,h=bounds(record);timelines=record.get('timelines',['lab','moss'])
+                color='#7b9295' if record['type']=='block' else '#c5a269' if record['type']=='box' else '#92b0a0' if len(timelines)==2 else '#80bbd1' if 'lab' in timelines else '#9ca977'
+                records.append(('rect',x,y+offset,w,h,color))
+        result=(self.raw_section_bounds(data),records)
+        cache[data['id']]=(key,result);self._map_geometry=cache
+        return result
+
+    def section_bounds(self,data):return self.map_geometry(data)[0]
+
     def toggle_map(self):
         self.map=not self.map
         if self.map:
-            self.map_sections=self.sections();area=self.editor.regions()[0]
+            self._map_geometry={}
+            self.map_sections=self.sections(force=True);area=self.editor.regions()[0]
             boxes=[self.section_bounds(data) for _,data in self.map_sections]
             left=min(b[0] for b in boxes);right=max(b[0]+b[2] for b in boxes)
             bottom=min(b[1] for b in boxes);top=max(b[1]+b[3] for b in boxes)
-            self.map_zoom=min((area.w-45)/(right-left),(area.h-45)/(top-bottom));self.map_origin=[left-20/self.map_zoom,bottom-20/self.map_zoom]
+            self.map_zoom=min((area.w-45)/(right-left),(area.h-45)/(top-bottom));self.map_origin=[(left+right)/2-area.w/(2*self.map_zoom),(bottom+top)/2-area.h/(2*self.map_zoom)]
         self.editor.status="World map" if self.map else "Section view"
 
     def map_point(self,pos):
@@ -281,14 +307,17 @@ class SpatialTools:
                 x,y=self.map_point(event.pos)
                 if event.button==2:self.drag=("map_pan",);return True
                 if event.button==1:
-                    checkpoint=next(((path,data) for path,data in reversed(self.sections()) if math.dist(self.map_screen(data['checkpoint'][0],data['checkpoint'][1]+(180 if data.get('scene')=='origin' else 0)),event.pos)<9),None)
-                    if checkpoint:
-                        editor.open_path(checkpoint[0],rebuild=False);editor.project.checkpoint();self.drag=('map_checkpoint',);return True
                     hit=next(((path,data) for path,data in reversed(self.sections()) if self.section_bounds(data)[0]<=x<=self.section_bounds(data)[0]+self.section_bounds(data)[2] and self.section_bounds(data)[1]<=y<=self.section_bounds(data)[1]+self.section_bounds(data)[3]),None)
+                    if hit and getattr(event,'clicks',1)>1:
+                        editor.open_path(hit[0],rebuild=False);self.map=False;self.drag=None
+                        if editor.ui:editor.ui.build_toolbar()
+                        return True
+                    checkpoint=next(((path,data) for path,data in reversed(self.sections()) if self.map_zoom>=.5 and math.dist(self.map_screen(data['checkpoint'][0],data['checkpoint'][1]+(180 if data.get('scene')=='origin' else 0)),event.pos)<6),None)
+                    if checkpoint:
+                        editor.open_path(checkpoint[0],rebuild=False);editor.project.checkpoint_level();self.drag=('map_checkpoint',);return True
                     if hit:
                         editor.open_path(hit[0],rebuild=False)
-                        if getattr(event,"clicks",1)>1:self.map=False;return True
-                        editor.project.checkpoint();self.drag=("section",copy.deepcopy(editor.project.level),(x,y));return True
+                        self.drag=("section",copy.deepcopy(editor.project.level),(x,y),False);return True
                 return True
             if event.button==1 and pg.key.get_pressed()[pg.K_SPACE]:
                 editor.drag=('pan_world',event.pos);return True
@@ -344,7 +373,10 @@ class SpatialTools:
                 editor.project.level['checkpoint']=list(map(self.snap,editor.pick_world(event.pos)))
             elif mode=="map_pan":self.map_origin[0]-=event.rel[0]/self.map_zoom;self.map_origin[1]+=event.rel[1]/self.map_zoom
             elif mode=="section":
-                original,start=self.drag[1:];x,y=self.map_point(event.pos);dx,dy=round(x-start[0]),round(y-start[1]);data=editor.project.level
+                original,start=self.drag[1:3];x,y=self.map_point(event.pos);dx,dy=round(x-start[0]),round(y-start[1]);data=editor.project.level
+                if len(self.drag)<4 or not self.drag[3]:
+                    if dx==0 and dy==0:return True
+                    editor.project.checkpoint_level();self.drag=('section',original,start,True)
                 data.clear();data.update(copy.deepcopy(original))
                 data["left"]+=dx;data["right"]+=dx;data["floor"]+=dy;data["checkpoint"]=[data["checkpoint"][0]+dx,data["checkpoint"][1]+dy]
                 if "origin_x" in data:data["origin_x"]+=dx;data["origin_y"]+=dy
@@ -353,7 +385,9 @@ class SpatialTools:
                 record,index=self.drag[1:];x,y=editor.pick_world(event.pos);points(record)[index]=[round(x,2),round(y,2)];sync_terrain(record)
             return True
         if event.type==pg.MOUSEBUTTONUP and self.drag:
-            changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds");self.drag=None
+            changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds")
+            if self.drag[0]=='section' and (len(self.drag)<4 or not self.drag[3]):changed=False
+            self.drag=None
             if changed:
                 if self.map:editor._preview_dirty=True
                 else:
@@ -374,15 +408,12 @@ class SpatialTools:
                 if not rect.colliderect(area):continue
                 pg.draw.rect(editor.screen,'#30493c' if path==editor.project.path else '#1d3038',rect)
                 editor.screen.set_clip(rect.clip(area))
-                for record in data['objects']:
-                    if record['type']=='wire':
-                        route=record.get('route',[])
-                        if len(route)>1:pg.draw.lines(editor.screen,'#77a99b',False,[self.map_screen(px,py+offset) for px,py in route],1)
-                        continue
-                    ox,oy,ow,oh=bounds(record);px,py=self.map_screen(ox,oy+oh+offset)
-                    timelines=record.get('timelines',['lab','moss'])
-                    color='#7b9295' if record['type']=='block' else '#c5a269' if record['type']=='box' else '#92b0a0' if len(timelines)==2 else '#80bbd1' if 'lab' in timelines else '#9ca977'
-                    pg.draw.rect(editor.screen,color,(px,py,max(1,ow*self.map_zoom),max(1,oh*self.map_zoom)))
+                for item in self.map_geometry(data)[1]:
+                    if item[0]=='wire':
+                        if len(item[1])>1:pg.draw.lines(editor.screen,'#77a99b',False,[self.map_screen(px,py) for px,py in item[1]],1)
+                    else:
+                        _,ox,oy,ow,oh,color=item;px,py=self.map_screen(ox,oy+oh)
+                        pg.draw.rect(editor.screen,color,(px,py,max(1,ow*self.map_zoom),max(1,oh*self.map_zoom)))
                 editor.screen.set_clip(area)
                 pg.draw.rect(editor.screen,'#d3eab2' if path==editor.project.path else '#658c8c',rect,2 if path==editor.project.path else 1)
                 if rect.w>40:editor.label(data['name'][:40],(rect.x+3,rect.y-16),small=True)

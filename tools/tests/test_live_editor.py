@@ -7,7 +7,7 @@ import unittest
 from types import SimpleNamespace
 
 from game import Game
-from mechanics import PuzzleWorld
+from engine.mechanics import PuzzleWorld
 from editor.rendering import EditorRenderer
 from editor.level_data import load_level, read_document, validate_document
 from tools.tests.test_story import Keyboard

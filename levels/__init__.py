@@ -18,7 +18,7 @@ def level_handlers():
 
 
 def create_session(game, document=None):
-    from mechanics import LevelSession
+    from engine.mechanics import LevelSession
     from levels.level2 import IntroLevel
     from levels.level7 import ArchiveLevel
     class Session(LevelSession, IntroLevel, ArchiveLevel):
@@ -26,11 +26,18 @@ def create_session(game, document=None):
     return Session(game, level_handlers(), document=document)
 
 def current_level(game):
-    from levels import level1
     scene = game.dungeon
+    if scene is not None and getattr(scene,'custom_campaign',False):
+        from content import campaign
+        return campaign
+    from levels import level1
     return scene.handlers.get(scene.active_data["id"], level1) if scene else level1
 
 def start_scene(game, name):
+    if getattr(game.dungeon,'custom_campaign',False):
+        data=next((level for level in game.dungeon.layout if level['id']==name),None)
+        if data:game.dungeon.puzzles.respawn(game,tuple(data['checkpoint']));game.dungeon.locate(game)
+        return
     from levels import level1, level2
     if name in ("truth", "ending"):
         from story_finale import preview_finale

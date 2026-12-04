@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from title_screen import TitleMenu,configure_game,autosave_checkpoint,read_profile
+from UI.title_screen import TitleMenu,configure_game,autosave_checkpoint,read_profile
 from entities import Entity,Calendar
 from editor.object_art import compile_art
 from editor.python_artwork import replace_class_artwork
@@ -16,7 +16,7 @@ from tools.tests.test_story import Keyboard
 
 class RequestedUpdateTests(unittest.TestCase):
     def test_softlock_distinguishes_lost_timebox_from_resettable_present_box(self):
-        from mechanics import SoftlockWatch
+        from engine.mechanics import SoftlockWatch
         for timebox,expected in ((False,False),(True,True)):
             game=Game(Keyboard());game.enter_dungeon();game.dungeon.preview_level(game,"restoration")
             data=game.dungeon.active_data;world=game.dungeon.puzzles
@@ -48,7 +48,7 @@ class RequestedUpdateTests(unittest.TestCase):
     def test_pygame_title_accepts_keyboard_and_mouse(self):
         import os,threading,time
         import pygame
-        from title_screen import pygame_title
+        from UI.title_screen import pygame_title
         with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{"SDL_VIDEODRIVER":"dummy","ASCIICAT_PROFILE":str(Path(directory)/"profile.json")}):
             pygame.display.init();pygame.font.init()
             try:

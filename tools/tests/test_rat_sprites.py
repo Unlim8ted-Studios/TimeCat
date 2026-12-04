@@ -6,7 +6,7 @@ from tools.tests.test_story import Keyboard
 from render import Canvas
 from render import draw_world, draw_screen
 from entities import Rat, Player
-from helpers import tunnel_profile as profile
+from engine.helpers import tunnel_profile as profile
 
 
 class ArtTests(unittest.TestCase):

@@ -17,6 +17,8 @@ def spec(category, inputs=None, outputs=None):
 
 
 NODES = {
+    "cutscene.definition": spec("Story", outputs={}),
+    "story.reference": spec("Story", outputs={}),
     "event.spawn": spec("Events", outputs={"exec":"execution","entity":"entity"}),
     "event.draw": spec("Events", outputs={"exec": "execution"}),
     "event.function": spec("Functions", outputs={"exec": "execution"}),
@@ -158,6 +160,11 @@ def validate(graph,_depth=0):
     if len(nodes) != len(graph.get("nodes", [])): raise ValueError("Duplicate graph node IDs")
     for node in nodes.values():
         if node["op"] not in NODES: raise ValueError("Unknown node operation: " + node["op"])
+        if node['op']=='cutscene.definition':
+            from content.ir import decode
+            tree=decode(node['implementation'])
+            if not isinstance(tree,ast.Module):tree=ast.Module(body=[tree],type_ignores=[])
+            compile(ast.fix_missing_locations(tree),'<cutscene>','exec')
         if node['op']=='timeline':
             from content.timeline import validate_timeline
             validate_timeline(node);validate(node.get('graph',{}),_depth+1)
@@ -447,7 +454,7 @@ class Context:
         self.animation = ""
         self.functions = {}
         self.payload = {}
-        from scene_audio import SceneAudio
+        from engine.scene_audio import SceneAudio
         self.audio = SceneAudio(game)
 
     def guard(self):
@@ -570,13 +577,14 @@ class Context:
     def get_property(self, entity, name):
         if entity is None: return None
         if name == "position": return (entity.x, entity.y)
+        if name == "open_override":return getattr(entity,"_graph_open",None)
         if name == "velocity": return (entity.velocity_x, entity.velocity_y)
         if name == "open": return getattr(entity,"_graph_open",getattr(entity,"powered",False))
         if name == "signal":return getattr(entity,"_graph_signal",getattr(entity,"powered",False))
         if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
         return getattr(entity, name, None)
     def overlap(self,a,b):
-        from helpers import overlaps
+        from engine.helpers import overlaps
         return bool(a is not None and b is not None and overlaps(a,b))
     def play_animation(self,name,duration):
         self.writable()
@@ -623,11 +631,11 @@ class Context:
         elif operation == "force": entity.velocity_x+=value[0]*self.dt;entity.velocity_y+=value[1]*self.dt
         elif operation == "gravity": entity.velocity_y-=value*self.dt
         elif operation == "move":
-            from collisions import move_on_terrain
+            from engine.collisions import move_on_terrain
             motion=move_on_terrain(self.game,entity,*value)
             entity.grounded=motion.grounded
     def raycast(self, origin, direction, length):
-        from collisions import overlap_depth
+        from engine.collisions import overlap_depth
         steps=max(1,min(4096,int(length*4)))
         norm=max(.0001,math.hypot(*direction))
         point=origin

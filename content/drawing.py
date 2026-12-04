@@ -1,5 +1,5 @@
 """Node drawing adapters reuse the game's vector artwork and animation frames."""
-from vector import VectorCommands
+from render.vector import VectorCommands
 
 
 class OpacityCanvas(VectorCommands):
