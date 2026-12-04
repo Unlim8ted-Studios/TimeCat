@@ -36,18 +36,23 @@ def entity_tree(data,root=None):
         if isinstance(value,list):return '['+', '.join(expression(v) for v in value)+']'
         if isinstance(value,dict):return '{'+', '.join(repr(k)+': '+expression(v) for k,v in value.items())+'}'
         return repr(value)
-    signature=', '.join(p['name']+('='+repr(p['default']) if 'default' in p else '') for p in parameters)
+    signature=', '.join(('**' if p.get('kind')=='keyword_variadic' else '*' if p.get('kind')=='positional_variadic' else '')+p['name']+('='+repr(p['default']) if 'default' in p else '') for p in parameters)
     imports=list(dict.fromkeys(v for v in (base,constructor_base) if v!='object'))
-    lines=(['from entities import '+', '.join(imports)] if imports else [])+['class '+name+'('+base+'):',
+    lines=(['from engine.entities import '+', '.join(imports)] if imports else [])+['class '+name+'('+base+'):',
         '    __timecat_graph_entity__='+repr(any(g.get('nodes') for g in data['graphs'].values())),
         '    _properties={}',
         ]
     if not definition.get('inherit_constructor'):
-        lines.extend(['    def __init__(self,'+signature+'):', '        '+constructor_base+'.__init__(self,'+', '.join(expression(v) for v in definition['base_arguments'])+')'])
+        arguments=[expression(v) for v in definition['base_arguments']]
+        if definition.get('base_keywords') is not None:arguments.append('**'+expression(definition['base_keywords']))
+        lines.extend(['    def __init__(self,'+signature+'):', '        '+constructor_base+'.__init__(self,'+', '.join(arguments)+')'])
     for field,value in definition.get('initial_state',{}).items():
         if not field.isidentifier() or field.startswith('_'):raise ValueError('Invalid state property')
         lines.append('        self.'+field+'='+expression(value))
-    if 'initialize' in data['graphs']:lines.extend(["        self.initialize(getattr(getattr(self,'world',None),'game',None))",'        self._node_initialized=True'])
+    if 'initialize' in data['graphs']:
+        interface=definition.get('method_interfaces',{}).get('initialize',{})
+        arguments=', '.join(expression({'parameter':p}) for p in interface.get('parameters',[])) if 'parameters' in interface else "getattr(getattr(self,'world',None),'game',getattr(self,'game',None))"
+        lines.extend(['        '+name+'.initialize(self'+(','+arguments if arguments else '')+')','        self._node_initialized=True'])
     for field,value in definition.get('flags',{}).items():
         if not field.isidentifier() or field.startswith('_') or keyword.iskeyword(field):raise ValueError('Invalid class property')
         lines.append('    '+field+'='+repr(value))
@@ -65,17 +70,32 @@ def entity_tree(data,root=None):
         callback='_nodes_'+name+'_'+method
         interface=definition.get('method_interfaces',{}).get(method,{})
         is_method='parameters' in interface or bool(graph.get('parameters'))
-        callbacks.append(compile_function(graph,callback,event='function' if is_method else method))
+        callbacks.append(compile_function(graph,callback,event=interface.get('event','function') if is_method else method))
         lines.append('    _graph_'+method+'=staticmethod('+callback+')')
         if is_method:
             parameters=interface.get('parameters',graph.get('parameters'))
             if any(not p.isidentifier() or p.startswith('_') for p in parameters):raise ValueError('Invalid method parameter')
             payload='{'+', '.join(repr(p)+': '+p for p in parameters)+'}'
             if interface.get('property'):lines.append('    @property')
-            lines.extend(['    def '+method+'(self'+(','+', '.join(parameters) if parameters else '')+'):', '        return '+callback+'(self.world.scene,self.world.game,0,owner=self,payload='+payload+')'])
+            if interface.get('property_setter'):lines.append('    @'+interface['property_setter']+'.setter')
+            if interface.get('static'):lines.append('    @staticmethod')
+            game='game' if 'game' in parameters else "getattr(getattr(self,'world',None),'game',getattr(self,'game',None))"
+            declared=', '.join(p+('='+repr(interface['defaults'][p]) if p in interface.get('defaults',{}) else '') for p in parameters)
+            exposed=interface.get('property_setter',method)
+            extra=',canvas=canvas' if 'canvas' in parameters else ''
+            if interface.get('static'):game='game' if 'game' in parameters else 'None'
+            signature=declared if interface.get('static') else 'self'+(','+declared if parameters else '')
+            scene="None" if interface.get('static') else "getattr(getattr(self,'world',None),'scene',getattr(self,'scene',getattr(_game,'dungeon',None)))"
+            owner='None' if interface.get('static') else 'self'
+            delta=interface.get('dt_parameter')
+            if delta is not None and delta not in parameters:raise ValueError('Unknown delta-time parameter')
+            elapsed=delta or '0'
+            lines.extend(['    def '+exposed+'('+signature+'):',
+                '        _game='+game,
+                '        return '+callback+'('+scene+',_game,'+elapsed+',owner='+owner+',payload='+payload+extra+')'])
             continue
         arguments='self,game,canvas' if method=='draw' else 'self,game,dt' if method=='update' else 'self,game'
         dt='dt' if method=='update' else '0'
         extra=',canvas=canvas' if method=='draw' else ''
-        lines.extend(['    def '+method+'('+arguments+'):','        return '+callback+"(getattr(getattr(self,'world',None),'scene',getattr(game,'dungeon',None)),game,"+dt+',owner=self'+extra+')'])
+        lines.extend(['    def '+method+'('+arguments+'):','        return '+callback+"(getattr(getattr(self,'world',None),'scene',getattr(self,'scene',getattr(game,'dungeon',None))),game,"+dt+',owner=self'+extra+')'])
     return callbacks+ast.parse('\n'.join(lines)).body

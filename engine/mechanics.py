@@ -2,7 +2,7 @@ from engine.softlock import SoftlockWatch
 """Shared puzzle simulation, carrying, circuits, timeline state, and dialogue."""
 
 import math
-from entities import (
+from engine.entities import (
     Box,
     Door,
     Piston,
@@ -607,7 +607,7 @@ class Chamber:
     """References to the shared objects in one introductory chamber."""
 
     def __init__(self, scene, data, objects, number):
-        from entities import Box, Door, PressurePlate
+        from engine.entities import Box, Door, PressurePlate
 
         self.scene, self.number = scene, number
         self.origin, self.floor = data["left"], data["floor"]
@@ -639,7 +639,7 @@ class Chamber:
 
 
 
-from entities import Collapse, Decoration
+from engine.entities import Collapse, Decoration
 
 
 class LevelSession:
@@ -773,7 +773,7 @@ class LevelSession:
         handler = self.handlers.get(data["id"])
         if handler and hasattr(handler, "reset"):
             handler.reset(self, game)
-        from entities import WebStrand
+        from engine.entities import WebStrand
 
         for entity in game.entities:
             if (

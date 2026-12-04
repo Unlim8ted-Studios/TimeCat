@@ -8,7 +8,7 @@ Or: ParticleSystem(position=(x, y), rate=10,
 import math
 import random
 
-from entities import Bubble, FlyingBranch, FlyingLeaf
+from engine.entities import Bubble, FlyingBranch, FlyingLeaf
 from engine.particles import ParticleSystem
 
 
@@ -191,7 +191,7 @@ def spider_impact_system(x, y, sparks=False):
 
 
 def sludge_wash_system(player):
-    from entities import SludgeDrop
+    from engine.entities import SludgeDrop
     emission_index = 0
     def position(game):
         nonlocal emission_index

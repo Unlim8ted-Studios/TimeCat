@@ -21,2496 +21,705 @@
       "update"
     ]
   },
-  "logic": {
-    "format": "timecat.program",
-    "version": 1,
-    "root": "program_a363724d914d446db5a9429fbefe4f1f",
-    "root_kind": "definition",
-    "nodes": [
-      {
-        "id": "program_a363724d914d446db5a9429fbefe4f1f",
-        "op": "control.entry",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {},
-          "outputs": {
-            "body": "execution"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_5b24b8a8417b42e7b4f030ef63dc051e",
-        "op": "entity.define",
-        "inputs": {
-          "name": "DeferredActor"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "base:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Deferred Actor",
-        "body_scope": "DeferredActor",
-        "decorator_count": 0,
-        "base_count": 1,
-        "keyword_names": []
-      },
-      {
-        "id": "program_e6a121f4872c43d1b3709c6dab880812",
-        "op": "variable.read",
-        "inputs": {
-          "name": "Entity"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Entity"
-      },
-      {
-        "id": "program_324eee0e19fd462f8960a10d006ff6db",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "DeferredActor",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_8706af6dfe3749d38cd1bc38aa3d69f3",
-        "op": "value.literal",
-        "inputs": {
-          "value": "Resolve actors needing a story controller after all levels are built."
-        },
-        "scope": "DeferredActor",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Resolve actors needing a story controller aft"
-      },
-      {
-        "id": "program_517144a9ea99491fa201ce6891df663b",
-        "op": "function.define",
-        "inputs": {
-          "name": "__init__"
-        },
-        "scope": "DeferredActor",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "  init  ",
-        "body_scope": "DeferredActor.__init__",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "self",
-            "world",
-            "record"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_a244419e6bec4471b1f51868a7b11f4c",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_765e91821c7940f886d2403814fb9d4f",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any",
-            "argument:3": "any",
-            "argument:4": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call   init  ",
-        "argument_count": 5
-      },
-      {
-        "id": "program_3b150b459c1a42cd9c409bba0b9a3d5d",
-        "op": "property.read",
-        "inputs": {
-          "property": "__init__"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get   init  "
-      },
-      {
-        "id": "program_7dfe73c5921f4588b217af82b768396e",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "function": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "super",
-        "argument_count": 0
-      },
-      {
-        "id": "program_27f99f1f7caf478aaf0590e82684a566",
-        "op": "variable.read",
-        "inputs": {
-          "name": "super"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "super"
-      },
-      {
-        "id": "program_931598d3f4fd40649ee100222c81122b",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 274,
-          "web_y": 274,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_4c6c6447e3144debbd2c34081fc953c7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "record"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "record"
-      },
-      {
-        "id": "program_a1a47924e2984958ac532ac3d9d312c0",
-        "op": "value.literal",
-        "inputs": {
-          "value": "x"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1188,
-          "web_y": 1188,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "x"
-      },
-      {
-        "id": "program_d04200389122491ca5a92d6f05401742",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 700,
-          "web_y": 700,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_8d9e5a2d52ea4126916c89304d8fcd90",
-        "op": "variable.read",
-        "inputs": {
-          "name": "record"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1056,
-          "web_y": 1056,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "record"
-      },
-      {
-        "id": "program_802e88c389d84efebc9ab4fa82af29b4",
-        "op": "value.literal",
-        "inputs": {
-          "value": "y"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "y"
-      },
-      {
-        "id": "program_39735270c9e447d9ab73fea137e783df",
-        "op": "value.literal",
-        "inputs": {
-          "value": 12
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "12"
-      },
-      {
-        "id": "program_82ccf5295d094eb09b16ff654f2cab6b",
-        "op": "value.literal",
-        "inputs": {
-          "value": 12
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "12"
-      },
-      {
-        "id": "program_d94e0a399c5f43f898de09b7fe6ae1de",
-        "op": "value.literal",
-        "inputs": {
-          "value": 3
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1452,
-          "web_y": 1452,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "3"
-      },
-      {
-        "id": "program_d979166b1e494673b6d7820d32adfa63",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1
-      },
-      {
-        "id": "program_a1cfe064d1624ed2a605a06f97999a44",
-        "op": "collection.tuple",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "item:0": "any",
-            "item:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 416,
-          "web_y": 416,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "item_count": 2
-      },
-      {
-        "id": "program_baa903deaf7447f7a2a4a73985c169f7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "world"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1320,
-          "web_y": 1320,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "world"
-      },
-      {
-        "id": "program_3fd1e5e5c7a94a6bb450246a7fe042f7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "record"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "record"
-      },
-      {
-        "id": "program_49d2560d63c94669afb7ee714c8b22eb",
-        "op": "collection.unpack_tuple",
-        "inputs": {},
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "item:0": "any",
-            "item:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "item_count": 2
-      },
-      {
-        "id": "program_11258f17a23a49deab72ed4f6fccc395",
-        "op": "property.reference",
-        "inputs": {
-          "property": "world"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "world"
-      },
-      {
-        "id": "program_152e114689524debbe4716fd37bee2b8",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_b315dfbb7e8e40aea3a7b9d75a481e99",
-        "op": "property.reference",
-        "inputs": {
-          "property": "record"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 558,
-          "web_y": 558,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "record"
-      },
-      {
-        "id": "program_4e381dc7650140eb93f06a9a3e07d7c7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.__init__",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_518b89cb517a46d18fcb2934e4103c54",
-        "op": "function.define",
-        "inputs": {
-          "name": "update"
-        },
-        "scope": "DeferredActor",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update",
-        "body_scope": "DeferredActor.update",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "self",
-            "game",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_4007f581886b4e729ea8a05e279df865",
-        "op": "control.if",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "condition": "boolean",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "then": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_87191bf217054123b4b3de1dfc2cf109",
-        "op": "logic.compare",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "a": "any",
-            "operand:0": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "comparisons": [
-          "is"
-        ],
-        "operand_count": 1
-      },
-      {
-        "id": "program_e7ffee6c693e40358e247f994087fa7d",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "getattr",
-        "argument_count": 3
-      },
-      {
-        "id": "program_a5bd2f8b49414596b59f4c6c0ac0862c",
-        "op": "variable.read",
-        "inputs": {
-          "name": "getattr"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1452,
-          "web_y": 1452,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "getattr"
-      },
-      {
-        "id": "program_91af567f5ae047989714aee0e6e4527b",
-        "op": "property.read",
-        "inputs": {
-          "property": "scene"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 448,
-          "web_y": 448,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get scene"
-      },
-      {
-        "id": "program_8ec2cf3d183742bfb577e8da01082fb0",
-        "op": "property.read",
-        "inputs": {
-          "property": "world"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 852,
-          "web_y": 852,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get world"
-      },
-      {
-        "id": "program_ae0123665ae1468a8ec52f63177a11f7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1716,
-          "web_y": 1716,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_8bcce24146f84a878e1c0dee3698e855",
-        "op": "value.literal",
-        "inputs": {
-          "value": "boss"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1056,
-          "web_y": 1056,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "boss"
-      },
-      {
-        "id": "program_89a5f319ff8f4a06acbd7ad6841218cc",
-        "op": "value.literal",
-        "inputs": {
-          "value": null
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Value"
-      },
-      {
-        "id": "program_3ae4468edc3048b1994ee15b8f98f73c",
-        "op": "value.literal",
-        "inputs": {
-          "value": null
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Value"
-      },
-      {
-        "id": "program_6aa9a8b3b7e64f0f929d25e02d84bf55",
-        "op": "function.return",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1800,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1800,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "editor.entity_catalog",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "create_actor",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_0bcd5764a8164997b08b6448c6652bde",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 2100,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set actor"
-      },
-      {
-        "id": "program_7ecde1d76e6f4855b76d43548d2f8462",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "create actor",
-        "argument_count": 2
-      },
-      {
-        "id": "program_1444e5213e6b4d83a97ae29e26facfee",
-        "op": "variable.read",
-        "inputs": {
-          "name": "create_actor"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "create actor"
-      },
-      {
-        "id": "program_51e27c51a11743c6990c3d82fdb68899",
-        "op": "property.read",
-        "inputs": {
-          "property": "world"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get world"
-      },
-      {
-        "id": "program_7a2f13d542b642128d2745838d6a0935",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_6a7a57a918c34da6a0221734d0dc8a2b",
-        "op": "property.read",
-        "inputs": {
-          "property": "record"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 568,
-          "web_y": 568,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get record"
-      },
-      {
-        "id": "program_cba8702effa346f4b9f13c434f094101",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 2244,
-          "web_y": 2244,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_93ad1ed68a6c4085bdc1fa86c34bed96",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "actor"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1188,
-          "web_y": 1188,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "actor"
-      },
-      {
-        "id": "program_c0589b09aba24f8d885f734e220c9c0c",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 2400,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set editor id"
-      },
-      {
-        "id": "program_fd7e26c01a8e415688c5083f83c7b97b",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 590,
-          "web_y": 590,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_3657314a5a3541718aa4ed9ecce453d5",
-        "op": "property.read",
-        "inputs": {
-          "property": "record"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get record"
-      },
-      {
-        "id": "program_bffd269fa93e48eb82df031d8edd8df5",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1980,
-          "web_y": 1980,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_18de87f3e3544db8b6672efd16ac6e19",
-        "op": "value.literal",
-        "inputs": {
-          "value": "id"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "id"
-      },
-      {
-        "id": "program_80df1251ab1b4a5d919f377ed121f6f7",
-        "op": "property.reference",
-        "inputs": {
-          "property": "editor_id"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 710,
-          "web_y": 710,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "editor id"
-      },
-      {
-        "id": "program_ab886b40544e4d7495c89845eb413eec",
-        "op": "variable.read",
-        "inputs": {
-          "name": "actor"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1584,
-          "web_y": 1584,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "actor"
-      },
-      {
-        "id": "program_428ffd7467a4456f9f8889e0eb354234",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 2700,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1
-      },
-      {
-        "id": "program_4a13fea707e444aeb5df964a8c2207d6",
-        "op": "variable.read",
-        "inputs": {
-          "name": "actor"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "actor"
-      },
-      {
-        "id": "program_927b1db076c549119564177e074cfb21",
-        "op": "collection.reference",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_591870ff1cb14a468e185b5dc2544dd2",
-        "op": "property.read",
-        "inputs": {
-          "property": "level_objects"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get level objects"
-      },
-      {
-        "id": "program_0fe2a72d54734fab8f272d27a8812f54",
-        "op": "property.read",
-        "inputs": {
-          "property": "world"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get world"
-      },
-      {
-        "id": "program_c59102a2947342c79eb2778a29319ef3",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 2112,
-          "web_y": 2112,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_622925a0a58047f8af08f1f8552e8bd7",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_69f1b3a3f8cc47e883f81435ff037746",
-        "op": "property.read",
-        "inputs": {
-          "property": "record"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get record"
-      },
-      {
-        "id": "program_93d28e3ea7864cb79b62b18d252434d0",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1320,
-          "web_y": 1320,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      },
-      {
-        "id": "program_5d37bf653c574042bb79843077d1b10b",
-        "op": "value.literal",
-        "inputs": {
-          "value": "id"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "id"
-      },
-      {
-        "id": "program_53e5e7a88bf046e7b38c207d0fe6393a",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 3000,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set dead"
-      },
-      {
-        "id": "program_b3083da4ee8f49f8ae6c9ef30c577b44",
-        "op": "value.literal",
-        "inputs": {
-          "value": true
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "value": "boolean"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1848,
-          "web_y": 1848,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "True"
-      },
-      {
-        "id": "program_dd4876cc7faf4a82bdd797e1a17f7234",
-        "op": "property.reference",
-        "inputs": {
-          "property": "dead"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 994,
-          "web_y": 994,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "dead"
-      },
-      {
-        "id": "program_6682acdb9e7f4cdf9e107248e0f0580b",
-        "op": "variable.read",
-        "inputs": {
-          "name": "self"
-        },
-        "scope": "DeferredActor.update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Self"
-      }
-    ],
-    "links": [
-      {
-        "from": [
-          "program_e6a121f4872c43d1b3709c6dab880812",
-          "value"
-        ],
-        "to": [
-          "program_5b24b8a8417b42e7b4f030ef63dc051e",
-          "base:0"
-        ]
-      },
-      {
-        "from": [
-          "program_8706af6dfe3749d38cd1bc38aa3d69f3",
-          "value"
-        ],
-        "to": [
-          "program_324eee0e19fd462f8960a10d006ff6db",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_5b24b8a8417b42e7b4f030ef63dc051e",
-          "body"
-        ],
-        "to": [
-          "program_324eee0e19fd462f8960a10d006ff6db",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_27f99f1f7caf478aaf0590e82684a566",
-          "value"
-        ],
-        "to": [
-          "program_7dfe73c5921f4588b217af82b768396e",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_7dfe73c5921f4588b217af82b768396e",
-          "value"
-        ],
-        "to": [
-          "program_3b150b459c1a42cd9c409bba0b9a3d5d",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_3b150b459c1a42cd9c409bba0b9a3d5d",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_4c6c6447e3144debbd2c34081fc953c7",
-          "value"
-        ],
-        "to": [
-          "program_931598d3f4fd40649ee100222c81122b",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_a1a47924e2984958ac532ac3d9d312c0",
-          "value"
-        ],
-        "to": [
-          "program_931598d3f4fd40649ee100222c81122b",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_931598d3f4fd40649ee100222c81122b",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_8d9e5a2d52ea4126916c89304d8fcd90",
-          "value"
-        ],
-        "to": [
-          "program_d04200389122491ca5a92d6f05401742",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_802e88c389d84efebc9ab4fa82af29b4",
-          "value"
-        ],
-        "to": [
-          "program_d04200389122491ca5a92d6f05401742",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_d04200389122491ca5a92d6f05401742",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_39735270c9e447d9ab73fea137e783df",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_82ccf5295d094eb09b16ff654f2cab6b",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "argument:3"
-        ]
-      },
-      {
-        "from": [
-          "program_d94e0a399c5f43f898de09b7fe6ae1de",
-          "value"
-        ],
-        "to": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "argument:4"
-        ]
-      },
-      {
-        "from": [
-          "program_765e91821c7940f886d2403814fb9d4f",
-          "value"
-        ],
-        "to": [
-          "program_a244419e6bec4471b1f51868a7b11f4c",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_517144a9ea99491fa201ce6891df663b",
-          "body"
-        ],
-        "to": [
-          "program_a244419e6bec4471b1f51868a7b11f4c",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_baa903deaf7447f7a2a4a73985c169f7",
-          "value"
-        ],
-        "to": [
-          "program_a1cfe064d1624ed2a605a06f97999a44",
-          "item:0"
-        ]
-      },
-      {
-        "from": [
-          "program_3fd1e5e5c7a94a6bb450246a7fe042f7",
-          "value"
-        ],
-        "to": [
-          "program_a1cfe064d1624ed2a605a06f97999a44",
-          "item:1"
-        ]
-      },
-      {
-        "from": [
-          "program_a1cfe064d1624ed2a605a06f97999a44",
-          "value"
-        ],
-        "to": [
-          "program_d979166b1e494673b6d7820d32adfa63",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_152e114689524debbe4716fd37bee2b8",
-          "value"
-        ],
-        "to": [
-          "program_11258f17a23a49deab72ed4f6fccc395",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_11258f17a23a49deab72ed4f6fccc395",
-          "value"
-        ],
-        "to": [
-          "program_49d2560d63c94669afb7ee714c8b22eb",
-          "item:0"
-        ]
-      },
-      {
-        "from": [
-          "program_4e381dc7650140eb93f06a9a3e07d7c7",
-          "value"
-        ],
-        "to": [
-          "program_b315dfbb7e8e40aea3a7b9d75a481e99",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_b315dfbb7e8e40aea3a7b9d75a481e99",
-          "value"
-        ],
-        "to": [
-          "program_49d2560d63c94669afb7ee714c8b22eb",
-          "item:1"
-        ]
-      },
-      {
-        "from": [
-          "program_49d2560d63c94669afb7ee714c8b22eb",
-          "value"
-        ],
-        "to": [
-          "program_d979166b1e494673b6d7820d32adfa63",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_a244419e6bec4471b1f51868a7b11f4c",
-          "exec"
-        ],
-        "to": [
-          "program_d979166b1e494673b6d7820d32adfa63",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_324eee0e19fd462f8960a10d006ff6db",
-          "exec"
-        ],
-        "to": [
-          "program_517144a9ea99491fa201ce6891df663b",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_a5bd2f8b49414596b59f4c6c0ac0862c",
-          "value"
-        ],
-        "to": [
-          "program_e7ffee6c693e40358e247f994087fa7d",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_ae0123665ae1468a8ec52f63177a11f7",
-          "value"
-        ],
-        "to": [
-          "program_8ec2cf3d183742bfb577e8da01082fb0",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_8ec2cf3d183742bfb577e8da01082fb0",
-          "value"
-        ],
-        "to": [
-          "program_91af567f5ae047989714aee0e6e4527b",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_91af567f5ae047989714aee0e6e4527b",
-          "value"
-        ],
-        "to": [
-          "program_e7ffee6c693e40358e247f994087fa7d",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_8bcce24146f84a878e1c0dee3698e855",
-          "value"
-        ],
-        "to": [
-          "program_e7ffee6c693e40358e247f994087fa7d",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_89a5f319ff8f4a06acbd7ad6841218cc",
-          "value"
-        ],
-        "to": [
-          "program_e7ffee6c693e40358e247f994087fa7d",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_e7ffee6c693e40358e247f994087fa7d",
-          "value"
-        ],
-        "to": [
-          "program_87191bf217054123b4b3de1dfc2cf109",
-          "a"
-        ]
-      },
-      {
-        "from": [
-          "program_3ae4468edc3048b1994ee15b8f98f73c",
-          "value"
-        ],
-        "to": [
-          "program_87191bf217054123b4b3de1dfc2cf109",
-          "operand:0"
-        ]
-      },
-      {
-        "from": [
-          "program_87191bf217054123b4b3de1dfc2cf109",
-          "value"
-        ],
-        "to": [
-          "program_4007f581886b4e729ea8a05e279df865",
-          "condition"
-        ]
-      },
-      {
-        "from": [
-          "program_4007f581886b4e729ea8a05e279df865",
-          "then"
-        ],
-        "to": [
-          "program_6aa9a8b3b7e64f0f929d25e02d84bf55",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_518b89cb517a46d18fcb2934e4103c54",
-          "body"
-        ],
-        "to": [
-          "program_4007f581886b4e729ea8a05e279df865",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_4007f581886b4e729ea8a05e279df865",
-          "exec"
-        ],
-        "to": [
-          "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_1444e5213e6b4d83a97ae29e26facfee",
-          "value"
-        ],
-        "to": [
-          "program_7ecde1d76e6f4855b76d43548d2f8462",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_7a2f13d542b642128d2745838d6a0935",
-          "value"
-        ],
-        "to": [
-          "program_51e27c51a11743c6990c3d82fdb68899",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_51e27c51a11743c6990c3d82fdb68899",
-          "value"
-        ],
-        "to": [
-          "program_7ecde1d76e6f4855b76d43548d2f8462",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_cba8702effa346f4b9f13c434f094101",
-          "value"
-        ],
-        "to": [
-          "program_6a7a57a918c34da6a0221734d0dc8a2b",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_6a7a57a918c34da6a0221734d0dc8a2b",
-          "value"
-        ],
-        "to": [
-          "program_7ecde1d76e6f4855b76d43548d2f8462",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_7ecde1d76e6f4855b76d43548d2f8462",
-          "value"
-        ],
-        "to": [
-          "program_0bcd5764a8164997b08b6448c6652bde",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_93ad1ed68a6c4085bdc1fa86c34bed96",
-          "value"
-        ],
-        "to": [
-          "program_0bcd5764a8164997b08b6448c6652bde",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_3b5da5afd6ad4135bd35ddd6ff2b54e0",
-          "exec"
-        ],
-        "to": [
-          "program_0bcd5764a8164997b08b6448c6652bde",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_bffd269fa93e48eb82df031d8edd8df5",
-          "value"
-        ],
-        "to": [
-          "program_3657314a5a3541718aa4ed9ecce453d5",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_3657314a5a3541718aa4ed9ecce453d5",
-          "value"
-        ],
-        "to": [
-          "program_fd7e26c01a8e415688c5083f83c7b97b",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_18de87f3e3544db8b6672efd16ac6e19",
-          "value"
-        ],
-        "to": [
-          "program_fd7e26c01a8e415688c5083f83c7b97b",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_fd7e26c01a8e415688c5083f83c7b97b",
-          "value"
-        ],
-        "to": [
-          "program_c0589b09aba24f8d885f734e220c9c0c",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_ab886b40544e4d7495c89845eb413eec",
-          "value"
-        ],
-        "to": [
-          "program_80df1251ab1b4a5d919f377ed121f6f7",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_80df1251ab1b4a5d919f377ed121f6f7",
-          "value"
-        ],
-        "to": [
-          "program_c0589b09aba24f8d885f734e220c9c0c",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_0bcd5764a8164997b08b6448c6652bde",
-          "exec"
-        ],
-        "to": [
-          "program_c0589b09aba24f8d885f734e220c9c0c",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_4a13fea707e444aeb5df964a8c2207d6",
-          "value"
-        ],
-        "to": [
-          "program_428ffd7467a4456f9f8889e0eb354234",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_c59102a2947342c79eb2778a29319ef3",
-          "value"
-        ],
-        "to": [
-          "program_0fe2a72d54734fab8f272d27a8812f54",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_0fe2a72d54734fab8f272d27a8812f54",
-          "value"
-        ],
-        "to": [
-          "program_591870ff1cb14a468e185b5dc2544dd2",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_591870ff1cb14a468e185b5dc2544dd2",
-          "value"
-        ],
-        "to": [
-          "program_927b1db076c549119564177e074cfb21",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_93d28e3ea7864cb79b62b18d252434d0",
-          "value"
-        ],
-        "to": [
-          "program_69f1b3a3f8cc47e883f81435ff037746",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_69f1b3a3f8cc47e883f81435ff037746",
-          "value"
-        ],
-        "to": [
-          "program_622925a0a58047f8af08f1f8552e8bd7",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_5d37bf653c574042bb79843077d1b10b",
-          "value"
-        ],
-        "to": [
-          "program_622925a0a58047f8af08f1f8552e8bd7",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_622925a0a58047f8af08f1f8552e8bd7",
-          "value"
-        ],
-        "to": [
-          "program_927b1db076c549119564177e074cfb21",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_927b1db076c549119564177e074cfb21",
-          "value"
-        ],
-        "to": [
-          "program_428ffd7467a4456f9f8889e0eb354234",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_c0589b09aba24f8d885f734e220c9c0c",
-          "exec"
-        ],
-        "to": [
-          "program_428ffd7467a4456f9f8889e0eb354234",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_b3083da4ee8f49f8ae6c9ef30c577b44",
-          "value"
-        ],
-        "to": [
-          "program_53e5e7a88bf046e7b38c207d0fe6393a",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_6682acdb9e7f4cdf9e107248e0f0580b",
-          "value"
-        ],
-        "to": [
-          "program_dd4876cc7faf4a82bdd797e1a17f7234",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_dd4876cc7faf4a82bdd797e1a17f7234",
-          "value"
-        ],
-        "to": [
-          "program_53e5e7a88bf046e7b38c207d0fe6393a",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_428ffd7467a4456f9f8889e0eb354234",
-          "exec"
-        ],
-        "to": [
-          "program_53e5e7a88bf046e7b38c207d0fe6393a",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_517144a9ea99491fa201ce6891df663b",
-          "exec"
-        ],
-        "to": [
-          "program_518b89cb517a46d18fcb2934e4103c54",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_a363724d914d446db5a9429fbefe4f1f",
-          "body"
-        ],
-        "to": [
-          "program_5b24b8a8417b42e7b4f030ef63dc051e",
-          "exec"
-        ]
-      }
-    ],
-    "groups": {
-      "DeferredActor": "program_5b24b8a8417b42e7b4f030ef63dc051e",
-      "DeferredActor.__init__": "program_517144a9ea99491fa201ce6891df663b",
-      "DeferredActor.update": "program_518b89cb517a46d18fcb2934e4103c54"
-    },
-    "views": {},
-    "editor": {
-      "readable_views": 2
-    }
-  },
   "editor": {
     "groups": {
       "DeferredActor": "n0",
       "DeferredActor.__init__": "n5",
       "DeferredActor.update": "n47"
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "record"
+      }
+    ],
+    "base_arguments": [
+      0,
+      0,
+      12,
+      12,
+      3
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "record": {
+        "parameter": "record"
+      }
+    }
+  },
+  "graphs": {
+    "initialize": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.initialize",
+          "name": "Initialize",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "This entity",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "record",
+          "op": "entity.get",
+          "name": "Record",
+          "inputs": {
+            "property": "record"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "record_x",
+          "op": "dictionary.get",
+          "name": "Record x",
+          "inputs": {
+            "key": "x"
+          },
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "set_x",
+          "op": "entity.set",
+          "name": "Set x",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "record_y",
+          "op": "dictionary.get",
+          "name": "Record y",
+          "inputs": {
+            "key": "y"
+          },
+          "editor": {
+            "x": 600,
+            "y": 164,
+            "web_y": 164,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "set_y",
+          "op": "entity.set",
+          "name": "Set y",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "record",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "record",
+            "value"
+          ],
+          "to": [
+            "record_x",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "set_x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "record_x",
+            "value"
+          ],
+          "to": [
+            "set_x",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "set_x",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "record",
+            "value"
+          ],
+          "to": [
+            "record_y",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "set_y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "record_y",
+            "value"
+          ],
+          "to": [
+            "set_y",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "set_x",
+            "exec"
+          ],
+          "to": [
+            "set_y",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
+    },
+    "update": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.update",
+          "name": "Update",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "This entity",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "world",
+          "op": "entity.get",
+          "name": "World",
+          "inputs": {
+            "property": "world"
+          },
+          "editor": {
+            "x": 300,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "record",
+          "op": "entity.get",
+          "name": "Record",
+          "inputs": {
+            "property": "record"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "scene",
+          "op": "entity.get",
+          "name": "Scene",
+          "inputs": {
+            "property": "scene"
+          },
+          "editor": {
+            "x": 600,
+            "y": 448,
+            "web_y": 448,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "boss",
+          "op": "entity.get",
+          "name": "Boss",
+          "inputs": {
+            "property": "boss"
+          },
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "boss_ready",
+          "op": "logic.valid",
+          "name": "Boss ready",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "resolve_when_ready",
+          "op": "control.if",
+          "name": "Resolve when ready",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "actor_factory",
+          "op": "function.reference",
+          "name": "Actor factory",
+          "inputs": {
+            "module": "editor.entity_catalog",
+            "name": "create_actor"
+          },
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "actor_arguments",
+          "op": "collection.pack",
+          "name": "Actor arguments",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          },
+          "arity": 2,
+          "output_type": "array"
+        },
+        {
+          "id": "resolve_actor",
+          "op": "function.invoke",
+          "name": "Resolve actor",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "identifier",
+          "op": "dictionary.get",
+          "name": "Identifier",
+          "inputs": {
+            "key": "id"
+          },
+          "editor": {
+            "x": 600,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "preserve_editor_id",
+          "op": "entity.set",
+          "name": "Preserve editor id",
+          "inputs": {
+            "property": "editor_id"
+          },
+          "editor": {
+            "x": 2100,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "level_objects",
+          "op": "entity.get",
+          "name": "Level objects",
+          "inputs": {
+            "property": "level_objects"
+          },
+          "editor": {
+            "x": 600,
+            "y": 306,
+            "web_y": 306,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "register_actor",
+          "op": "dictionary.set",
+          "name": "Register actor",
+          "inputs": {},
+          "editor": {
+            "x": 2400,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "retire_placeholder",
+          "op": "entity.set",
+          "name": "Retire placeholder",
+          "inputs": {
+            "property": "dead",
+            "value": true
+          },
+          "editor": {
+            "x": 2700,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "world",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "record",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "world",
+            "value"
+          ],
+          "to": [
+            "scene",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "scene",
+            "value"
+          ],
+          "to": [
+            "boss",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "boss",
+            "value"
+          ],
+          "to": [
+            "boss_ready",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "boss_ready",
+            "value"
+          ],
+          "to": [
+            "resolve_when_ready",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "resolve_when_ready",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "world",
+            "value"
+          ],
+          "to": [
+            "actor_arguments",
+            "0"
+          ]
+        },
+        {
+          "from": [
+            "record",
+            "value"
+          ],
+          "to": [
+            "actor_arguments",
+            "1"
+          ]
+        },
+        {
+          "from": [
+            "actor_factory",
+            "value"
+          ],
+          "to": [
+            "resolve_actor",
+            "callback"
+          ]
+        },
+        {
+          "from": [
+            "actor_arguments",
+            "value"
+          ],
+          "to": [
+            "resolve_actor",
+            "arguments"
+          ]
+        },
+        {
+          "from": [
+            "resolve_when_ready",
+            "then"
+          ],
+          "to": [
+            "resolve_actor",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "record",
+            "value"
+          ],
+          "to": [
+            "identifier",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "resolve_actor",
+            "value"
+          ],
+          "to": [
+            "preserve_editor_id",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "identifier",
+            "value"
+          ],
+          "to": [
+            "preserve_editor_id",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "resolve_actor",
+            "exec"
+          ],
+          "to": [
+            "preserve_editor_id",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "world",
+            "value"
+          ],
+          "to": [
+            "level_objects",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "level_objects",
+            "value"
+          ],
+          "to": [
+            "register_actor",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "identifier",
+            "value"
+          ],
+          "to": [
+            "register_actor",
+            "key"
+          ]
+        },
+        {
+          "from": [
+            "resolve_actor",
+            "value"
+          ],
+          "to": [
+            "register_actor",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "preserve_editor_id",
+            "exec"
+          ],
+          "to": [
+            "register_actor",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "retire_placeholder",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "register_actor",
+            "exec"
+          ],
+          "to": [
+            "retire_placeholder",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
     }
   }
 }

@@ -1,9 +1,9 @@
 from render import Camera
 from engine.collisions import horizontal_limit
 from UI.GUI import UI
-from entities import Earth, Terrain
-from entities import Player
-from entities import Particle
+from engine.entities import Earth, Terrain
+from engine.entities import Player
+from engine.entities import Particle
 from engine.particles import ParticleSystem
 
 

@@ -91,7 +91,7 @@ class Editor:
     def _rebuild(self):
         """Preview buffers through the game engine, reloading definitions as needed."""
         import importlib
-        import entities
+        import engine.entities as entities
         from game import Game
         from content.files import ROOT as current_root
         from content.levels import read_document
@@ -554,9 +554,7 @@ class Editor:
                                 self.stack.append((self.project,self.group,self.syntax_root))
                                 self.group='cutscene:'+node['id'];self.syntax_root=None;self.selected=None;self.arrange_nodes(False)
                             elif node['op']=='story.reference':
-                                self.stack.append((self.project,self.group,self.syntax_root))
-                                self.open_path(self.project.path.parent/node['source'])
-                                self.group='cutscene:'+node['source_cutscene'] if node.get('source_cutscene') else 'logic';self.syntax_root=self.graph()['groups'][node['source_group']];self.selected=None;self.arrange_nodes(False)
+                                self.open_story_source(node)
                             elif node['op']=='timeline':self.open_timeline(node)
                             else:self.properties(node)
                         else:self.project.checkpoint();self.drag=("node",node,event.pos)
@@ -639,12 +637,27 @@ class Editor:
         from editor.search import matches
         return [item for item in items if matches(self.palette_filter,item)]
 
+    def open_story_source(self,source):
+        self.stack.append((self.project,self.group,self.syntax_root))
+        path=Path(source['path']) if source.get('path') else self.project.path.parent/source['source']
+        if self.project.path.resolve()!=path.resolve():self.open_path(path)
+        cutscene=source.get('cutscene') or source.get('source_cutscene')
+        group=source.get('group') or source.get('source_group')
+        self.group='cutscene:'+cutscene if cutscene else 'logic'
+        if cutscene:
+            definition=next(node['implementation'] for node in self.project.data['graph']['nodes'] if node['id']==cutscene)
+            if definition.get('blueprint'):
+                method=source.get('method') or group.rsplit('.',1)[-1]
+                if method not in definition['graphs']:raise ValueError('Unknown authored cutscene graph: '+method)
+                self.group+=':'+method;self.syntax_root=None
+            else:self.syntax_root=self.graph()['groups'][group]
+        else:self.syntax_root=self.graph()['groups'][group]
+        self.selected=None;self.arrange_nodes(False)
+
     def choose_palette(self,item):
         if self.palette=='scripts':
             source=next(s for s in self.script_sources if s['group']==item)
-            self.stack.append((self.project,self.group,self.syntax_root))
-            if self.project.path.resolve()!=Path(source['path']).resolve():self.open_path(source['path'])
-            self.group='cutscene:'+source['cutscene'] if source.get('cutscene') else 'logic';self.syntax_root=self.graph()['groups'][item];self.selected=None;self.arrange_nodes(False)
+            self.open_story_source(source)
         elif self.palette=="groups":self.syntax_root=self.graph()["groups"][item];self.pan=[20,20]
         elif self.palette=="objects":
             entry=next(e for e in self.catalog if e["label"]==item)

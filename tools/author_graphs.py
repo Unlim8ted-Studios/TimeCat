@@ -29,7 +29,22 @@ class Graph:
         result=self.add(name,'entity.set',{'property':property},entity=('self','value'),value=value)
         self.connect(previous,name);return result
 
+    def pack(self,name,*values,kind='array'):
+        result=self.add(name,'collection.pack',**{str(i):value for i,value in enumerate(values)})
+        self.nodes[-1].update(arity=len(values),output_type=kind)
+        return result
+
     def result(self):
         graph={'nodes':self.nodes,'links':self.links,'variables':self.variables}
+        # A literal used once belongs in the receiving socket's editable field,
+        # rather than becoming a needless extra box on the authored canvas.
+        for node in list(graph['nodes']):
+            if node['op'] not in ('value.number','value.boolean','value.string','value.color') or node.get('exposed'):continue
+            incoming=[link for link in graph['links'] if link['to'][0]==node['id']]
+            outgoing=[link for link in graph['links'] if link['from']==[node['id'],'value']]
+            if incoming or len(outgoing)!=1 or 'value' not in node['inputs']:continue
+            link=outgoing[0];target=next(item for item in graph['nodes'] if item['id']==link['to'][0])
+            target.setdefault('inputs',{})[link['to'][1]]=node['inputs']['value']
+            graph['links'].remove(link);graph['nodes'].remove(node)
         from editor.project import arrange_graph
         arrange_graph(graph);validate(graph);return graph

@@ -8,7 +8,7 @@ def apply_editor_checkpoint(game,identifier=None,timeline=None,spawn=None):
     explicit=identifier is not None
     source = None if explicit else os.environ.get("ASCIICAT_ART_SOURCE")
     if source:
-        import ast, pathlib, entities
+        import ast, pathlib, engine.entities as entities
         source_path=pathlib.Path(source)
         if source_path.is_dir():
             from content.modules import load_entities

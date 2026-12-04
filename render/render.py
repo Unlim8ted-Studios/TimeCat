@@ -724,12 +724,12 @@ def draw_dungeon_materials(scene, game, canvas):
 
 
 def artwork_metadata(name):
-    from entities import Rat, Player
+    from engine.entities import Rat, Player
     return {**Rat.frame_metadata, **Player.frame_metadata}[name]
 
 
 def draw_artwork(canvas, name, index, x, y, width, height):
-    from entities import Rat, Player
+    from engine.entities import Rat, Player
     actor = object.__new__(Player if name.startswith("player_avatar") else Rat)
     actor.draw(None, canvas, frame=(name, index), bounds=(x, y, width, height))
 
@@ -778,7 +778,7 @@ def draw_entity(game, entity, canvas):
         name=getattr(entity,"artwork_past" if timeline=="lab" else "artwork_present",None) or getattr(entity,"artwork",None)
         variant=getattr(entity,'artwork_variant',None)
         if variant:
-            import entities
+            import engine.entities as entities
             owner=getattr(entities,getattr(entity,'artwork_definition',''),type(entity))
             resource=getattr(owner,'_artwork_resources',{}).get(variant)
             if resource is not None:
@@ -788,7 +788,7 @@ def draw_entity(game, entity, canvas):
                 draw(canvas,resource,getattr(entity,'frame',0),bounds,timeline)
                 return
         if name:
-            import entities
+            import engine.entities as entities
             drawing=getattr(entities,name,None)
             if drawing is not None and getattr(drawing,'_asset_entry',None):
                 from content.drawing import sprite

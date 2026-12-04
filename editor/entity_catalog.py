@@ -63,7 +63,7 @@ ACTORS = (
 
 
 def catalog():
-    import inspect, entities
+    import inspect, engine.entities as entities
 
     result = [dict(kind=kind, **entry) for kind, entry in CATALOG.items()]
     names = list(ACTORS) + [name for name, cls in vars(entities).items() if isinstance(cls,type) and (getattr(cls, "__timecat_graph_entity__", False) or getattr(cls,"__timecat_custom__",False) or getattr(cls,"_editor_art",False)) and name not in ACTORS]
@@ -107,7 +107,7 @@ def catalog():
 
 
 def create_actor(world, data):
-    import entities, inspect
+    import engine.entities as entities, inspect
 
     name = data.get("entity_class")
     from editor.art_library import known_actor

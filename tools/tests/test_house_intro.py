@@ -2,7 +2,7 @@
 
 import unittest
 
-from entities import HouseFurniture, HouseProp, WarmHouse, FallingEarth
+from engine.entities import HouseFurniture, HouseProp, WarmHouse, FallingEarth
 from game import Game
 from levels.level1 import GroundCollapse
 from tools.tests.test_story import Keyboard
@@ -18,7 +18,7 @@ class HouseIntroTests(unittest.TestCase):
             self.game.update(1 / 120)
 
     def test_wood_floor_large_trees_and_long_swinging_pendants(self):
-        from entities import WoodFloor, Tree, HangingLamp
+        from engine.entities import WoodFloor, Tree, HangingLamp
         self.assertEqual(sum(isinstance(item, WoodFloor) for item in self.game.entities), 1)
         trees = [item for item in self.game.entities if isinstance(item, Tree)]
         self.assertTrue(all(17 <= tree.width <= 29 for tree in trees))
@@ -133,7 +133,7 @@ class HouseIntroTests(unittest.TestCase):
         self.assertTrue(all(abs(particle.velocity_x) <= .25 for particle in system.particles))
 
     def test_collapse_takes_grass_with_soil_and_leaves_outside_grass(self):
-        from entities import Grass
+        from engine.entities import Grass
         self.game.start_scene("collapse")
         sequence = self.game.cutscene
         self.assertTrue(sequence.turf)
@@ -148,7 +148,7 @@ class HouseIntroTests(unittest.TestCase):
         self.assertEqual(outside.y, outside_y)
 
     def test_collapse_takes_trees_and_rocks_with_ground(self):
-        from entities import Tree, Rock
+        from engine.entities import Tree, Rock
         self.game.player.x=434
         floor=self.game.surface(436)
         tree=self.game.add(Tree(436,floor,22))
@@ -165,7 +165,7 @@ class HouseIntroTests(unittest.TestCase):
         self.assertEqual(outside.y,original[outside])
 
     def test_collapse_retains_soil_as_grains_and_has_stable_jagged_walls(self):
-        from entities import FallingSoil
+        from engine.entities import FallingSoil
         self.game.player.x=434
         self.game.start_scene("collapse")
         sequence=self.game.cutscene
@@ -183,7 +183,7 @@ class HouseIntroTests(unittest.TestCase):
             self.assertEqual(edges,[sequence.wall_edge(side,sequence.floor-depth) for depth in range(5,65,2)])
 
     def test_sludge_impact_leaves_persistent_merged_black_ground_stains(self):
-        from entities import SludgeDrop, SludgeStain
+        from engine.entities import SludgeDrop, SludgeStain
         x=270
         floor=self.game.surface(x)
         drop=SludgeDrop(x,floor+1,gravity=22,lifetime=2,collides=True)

@@ -72,7 +72,7 @@ class EditorPolishTests(unittest.TestCase):
         from compiler.blueprints import entity_tree
         from editor.project import clone_definition
         from content.files import ROOT,read
-        from entities import Door
+        from engine.entities import Door
         data=clone_definition(read(ROOT/'assets/entities/puzzles/door.timecat'),'UniqueManualDoor')
         namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=entity_tree(data),type_ignores=[])),'<unique-door>','exec'),namespace)
         door=namespace['UniqueManualDoor'](self.app.game.dungeon.puzzles,100,100)
@@ -82,7 +82,7 @@ class EditorPolishTests(unittest.TestCase):
 
     def test_puzzle_blueprints_have_no_generated_implementation(self):
         from content.files import ROOT,read
-        from entities import PressurePlate,Door
+        from engine.entities import PressurePlate,Door
         for filename in ('door','pressure_plate'):
             data=read(ROOT/'assets/entities/puzzles'/(filename+'.timecat'))
             self.assertNotIn('logic',data)

@@ -18,7 +18,7 @@ from tools.tests.test_story import Keyboard
 
 class ObjectArtTests(unittest.TestCase):
     def test_calendar_dates_remain_distinct_at_eight_by_ten_pixels(self):
-        from entities import Calendar
+        from engine.entities import Calendar
         world=SimpleNamespace(timeline="lab")
         calendar=Calendar(world,0,0)
         expected={"lab":["0100010","1100110","0100010","0100010","1110111"],
@@ -31,7 +31,7 @@ class ObjectArtTests(unittest.TestCase):
             self.assertEqual(actual,rows)
 
     def test_calendar_timeline_art_has_identical_paper_size_and_position(self):
-        from entities import Calendar
+        from engine.entities import Calendar
         from editor.object_art import ArtCapture
         world=SimpleNamespace(timeline="lab")
         calendar=Calendar(world,12,20,width=8,height=10)
@@ -51,7 +51,7 @@ class ObjectArtTests(unittest.TestCase):
         self.assertNotEqual(variants[0],variants[1])
 
     def test_piston_svg_variants_follow_pose_without_changing_collision(self):
-        from entities import Piston
+        from engine.entities import Piston
         world=SimpleNamespace(timeline="lab")
         piston=Piston(world,0,0,"test")
         images=[]

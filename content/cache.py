@@ -27,7 +27,7 @@ def cache_directory():
 def compiled(paths, factory, filename, attempts=3):
     digest = hashlib.sha256(importlib.util.MAGIC_NUMBER)
     digest.update(str(filename).encode())
-    for path in [ENGINE_ROOT / file for file in ("compiler/generate.py","compiler/blueprints.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py")]:
+    for path in [ENGINE_ROOT / file for file in ("compiler/generate.py","compiler/blueprints.py","compiler/pure_graphs.py","compiler/library_graphs.py","content/modules.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py")]:
         if path.exists():digest.update(path.read_bytes())
     from content.native import release_manifest
     manifest=release_manifest()

@@ -20,10 +20,10 @@ The editor handles the file format. You do not need to edit JSON manually. Keep 
 
 ```text
 Project/
-|-- levels/
-|   |-- level1.timecat
-|   `-- level2.timecat
 `-- assets/
+    |-- levels/
+    |   |-- level1.timecat
+    |   `-- level2.timecat
     |-- entities/
     |   |-- custom_door.timecat
     |   `-- custom_enemy.timecat

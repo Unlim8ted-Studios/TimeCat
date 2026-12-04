@@ -280,6 +280,7 @@ class Widgets:
                 if node['op']=='entity.instance' and record:
                     actions += [('Select in world',lambda:editor.spatial.select(record)),('Open shared definition',lambda:editor.open_definition(record)),('Make instance unique',self.make_unique)]
                 if node.get('body_scope'):actions.append(('Open this group',lambda:self.open_node_group(node)))
+                if node['op']=='control.switch':actions.append(('Edit named cases',lambda:self.edit_switch_cases(node)))
                 if node['op'] in ('logic.greater','logic.less','logic.greater_equal','logic.less_equal'):actions.append(('Edit threshold in world',lambda:editor.project.set_spatial_threshold(node,'x',node.get('inputs',{}).get('b',0))))
                 for link in editor.graph().get('links',[]):
                     if link['to'][0]==node['id']:actions.append(('Disconnect '+link['to'][1],lambda link=link:self.disconnect_node_link(link)))
@@ -288,6 +289,18 @@ class Widgets:
                     item=gui.elements.UIButton(pg.Rect(1,top,node_width-32,28),label,self.manager,container=fields)
                     self.inspector_widgets.append(item);self.node_detail_actions[item]=action;top+=33
             fields.set_scrollable_area_dimensions((node_width-32,max(35,top)))
+
+    def edit_switch_cases(self,node):
+        def apply(text):
+            from content.graph import ports
+            cases=[part.strip() for part in text.split(',') if part.strip()]
+            ports({**node,'cases':cases},True)
+            connected={link['from'][1] for link in self.editor.graph().get('links',[]) if link['from'][0]==node['id']}
+            missing=connected-set(cases)-{'default'}
+            if missing:raise ValueError('Disconnect these cases before removing them: '+', '.join(sorted(missing)))
+            self.editor.project.checkpoint();node['cases']=cases
+            self.refresh_panels(force=True)
+        self.prompt('Named cases, separated by commas',', '.join(node.get('cases',[])),apply)
 
     def delete_node(self):
         self.editor.focus='nodes'
@@ -370,7 +383,7 @@ class Widgets:
         self.more_actions={
             'Reload .timecat':editor.rebuild,'Import SVG':self.import_svg,
             'Open content':self.open,'New entity':self.new_entity,'Artwork':self.open_art,
-            'Entity properties':self.values,'Graph groups':self.groups,'Entity helper graphs':self.entity_helpers,
+            'Entity properties':self.values,'Graph groups':self.groups,'Helper graphs':self.entity_helpers,
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
             'Timeline':self.timeline,'Arrange nodes':editor.arrange_nodes,
             'Append statement':editor.append_statement,'Audio on/off':self.toggle_audio,
@@ -483,7 +496,14 @@ class Widgets:
         if self.editor.syntax() or self.editor.program():self.palette("groups")
         else:
             choices=["graph"] if self.editor.project.level else list(self.editor.project.data.get("graphs",{}))
-            self.prompt("Open graph (initialize, update, draw, collision, death, time_travel or a custom event)",self.editor.group,lambda text:self.choose_group(text),False)
+            if self.editor.group.startswith('cutscene:'):
+                identifier=self.editor.group.split(':')[1]
+                definition=next(node['implementation'] for node in self.editor.project.data['graph']['nodes'] if node['id']==identifier)
+                if definition.get('blueprint'):choices=list(definition['graphs'])
+            if self.editor.group.startswith('library:'):
+                library=self.editor.project.data['libraries'][self.editor.group.split(':')[1]]
+                choices=list(library.get('functions',{}))
+            self.prompt("Open graph: "+', '.join(choices),choices[0] if choices else 'graph',lambda text:self.choose_group(text),False)
 
     def entity_helpers(self):
         libraries=self.editor.project.data.get('libraries',{})
@@ -495,14 +515,26 @@ class Widgets:
     def choose_group(self,name):
         if not name.isidentifier():raise ValueError("Use an identifier for the event")
         editor=self.editor
-        editor.group=name if not editor.project.level else "graph"
+        if editor.group.startswith('library:'):
+            library=editor.group.split(':')[1]
+            functions=editor.project.data['libraries'][library].get('functions',{})
+            if name not in functions:raise ValueError('Choose one of: '+', '.join(functions))
+            editor.group='library:'+library+':'+name
+        elif editor.group.startswith('cutscene:'):
+            identifier=editor.group.split(':')[1]
+            implementation=next(node['implementation'] for node in editor.project.data['graph']['nodes'] if node['id']==identifier)
+            if implementation.get('blueprint'):
+                if name not in implementation['graphs']:raise ValueError('Choose one of: '+', '.join(implementation['graphs']))
+                editor.group='cutscene:'+identifier+':'+name
+            else:editor.group='graph'
+        else:editor.group=name if not editor.project.level else "graph"
         graph=editor.graph()
         if not graph.get("nodes"):
             editor.project.checkpoint()
             from content.graph import NODES
             op="event."+name if "event."+name in NODES else "event.custom"
             graph["nodes"]=[{"id":"entry","op":op,"inputs":{"name":name},"editor":{"x":0,"y":0}}]
-        elif editor.project.level:
+        elif editor.project.level and editor.group=='graph':
             from content.ids import new_id
             editor.project.checkpoint()
             node={'id':new_id('event'),'op':'event.custom','inputs':{'name':name},'editor':{'x':30-editor.pan[0],'y':30-editor.pan[1]}}

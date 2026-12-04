@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 from datetime import datetime
-import entities
+import engine.entities as entities
 from render import artwork_metadata, draw_artwork
 
 ROOT = Path(__file__).resolve().parents[1]

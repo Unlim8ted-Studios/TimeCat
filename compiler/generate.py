@@ -7,6 +7,21 @@ from content.files import ROOT, read
 from content.ir import decode
 
 
+def import_bindings(records):
+    """Declared engine interfaces are module metadata, not executable content."""
+    from content.program import CAPABILITIES
+    result=[]
+    for record in records:
+        module=record['module']
+        if module not in CAPABILITIES:raise ValueError('Unknown engine capability: '+module)
+        names=record.get('names')
+        if names is None:result.append(ast.Import(names=[ast.alias(name=module,asname=None)]))
+        else:
+            if any(not name.isidentifier() or name.startswith('_') for name in names):raise ValueError('Invalid public capability name')
+            result.append(ast.ImportFrom(module=module,names=[ast.alias(name=name,asname=None) for name in names],level=0))
+    return result
+
+
 def builder_source(level):
     # Geometry retains precisely the builder representation used by the engine.
     lines = ["def build_" + level["id"] + "(level):"]
@@ -24,8 +39,13 @@ def implementation_tree(data):
     # Cutscene definitions on the level graph own the actual implementation.
     for node in sorted(data.get("graph",{}).get("nodes",[]),key=lambda node:node.get("source_position",10**9)):
         if node.get("op")=="cutscene.definition":
-            implementation=decode(node["implementation"])
-            parts=implementation.body if isinstance(implementation,ast.Module) else [implementation]
+            if node.get('export_module') and node['export_module']!=data.get('module'):continue
+            if node['implementation'].get('blueprint'):
+                from compiler.blueprints import entity_tree
+                parts=entity_tree(node['implementation'])
+            else:
+                implementation=decode(node["implementation"])
+                parts=implementation.body if isinstance(implementation,ast.Module) else [implementation]
             names={part.name for part in parts if isinstance(part,(ast.ClassDef,ast.FunctionDef))}
             body=[part for part in body if not isinstance(part,(ast.ClassDef,ast.FunctionDef)) or part.name not in names]
             insertion=node.get("source_position",next((i for i,part in enumerate(body) if isinstance(part,ast.ClassDef)),len(body)))
@@ -36,6 +56,9 @@ def implementation_tree(data):
 def module_tree(data, release=False):
     from content.levels import apply_circuits
     body=implementation_tree(data).body
+    if data.get('functions'):
+        from compiler.library_graphs import function_tree
+        body.extend(function_tree(data['functions']))
     if data["kind"] == "level":
         if data.get("official_module") and not data.get("logic"):
             module=data["official_module"]
@@ -51,7 +74,7 @@ def build(scene, document):
     from editor.level_data import load_level
     from engine.mechanics import PuzzleLevel
     data, objects = load_level(scene.puzzles, document, LEVEL_ID)
-    return PuzzleLevel(data['name'], data['left'], data['right'], data['floor'], tuple(data['checkpoint']))
+    return PuzzleLevel(data['name'], data['left'], data['right'], data['floor'], tuple(data['checkpoint']),data.get('exit_timeline','moss'),data.get('exit_y'))
 def update_game(game, dt):
     game.dungeon.update(game, dt)
 def update_camera(game, camera, dt):
@@ -59,6 +82,15 @@ def update_camera(game, camera, dt):
     follow_camera(game, camera, dt)
 '''.replace("LEVEL_ID", repr(level["id"]))
             body.extend(ast.parse(template).body)
+            if data.get('level_model',{}).get('type')=='chamber':
+                number=data['level_model'].get('number')
+                if not isinstance(number,int) or isinstance(number,bool):raise ValueError('Chamber number must be an integer')
+                build=next(node for node in body if isinstance(node,ast.FunctionDef) and node.name=='build')
+                build.body.insert(0,ast.parse('from engine.mechanics import Chamber').body[0])
+                build.body[-1]=ast.parse('return Chamber(scene,data,objects,'+repr(number)+')').body[0]
+            if any(node.get('op')=='event.custom' and node.get('inputs',{}).get('name')=='level_load' for node in data.get('graph',{}).get('nodes',[])):
+                build=next(node for node in body if isinstance(node,ast.FunctionDef) and node.name=='build')
+                build.body.insert(-1,ast.parse("timecat_graph_level_load(scene,scene.puzzles.game,0,payload={'objects':objects,'level':data})").body[0])
         body.extend(ast.parse(builder_source(level)).body)
         body.extend(ast.parse("def timecat_level_data():\n    return " + repr(level)).body)
         from content.graph import compile_function
@@ -72,6 +104,10 @@ def update_camera(game, camera, dt):
         for event in sorted(events):
             if not event.isidentifier(): raise ValueError("Invalid event name")
             body.append(compile_function(graph, "timecat_graph_" + event, event=event))
+        if 'start' in events and not any(isinstance(node,ast.FunctionDef) and node.name=='start' for node in body):
+            body.extend(ast.parse('def start(game):\n    return timecat_graph_start(game.dungeon,game,0)').body)
+        if 'reset' in events and not any(isinstance(node,ast.FunctionDef) and node.name=='reset' for node in body):
+            body.extend(ast.parse('def reset(scene,game):\n    return timecat_graph_reset(scene,game,0)').body)
         body.extend(ast.parse("timecat_events = " + repr(sorted(events))).body)
     return ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))
 
@@ -82,7 +118,7 @@ def module_source(data, release=False):
 
 def entities_tree(root=ROOT, release=False):
     index = read(Path(root) / 'assets/entities' / "_index.timecat")
-    body = decode(index["logic"]).body
+    body = decode(index["logic"]).body if index.get('logic') else import_bindings(index.get('imports',[]))
     for filename in index["definitions"]:
         data = read(Path(root) / 'assets/entities' / filename)
         if data.get('blueprint'):
@@ -191,6 +227,7 @@ def generated_source(module, root=ROOT, release=False):
         return module_source(read(Path(root) / 'assets/levels' / (module.rsplit(".", 1)[1] + ".timecat")), release)
     from content.modules import LIBRARIES as libraries
     if module in libraries:
-        data=read(Path(root)/libraries[module])
-        return module_source(data.get('libraries',{}).get(module,data),release)
+        from content.modules import library_document
+        data=library_document(read(Path(root)/libraries[module]),module)
+        return module_source(data,release)
     raise KeyError(module)

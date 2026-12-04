@@ -106,7 +106,7 @@ def create(server,payload):
     else:
         from editor.project import create_entity
         create_entity(path,name)
-    import entities
+    import engine.entities as entities
     from compiler.generate import entities_tree
     # Reuse existing class identities; only register the new definition.
     data=read(path)

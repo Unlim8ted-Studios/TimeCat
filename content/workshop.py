@@ -26,7 +26,7 @@ PURE={'value.number','value.boolean','value.string','value.color','value.vector'
       'logic.less','logic.greater_equal','logic.less_equal','math.add','math.subtract','math.multiply',
       'math.divide','math.modulo','math.power','math.min','math.max','math.sin','math.cos','math.tan',
       'math.sqrt','math.abs','math.floor','math.ceil','time.previous'}
-FLOW={'event.initialize','event.update','event.custom','control.if','control.sequence','control.else',
+FLOW={'event.initialize','event.update','event.custom','control.if','control.switch','control.sequence','control.else',
       'control.for','control.while','variable.set','entity.set','event.emit'}
 ALLOWLIST=PURE|FLOW
 
@@ -178,6 +178,8 @@ class GraphVM:
         try:
             self.guard();node=self.nodes[identifier];op=node['op'];get=lambda name,default=None:self.input(node,name,default)
             if op=='control.if':self.branch(identifier,'then' if get('condition',False) else 'else');return
+            if op=='control.switch':
+                value=get('value','');self.branch(identifier,value if value in node.get('cases',[]) else 'default');return
             if op=='control.for':
                 for _ in range(max(0,min(20001,int(get('count',0))))):self.guard();self.branch(identifier,'body')
             elif op=='control.while':

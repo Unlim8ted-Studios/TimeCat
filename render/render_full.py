@@ -617,7 +617,7 @@ class NativeCanvas(VectorCommands):
         )
 
     def eruption(self, sequence, game):
-        from entities import Earth
+        from engine.entities import Earth
         from levels.level1 import smoothstep, _SpriteCanvas
 
         darkness = smoothstep((game.camera.zoom - 1) / 6)

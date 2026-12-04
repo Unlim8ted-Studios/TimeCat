@@ -18,7 +18,7 @@ class OpacityCanvas(VectorCommands):
 
 
 def sprite(canvas,name,frame,position,size,alpha=1,game=None):
-    import entities
+    import engine.entities as entities
     cls=getattr(entities,name,None)
     target=OpacityCanvas(canvas,alpha) if alpha<1 else canvas
     if cls is not None and (getattr(cls,"_asset_entry",None) or getattr(cls,"_editor_art",False)):

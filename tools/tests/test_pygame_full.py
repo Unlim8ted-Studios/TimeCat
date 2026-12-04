@@ -85,7 +85,7 @@ class NativeTests(unittest.TestCase):
                     game.render_frame(canvas)
 
     def test_rat_frames_are_drawn_with_primitives_without_loading_svg_images(self):
-        from entities import Rat, Player
+        from engine.entities import Rat, Player
 
         game, canvas = self.game_and_canvas("dungeon")
         with patch(

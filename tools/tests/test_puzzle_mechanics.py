@@ -3,7 +3,7 @@
 import unittest
 from game import Game
 from tools.tests.test_story import Keyboard
-from entities import Box, Door
+from engine.entities import Box, Door
 from engine.helpers import PAST, PRESENT
 
 

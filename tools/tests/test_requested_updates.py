@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 from UI.title_screen import TitleMenu,configure_game,autosave_checkpoint,read_profile
-from entities import Entity,Calendar
+from engine.entities import Entity,Calendar
 from editor.object_art import compile_art
 from editor.python_artwork import replace_class_artwork
 from editor.level_data import read_document
@@ -111,7 +111,7 @@ class RequestedUpdateTests(unittest.TestCase):
             self.assertTrue(list((path.parent/".backups").glob("*.py")))
 
     def test_temporal_instance_art_switches_without_changing_class(self):
-        import entities
+        import engine.entities as entities
         world=SimpleNamespace(timeline="lab");item=Calendar(world,0,0)
         class Drawing:
             _editor_art=True

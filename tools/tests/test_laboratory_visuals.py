@@ -60,7 +60,7 @@ class LaboratoryVisualTests(unittest.TestCase):
         self.assertEqual({layer for layer,_,_ in late},{'vegetation','damage'})
 
     def test_artwork_clock_updates_once_per_tick(self):
-        from entities import ArtworkEntity
+        from engine.entities import ArtworkEntity
         from content.graph import emit_event
         scene=SimpleNamespace(active_data={'id':'test'},handlers={})
         actor=ArtworkEntity(0,0);game=SimpleNamespace(dungeon=scene,entities=[actor])

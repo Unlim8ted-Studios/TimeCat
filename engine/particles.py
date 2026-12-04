@@ -2,7 +2,7 @@
 
 import math
 import random
-from entities import Particle
+from engine.entities import Particle
 from engine.helpers import clamp
 
 

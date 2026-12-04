@@ -5,7 +5,7 @@ from game import Game
 from tools.tests.test_story import Keyboard
 from engine.helpers import PAST, PRESENT
 from render import Canvas
-from entities import WebStrand
+from engine.entities import WebStrand
 
 
 class SpiderBossTests(unittest.TestCase):

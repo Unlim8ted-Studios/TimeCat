@@ -4,11 +4,11 @@ import math
 import keyword
 from pathlib import Path
 from types import SimpleNamespace
-from entities import Box, Door, Piston, SwingingPlatform, Wire
+from engine.entities import Box, Door, Piston, SwingingPlatform, Wire
 from engine.helpers import BOTH
-from entities import LooseObject, ButtonPedestal
-from entities import LightFixture, PlacementMark
-from entities import Decoration, Rat, Collapse
+from engine.entities import LooseObject, ButtonPedestal
+from engine.entities import LightFixture, PlacementMark
+from engine.entities import Decoration, Rat, Collapse
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'assets/levels'
 TYPES = {
@@ -176,7 +176,7 @@ def validate_document(document):
                 raise ValueError("Actor settings must be an object.")
         if item["type"] == "particles":
             from engine.particles import ParticleSystem
-            import entities
+            import engine.entities as entities
 
             name = item.get("particle_class", "Particle")
             if name not in ("Particle", "FlyingLeaf", "FlyingBranch", "Bubble"):
@@ -287,14 +287,14 @@ def load_level(world, document, level_id):
             from editor.entity_catalog import create_actor
             item=create_actor(world,dict(data,entity_class=data["definition"]))
         elif kind == "color_block":
-            from entities import ColorBlock
+            from engine.entities import ColorBlock
             item=world.game.add(ColorBlock(world,x,y,data["width"],data["height"],data.get("color",[161,126,87]),data.get("opacity",1),data.get("layer",1),timelines))
         elif kind == "terrain":
-            from entities import Terrain
+            from engine.entities import Terrain
             item=world.game.add(Terrain(data["points"],depth=-data["bottom"],roughness=data.get("roughness",0)))
             world.game.terrain.append(item)
         elif kind == "collision":
-            from entities import CollisionObject
+            from engine.entities import CollisionObject
             item = world.add(CollisionObject(world,x,y,data["width"],data["height"],timelines))
         elif kind == "block":
             item = world.block(x, y, data["width"], data["height"], timelines)
@@ -340,7 +340,7 @@ def load_level(world, document, level_id):
                 )
             )
         elif kind == "decoration" and data.get("kind") == "strand":
-            from entities import WebStrand
+            from engine.entities import WebStrand
 
             item = world.game.add(WebStrand(world, x, y, data.get("seed", 0)))
         elif kind == "decoration":
@@ -357,7 +357,7 @@ def load_level(world, document, level_id):
             )
         elif kind == "particles":
             from engine.particles import ParticleSystem
-            import entities
+            import engine.entities as entities
 
             particle_class = getattr(entities, data.get("particle_class", "Particle"))
             item = world.game.add(

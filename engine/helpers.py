@@ -51,7 +51,7 @@ def tunnel_profile(distance, width, height=8, seed=17, roughness=1):
 
 
 def build_burrow(world, data):
-    from entities import Entity
+    from engine.entities import Entity
 
     x, y, width, height = data["x"], data["y"], data["width"], data["height"]
     parent = world.game.add(Entity(x, y, width, height, 2))

@@ -3,7 +3,7 @@ import math
 import time
 from engine.helpers import BOTH, PAST, PRESENT
 from engine.collisions import overlap_depth
-from entities import Box,Door,Piston,SwingingPlatform
+from engine.entities import Box,Door,Piston,SwingingPlatform
 
 class SoftlockWatch:
     """Recover only clear physical traps or irretrievable puzzle objects.
@@ -30,7 +30,7 @@ class SoftlockWatch:
 
         from bisect import bisect_left, bisect_right
         from collections import deque
-        from entities import Box,Door,Piston,SwingingPlatform
+        from engine.entities import Box,Door,Piston,SwingingPlatform
         scene,player=game.dungeon,game.player
         deadline=time.perf_counter()+.012
         if getattr(getattr(scene,"boss",None),"active",False):return False
@@ -134,7 +134,7 @@ class SoftlockWatch:
         if scene is None or game.controls_locked or getattr(scene,'completed',False) or getattr(getattr(scene,'boss',None),'active',False) or getattr(getattr(scene,'finale',None),'intentional_trap',False) or (scene.active_data['id'] in ('dungeon_intro','loop_dungeon_intro') and not getattr(scene,'rat_spoken',False)):
             self.blocked_time = 0
             return
-        from entities import Box
+        from engine.entities import Box
         player = game.player
         context=scene.active_data["id"]
         if context!=self.context:

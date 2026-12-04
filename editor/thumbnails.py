@@ -25,7 +25,7 @@ class Thumbnails:
             label=lambda text,pos,color,small=False:None)
         draw_scene(preview,area)
         if entry.get('asset'):
-            import entities
+            import engine.entities as entities
             from render.render_full import NativeCanvas,ArtworkCache
             cls=getattr(entities,entry.get('class',entry.get('entity_class')))
             actor=cls(0,0,**entry.get('defaults',{}))

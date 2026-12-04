@@ -26,7 +26,7 @@ def callback(data,event="update"):
 
 
 def world():
-    from entities import Entity
+    from engine.entities import Entity
     player=Entity(10,0,5,8)
     game=SimpleNamespace(player=player,entities=[player],solids=[],terrain=[],on_sound=lambda name:None)
     scene=SimpleNamespace(active_data={"id":"test"},handlers={},game=game)
@@ -47,7 +47,7 @@ class ContentTests(unittest.TestCase):
         definitions=read(ROOT/'assets/entities/_index.timecat')["definitions"]
         self.assertTrue(definitions)
         self.assertTrue(all((ROOT/'assets/entities'/relative).is_file() for relative in definitions))
-        import entities,levels.level2,story_finale
+        import engine.entities as entities,levels.level2,story_finale
         self.assertTrue(entities.Player.__module__=="entities")
         self.assertTrue(levels.level2.__file__.endswith(".timecat"))
         self.assertTrue(story_finale.__file__.endswith(".timecat"))
@@ -66,7 +66,7 @@ class ContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Incompatible"):validate(bad)
 
     def test_single_wire_controls_existing_door(self):
-        from entities import Door
+        from engine.entities import Door
         game,scene,puzzle=world();puzzle.timeline="moss";puzzle.signal=lambda name:False
         door=Door(puzzle,30,0);plate=SimpleNamespace(pressed=True)
         puzzle.level_objects.update(plate=plate,door=door)
@@ -75,7 +75,7 @@ class ContentTests(unittest.TestCase):
         plate.pressed=False;operation(scene,game,.1);door.evaluate(game);self.assertFalse(door.powered)
 
     def test_plate_wire_drives_piston_motion_in_configured_dates(self):
-        from entities import Piston
+        from engine.entities import Piston
         game,scene,puzzle=world();puzzle.timeline="lab";puzzle.signal=lambda name:False
         game.player.grounded=False
         piston=Piston(puzzle,30,0,"unused",axis="horizontal")
@@ -160,7 +160,7 @@ class ContentTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):project.save()
 
     def test_unique_box_keeps_engine_physics_registration_and_instance_properties(self):
-        import entities
+        import engine.entities as entities
         from editor.project import clone_definition
         from editor.entity_catalog import create_actor
         from engine.mechanics import PuzzleWorld

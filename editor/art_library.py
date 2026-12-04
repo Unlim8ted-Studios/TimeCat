@@ -34,7 +34,7 @@ def entries(path=LIBRARY):
 
 
 def active_assets():
-    import entities
+    import engine.entities as entities
     return {name: cls._asset_entry for name, cls in vars(entities).items() if isinstance(cls, type) and hasattr(cls, "_asset_entry")}
 
 
@@ -53,12 +53,12 @@ def asset_catalog():
 
 def known_actor(name):
     from editor.entity_catalog import ACTORS
-    import entities
+    import engine.entities as entities
     return name in ACTORS or name in active_assets() or name in entries() or any(getattr(getattr(entities,name,None),flag,False) for flag in ("__timecat_graph_entity__","__timecat_custom__","_editor_art"))
 
 
 def load_class(name, path=LIBRARY):
-    import entities
+    import engine.entities as entities
     cls = getattr(entities, name, None)
     if cls is not None and getattr(cls, "_asset_entry", None):
         return cls
@@ -96,7 +96,7 @@ def atomic_write(path, text):
 
 def promote(names, entity_path=ROOT / "entities.py", library_path=LIBRARY):
     """Move only referenced classes. Keep backups and roll back failed writes."""
-    import entities
+    import engine.entities as entities
     entity_path, library_path = Path(entity_path), Path(library_path)
     available = entries(library_path)
     names = sorted(set(names) & set(available))

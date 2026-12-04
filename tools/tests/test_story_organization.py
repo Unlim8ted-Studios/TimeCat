@@ -18,6 +18,7 @@ class StoryOrganizationTests(unittest.TestCase):
         self.assertIs(project.graph('cutscene:'+node['id']),node['implementation'])
         self.assertNotIn('GroundCollapse',project.data['logic']['groups'])
         tree=decode(node['implementation'])
+        if isinstance(tree,ast.Module):tree=next(item for item in tree.body if isinstance(item,ast.ClassDef) and item.name=='GroundCollapse')
         duration=next(n for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='DURATION')
         duration.value=ast.Constant(9.25)
         from content.program import encode
@@ -35,7 +36,10 @@ class StoryOrganizationTests(unittest.TestCase):
             validate(data.get('graph',{}))
             for entry in sources(data['level'],path.parent):
                 target=Project(entry['path']);group='cutscene:'+entry['cutscene'] if entry.get('cutscene') else 'logic'
-                self.assertEqual(target.graph(group)['groups'][entry['group']],entry['root']);entries+=1
+                if entry.get('method'):
+                    self.assertTrue(target.graph(group+':'+entry['method'])['nodes'])
+                else:self.assertEqual(target.graph(group)['groups'][entry['group']],entry['root'])
+                entries+=1
         self.assertGreater(entries,50)
 
     def test_chase_fall_is_present_on_its_owning_level(self):

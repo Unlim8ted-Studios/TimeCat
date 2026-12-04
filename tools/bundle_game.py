@@ -213,7 +213,7 @@ def runtime_sources():
     # Editing and filesystem discovery do not belong in the playable export.
     sources["editor.art_library"] = """
 def active_assets():
-    import entities
+    import engine.entities as entities
     return {name: cls._asset_entry for name, cls in vars(entities).items() if isinstance(cls, type) and hasattr(cls, '_asset_entry')}
 def known_actor(name):
     from editor.entity_catalog import ACTORS
@@ -221,7 +221,7 @@ def known_actor(name):
 def asset_catalog():
     return []
 def load_class(name):
-    import entities
+    import engine.entities as entities
     return getattr(entities, name)
 """
     sources["levels"] = sources["levels"].replace("from content.modules import install\ninstall()\n", "")

@@ -79,10 +79,19 @@ class Project:
 
     def graph(self, name="graph"):
         self.materialize()
-        if name.startswith('library:'):return self.data['libraries'][name.split(':',1)[1]]['logic']
+        if name.startswith('library:'):
+            parts=name.split(':',2);library=self.data['libraries'][parts[1]]
+            if library.get('functions'):
+                function=parts[2] if len(parts)>2 else next(iter(library['functions']))
+                return library['functions'][function]['graph']
+            return library['logic']
         if name.startswith('cutscene:'):
-            identifier=name.split(':',1)[1]
-            return next(n for n in self.data['graph']['nodes'] if n['id']==identifier)['implementation']
+            parts=name.split(':',2);identifier=parts[1]
+            implementation=next(n for n in self.data['graph']['nodes'] if n['id']==identifier)['implementation']
+            if implementation.get('blueprint'):
+                method=parts[2] if len(parts)>2 else ('update' if 'update' in implementation['graphs'] else next(iter(implementation['graphs'])))
+                return implementation['graphs'][method]
+            return implementation
         if name.startswith('timeline:'):
             parts=name.split(':')[1:];group=self.graph(parts.pop(0))
             for identifier in parts:

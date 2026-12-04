@@ -12,6 +12,7 @@ class Recorder(VectorCommands):
     def polygon(self,*args,**options):self.record('polygon',*args,**options)
     def line(self,*args,**options):self.record('line',*args,**options)
     def circle(self,*args,**options):self.record('circle',*args,**options)
+    def pixel(self,*args,**options):self.record('pixel',*args,**options)
     def ellipse(self,*args,**options):self.record('ellipse',*args,**options)
     def path(self,*args,**options):self.record('path',*args,**options)
 
@@ -26,7 +27,7 @@ def draw(canvas,resource,frame,entity,timeline=None):
     local=canvas.local(entity.x,entity.y,entity.width,entity.height)
     prepared=resource.get('_prepared_frames')
     if prepared is None:
-        color_slots={'rectangle':4,'polygon':1,'line':4,'circle':3,'ellipse':4,'path':1}
+        color_slots={'rectangle':4,'polygon':1,'line':4,'circle':3,'ellipse':4,'path':1,'pixel':2}
         prepared=[]
         for calls in resource['frames']:
             frame_calls=[]

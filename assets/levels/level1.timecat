@@ -85607,4682 +85607,1644 @@
         "name": "Waking at home",
         "inputs": {},
         "implementation": {
-          "format": "timecat.program",
+          "format": "timecat",
           "version": 1,
-          "root": "program_d494af7e48484232b7141ce28c9ae15d",
-          "root_kind": "definition",
-          "nodes": [
-            {
-              "id": "program_d494af7e48484232b7141ce28c9ae15d",
-              "op": "control.entry",
-              "inputs": {},
-              "scope": "",
-              "interface": {
-                "inputs": {},
-                "outputs": {
-                  "body": "execution"
-                }
-              },
-              "category": "Control flow",
-              "editor": {
-                "x": 0,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
+          "kind": "entity",
+          "id": "HouseWake",
+          "blueprint": {
+            "authoring": "manual",
+            "base": "object",
+            "parameters": [
+              {
+                "name": "game"
               }
+            ],
+            "base_arguments": [],
+            "initial_state": {
+              "time": 0
             },
-            {
-              "id": "program_a9a1502b8d674a4483a37c8514617b28",
-              "op": "entity.define",
-              "inputs": {
-                "name": "HouseWake"
-              },
-              "scope": "",
-              "interface": {
-                "inputs": {
-                  "name": "string",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "body": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Entities",
-              "editor": {
-                "x": 300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "House Wake",
-              "body_scope": "HouseWake",
-              "decorator_count": 0,
-              "base_count": 0,
-              "keyword_names": []
-            },
-            {
-              "id": "program_9c2b20bdc2ad41048add62d1e3979752",
-              "op": "function.define",
-              "inputs": {
-                "name": "__init__"
-              },
-              "scope": "HouseWake",
-              "interface": {
-                "inputs": {
-                  "name": "string",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "body": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 0,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "  init  ",
-              "body_scope": "HouseWake.__init__",
-              "decorator_count": 0,
-              "parameters": {
-                "positional_only": [],
-                "positional": [
-                  "self",
+            "method_interfaces": {
+              "initialize": {
+                "parameters": [
                   "game"
                 ],
-                "keyword_only": [],
-                "variadic": null,
-                "keywords": null
+                "event": "initialize"
               },
-              "default_count": 0,
-              "keyword_default_count": 0
-            },
-            {
-              "id": "program_5fd60a603b284a00b5a68af9fe9d7e6a",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 600,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set time"
-            },
-            {
-              "id": "program_fa0987e10d784603bcd5f2fd670749b5",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 2244,
-                "web_y": 2244,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0"
-            },
-            {
-              "id": "program_25d27f4f4a2d48199aba7ea929f0defb",
-              "op": "property.reference",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 284,
-                "web_y": 284,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "time"
-            },
-            {
-              "id": "program_44feca0810924967b84fa24f0bbe8ebe",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 660,
-                "web_y": 660,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_ecd108e4d0dc496e947cb172105fac53",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 900,
-                "y": 284,
-                "web_y": 284,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set sleep amount"
-            },
-            {
-              "id": "program_8799cf4428e54547b81c92a0095f1872",
-              "op": "value.literal",
-              "inputs": {
-                "value": 1
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1584,
-                "web_y": 1584,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "1"
-            },
-            {
-              "id": "program_ddd1b91752bc41d3bbba524ac4003933",
-              "op": "property.reference",
-              "inputs": {
-                "property": "sleep_amount"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 1158,
-                "web_y": 1158,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "sleep amount"
-            },
-            {
-              "id": "program_efc77ffd1b69445c8fd90267d0e42f2b",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 1278,
-                "web_y": 1278,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_dfbb4fa456ae494084b65fd8e2952d5b",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1980,
-                "web_y": 1980,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_3365d9f99629479ba76dd2d02e418b9a",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 1200,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set zoom"
-            },
-            {
-              "id": "program_b5942ca210ff4bda943895651b0f5b8e",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.72
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1848,
-                "web_y": 1848,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.72"
-            },
-            {
-              "id": "program_d729fb99109447b6ab1d217011a75638",
-              "op": "property.reference",
-              "inputs": {
-                "property": "zoom"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 874,
-                "web_y": 874,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "zoom"
-            },
-            {
-              "id": "program_6faff87e7f8c48fda90588001d6dd600",
-              "op": "property.read",
-              "inputs": {
-                "property": "camera"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 852,
-                "web_y": 852,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get camera"
-            },
-            {
-              "id": "program_42ae821bbdd940949c3144ff91311ced",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 396,
-                "web_y": 396,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_85db8f2e2b46455591b60784b928d1cd",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 1800,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set x"
-            },
-            {
-              "id": "program_c6f97d4a34e9445683fcbb328d212248",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any",
-                  "argument:1": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 1500,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "max",
-              "argument_count": 2
-            },
-            {
-              "id": "program_59e2bb82ed164e9c9910d8078917d5f4",
-              "op": "variable.read",
-              "inputs": {
-                "name": "max"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1056,
-                "web_y": 1056,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "max"
-            },
-            {
-              "id": "program_2c1c6bb69bf64221992bfdcac1adb176",
-              "op": "property.read",
-              "inputs": {
-                "property": "world_left"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 426,
-                "web_y": 426,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get world left"
-            },
-            {
-              "id": "program_1ab0c90da76a4fc4871f022f38dc3757",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_9b475b7ca10e4b2bbd45c5d20c084379",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 1200,
-                "y": 328,
-                "web_y": 328,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
-            },
-            {
-              "id": "program_62e49dd9014c4dc29c20e5a477b1f413",
-              "op": "property.read",
-              "inputs": {
-                "property": "x"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 448,
-                "web_y": 448,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get x"
-            },
-            {
-              "id": "program_051fa56590ed4621817c163e8d9450ec",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_503bb0ea42104d0fa4c9e02763992230",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 924,
-                "web_y": 924,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_618a060d565d4c2399deb74fec9b52a1",
-              "op": "math.multiply",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 900,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Multiply"
-            },
-            {
-              "id": "program_6237f7702ab94c1fb9fe7f881afd0b8b",
-              "op": "property.read",
-              "inputs": {
-                "property": "visible_width"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 306,
-                "web_y": 306,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get visible width"
-            },
-            {
-              "id": "program_813db5012dd44562bb50bfd7e410045f",
-              "op": "property.read",
-              "inputs": {
-                "property": "camera"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 994,
-                "web_y": 994,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get camera"
-            },
-            {
-              "id": "program_658a29d94637439c9b091036b8cf2e1a",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1320,
-                "web_y": 1320,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_980bbffbc711459dac8aca03d51eef14",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.35
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1716,
-                "web_y": 1716,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.35"
-            },
-            {
-              "id": "program_8df3635b99164e63a4e73cc52be33116",
-              "op": "property.reference",
-              "inputs": {
-                "property": "x"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 732,
-                "web_y": 732,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "x"
-            },
-            {
-              "id": "program_6be20a8c19ec4bc9a17506a46540939b",
-              "op": "property.read",
-              "inputs": {
-                "property": "camera"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 710,
-                "web_y": 710,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get camera"
-            },
-            {
-              "id": "program_329f43b027324531865f11b51bd34f1b",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 264,
-                "web_y": 264,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_9cc8b8e2553649148bab7a3465437097",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 2100,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set y"
-            },
-            {
-              "id": "program_bbffe5dc728e4bed8255f0df0a1a37d5",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 1500,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
-            },
-            {
-              "id": "program_d73c076ee5154eb091c847a09db82b3e",
-              "op": "property.read",
-              "inputs": {
-                "property": "y"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 1016,
-                "web_y": 1016,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get y"
-            },
-            {
-              "id": "program_066c781da00f4824ba0ffbc94b35055f",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_44d721fcdd254ceb9874526e2f50df2c",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 528,
-                "web_y": 528,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_7a94ad27b83345a580df8cf28a1071a7",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any",
-                  "argument:1": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 1200,
-                "y": 164,
-                "web_y": 164,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "min",
-              "argument_count": 2
-            },
-            {
-              "id": "program_721c7edfe9bd4459934ca22022745037",
-              "op": "variable.read",
-              "inputs": {
-                "name": "min"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1452,
-                "web_y": 1452,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "min"
-            },
-            {
-              "id": "program_4f784ba05535474e8ab54106315dbdec",
-              "op": "value.literal",
-              "inputs": {
-                "value": 5
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 792,
-                "web_y": 792,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "5"
-            },
-            {
-              "id": "program_7502d7f620df41378816cc53b652da52",
-              "op": "math.multiply",
-              "inputs": {},
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 900,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Multiply"
-            },
-            {
-              "id": "program_28e6b40516f54d48bbc902fe2dfb114d",
-              "op": "property.read",
-              "inputs": {
-                "property": "visible_height"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get visible height"
-            },
-            {
-              "id": "program_c3e6921c538e4f308e9036fcc8db89b5",
-              "op": "property.read",
-              "inputs": {
-                "property": "camera"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 1136,
-                "web_y": 1136,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get camera"
-            },
-            {
-              "id": "program_e42a8a309dca4059bd32e013f553cf4d",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 2112,
-                "web_y": 2112,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_606d09cecc764fa79d0106955931d128",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.2
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1188,
-                "web_y": 1188,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.2"
-            },
-            {
-              "id": "program_6b72791271a149a28ee58373505cd13d",
-              "op": "property.reference",
-              "inputs": {
-                "property": "y"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 590,
-                "web_y": 590,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "y"
-            },
-            {
-              "id": "program_3b97b1e4468c4600a0b63cfc36263945",
-              "op": "property.read",
-              "inputs": {
-                "property": "camera"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 568,
-                "web_y": 568,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get camera"
-            },
-            {
-              "id": "program_24fcad1b8a6e4858aeb0a6530ab7483b",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.__init__",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 132,
-                "web_y": 132,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_13d2f58fafe941f389a56749e6e484ed",
-              "op": "function.define",
-              "inputs": {
-                "name": "update"
-              },
-              "scope": "HouseWake",
-              "interface": {
-                "inputs": {
-                  "name": "string",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "body": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "update",
-              "body_scope": "HouseWake.update",
-              "decorator_count": 0,
-              "parameters": {
-                "positional_only": [],
-                "positional": [
-                  "self",
+              "update": {
+                "parameters": [
                   "game",
                   "delta_time"
                 ],
-                "keyword_only": [],
-                "variadic": null,
-                "keywords": null
-              },
-              "default_count": 0,
-              "keyword_default_count": 0
-            },
-            {
-              "id": "program_32942614f6db42cba89b6e6f84b532bb",
-              "op": "variable.modify",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "target": "any",
-                  "value": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 600,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "operator": "add",
-              "name": "Change time"
-            },
-            {
-              "id": "program_62e36ea170724f5e9be5e6af9f57c78c",
-              "op": "property.reference",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 568,
-                "web_y": 568,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "time"
-            },
-            {
-              "id": "program_1569aaaa5ef64a109e03b600395eb870",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 132,
-                "web_y": 132,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_f99ca0194ed042bfafa01596390ffeef",
-              "op": "variable.read",
-              "inputs": {
-                "name": "delta_time"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 3300,
-                "web_y": 3300,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "delta time"
-            },
-            {
-              "id": "program_67379b703fa74b129a076b9363440c54",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 1500,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set awake"
-            },
-            {
-              "id": "program_778bf4dd6ccb44f28de73784f1cfa9f7",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 1200,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "smoothstep",
-              "argument_count": 1
-            },
-            {
-              "id": "program_a85ff5ba27724272ba7fc153284325c9",
-              "op": "variable.read",
-              "inputs": {
-                "name": "smoothstep"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 2640,
-                "web_y": 2640,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "smoothstep"
-            },
-            {
-              "id": "program_266870e9e5ef4947a8d2ff53c0cfff7f",
-              "op": "math.divide",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 900,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Divide"
-            },
-            {
-              "id": "program_5e7d7d936e3f484a8169c965cd364a3b",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 600,
-                "y": 590,
-                "web_y": 590,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
-            },
-            {
-              "id": "program_2424b2fe1f0d41f18ded138e0c010e91",
-              "op": "property.read",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get time"
-            },
-            {
-              "id": "program_2571e30f72fc4a408e4c8df75ed6168a",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 528,
-                "web_y": 528,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_a839154ec73744c39cc7e8c3df2e0b8c",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.5
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 2508,
-                "web_y": 2508,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.5"
-            },
-            {
-              "id": "program_94454816d3324ce5bdb4ce63378867a9",
-              "op": "value.literal",
-              "inputs": {
-                "value": 1.4
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1848,
-                "web_y": 1848,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "1.4"
-            },
-            {
-              "id": "program_1c03d48ee37643d4ac7e03bd576198dd",
-              "op": "variable.reference",
-              "inputs": {
-                "name": "awake"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 264,
-                "web_y": 264,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "awake"
-            },
-            {
-              "id": "program_f75a1bf6d0f2472eb4c7aebbfb9c6db6",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 1800,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set sleep amount"
-            },
-            {
-              "id": "program_ff8fd8d123d947eea3da3992c7fa8604",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 300,
-                "y": 1704,
-                "web_y": 1704,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
-            },
-            {
-              "id": "program_299e25aaa7ad491680b6a53bbb0c3bda",
-              "op": "value.literal",
-              "inputs": {
-                "value": 1
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 660,
-                "web_y": 660,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "1"
-            },
-            {
-              "id": "program_a161e07d70ec4253a3ff2addc56215e0",
-              "op": "variable.read",
-              "inputs": {
-                "name": "awake"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 2112,
-                "web_y": 2112,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "awake"
-            },
-            {
-              "id": "program_e789b0b9d9ab4030b90e806e5c98c38d",
-              "op": "property.reference",
-              "inputs": {
-                "property": "sleep_amount"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 1158,
-                "web_y": 1158,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "sleep amount"
-            },
-            {
-              "id": "program_b4c2d07b357f486fb00e4774b74c3e30",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 994,
-                "web_y": 994,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_d07a7028314f48faa32d9a291f87050a",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 3036,
-                "web_y": 3036,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_3d3e91cd22a144a4a9249aaad53c807b",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 2100,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set tilt"
-            },
-            {
-              "id": "program_5c22287977964a87bfcf11be954ee91c",
-              "op": "math.multiply",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 1500,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Multiply"
-            },
-            {
-              "id": "program_68f8b114cd2c4359bb8e619fcfa73eac",
-              "op": "math.multiply",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 1200,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Multiply"
-            },
-            {
-              "id": "program_c8a5bfe705814b0091a7e95dd095fc60",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 900,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "Call sin",
-              "argument_count": 1
-            },
-            {
-              "id": "program_ef63a721188b45c0845d6d40502cc79e",
-              "op": "property.read",
-              "inputs": {
-                "property": "sin"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 1278,
-                "web_y": 1278,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get sin"
-            },
-            {
-              "id": "program_4312cfa84e694a3cad63fc11001b8359",
-              "op": "variable.read",
-              "inputs": {
-                "name": "math"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 924,
-                "web_y": 924,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "math"
-            },
-            {
-              "id": "program_9c1b7404fb0444088e2d548c20757667",
-              "op": "math.multiply",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 600,
-                "y": 732,
-                "web_y": 732,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Multiply"
-            },
-            {
-              "id": "program_56394797bb444abbbcf4df4bf1549205",
-              "op": "property.read",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 284,
-                "web_y": 284,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get time"
-            },
-            {
-              "id": "program_237e56e46e2b4673bf37733d95519426",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 396,
-                "web_y": 396,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_36613dd414204e368c919fe65119c5c6",
-              "op": "value.literal",
-              "inputs": {
-                "value": 2
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 792,
-                "web_y": 792,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "2"
-            },
-            {
-              "id": "program_b9323e0827944bffb8cc7327efc259f5",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.035
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 2772,
-                "web_y": 2772,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.035"
-            },
-            {
-              "id": "program_cc6aa169adf9485a8d8995b7f04b04b3",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 300,
-                "y": 1136,
-                "web_y": 1136,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
-            },
-            {
-              "id": "program_a60306f72ed54f9b91d0fba9532833db",
-              "op": "value.literal",
-              "inputs": {
-                "value": 1
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 2376,
-                "web_y": 2376,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "1"
-            },
-            {
-              "id": "program_a5804460e797433eb2814412770a4110",
-              "op": "variable.read",
-              "inputs": {
-                "name": "awake"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 2244,
-                "web_y": 2244,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "awake"
-            },
-            {
-              "id": "program_513c807e363142d3b8eb12429d77f7bb",
-              "op": "property.reference",
-              "inputs": {
-                "property": "tilt"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 448,
-                "web_y": 448,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "tilt"
-            },
-            {
-              "id": "program_4362ffc07bf44b8ebba1f8466939de6b",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_0817aa71f33c4d7f8ecbbebc9fb63503",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_ec2c0239981743a5a350fc99df42e304",
-              "op": "control.if",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "condition": "boolean",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "then": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Control flow",
-              "editor": {
-                "x": 2400,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
+                "event": "update",
+                "dt_parameter": "delta_time"
               }
-            },
-            {
-              "id": "program_1090f93d60bf4400810bca3a074c9209",
-              "op": "logic.compare",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "operand:0": "any"
+            }
+          },
+          "graphs": {
+            "initialize": {
+              "nodes": [
+                {
+                  "id": "entry",
+                  "op": "event.initialize",
+                  "name": "Initialize",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "boolean"
+                {
+                  "id": "self",
+                  "op": "entity.self",
+                  "name": "This entity",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 264,
+                    "web_y": 264,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "game",
+                  "op": "function.parameter",
+                  "name": "Game",
+                  "inputs": {
+                    "name": "game"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 132,
+                    "web_y": 132,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "player",
+                  "op": "entity.get",
+                  "name": "Player",
+                  "inputs": {
+                    "property": "player"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "camera",
+                  "op": "entity.get",
+                  "name": "Camera",
+                  "inputs": {
+                    "property": "camera"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "sleeping",
+                  "op": "entity.set",
+                  "name": "Sleeping",
+                  "inputs": {
+                    "property": "sleep_amount",
+                    "value": 1
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 284,
+                    "web_y": 284,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "zoom",
+                  "op": "entity.set",
+                  "name": "Zoom",
+                  "inputs": {
+                    "property": "zoom",
+                    "value": 0.72
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 284,
+                    "web_y": 284,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "world_left",
+                  "op": "entity.get",
+                  "name": "World left",
+                  "inputs": {
+                    "property": "world_left"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 284,
+                    "web_y": 284,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "player_x",
+                  "op": "entity.get",
+                  "name": "Player x",
+                  "inputs": {
+                    "property": "x"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "player_y",
+                  "op": "entity.get",
+                  "name": "Player y",
+                  "inputs": {
+                    "property": "y"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "visible_width",
+                  "op": "entity.get",
+                  "name": "Visible width",
+                  "inputs": {
+                    "property": "visible_width"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 612,
+                    "web_y": 612,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "visible_height",
+                  "op": "entity.get",
+                  "name": "Visible height",
+                  "inputs": {
+                    "property": "visible_height"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 470,
+                    "web_y": 470,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "left_margin",
+                  "op": "math.multiply",
+                  "name": "Left margin",
+                  "inputs": {
+                    "b": 0.35
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "view_x",
+                  "op": "math.subtract",
+                  "name": "View x",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1200,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "horizontal_framing",
+                  "op": "math.max",
+                  "name": "Horizontal framing",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1500,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "camera_x",
+                  "op": "entity.set",
+                  "name": "Camera x",
+                  "inputs": {
+                    "property": "x"
+                  },
+                  "editor": {
+                    "x": 1800,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "vertical_framing",
+                  "op": "math.multiply",
+                  "name": "Vertical framing",
+                  "inputs": {
+                    "b": 0.2
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "bottom_margin",
+                  "op": "math.min",
+                  "name": "Bottom margin",
+                  "inputs": {
+                    "a": 5
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "view_y",
+                  "op": "math.subtract",
+                  "name": "View y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1500,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "camera_y",
+                  "op": "entity.set",
+                  "name": "Camera y",
+                  "inputs": {
+                    "property": "y"
+                  },
+                  "editor": {
+                    "x": 2100,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 }
-              },
-              "category": "Logic",
-              "editor": {
-                "x": 600,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "comparisons": [
-                "greater_equal"
               ],
-              "operand_count": 1
-            },
-            {
-              "id": "program_69b48db0ff324041bec0430f40c34180",
-              "op": "property.read",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+              "links": [
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "player",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 710,
-                "web_y": 710,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get time"
-            },
-            {
-              "id": "program_45421beff5af41829a5243b435297160",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "camera",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1056,
-                "web_y": 1056,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_671e248a12d74c439439b6f4007d953c",
-              "op": "value.literal",
-              "inputs": {
-                "value": 2.2
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "sleeping",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1320,
-                "web_y": 1320,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "2.2"
-            },
-            {
-              "id": "program_9ecaa455c6e547ea9bd2fb136a59d383",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "sleeping",
+                    "exec"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 2700,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set sleep amount"
-            },
-            {
-              "id": "program_c371142bd6b04083b6475f84b4016d7d",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
+                {
+                  "from": [
+                    "camera",
+                    "value"
+                  ],
+                  "to": [
+                    "zoom",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 2904,
-                "web_y": 2904,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0"
-            },
-            {
-              "id": "program_4f7889adc5f643b7846f2ac64d545c47",
-              "op": "property.reference",
-              "inputs": {
-                "property": "sleep_amount"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "sleeping",
+                    "exec"
+                  ],
+                  "to": [
+                    "zoom",
+                    "exec"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 306,
-                "web_y": 306,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "sleep amount"
-            },
-            {
-              "id": "program_9ac1a7b703a64b4b9358dc369cdcbd44",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "world_left",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 852,
-                "web_y": 852,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_856dacfeae9a49dbb0c144c2b6bbb74d",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "player_x",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1716,
-                "web_y": 1716,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_863cef10623a4bf1870a335d6f442485",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "player_y",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 3000,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set tilt"
-            },
-            {
-              "id": "program_77a2555a9e4f47b8b72af2d3c5816053",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "number"
+                {
+                  "from": [
+                    "camera",
+                    "value"
+                  ],
+                  "to": [
+                    "visible_width",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 1452,
-                "web_y": 1452,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0"
-            },
-            {
-              "id": "program_da0acc8f5cd943778db54925b771c443",
-              "op": "property.reference",
-              "inputs": {
-                "property": "tilt"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "camera",
+                    "value"
+                  ],
+                  "to": [
+                    "visible_height",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 600,
-                "y": 874,
-                "web_y": 874,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "tilt"
-            },
-            {
-              "id": "program_f54f4d27456a4e80b6b290a8b0a27efe",
-              "op": "property.read",
-              "inputs": {
-                "property": "player"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "visible_width",
+                    "value"
+                  ],
+                  "to": [
+                    "left_margin",
+                    "a"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 1420,
-                "web_y": 1420,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get player"
-            },
-            {
-              "id": "program_853436fcfa874e35856ca20e9ea529da",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "from": [
+                    "player_x",
+                    "value"
+                  ],
+                  "to": [
+                    "view_x",
+                    "a"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1584,
-                "web_y": 1584,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_0db8e031890f4920bdaa7b33069e03c3",
-              "op": "variable.assign",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "target:0": "any",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "left_margin",
+                    "value"
+                  ],
+                  "to": [
+                    "view_x",
+                    "b"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 3300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "target_count": 1,
-              "name": "Set cutscene"
-            },
-            {
-              "id": "program_f62b7baf9b7b4c09be1e2ef1ce27d6ed",
-              "op": "value.literal",
-              "inputs": {
-                "value": null
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any"
+                {
+                  "from": [
+                    "world_left",
+                    "value"
+                  ],
+                  "to": [
+                    "horizontal_framing",
+                    "a"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 3168,
-                "web_y": 3168,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Value"
-            },
-            {
-              "id": "program_6217cfb9374d414f8de491f2a4b65cce",
-              "op": "property.reference",
-              "inputs": {
-                "property": "cutscene"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "view_x",
+                    "value"
+                  ],
+                  "to": [
+                    "horizontal_framing",
+                    "b"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 426,
-                "web_y": 426,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "cutscene"
-            },
-            {
-              "id": "program_4a92e43f03404fd18c2f1071069997f5",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "from": [
+                    "camera",
+                    "value"
+                  ],
+                  "to": [
+                    "camera_x",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1188,
-                "web_y": 1188,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_50b245cb9dbf4ed989306e4a93a9b62d",
-              "op": "control.evaluate",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "horizontal_framing",
+                    "value"
+                  ],
+                  "to": [
+                    "camera_x",
+                    "value"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Control flow",
-              "editor": {
-                "x": 3600,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              }
-            },
-            {
-              "id": "program_e22097d9be6c475299be4eeeac221407",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any"
+                {
+                  "from": [
+                    "zoom",
+                    "exec"
+                  ],
+                  "to": [
+                    "camera_x",
+                    "exec"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 600,
-                "y": 1016,
-                "web_y": 1016,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "Call enter stage",
-              "argument_count": 1
-            },
-            {
-              "id": "program_fd7f13b64de84331a29f2de636b576a5",
-              "op": "property.read",
-              "inputs": {
-                "property": "enter_stage"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "from": [
+                    "visible_height",
+                    "value"
+                  ],
+                  "to": [
+                    "vertical_framing",
+                    "a"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 1562,
-                "web_y": 1562,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get enter stage"
-            },
-            {
-              "id": "program_9b1de91e9e9b4f8598ff6f9a2530866f",
-              "op": "variable.read",
-              "inputs": {
-                "name": "game"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "from": [
+                    "vertical_framing",
+                    "value"
+                  ],
+                  "to": [
+                    "bottom_margin",
+                    "b"
+                  ]
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 1980,
-                "web_y": 1980,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "game"
-            },
-            {
-              "id": "program_fc77a6df34874355bedb9e1c32882eb5",
-              "op": "value.literal",
-              "inputs": {
-                "value": "hike"
-              },
-              "scope": "HouseWake.update",
-              "interface": {
-                "inputs": {
-                  "value": "string"
+                {
+                  "from": [
+                    "player_y",
+                    "value"
+                  ],
+                  "to": [
+                    "view_y",
+                    "a"
+                  ]
                 },
-                "outputs": {
-                  "value": "string"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 3432,
-                "web_y": 3432,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "hike"
-            },
-            {
-              "id": "program_22250100a7db4ec29d98b58539183e14",
-              "op": "function.define",
-              "inputs": {
-                "name": "draw"
-              },
-              "scope": "HouseWake",
-              "interface": {
-                "inputs": {
-                  "name": "string",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "bottom_margin",
+                    "value"
+                  ],
+                  "to": [
+                    "view_y",
+                    "b"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "body": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 600,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "draw",
-              "body_scope": "HouseWake.draw",
-              "decorator_count": 0,
-              "parameters": {
-                "positional_only": [],
-                "positional": [
-                  "self",
-                  "game",
-                  "canvas"
-                ],
-                "keyword_only": [],
-                "variadic": null,
-                "keywords": null
-              },
-              "default_count": 0,
-              "keyword_default_count": 0
-            },
-            {
-              "id": "program_32786919e27b4d36bb48a093a503655a",
-              "op": "control.if",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "condition": "boolean",
-                  "exec": "execution"
+                {
+                  "from": [
+                    "camera",
+                    "value"
+                  ],
+                  "to": [
+                    "camera_y",
+                    "entity"
+                  ]
                 },
-                "outputs": {
-                  "value": "any",
-                  "then": "execution",
-                  "exec": "execution"
-                }
-              },
-              "category": "Control flow",
-              "editor": {
-                "x": 900,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              }
-            },
-            {
-              "id": "program_e23a6d0211e5440998e24aa8dc851ddf",
-              "op": "logic.compare",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "operand:0": "any"
+                {
+                  "from": [
+                    "view_y",
+                    "value"
+                  ],
+                  "to": [
+                    "camera_y",
+                    "value"
+                  ]
                 },
-                "outputs": {
-                  "value": "boolean"
-                }
-              },
-              "category": "Logic",
-              "editor": {
-                "x": 600,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "comparisons": [
-                "less"
-              ],
-              "operand_count": 1
-            },
-            {
-              "id": "program_edf8241af63547469d8360b9363178ea",
-              "op": "property.read",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 284,
-                "web_y": 284,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get time"
-            },
-            {
-              "id": "program_5f4587357b1e48e7801bb13ced99c120",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_b246d52e52784246baa427b7aa80cd5a",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.85
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "value": "number"
-                },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 396,
-                "web_y": 396,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.85"
-            },
-            {
-              "id": "program_420dbe6815894260bcc04eadbfcff77e",
-              "op": "control.evaluate",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "value": "any",
-                  "exec": "execution"
-                },
-                "outputs": {
-                  "value": "any",
-                  "exec": "execution"
-                }
-              },
-              "category": "Control flow",
-              "editor": {
-                "x": 1500,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              }
-            },
-            {
-              "id": "program_5b2c71bb0d62481eba1c9e1f23ca0ecd",
-              "op": "function.invoke",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "function": "any",
-                  "argument:0": "any",
-                  "argument:1": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Functions",
-              "editor": {
-                "x": 1200,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "keyword_names": [],
-              "name": "Call tint",
-              "argument_count": 2
-            },
-            {
-              "id": "program_707e1fff75e74c1f8bc7441110e578c1",
-              "op": "property.read",
-              "inputs": {
-                "property": "tint"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get tint"
-            },
-            {
-              "id": "program_60c94d1224bb4820bf9482faff239a82",
-              "op": "variable.read",
-              "inputs": {
-                "name": "canvas"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "name": "string"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 132,
-                "web_y": 132,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "canvas"
-            },
-            {
-              "id": "program_e02e43e76ca246d294da2290801db493",
-              "op": "value.literal",
-              "inputs": {
-                "value": {
-                  "$tuple": [
-                    39,
-                    25,
-                    16
+                {
+                  "from": [
+                    "camera_x",
+                    "exec"
+                  ],
+                  "to": [
+                    "camera_y",
+                    "exec"
                   ]
                 }
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "value": "any"
-                },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 660,
-                "web_y": 660,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Color / 39, 25, 16"
+              ],
+              "variables": {}
             },
-            {
-              "id": "program_2d85c2f2c0104cd58bfa1984759859f1",
-              "op": "math.subtract",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
+            "update": {
+              "nodes": [
+                {
+                  "id": "entry",
+                  "op": "event.update",
+                  "name": "Update",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 132,
+                    "web_y": 132,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "number"
+                {
+                  "id": "self",
+                  "op": "entity.self",
+                  "name": "This entity",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 406,
+                    "web_y": 406,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "game",
+                  "op": "function.parameter",
+                  "name": "Game",
+                  "inputs": {
+                    "name": "game"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 274,
+                    "web_y": 274,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "time",
+                  "op": "entity.get",
+                  "name": "Time",
+                  "inputs": {
+                    "property": "time"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 284,
+                    "web_y": 284,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "next_time",
+                  "op": "math.add",
+                  "name": "Next time",
+                  "inputs": {},
+                  "editor": {
+                    "x": 600,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "advance_time",
+                  "op": "entity.set",
+                  "name": "Advance time",
+                  "inputs": {
+                    "property": "time"
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake_delay",
+                  "op": "math.subtract",
+                  "name": "Wake delay",
+                  "inputs": {
+                    "b": 0.5
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 284,
+                    "web_y": 284,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake_progress",
+                  "op": "math.divide",
+                  "name": "Wake progress",
+                  "inputs": {
+                    "b": 1.4
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 318,
+                    "web_y": 318,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake_fraction",
+                  "op": "math.clamp",
+                  "name": "Wake fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "fraction_squared",
+                  "op": "math.multiply",
+                  "name": "Fraction squared",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1500,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "twice_fraction",
+                  "op": "math.multiply",
+                  "name": "Twice fraction",
+                  "inputs": {
+                    "b": 2
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "smooth_factor",
+                  "op": "math.subtract",
+                  "name": "Smooth factor",
+                  "inputs": {
+                    "a": 3
+                  },
+                  "editor": {
+                    "x": 1800,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "smooth_wake",
+                  "op": "math.multiply",
+                  "name": "Smooth wake",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2100,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "sleep_remaining",
+                  "op": "math.subtract",
+                  "name": "Sleep remaining",
+                  "inputs": {
+                    "a": 1
+                  },
+                  "editor": {
+                    "x": 2400,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "player",
+                  "op": "entity.get",
+                  "name": "Player",
+                  "inputs": {
+                    "property": "player"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake",
+                  "op": "entity.set",
+                  "name": "Wake",
+                  "inputs": {
+                    "property": "sleep_amount"
+                  },
+                  "editor": {
+                    "x": 2700,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "stretch_time",
+                  "op": "math.multiply",
+                  "name": "Stretch time",
+                  "inputs": {
+                    "b": 2
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "stretch_wave",
+                  "op": "math.sin",
+                  "name": "Stretch wave",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": 186,
+                    "web_y": 186,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "stretch_amplitude",
+                  "op": "math.multiply",
+                  "name": "Stretch amplitude",
+                  "inputs": {
+                    "b": 0.035
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "stretch_tilt",
+                  "op": "math.multiply",
+                  "name": "Stretch tilt",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2700,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "stretch",
+                  "op": "entity.set",
+                  "name": "Stretch",
+                  "inputs": {
+                    "property": "tilt"
+                  },
+                  "editor": {
+                    "x": 3000,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake_finished",
+                  "op": "logic.greater_equal",
+                  "name": "Wake finished",
+                  "inputs": {
+                    "b": 2.2
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 426,
+                    "web_y": 426,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "finished",
+                  "op": "control.if",
+                  "name": "Finished",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3300,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "fully_awake",
+                  "op": "entity.set",
+                  "name": "Fully awake",
+                  "inputs": {
+                    "property": "sleep_amount",
+                    "value": 0
+                  },
+                  "editor": {
+                    "x": 3600,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "upright",
+                  "op": "entity.set",
+                  "name": "Upright",
+                  "inputs": {
+                    "property": "tilt",
+                    "value": 0
+                  },
+                  "editor": {
+                    "x": 3900,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "release_control",
+                  "op": "entity.set",
+                  "name": "Release control",
+                  "inputs": {
+                    "property": "cutscene",
+                    "value": null
+                  },
+                  "editor": {
+                    "x": 4200,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "enter_stage",
+                  "op": "entity.get",
+                  "name": "Enter stage",
+                  "inputs": {
+                    "property": "enter_stage"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "begin_hike_args",
+                  "op": "collection.pack",
+                  "name": "Begin hike args",
+                  "inputs": {
+                    "0": "hike"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  },
+                  "arity": 1,
+                  "output_type": "array"
+                },
+                {
+                  "id": "begin_hike",
+                  "op": "function.invoke",
+                  "name": "Begin hike",
+                  "inputs": {},
+                  "editor": {
+                    "x": 4500,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 900,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Subtract"
+              ],
+              "links": [
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "time",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "next_time",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "dt"
+                  ],
+                  "to": [
+                    "next_time",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "advance_time",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "next_time",
+                    "value"
+                  ],
+                  "to": [
+                    "advance_time",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "advance_time",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "wake_delay",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_delay",
+                    "value"
+                  ],
+                  "to": [
+                    "wake_progress",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_progress",
+                    "value"
+                  ],
+                  "to": [
+                    "wake_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "fraction_squared",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "fraction_squared",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "twice_fraction",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "twice_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "smooth_factor",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "fraction_squared",
+                    "value"
+                  ],
+                  "to": [
+                    "smooth_wake",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "smooth_factor",
+                    "value"
+                  ],
+                  "to": [
+                    "smooth_wake",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "smooth_wake",
+                    "value"
+                  ],
+                  "to": [
+                    "sleep_remaining",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "player",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "wake",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "sleep_remaining",
+                    "value"
+                  ],
+                  "to": [
+                    "wake",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "advance_time",
+                    "exec"
+                  ],
+                  "to": [
+                    "wake",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch_time",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "stretch_time",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch_wave",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "stretch_wave",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch_amplitude",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "stretch_amplitude",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch_tilt",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "sleep_remaining",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch_tilt",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "stretch_tilt",
+                    "value"
+                  ],
+                  "to": [
+                    "stretch",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake",
+                    "exec"
+                  ],
+                  "to": [
+                    "stretch",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "wake_finished",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "wake_finished",
+                    "value"
+                  ],
+                  "to": [
+                    "finished",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "stretch",
+                    "exec"
+                  ],
+                  "to": [
+                    "finished",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "fully_awake",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "finished",
+                    "then"
+                  ],
+                  "to": [
+                    "fully_awake",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "player",
+                    "value"
+                  ],
+                  "to": [
+                    "upright",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "fully_awake",
+                    "exec"
+                  ],
+                  "to": [
+                    "upright",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "release_control",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "upright",
+                    "exec"
+                  ],
+                  "to": [
+                    "release_control",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "game",
+                    "value"
+                  ],
+                  "to": [
+                    "enter_stage",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "enter_stage",
+                    "value"
+                  ],
+                  "to": [
+                    "begin_hike",
+                    "callback"
+                  ]
+                },
+                {
+                  "from": [
+                    "begin_hike_args",
+                    "value"
+                  ],
+                  "to": [
+                    "begin_hike",
+                    "arguments"
+                  ]
+                },
+                {
+                  "from": [
+                    "release_control",
+                    "exec"
+                  ],
+                  "to": [
+                    "begin_hike",
+                    "exec"
+                  ]
+                }
+              ],
+              "variables": {}
             },
-            {
-              "id": "program_e2f63553f9fe424ea44f8440cbe84ba9",
-              "op": "value.literal",
-              "inputs": {
-                "value": 1
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "value": "number"
+            "draw": {
+              "nodes": [
+                {
+                  "id": "entry",
+                  "op": "event.draw",
+                  "name": "Draw",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 792,
-                "web_y": 792,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "1"
-            },
-            {
-              "id": "program_f6f7dc39351e46eaba44dd12a7d7719c",
-              "op": "math.divide",
-              "inputs": {},
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "a": "any",
-                  "b": "any"
+                {
+                  "id": "self",
+                  "op": "entity.self",
+                  "name": "This entity",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 132,
+                    "web_y": 132,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Mathematics",
-              "editor": {
-                "x": 600,
-                "y": 142,
-                "web_y": 142,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Divide"
-            },
-            {
-              "id": "program_59791e40f32845d8b051cc9836aedca1",
-              "op": "property.read",
-              "inputs": {
-                "property": "time"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "property": "string",
-                  "object": "any"
+                {
+                  "id": "time",
+                  "op": "entity.get",
+                  "name": "Time",
+                  "inputs": {
+                    "property": "time"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "number"
-                }
-              },
-              "category": "Properties",
-              "editor": {
-                "x": 300,
-                "y": 0,
-                "web_y": 0,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Get time"
-            },
-            {
-              "id": "program_d2a45054aa7a4f03b68c6cb09e11bd00",
-              "op": "variable.read",
-              "inputs": {
-                "name": "self"
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "name": "string"
+                {
+                  "id": "opening",
+                  "op": "logic.less",
+                  "name": "Opening",
+                  "inputs": {
+                    "b": 0.85
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "any"
-                }
-              },
-              "category": "Variables",
-              "editor": {
-                "x": 0,
-                "y": 528,
-                "web_y": 528,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "Self"
-            },
-            {
-              "id": "program_998485a55479496c84a072375542cbf7",
-              "op": "value.literal",
-              "inputs": {
-                "value": 0.85
-              },
-              "scope": "HouseWake.draw",
-              "interface": {
-                "inputs": {
-                  "value": "number"
+                {
+                  "id": "eyes_closed",
+                  "op": "control.if",
+                  "name": "Eyes closed",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 },
-                "outputs": {
-                  "value": "number"
+                {
+                  "id": "fade_progress",
+                  "op": "math.divide",
+                  "name": "Fade progress",
+                  "inputs": {
+                    "b": 0.85
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "fade_opacity",
+                  "op": "math.subtract",
+                  "name": "Fade opacity",
+                  "inputs": {
+                    "a": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 142,
+                    "web_y": 142,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
+                },
+                {
+                  "id": "wake_fade",
+                  "op": "draw.tint",
+                  "name": "Wake fade",
+                  "inputs": {
+                    "color": [
+                      39,
+                      25,
+                      16
+                    ]
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 0,
+                    "web_y": 0,
+                    "native_layout": true,
+                    "web_layout": true
+                  }
                 }
-              },
-              "category": "Values",
-              "editor": {
-                "x": 0,
-                "y": 264,
-                "web_y": 264,
-                "native_layout": true,
-                "web_layout": true
-              },
-              "name": "0.85"
+              ],
+              "links": [
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "time",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "opening",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "opening",
+                    "value"
+                  ],
+                  "to": [
+                    "eyes_closed",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "eyes_closed",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "fade_progress",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "fade_progress",
+                    "value"
+                  ],
+                  "to": [
+                    "fade_opacity",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "fade_opacity",
+                    "value"
+                  ],
+                  "to": [
+                    "wake_fade",
+                    "alpha"
+                  ]
+                },
+                {
+                  "from": [
+                    "eyes_closed",
+                    "then"
+                  ],
+                  "to": [
+                    "wake_fade",
+                    "exec"
+                  ]
+                }
+              ],
+              "variables": {}
             }
-          ],
-          "links": [
-            {
-              "from": [
-                "program_fa0987e10d784603bcd5f2fd670749b5",
-                "value"
-              ],
-              "to": [
-                "program_5fd60a603b284a00b5a68af9fe9d7e6a",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_44feca0810924967b84fa24f0bbe8ebe",
-                "value"
-              ],
-              "to": [
-                "program_25d27f4f4a2d48199aba7ea929f0defb",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_25d27f4f4a2d48199aba7ea929f0defb",
-                "value"
-              ],
-              "to": [
-                "program_5fd60a603b284a00b5a68af9fe9d7e6a",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_9c2b20bdc2ad41048add62d1e3979752",
-                "body"
-              ],
-              "to": [
-                "program_5fd60a603b284a00b5a68af9fe9d7e6a",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_8799cf4428e54547b81c92a0095f1872",
-                "value"
-              ],
-              "to": [
-                "program_ecd108e4d0dc496e947cb172105fac53",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_dfbb4fa456ae494084b65fd8e2952d5b",
-                "value"
-              ],
-              "to": [
-                "program_efc77ffd1b69445c8fd90267d0e42f2b",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_efc77ffd1b69445c8fd90267d0e42f2b",
-                "value"
-              ],
-              "to": [
-                "program_ddd1b91752bc41d3bbba524ac4003933",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_ddd1b91752bc41d3bbba524ac4003933",
-                "value"
-              ],
-              "to": [
-                "program_ecd108e4d0dc496e947cb172105fac53",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_5fd60a603b284a00b5a68af9fe9d7e6a",
-                "exec"
-              ],
-              "to": [
-                "program_ecd108e4d0dc496e947cb172105fac53",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_b5942ca210ff4bda943895651b0f5b8e",
-                "value"
-              ],
-              "to": [
-                "program_3365d9f99629479ba76dd2d02e418b9a",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_42ae821bbdd940949c3144ff91311ced",
-                "value"
-              ],
-              "to": [
-                "program_6faff87e7f8c48fda90588001d6dd600",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_6faff87e7f8c48fda90588001d6dd600",
-                "value"
-              ],
-              "to": [
-                "program_d729fb99109447b6ab1d217011a75638",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_d729fb99109447b6ab1d217011a75638",
-                "value"
-              ],
-              "to": [
-                "program_3365d9f99629479ba76dd2d02e418b9a",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_ecd108e4d0dc496e947cb172105fac53",
-                "exec"
-              ],
-              "to": [
-                "program_3365d9f99629479ba76dd2d02e418b9a",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_59e2bb82ed164e9c9910d8078917d5f4",
-                "value"
-              ],
-              "to": [
-                "program_c6f97d4a34e9445683fcbb328d212248",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_1ab0c90da76a4fc4871f022f38dc3757",
-                "value"
-              ],
-              "to": [
-                "program_2c1c6bb69bf64221992bfdcac1adb176",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_2c1c6bb69bf64221992bfdcac1adb176",
-                "value"
-              ],
-              "to": [
-                "program_c6f97d4a34e9445683fcbb328d212248",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_503bb0ea42104d0fa4c9e02763992230",
-                "value"
-              ],
-              "to": [
-                "program_051fa56590ed4621817c163e8d9450ec",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_051fa56590ed4621817c163e8d9450ec",
-                "value"
-              ],
-              "to": [
-                "program_62e49dd9014c4dc29c20e5a477b1f413",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_62e49dd9014c4dc29c20e5a477b1f413",
-                "value"
-              ],
-              "to": [
-                "program_9b475b7ca10e4b2bbd45c5d20c084379",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_658a29d94637439c9b091036b8cf2e1a",
-                "value"
-              ],
-              "to": [
-                "program_813db5012dd44562bb50bfd7e410045f",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_813db5012dd44562bb50bfd7e410045f",
-                "value"
-              ],
-              "to": [
-                "program_6237f7702ab94c1fb9fe7f881afd0b8b",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_6237f7702ab94c1fb9fe7f881afd0b8b",
-                "value"
-              ],
-              "to": [
-                "program_618a060d565d4c2399deb74fec9b52a1",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_980bbffbc711459dac8aca03d51eef14",
-                "value"
-              ],
-              "to": [
-                "program_618a060d565d4c2399deb74fec9b52a1",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_618a060d565d4c2399deb74fec9b52a1",
-                "value"
-              ],
-              "to": [
-                "program_9b475b7ca10e4b2bbd45c5d20c084379",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_9b475b7ca10e4b2bbd45c5d20c084379",
-                "value"
-              ],
-              "to": [
-                "program_c6f97d4a34e9445683fcbb328d212248",
-                "argument:1"
-              ]
-            },
-            {
-              "from": [
-                "program_c6f97d4a34e9445683fcbb328d212248",
-                "value"
-              ],
-              "to": [
-                "program_85db8f2e2b46455591b60784b928d1cd",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_329f43b027324531865f11b51bd34f1b",
-                "value"
-              ],
-              "to": [
-                "program_6be20a8c19ec4bc9a17506a46540939b",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_6be20a8c19ec4bc9a17506a46540939b",
-                "value"
-              ],
-              "to": [
-                "program_8df3635b99164e63a4e73cc52be33116",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_8df3635b99164e63a4e73cc52be33116",
-                "value"
-              ],
-              "to": [
-                "program_85db8f2e2b46455591b60784b928d1cd",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_3365d9f99629479ba76dd2d02e418b9a",
-                "exec"
-              ],
-              "to": [
-                "program_85db8f2e2b46455591b60784b928d1cd",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_44d721fcdd254ceb9874526e2f50df2c",
-                "value"
-              ],
-              "to": [
-                "program_066c781da00f4824ba0ffbc94b35055f",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_066c781da00f4824ba0ffbc94b35055f",
-                "value"
-              ],
-              "to": [
-                "program_d73c076ee5154eb091c847a09db82b3e",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_d73c076ee5154eb091c847a09db82b3e",
-                "value"
-              ],
-              "to": [
-                "program_bbffe5dc728e4bed8255f0df0a1a37d5",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_721c7edfe9bd4459934ca22022745037",
-                "value"
-              ],
-              "to": [
-                "program_7a94ad27b83345a580df8cf28a1071a7",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_4f784ba05535474e8ab54106315dbdec",
-                "value"
-              ],
-              "to": [
-                "program_7a94ad27b83345a580df8cf28a1071a7",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_e42a8a309dca4059bd32e013f553cf4d",
-                "value"
-              ],
-              "to": [
-                "program_c3e6921c538e4f308e9036fcc8db89b5",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_c3e6921c538e4f308e9036fcc8db89b5",
-                "value"
-              ],
-              "to": [
-                "program_28e6b40516f54d48bbc902fe2dfb114d",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_28e6b40516f54d48bbc902fe2dfb114d",
-                "value"
-              ],
-              "to": [
-                "program_7502d7f620df41378816cc53b652da52",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_606d09cecc764fa79d0106955931d128",
-                "value"
-              ],
-              "to": [
-                "program_7502d7f620df41378816cc53b652da52",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_7502d7f620df41378816cc53b652da52",
-                "value"
-              ],
-              "to": [
-                "program_7a94ad27b83345a580df8cf28a1071a7",
-                "argument:1"
-              ]
-            },
-            {
-              "from": [
-                "program_7a94ad27b83345a580df8cf28a1071a7",
-                "value"
-              ],
-              "to": [
-                "program_bbffe5dc728e4bed8255f0df0a1a37d5",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_bbffe5dc728e4bed8255f0df0a1a37d5",
-                "value"
-              ],
-              "to": [
-                "program_9cc8b8e2553649148bab7a3465437097",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_24fcad1b8a6e4858aeb0a6530ab7483b",
-                "value"
-              ],
-              "to": [
-                "program_3b97b1e4468c4600a0b63cfc36263945",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_3b97b1e4468c4600a0b63cfc36263945",
-                "value"
-              ],
-              "to": [
-                "program_6b72791271a149a28ee58373505cd13d",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_6b72791271a149a28ee58373505cd13d",
-                "value"
-              ],
-              "to": [
-                "program_9cc8b8e2553649148bab7a3465437097",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_85db8f2e2b46455591b60784b928d1cd",
-                "exec"
-              ],
-              "to": [
-                "program_9cc8b8e2553649148bab7a3465437097",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_a9a1502b8d674a4483a37c8514617b28",
-                "body"
-              ],
-              "to": [
-                "program_9c2b20bdc2ad41048add62d1e3979752",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_1569aaaa5ef64a109e03b600395eb870",
-                "value"
-              ],
-              "to": [
-                "program_62e36ea170724f5e9be5e6af9f57c78c",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_62e36ea170724f5e9be5e6af9f57c78c",
-                "value"
-              ],
-              "to": [
-                "program_32942614f6db42cba89b6e6f84b532bb",
-                "target"
-              ]
-            },
-            {
-              "from": [
-                "program_f99ca0194ed042bfafa01596390ffeef",
-                "value"
-              ],
-              "to": [
-                "program_32942614f6db42cba89b6e6f84b532bb",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_13d2f58fafe941f389a56749e6e484ed",
-                "body"
-              ],
-              "to": [
-                "program_32942614f6db42cba89b6e6f84b532bb",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_a85ff5ba27724272ba7fc153284325c9",
-                "value"
-              ],
-              "to": [
-                "program_778bf4dd6ccb44f28de73784f1cfa9f7",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_2571e30f72fc4a408e4c8df75ed6168a",
-                "value"
-              ],
-              "to": [
-                "program_2424b2fe1f0d41f18ded138e0c010e91",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_2424b2fe1f0d41f18ded138e0c010e91",
-                "value"
-              ],
-              "to": [
-                "program_5e7d7d936e3f484a8169c965cd364a3b",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_a839154ec73744c39cc7e8c3df2e0b8c",
-                "value"
-              ],
-              "to": [
-                "program_5e7d7d936e3f484a8169c965cd364a3b",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_5e7d7d936e3f484a8169c965cd364a3b",
-                "value"
-              ],
-              "to": [
-                "program_266870e9e5ef4947a8d2ff53c0cfff7f",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_94454816d3324ce5bdb4ce63378867a9",
-                "value"
-              ],
-              "to": [
-                "program_266870e9e5ef4947a8d2ff53c0cfff7f",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_266870e9e5ef4947a8d2ff53c0cfff7f",
-                "value"
-              ],
-              "to": [
-                "program_778bf4dd6ccb44f28de73784f1cfa9f7",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_778bf4dd6ccb44f28de73784f1cfa9f7",
-                "value"
-              ],
-              "to": [
-                "program_67379b703fa74b129a076b9363440c54",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_1c03d48ee37643d4ac7e03bd576198dd",
-                "value"
-              ],
-              "to": [
-                "program_67379b703fa74b129a076b9363440c54",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_32942614f6db42cba89b6e6f84b532bb",
-                "exec"
-              ],
-              "to": [
-                "program_67379b703fa74b129a076b9363440c54",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_299e25aaa7ad491680b6a53bbb0c3bda",
-                "value"
-              ],
-              "to": [
-                "program_ff8fd8d123d947eea3da3992c7fa8604",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_a161e07d70ec4253a3ff2addc56215e0",
-                "value"
-              ],
-              "to": [
-                "program_ff8fd8d123d947eea3da3992c7fa8604",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_ff8fd8d123d947eea3da3992c7fa8604",
-                "value"
-              ],
-              "to": [
-                "program_f75a1bf6d0f2472eb4c7aebbfb9c6db6",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_d07a7028314f48faa32d9a291f87050a",
-                "value"
-              ],
-              "to": [
-                "program_b4c2d07b357f486fb00e4774b74c3e30",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_b4c2d07b357f486fb00e4774b74c3e30",
-                "value"
-              ],
-              "to": [
-                "program_e789b0b9d9ab4030b90e806e5c98c38d",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_e789b0b9d9ab4030b90e806e5c98c38d",
-                "value"
-              ],
-              "to": [
-                "program_f75a1bf6d0f2472eb4c7aebbfb9c6db6",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_67379b703fa74b129a076b9363440c54",
-                "exec"
-              ],
-              "to": [
-                "program_f75a1bf6d0f2472eb4c7aebbfb9c6db6",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_4312cfa84e694a3cad63fc11001b8359",
-                "value"
-              ],
-              "to": [
-                "program_ef63a721188b45c0845d6d40502cc79e",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_ef63a721188b45c0845d6d40502cc79e",
-                "value"
-              ],
-              "to": [
-                "program_c8a5bfe705814b0091a7e95dd095fc60",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_237e56e46e2b4673bf37733d95519426",
-                "value"
-              ],
-              "to": [
-                "program_56394797bb444abbbcf4df4bf1549205",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_56394797bb444abbbcf4df4bf1549205",
-                "value"
-              ],
-              "to": [
-                "program_9c1b7404fb0444088e2d548c20757667",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_36613dd414204e368c919fe65119c5c6",
-                "value"
-              ],
-              "to": [
-                "program_9c1b7404fb0444088e2d548c20757667",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_9c1b7404fb0444088e2d548c20757667",
-                "value"
-              ],
-              "to": [
-                "program_c8a5bfe705814b0091a7e95dd095fc60",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_c8a5bfe705814b0091a7e95dd095fc60",
-                "value"
-              ],
-              "to": [
-                "program_68f8b114cd2c4359bb8e619fcfa73eac",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_b9323e0827944bffb8cc7327efc259f5",
-                "value"
-              ],
-              "to": [
-                "program_68f8b114cd2c4359bb8e619fcfa73eac",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_68f8b114cd2c4359bb8e619fcfa73eac",
-                "value"
-              ],
-              "to": [
-                "program_5c22287977964a87bfcf11be954ee91c",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_a60306f72ed54f9b91d0fba9532833db",
-                "value"
-              ],
-              "to": [
-                "program_cc6aa169adf9485a8d8995b7f04b04b3",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_a5804460e797433eb2814412770a4110",
-                "value"
-              ],
-              "to": [
-                "program_cc6aa169adf9485a8d8995b7f04b04b3",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_cc6aa169adf9485a8d8995b7f04b04b3",
-                "value"
-              ],
-              "to": [
-                "program_5c22287977964a87bfcf11be954ee91c",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_5c22287977964a87bfcf11be954ee91c",
-                "value"
-              ],
-              "to": [
-                "program_3d3e91cd22a144a4a9249aaad53c807b",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_0817aa71f33c4d7f8ecbbebc9fb63503",
-                "value"
-              ],
-              "to": [
-                "program_4362ffc07bf44b8ebba1f8466939de6b",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_4362ffc07bf44b8ebba1f8466939de6b",
-                "value"
-              ],
-              "to": [
-                "program_513c807e363142d3b8eb12429d77f7bb",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_513c807e363142d3b8eb12429d77f7bb",
-                "value"
-              ],
-              "to": [
-                "program_3d3e91cd22a144a4a9249aaad53c807b",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_f75a1bf6d0f2472eb4c7aebbfb9c6db6",
-                "exec"
-              ],
-              "to": [
-                "program_3d3e91cd22a144a4a9249aaad53c807b",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_45421beff5af41829a5243b435297160",
-                "value"
-              ],
-              "to": [
-                "program_69b48db0ff324041bec0430f40c34180",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_69b48db0ff324041bec0430f40c34180",
-                "value"
-              ],
-              "to": [
-                "program_1090f93d60bf4400810bca3a074c9209",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_671e248a12d74c439439b6f4007d953c",
-                "value"
-              ],
-              "to": [
-                "program_1090f93d60bf4400810bca3a074c9209",
-                "operand:0"
-              ]
-            },
-            {
-              "from": [
-                "program_1090f93d60bf4400810bca3a074c9209",
-                "value"
-              ],
-              "to": [
-                "program_ec2c0239981743a5a350fc99df42e304",
-                "condition"
-              ]
-            },
-            {
-              "from": [
-                "program_c371142bd6b04083b6475f84b4016d7d",
-                "value"
-              ],
-              "to": [
-                "program_9ecaa455c6e547ea9bd2fb136a59d383",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_856dacfeae9a49dbb0c144c2b6bbb74d",
-                "value"
-              ],
-              "to": [
-                "program_9ac1a7b703a64b4b9358dc369cdcbd44",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_9ac1a7b703a64b4b9358dc369cdcbd44",
-                "value"
-              ],
-              "to": [
-                "program_4f7889adc5f643b7846f2ac64d545c47",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_4f7889adc5f643b7846f2ac64d545c47",
-                "value"
-              ],
-              "to": [
-                "program_9ecaa455c6e547ea9bd2fb136a59d383",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_ec2c0239981743a5a350fc99df42e304",
-                "then"
-              ],
-              "to": [
-                "program_9ecaa455c6e547ea9bd2fb136a59d383",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_77a2555a9e4f47b8b72af2d3c5816053",
-                "value"
-              ],
-              "to": [
-                "program_863cef10623a4bf1870a335d6f442485",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_853436fcfa874e35856ca20e9ea529da",
-                "value"
-              ],
-              "to": [
-                "program_f54f4d27456a4e80b6b290a8b0a27efe",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_f54f4d27456a4e80b6b290a8b0a27efe",
-                "value"
-              ],
-              "to": [
-                "program_da0acc8f5cd943778db54925b771c443",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_da0acc8f5cd943778db54925b771c443",
-                "value"
-              ],
-              "to": [
-                "program_863cef10623a4bf1870a335d6f442485",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_9ecaa455c6e547ea9bd2fb136a59d383",
-                "exec"
-              ],
-              "to": [
-                "program_863cef10623a4bf1870a335d6f442485",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_f62b7baf9b7b4c09be1e2ef1ce27d6ed",
-                "value"
-              ],
-              "to": [
-                "program_0db8e031890f4920bdaa7b33069e03c3",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_4a92e43f03404fd18c2f1071069997f5",
-                "value"
-              ],
-              "to": [
-                "program_6217cfb9374d414f8de491f2a4b65cce",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_6217cfb9374d414f8de491f2a4b65cce",
-                "value"
-              ],
-              "to": [
-                "program_0db8e031890f4920bdaa7b33069e03c3",
-                "target:0"
-              ]
-            },
-            {
-              "from": [
-                "program_863cef10623a4bf1870a335d6f442485",
-                "exec"
-              ],
-              "to": [
-                "program_0db8e031890f4920bdaa7b33069e03c3",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_9b1de91e9e9b4f8598ff6f9a2530866f",
-                "value"
-              ],
-              "to": [
-                "program_fd7f13b64de84331a29f2de636b576a5",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_fd7f13b64de84331a29f2de636b576a5",
-                "value"
-              ],
-              "to": [
-                "program_e22097d9be6c475299be4eeeac221407",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_fc77a6df34874355bedb9e1c32882eb5",
-                "value"
-              ],
-              "to": [
-                "program_e22097d9be6c475299be4eeeac221407",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_e22097d9be6c475299be4eeeac221407",
-                "value"
-              ],
-              "to": [
-                "program_50b245cb9dbf4ed989306e4a93a9b62d",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_0db8e031890f4920bdaa7b33069e03c3",
-                "exec"
-              ],
-              "to": [
-                "program_50b245cb9dbf4ed989306e4a93a9b62d",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_3d3e91cd22a144a4a9249aaad53c807b",
-                "exec"
-              ],
-              "to": [
-                "program_ec2c0239981743a5a350fc99df42e304",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_9c2b20bdc2ad41048add62d1e3979752",
-                "exec"
-              ],
-              "to": [
-                "program_13d2f58fafe941f389a56749e6e484ed",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_5f4587357b1e48e7801bb13ced99c120",
-                "value"
-              ],
-              "to": [
-                "program_edf8241af63547469d8360b9363178ea",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_edf8241af63547469d8360b9363178ea",
-                "value"
-              ],
-              "to": [
-                "program_e23a6d0211e5440998e24aa8dc851ddf",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_b246d52e52784246baa427b7aa80cd5a",
-                "value"
-              ],
-              "to": [
-                "program_e23a6d0211e5440998e24aa8dc851ddf",
-                "operand:0"
-              ]
-            },
-            {
-              "from": [
-                "program_e23a6d0211e5440998e24aa8dc851ddf",
-                "value"
-              ],
-              "to": [
-                "program_32786919e27b4d36bb48a093a503655a",
-                "condition"
-              ]
-            },
-            {
-              "from": [
-                "program_60c94d1224bb4820bf9482faff239a82",
-                "value"
-              ],
-              "to": [
-                "program_707e1fff75e74c1f8bc7441110e578c1",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_707e1fff75e74c1f8bc7441110e578c1",
-                "value"
-              ],
-              "to": [
-                "program_5b2c71bb0d62481eba1c9e1f23ca0ecd",
-                "function"
-              ]
-            },
-            {
-              "from": [
-                "program_e02e43e76ca246d294da2290801db493",
-                "value"
-              ],
-              "to": [
-                "program_5b2c71bb0d62481eba1c9e1f23ca0ecd",
-                "argument:0"
-              ]
-            },
-            {
-              "from": [
-                "program_e2f63553f9fe424ea44f8440cbe84ba9",
-                "value"
-              ],
-              "to": [
-                "program_2d85c2f2c0104cd58bfa1984759859f1",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_d2a45054aa7a4f03b68c6cb09e11bd00",
-                "value"
-              ],
-              "to": [
-                "program_59791e40f32845d8b051cc9836aedca1",
-                "object"
-              ]
-            },
-            {
-              "from": [
-                "program_59791e40f32845d8b051cc9836aedca1",
-                "value"
-              ],
-              "to": [
-                "program_f6f7dc39351e46eaba44dd12a7d7719c",
-                "a"
-              ]
-            },
-            {
-              "from": [
-                "program_998485a55479496c84a072375542cbf7",
-                "value"
-              ],
-              "to": [
-                "program_f6f7dc39351e46eaba44dd12a7d7719c",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_f6f7dc39351e46eaba44dd12a7d7719c",
-                "value"
-              ],
-              "to": [
-                "program_2d85c2f2c0104cd58bfa1984759859f1",
-                "b"
-              ]
-            },
-            {
-              "from": [
-                "program_2d85c2f2c0104cd58bfa1984759859f1",
-                "value"
-              ],
-              "to": [
-                "program_5b2c71bb0d62481eba1c9e1f23ca0ecd",
-                "argument:1"
-              ]
-            },
-            {
-              "from": [
-                "program_5b2c71bb0d62481eba1c9e1f23ca0ecd",
-                "value"
-              ],
-              "to": [
-                "program_420dbe6815894260bcc04eadbfcff77e",
-                "value"
-              ]
-            },
-            {
-              "from": [
-                "program_32786919e27b4d36bb48a093a503655a",
-                "then"
-              ],
-              "to": [
-                "program_420dbe6815894260bcc04eadbfcff77e",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_22250100a7db4ec29d98b58539183e14",
-                "body"
-              ],
-              "to": [
-                "program_32786919e27b4d36bb48a093a503655a",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_13d2f58fafe941f389a56749e6e484ed",
-                "exec"
-              ],
-              "to": [
-                "program_22250100a7db4ec29d98b58539183e14",
-                "exec"
-              ]
-            },
-            {
-              "from": [
-                "program_d494af7e48484232b7141ce28c9ae15d",
-                "body"
-              ],
-              "to": [
-                "program_a9a1502b8d674a4483a37c8514617b28",
-                "exec"
-              ]
-            }
-          ],
-          "groups": {
-            "HouseWake": "program_a9a1502b8d674a4483a37c8514617b28",
-            "HouseWake.__init__": "program_9c2b20bdc2ad41048add62d1e3979752",
-            "HouseWake.update": "program_13d2f58fafe941f389a56749e6e484ed",
-            "HouseWake.draw": "program_22250100a7db4ec29d98b58539183e14"
-          },
-          "views": {},
-          "editor": {
-            "readable_views": 2
           }
         },
         "editor": {

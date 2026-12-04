@@ -2,9 +2,9 @@ import unittest
 from unittest.mock import Mock
 
 from engine.effects import bubble_system, dust_system, ember_system, rain_impact, rain_system
-from entities import Volcano
+from engine.entities import Volcano
 from game import Game
-from entities import Bubble, Particle
+from engine.entities import Bubble, Particle
 from engine.particles import ParticleSystem
 
 

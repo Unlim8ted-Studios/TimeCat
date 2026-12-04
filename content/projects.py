@@ -23,7 +23,7 @@ def activate(root):
             __import__("sys").modules.pop(name,None)
             import levels
             if hasattr(levels,name.rsplit(".",1)[1]):delattr(levels,name.rsplit(".",1)[1])
-    import entities
+    import engine.entities as entities
     content.modules.load_entities(vars(entities))
     import importlib,sys
     for name in ('engine.particles','engine.effects','engine.softlock','engine.mechanics','editor.level_data','content.campaign','game'):

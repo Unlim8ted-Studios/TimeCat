@@ -37,10 +37,17 @@ class ProgramConversionTests(unittest.TestCase):
         for name,expected in references.items():
             path,_,library=name.partition('#')
             data=read(ROOT/path)
-            if library:data=data['libraries'][library]
+            if library:
+                from content.modules import library_document
+                data=library_document(data,library)
+            if data['kind']=='entity_index':
+                self.assertNotIn('logic',data)
+                self.assertTrue(data['definitions'])
+                self.assertTrue(data['imports'])
+                continue
             if data.get('blueprint'):
                 self.assertNotIn('logic',data);self.assertIn(data['blueprint']['authoring'],('manual','shared_template'));continue
-            if data.get('authoring',{}).get('method')=='manual' and data['kind']=='level':
+            if data.get('authoring',{}).get('method')=='manual' and data['kind'] in ('level','library'):
                 self.assertNotIn('logic',data)
                 from compiler.generate import module_tree
                 compile(module_tree(data),name,'exec')
@@ -77,7 +84,7 @@ class ProgramConversionTests(unittest.TestCase):
 
     def test_two_plate_and_opens_door_only_when_both_pressed(self):
         from types import SimpleNamespace
-        from entities import Door
+        from engine.entities import Door
         from content.examples import graph,node,link
         from tools.tests.test_timecat import world,callback
         game,scene,puzzle=world();puzzle.timeline='moss';puzzle.signal=lambda name:False

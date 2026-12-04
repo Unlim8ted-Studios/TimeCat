@@ -93,4 +93,29 @@ Use the searchable node palette to find operations by name or category. The foll
 
 ## Rules for using nodes
 
+**Local Get, Set and Append** hold temporary values for one graph invocation.
+Use them to collect sampled points or intermediate drawing values. Local Append
+creates a new list, so it does not change an entity's source array. These values
+are discarded when the function returns; persistent gameplay state still belongs
+in entity properties or ordinary variables. Draw graphs can use locals but cannot
+write gameplay state.
+
+**Draw Local** draws its body using a translated and scaled coordinate space.
+**Draw Transform** rotates and scales around a pivot. **Ellipse** takes a center
+and two radii. **Solve Limb** exposes the existing two-segment IK solver, returning
+the knee and paw positions for ordinary drawing or animation nodes.
+**Rig Point** transforms an entity's local rig coordinate into a world position,
+so an animated object can follow a mouth or another existing rig target.
+
+**Switch** chooses one named execution output from a string value, with a
+Default output for other values. Use **Edit named cases** in its inspector to
+add cases. Connected cases must be disconnected before removal; editing this
+list preserves the remaining wires. It is useful for named cutscene phases or
+an entity's appearance variants.
+
+Authored helper functions expose named parameters and reusable graphs inside
+their owning content file. Open **Helper graphs**, then **Graph groups**, to edit
+one. Function Call can call another authored helper by its library and function
+name, while retaining the caller's drawing context and restrictions.
+
 Data outputs describe values; execution outputs initiate actions. Keep Draw graphs free of gameplay state changes. Use explicit state and feedback nodes instead of circular data connections. Use named actions rather than hardcoded input keys when possible, and ensure time-travel and checkpoint behavior matches the intended persistence settings.

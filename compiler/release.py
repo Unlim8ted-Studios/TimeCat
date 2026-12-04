@@ -108,7 +108,7 @@ def run():
     text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.native import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
     main.write_text(text,encoding="utf-8")
     manifest={"version":1,"editor":{"allow_official_project":False},"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
-              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
+              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","compiler/pure_graphs.py","compiler/library_graphs.py","content/modules.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
               "public_entities":[read(Path(root)/'assets/entities'/filename).get("public",{"name":read(Path(root)/'assets/entities'/filename)["id"]}) for filename in read(Path(root)/'assets/entities/_index.timecat')["definitions"]]}
     (work_root(destination)/"plan.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     return source,manifest

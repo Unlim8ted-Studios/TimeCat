@@ -7,11 +7,19 @@ import sys
 from content.files import ROOT, ENGINE_ROOT, install_root, read
 
 LIBRARIES = {
-    "story_chase": 'assets/levels/_story_chase.timecat', "story_distrust": 'assets/levels/_story_distrust.timecat',
-    "story_finale": 'assets/levels/_story_finale.timecat', "story_art": 'assets/levels/_story_art.timecat',
+    "story_chase": 'assets/levels/level20.timecat', "story_distrust": 'assets/levels/level24.timecat',
+    "story_finale": 'assets/levels/level38.timecat', "story_art": 'assets/levels/level38.timecat',
     "rat_poses": 'assets/entities/actors/rat.timecat', "vents": 'assets/entities/scenery/vent.timecat',
     "timelapse": 'assets/entities/actors/cat.timecat',
 }
+
+
+def library_document(owner,name):
+    library=owner.get('libraries',{}).get(name)
+    if library is None:return owner
+    definitions=[node for node in owner.get('graph',{}).get('nodes',[]) if node.get('export_module')==name]
+    if not definitions:return library
+    return {**library,'graph':{**library.get('graph',{}),'nodes':definitions,'links':[]}}
 
 
 class NodeModuleLoader(importlib.abc.Loader):
@@ -24,13 +32,24 @@ class NodeModuleLoader(importlib.abc.Loader):
         from content.cache import compiled
         def tree():
             data=read(self.path)
-            return module_tree(data.get('libraries',{}).get(self.name,data))
+            return module_tree(library_document(data,self.name))
         code = compiled([self.path],tree, str(self.path)+'#'+self.name)
         exec(code, module.__dict__)
 
 
+class LevelPackageLoader(importlib.abc.Loader):
+    """Compatibility namespace; level data and coordination live elsewhere."""
+    def create_module(self,spec):return None
+    def exec_module(self,module):
+        from engine import scenes
+        for name in ('level_handlers','create_session','current_level','start_scene'):
+            setattr(module,name,getattr(scenes,name))
+
+
 class NodeModuleFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
+        if fullname=='levels':
+            return importlib.util.spec_from_loader(fullname,LevelPackageLoader(),is_package=True)
         if fullname in LIBRARIES:
             source = ROOT / LIBRARIES[fullname]
             if not source.exists():source=ENGINE_ROOT/LIBRARIES[fullname]

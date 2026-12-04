@@ -39,2917 +39,6 @@
       "seed": 3378
     }
   },
-  "logic": {
-    "format": "timecat.program",
-    "version": 1,
-    "root": "program_7b71784f010740ebaa8861ccb0a515fa",
-    "root_kind": "module",
-    "nodes": [
-      {
-        "id": "program_7b71784f010740ebaa8861ccb0a515fa",
-        "op": "control.entry",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {},
-          "outputs": {
-            "body": "execution"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_4b309d8c794f442db09f9d064db63f57",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_154ddbf4c67d4641aad13db02b64cee3",
-        "op": "value.literal",
-        "inputs": {
-          "value": "Empty chase section 4; fill its puzzles in the editor."
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Empty chase section 4; fill its puzzles in th"
-      },
-      {
-        "id": "program_001df7ef92384915880941f01d21521b",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "editor.level_data",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "load_level",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_dc10ba8fccda4ffdb9283da934208945",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "engine.mechanics",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "PuzzleLevel",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_890ca99d6d3448658a22d807102880cd",
-        "op": "function.define",
-        "inputs": {
-          "name": "build"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "build",
-        "body_scope": "build",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "document"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_3689901018674111abf7e97af24dc325",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 230,
-          "web_y": 230,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1
-      },
-      {
-        "id": "program_eef0067d960a4bc8bdc6e643c014515c",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "load level",
-        "argument_count": 3
-      },
-      {
-        "id": "program_5d2f452c6a094dc88291a102532ea126",
-        "op": "variable.read",
-        "inputs": {
-          "name": "load_level"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "load level"
-      },
-      {
-        "id": "program_0999f010e9af4f018dd3b87f94027070",
-        "op": "property.read",
-        "inputs": {
-          "property": "puzzles"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get puzzles"
-      },
-      {
-        "id": "program_5cf28c5e6f49413c8e1e7ba30dff8bbd",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_a196dbc22bb94d81b8079e435cdd4d77",
-        "op": "variable.read",
-        "inputs": {
-          "name": "document"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1320,
-          "web_y": 1320,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "document"
-      },
-      {
-        "id": "program_c9b0213a8d31462ea393eeff0c8c2b10",
-        "op": "value.literal",
-        "inputs": {
-          "value": "rat_chase_4"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1716,
-          "web_y": 1716,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "rat_chase_4"
-      },
-      {
-        "id": "program_86b964616d34469dbe2c3faa1f2a246f",
-        "op": "collection.unpack_tuple",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "item:0": "any",
-            "item:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 710,
-          "web_y": 710,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "item_count": 2
-      },
-      {
-        "id": "program_5e21d7a6752c4fd4adf1cd667501582a",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_09926777ff7c40c7ab3e705ef1c71963",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "_"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "_"
-      },
-      {
-        "id": "program_d2e178da55b44b6aa4a19154d97dc715",
-        "op": "function.return",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_21150c2f817a41289b6fab24de6473b6",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any",
-            "argument:3": "any",
-            "argument:4": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "PuzzleLevel",
-        "argument_count": 5
-      },
-      {
-        "id": "program_6fd9360727d142c580b36264a36d61f5",
-        "op": "variable.read",
-        "inputs": {
-          "name": "PuzzleLevel"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "PuzzleLevel"
-      },
-      {
-        "id": "program_d26c4d03d2dd4913aceb0461438ce3ce",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 852,
-          "web_y": 852,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_c1a4f4c2d55d469984d7262904449ac2",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1584,
-          "web_y": 1584,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_9be6812dc9f247b3a006baf5d00f57e1",
-        "op": "value.literal",
-        "inputs": {
-          "value": "name"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1188,
-          "web_y": 1188,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "name"
-      },
-      {
-        "id": "program_4db363707a354b338a6290500bfe891a",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_32f08a36fec6466eb4a17ac5ea517bbb",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_fadf2d99a1fb42cdb109edc566fcc19c",
-        "op": "value.literal",
-        "inputs": {
-          "value": "left"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 2244,
-          "web_y": 2244,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "left"
-      },
-      {
-        "id": "program_0d065a4a4e1840f8ae083d05397998a9",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_cab40798fb0d437984caa83d3b0bb388",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1848,
-          "web_y": 1848,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_b1017ee2201942e38d69abf8a0149c1b",
-        "op": "value.literal",
-        "inputs": {
-          "value": "right"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1452,
-          "web_y": 1452,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "right"
-      },
-      {
-        "id": "program_3d8856cdfd3e4df18a3bd5efbbc7d8af",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7fa1f213f8c4453fb427b3476012a1e6",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_93d43998f8a54e1e999ae11dd2b0e15e",
-        "op": "value.literal",
-        "inputs": {
-          "value": "floor"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1056,
-          "web_y": 1056,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "floor"
-      },
-      {
-        "id": "program_9974ba2b61214653ae9f631c2644a444",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "tuple",
-        "argument_count": 1
-      },
-      {
-        "id": "program_d46b0c08d7c94cf183299019fee332f9",
-        "op": "variable.read",
-        "inputs": {
-          "name": "tuple"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1980,
-          "web_y": 1980,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "tuple"
-      },
-      {
-        "id": "program_58e919c0668e435781d746db09942173",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 568,
-          "web_y": 568,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_e390bb2b857c4e0aa2d2891d997b83e3",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 2112,
-          "web_y": 2112,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_1bbac87c04c24fd69d462a2df0a8c1a8",
-        "op": "value.literal",
-        "inputs": {
-          "value": "checkpoint"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "checkpoint"
-      },
-      {
-        "id": "program_c4d942d9c7e648bb9854152c171bda3b",
-        "op": "function.define",
-        "inputs": {
-          "name": "update_game"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update game",
-        "body_scope": "update_game",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "game",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_4e4ba67d23e34d77ba25fe5ae6e914a0",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7ebf82f7792a4a14ae2ea45e3532ebeb",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call update",
-        "argument_count": 2
-      },
-      {
-        "id": "program_b7fff9580f5444a4a1bbccc59cd42137",
-        "op": "property.read",
-        "inputs": {
-          "property": "update"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get update"
-      },
-      {
-        "id": "program_4431f9d1f82b44e0947a468e5b86eedd",
-        "op": "property.read",
-        "inputs": {
-          "property": "dungeon"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get dungeon"
-      },
-      {
-        "id": "program_b32f3119089c4c51bc3fef03fe290f66",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_d4146722406e4f2789ef27a8475f1094",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_a27db01705ff415888041004433c6ce7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      },
-      {
-        "id": "program_e2b712424b4e46aa8533257d943596e7",
-        "op": "function.define",
-        "inputs": {
-          "name": "update_camera"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1800,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update camera",
-        "body_scope": "update_camera",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "game",
-            "camera",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_06005d79dfd1464d8e4e387d14bbb097",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "engine.helpers",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "follow_camera",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_f1dacf23e5d74815b66dce783a0a7ec7",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_3c22147965314ebe8870678004e5e627",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "follow camera",
-        "argument_count": 3
-      },
-      {
-        "id": "program_8a9cded9eaeb424b993a0b5cc713d526",
-        "op": "variable.read",
-        "inputs": {
-          "name": "follow_camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 406,
-          "web_y": 406,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "follow camera"
-      },
-      {
-        "id": "program_b75eab51a68e40be85e87fca08566d33",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 538,
-          "web_y": 538,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_4eeb869641594a8ebc99669b630f5181",
-        "op": "variable.read",
-        "inputs": {
-          "name": "camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "camera"
-      },
-      {
-        "id": "program_7f96f33301924e4a8716eeb7611f34a7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 274,
-          "web_y": 274,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      },
-      {
-        "id": "program_f49a348a248740dd905cb6f19e700663",
-        "op": "function.define",
-        "inputs": {
-          "name": "reset"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 2100,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "reset",
-        "body_scope": "reset",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "game"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_b3ed7813e8534acbb7412b51d2906211",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_4a0bc1815d1d4fe1ab0d5864684c98a4",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "function": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call reset checkpoint",
-        "argument_count": 0
-      },
-      {
-        "id": "program_ef8c7f900b664cd188fefed80b92f4ad",
-        "op": "property.read",
-        "inputs": {
-          "property": "reset_checkpoint"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get reset checkpoint"
-      },
-      {
-        "id": "program_6ba863ac09da497baa1862e75e319065",
-        "op": "property.read",
-        "inputs": {
-          "property": "chase"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get chase"
-      },
-      {
-        "id": "program_58e91330c640429b8f7153bdd7d1299d",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_ba1c0b3ca46c4bb48ecc0cc4036c911e",
-        "op": "function.define",
-        "inputs": {
-          "name": "start"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 2400,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "start",
-        "body_scope": "start",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "game"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_6634e7f22e0340348ae8b35d8050c665",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set scene"
-      },
-      {
-        "id": "program_f219d49b382a47d5bbaa2f2a37702604",
-        "op": "property.read",
-        "inputs": {
-          "property": "dungeon"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 568,
-          "web_y": 568,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get dungeon"
-      },
-      {
-        "id": "program_68cd2baffda14f26a47cbc84ddca87e2",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_ed6804dc3f624852a6bd70580e5ab2f9",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 1056,
-          "web_y": 1056,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_368badd259c54b3d8b8317689fe6e5b4",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7267d5f88404412f87a5fd1a26fb7e15",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 306,
-          "web_y": 306,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call preview level",
-        "argument_count": 2
-      },
-      {
-        "id": "program_bf7103158c854ceea4d2ebe65bff3303",
-        "op": "property.read",
-        "inputs": {
-          "property": "preview_level"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get preview level"
-      },
-      {
-        "id": "program_3417dc0ff07643409e7c1a4293aec872",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_7f88046b274c4ca2a3be1c5f32443f6f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_293fe8fe55f448ac969d0a8cdf0231ea",
-        "op": "value.literal",
-        "inputs": {
-          "value": "rat_chase_4"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "rat_chase_4"
-      },
-      {
-        "id": "program_33e5a5942f174aea8a91f963769471c6",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_bab0c6efca9347ce83ad1aa1be97ffe2",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 274,
-          "web_y": 274,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call reset level",
-        "argument_count": 2
-      },
-      {
-        "id": "program_16e9fca619c64cbbbff047e702c4eaa4",
-        "op": "property.read",
-        "inputs": {
-          "property": "reset_level"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get reset level"
-      },
-      {
-        "id": "program_6130cd2791b4407b9f4c2ea7031a1c62",
-        "op": "property.read",
-        "inputs": {
-          "property": "puzzles"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get puzzles"
-      },
-      {
-        "id": "program_2ce227954b2845388941c6bf94b6a071",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_d50f879e20524c17bce567c763fc3c49",
-        "op": "property.read",
-        "inputs": {
-          "property": "active_data"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get active data"
-      },
-      {
-        "id": "program_9f60d2337da14d2e8d3dee8121257031",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_e6717189973d4c93a8c9054886a09585",
-        "op": "value.literal",
-        "inputs": {
-          "value": "moss"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "moss"
-      },
-      {
-        "id": "program_fe6c6939789f43e19cf11b825ae7e5ca",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_b898d037883143548cc1cdbb83e49bcb",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "function": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 900,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call begin chase",
-        "argument_count": 0
-      },
-      {
-        "id": "program_7f60d25c08094fa09cb1895016fe4234",
-        "op": "property.read",
-        "inputs": {
-          "property": "begin_chase"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 600,
-          "y": 470,
-          "web_y": 470,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get begin chase"
-      },
-      {
-        "id": "program_77df97f03b5945e7982db6ef0d82ecd2",
-        "op": "property.read",
-        "inputs": {
-          "property": "chase"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get chase"
-      },
-      {
-        "id": "program_7c4c37ad653f454995510b7a635e5f63",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "start",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      }
-    ],
-    "links": [
-      {
-        "from": [
-          "program_154ddbf4c67d4641aad13db02b64cee3",
-          "value"
-        ],
-        "to": [
-          "program_4b309d8c794f442db09f9d064db63f57",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_7b71784f010740ebaa8861ccb0a515fa",
-          "body"
-        ],
-        "to": [
-          "program_4b309d8c794f442db09f9d064db63f57",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_4b309d8c794f442db09f9d064db63f57",
-          "exec"
-        ],
-        "to": [
-          "program_001df7ef92384915880941f01d21521b",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_001df7ef92384915880941f01d21521b",
-          "exec"
-        ],
-        "to": [
-          "program_dc10ba8fccda4ffdb9283da934208945",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_5d2f452c6a094dc88291a102532ea126",
-          "value"
-        ],
-        "to": [
-          "program_eef0067d960a4bc8bdc6e643c014515c",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_5cf28c5e6f49413c8e1e7ba30dff8bbd",
-          "value"
-        ],
-        "to": [
-          "program_0999f010e9af4f018dd3b87f94027070",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_0999f010e9af4f018dd3b87f94027070",
-          "value"
-        ],
-        "to": [
-          "program_eef0067d960a4bc8bdc6e643c014515c",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_a196dbc22bb94d81b8079e435cdd4d77",
-          "value"
-        ],
-        "to": [
-          "program_eef0067d960a4bc8bdc6e643c014515c",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_c9b0213a8d31462ea393eeff0c8c2b10",
-          "value"
-        ],
-        "to": [
-          "program_eef0067d960a4bc8bdc6e643c014515c",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_eef0067d960a4bc8bdc6e643c014515c",
-          "value"
-        ],
-        "to": [
-          "program_3689901018674111abf7e97af24dc325",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_5e21d7a6752c4fd4adf1cd667501582a",
-          "value"
-        ],
-        "to": [
-          "program_86b964616d34469dbe2c3faa1f2a246f",
-          "item:0"
-        ]
-      },
-      {
-        "from": [
-          "program_09926777ff7c40c7ab3e705ef1c71963",
-          "value"
-        ],
-        "to": [
-          "program_86b964616d34469dbe2c3faa1f2a246f",
-          "item:1"
-        ]
-      },
-      {
-        "from": [
-          "program_86b964616d34469dbe2c3faa1f2a246f",
-          "value"
-        ],
-        "to": [
-          "program_3689901018674111abf7e97af24dc325",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_890ca99d6d3448658a22d807102880cd",
-          "body"
-        ],
-        "to": [
-          "program_3689901018674111abf7e97af24dc325",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_6fd9360727d142c580b36264a36d61f5",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_c1a4f4c2d55d469984d7262904449ac2",
-          "value"
-        ],
-        "to": [
-          "program_d26c4d03d2dd4913aceb0461438ce3ce",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_9be6812dc9f247b3a006baf5d00f57e1",
-          "value"
-        ],
-        "to": [
-          "program_d26c4d03d2dd4913aceb0461438ce3ce",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_d26c4d03d2dd4913aceb0461438ce3ce",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_32f08a36fec6466eb4a17ac5ea517bbb",
-          "value"
-        ],
-        "to": [
-          "program_4db363707a354b338a6290500bfe891a",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_fadf2d99a1fb42cdb109edc566fcc19c",
-          "value"
-        ],
-        "to": [
-          "program_4db363707a354b338a6290500bfe891a",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_4db363707a354b338a6290500bfe891a",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_cab40798fb0d437984caa83d3b0bb388",
-          "value"
-        ],
-        "to": [
-          "program_0d065a4a4e1840f8ae083d05397998a9",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_b1017ee2201942e38d69abf8a0149c1b",
-          "value"
-        ],
-        "to": [
-          "program_0d065a4a4e1840f8ae083d05397998a9",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_0d065a4a4e1840f8ae083d05397998a9",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_7fa1f213f8c4453fb427b3476012a1e6",
-          "value"
-        ],
-        "to": [
-          "program_3d8856cdfd3e4df18a3bd5efbbc7d8af",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_93d43998f8a54e1e999ae11dd2b0e15e",
-          "value"
-        ],
-        "to": [
-          "program_3d8856cdfd3e4df18a3bd5efbbc7d8af",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_3d8856cdfd3e4df18a3bd5efbbc7d8af",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "argument:3"
-        ]
-      },
-      {
-        "from": [
-          "program_d46b0c08d7c94cf183299019fee332f9",
-          "value"
-        ],
-        "to": [
-          "program_9974ba2b61214653ae9f631c2644a444",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_e390bb2b857c4e0aa2d2891d997b83e3",
-          "value"
-        ],
-        "to": [
-          "program_58e919c0668e435781d746db09942173",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_1bbac87c04c24fd69d462a2df0a8c1a8",
-          "value"
-        ],
-        "to": [
-          "program_58e919c0668e435781d746db09942173",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_58e919c0668e435781d746db09942173",
-          "value"
-        ],
-        "to": [
-          "program_9974ba2b61214653ae9f631c2644a444",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_9974ba2b61214653ae9f631c2644a444",
-          "value"
-        ],
-        "to": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "argument:4"
-        ]
-      },
-      {
-        "from": [
-          "program_21150c2f817a41289b6fab24de6473b6",
-          "value"
-        ],
-        "to": [
-          "program_d2e178da55b44b6aa4a19154d97dc715",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_3689901018674111abf7e97af24dc325",
-          "exec"
-        ],
-        "to": [
-          "program_d2e178da55b44b6aa4a19154d97dc715",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_dc10ba8fccda4ffdb9283da934208945",
-          "exec"
-        ],
-        "to": [
-          "program_890ca99d6d3448658a22d807102880cd",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_b32f3119089c4c51bc3fef03fe290f66",
-          "value"
-        ],
-        "to": [
-          "program_4431f9d1f82b44e0947a468e5b86eedd",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_4431f9d1f82b44e0947a468e5b86eedd",
-          "value"
-        ],
-        "to": [
-          "program_b7fff9580f5444a4a1bbccc59cd42137",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_b7fff9580f5444a4a1bbccc59cd42137",
-          "value"
-        ],
-        "to": [
-          "program_7ebf82f7792a4a14ae2ea45e3532ebeb",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_d4146722406e4f2789ef27a8475f1094",
-          "value"
-        ],
-        "to": [
-          "program_7ebf82f7792a4a14ae2ea45e3532ebeb",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_a27db01705ff415888041004433c6ce7",
-          "value"
-        ],
-        "to": [
-          "program_7ebf82f7792a4a14ae2ea45e3532ebeb",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_7ebf82f7792a4a14ae2ea45e3532ebeb",
-          "value"
-        ],
-        "to": [
-          "program_4e4ba67d23e34d77ba25fe5ae6e914a0",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_c4d942d9c7e648bb9854152c171bda3b",
-          "body"
-        ],
-        "to": [
-          "program_4e4ba67d23e34d77ba25fe5ae6e914a0",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_890ca99d6d3448658a22d807102880cd",
-          "exec"
-        ],
-        "to": [
-          "program_c4d942d9c7e648bb9854152c171bda3b",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_e2b712424b4e46aa8533257d943596e7",
-          "body"
-        ],
-        "to": [
-          "program_06005d79dfd1464d8e4e387d14bbb097",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_8a9cded9eaeb424b993a0b5cc713d526",
-          "value"
-        ],
-        "to": [
-          "program_3c22147965314ebe8870678004e5e627",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_b75eab51a68e40be85e87fca08566d33",
-          "value"
-        ],
-        "to": [
-          "program_3c22147965314ebe8870678004e5e627",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_4eeb869641594a8ebc99669b630f5181",
-          "value"
-        ],
-        "to": [
-          "program_3c22147965314ebe8870678004e5e627",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_7f96f33301924e4a8716eeb7611f34a7",
-          "value"
-        ],
-        "to": [
-          "program_3c22147965314ebe8870678004e5e627",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_3c22147965314ebe8870678004e5e627",
-          "value"
-        ],
-        "to": [
-          "program_f1dacf23e5d74815b66dce783a0a7ec7",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_06005d79dfd1464d8e4e387d14bbb097",
-          "exec"
-        ],
-        "to": [
-          "program_f1dacf23e5d74815b66dce783a0a7ec7",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_c4d942d9c7e648bb9854152c171bda3b",
-          "exec"
-        ],
-        "to": [
-          "program_e2b712424b4e46aa8533257d943596e7",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_58e91330c640429b8f7153bdd7d1299d",
-          "value"
-        ],
-        "to": [
-          "program_6ba863ac09da497baa1862e75e319065",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_6ba863ac09da497baa1862e75e319065",
-          "value"
-        ],
-        "to": [
-          "program_ef8c7f900b664cd188fefed80b92f4ad",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_ef8c7f900b664cd188fefed80b92f4ad",
-          "value"
-        ],
-        "to": [
-          "program_4a0bc1815d1d4fe1ab0d5864684c98a4",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_4a0bc1815d1d4fe1ab0d5864684c98a4",
-          "value"
-        ],
-        "to": [
-          "program_b3ed7813e8534acbb7412b51d2906211",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_f49a348a248740dd905cb6f19e700663",
-          "body"
-        ],
-        "to": [
-          "program_b3ed7813e8534acbb7412b51d2906211",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_e2b712424b4e46aa8533257d943596e7",
-          "exec"
-        ],
-        "to": [
-          "program_f49a348a248740dd905cb6f19e700663",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_68cd2baffda14f26a47cbc84ddca87e2",
-          "value"
-        ],
-        "to": [
-          "program_f219d49b382a47d5bbaa2f2a37702604",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_f219d49b382a47d5bbaa2f2a37702604",
-          "value"
-        ],
-        "to": [
-          "program_6634e7f22e0340348ae8b35d8050c665",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_ed6804dc3f624852a6bd70580e5ab2f9",
-          "value"
-        ],
-        "to": [
-          "program_6634e7f22e0340348ae8b35d8050c665",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_ba1c0b3ca46c4bb48ecc0cc4036c911e",
-          "body"
-        ],
-        "to": [
-          "program_6634e7f22e0340348ae8b35d8050c665",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_3417dc0ff07643409e7c1a4293aec872",
-          "value"
-        ],
-        "to": [
-          "program_bf7103158c854ceea4d2ebe65bff3303",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_bf7103158c854ceea4d2ebe65bff3303",
-          "value"
-        ],
-        "to": [
-          "program_7267d5f88404412f87a5fd1a26fb7e15",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_7f88046b274c4ca2a3be1c5f32443f6f",
-          "value"
-        ],
-        "to": [
-          "program_7267d5f88404412f87a5fd1a26fb7e15",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_293fe8fe55f448ac969d0a8cdf0231ea",
-          "value"
-        ],
-        "to": [
-          "program_7267d5f88404412f87a5fd1a26fb7e15",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_7267d5f88404412f87a5fd1a26fb7e15",
-          "value"
-        ],
-        "to": [
-          "program_368badd259c54b3d8b8317689fe6e5b4",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_6634e7f22e0340348ae8b35d8050c665",
-          "exec"
-        ],
-        "to": [
-          "program_368badd259c54b3d8b8317689fe6e5b4",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_2ce227954b2845388941c6bf94b6a071",
-          "value"
-        ],
-        "to": [
-          "program_6130cd2791b4407b9f4c2ea7031a1c62",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_6130cd2791b4407b9f4c2ea7031a1c62",
-          "value"
-        ],
-        "to": [
-          "program_16e9fca619c64cbbbff047e702c4eaa4",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_16e9fca619c64cbbbff047e702c4eaa4",
-          "value"
-        ],
-        "to": [
-          "program_bab0c6efca9347ce83ad1aa1be97ffe2",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_9f60d2337da14d2e8d3dee8121257031",
-          "value"
-        ],
-        "to": [
-          "program_d50f879e20524c17bce567c763fc3c49",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_d50f879e20524c17bce567c763fc3c49",
-          "value"
-        ],
-        "to": [
-          "program_bab0c6efca9347ce83ad1aa1be97ffe2",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_e6717189973d4c93a8c9054886a09585",
-          "value"
-        ],
-        "to": [
-          "program_bab0c6efca9347ce83ad1aa1be97ffe2",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_bab0c6efca9347ce83ad1aa1be97ffe2",
-          "value"
-        ],
-        "to": [
-          "program_33e5a5942f174aea8a91f963769471c6",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_368badd259c54b3d8b8317689fe6e5b4",
-          "exec"
-        ],
-        "to": [
-          "program_33e5a5942f174aea8a91f963769471c6",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_7c4c37ad653f454995510b7a635e5f63",
-          "value"
-        ],
-        "to": [
-          "program_77df97f03b5945e7982db6ef0d82ecd2",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_77df97f03b5945e7982db6ef0d82ecd2",
-          "value"
-        ],
-        "to": [
-          "program_7f60d25c08094fa09cb1895016fe4234",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_7f60d25c08094fa09cb1895016fe4234",
-          "value"
-        ],
-        "to": [
-          "program_b898d037883143548cc1cdbb83e49bcb",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_b898d037883143548cc1cdbb83e49bcb",
-          "value"
-        ],
-        "to": [
-          "program_fe6c6939789f43e19cf11b825ae7e5ca",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_33e5a5942f174aea8a91f963769471c6",
-          "exec"
-        ],
-        "to": [
-          "program_fe6c6939789f43e19cf11b825ae7e5ca",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_f49a348a248740dd905cb6f19e700663",
-          "exec"
-        ],
-        "to": [
-          "program_ba1c0b3ca46c4bb48ecc0cc4036c911e",
-          "exec"
-        ]
-      }
-    ],
-    "groups": {
-      "build": "program_890ca99d6d3448658a22d807102880cd",
-      "update_game": "program_c4d942d9c7e648bb9854152c171bda3b",
-      "update_camera": "program_e2b712424b4e46aa8533257d943596e7",
-      "reset": "program_f49a348a248740dd905cb6f19e700663",
-      "start": "program_ba1c0b3ca46c4bb48ecc0cc4036c911e"
-    },
-    "views": {},
-    "editor": {
-      "readable_views": 2
-    }
-  },
   "graph": {
     "version": 1,
     "nodes": [
@@ -2961,7 +50,10 @@
         "sockets": {},
         "editor": {
           "x": 0,
-          "y": 0
+          "y": 538,
+          "web_y": 538,
+          "native_layout": true,
+          "web_layout": true
         }
       },
       {
@@ -2971,8 +63,11 @@
         "definition": "block",
         "sockets": {},
         "editor": {
-          "x": 240,
-          "y": 0
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
         }
       },
       {
@@ -2980,14 +75,14 @@
         "op": "story.reference",
         "name": "ChaseStory / update",
         "inputs": {},
-        "source": "_story_chase.timecat",
+        "source": "level20.timecat",
         "source_group": "ChaseStory.update",
         "source_cutscene": "cutscene_ChaseStory",
         "editor": {
           "in_graph": true,
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
+          "x": 0,
+          "y": 2792,
+          "web_y": 2792,
           "native_layout": true,
           "web_layout": true
         }
@@ -2997,14 +92,14 @@
         "op": "story.reference",
         "name": "ChaseStory / pursue",
         "inputs": {},
-        "source": "_story_chase.timecat",
+        "source": "level20.timecat",
         "source_group": "ChaseStory.pursue",
         "source_cutscene": "cutscene_ChaseStory",
         "editor": {
           "in_graph": true,
           "x": 0,
-          "y": 0,
-          "web_y": 0,
+          "y": 2528,
+          "web_y": 2528,
           "native_layout": true,
           "web_layout": true
         }
@@ -3014,12 +109,365 @@
         "op": "story.reference",
         "name": "ChaseStory / timeline changed",
         "inputs": {},
-        "source": "_story_chase.timecat",
+        "source": "level20.timecat",
         "source_group": "ChaseStory.timeline_changed",
         "source_cutscene": "cutscene_ChaseStory",
         "editor": {
           "in_graph": true,
+          "x": 0,
+          "y": 2660,
+          "web_y": 2660,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_entry",
+        "op": "event.custom",
+        "name": "Start this level",
+        "inputs": {
+          "name": "start"
+        },
+        "editor": {
+          "x": 0,
+          "y": 1604,
+          "web_y": 1604,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_self",
+        "op": "entity.self",
+        "name": "This entity",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 2264,
+          "web_y": 2264,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_scene",
+        "op": "context.scene",
+        "name": "Scene",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 2132,
+          "web_y": 2132,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_game",
+        "op": "context.game",
+        "name": "Game",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 1736,
+          "web_y": 1736,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_level_id",
+        "op": "value.string",
+        "name": "Level id",
+        "inputs": {
+          "value": "rat_chase_4"
+        },
+        "editor": {
+          "x": 0,
+          "y": 1868,
+          "web_y": 1868,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_preview_level",
+        "op": "entity.get",
+        "name": "Preview level",
+        "inputs": {
+          "property": "preview_level"
+        },
+        "editor": {
           "x": 300,
+          "y": 568,
+          "web_y": 568,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_preview_chase_room_arguments",
+        "op": "collection.pack",
+        "name": "Preview chase room arguments",
+        "inputs": {},
+        "editor": {
+          "x": 300,
+          "y": 426,
+          "web_y": 426,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "arity": 2
+      },
+      {
+        "id": "start_preview_chase_room",
+        "op": "function.invoke",
+        "name": "Preview chase room",
+        "inputs": {},
+        "editor": {
+          "x": 600,
+          "y": 284,
+          "web_y": 284,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_puzzles",
+        "op": "entity.get",
+        "name": "Puzzles",
+        "inputs": {
+          "property": "puzzles"
+        },
+        "editor": {
+          "x": 300,
+          "y": 710,
+          "web_y": 710,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_active_level",
+        "op": "entity.get",
+        "name": "Active level",
+        "inputs": {
+          "property": "active_data"
+        },
+        "editor": {
+          "x": 300,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_reset_level",
+        "op": "entity.get",
+        "name": "Reset level",
+        "inputs": {
+          "property": "reset_level"
+        },
+        "editor": {
+          "x": 600,
+          "y": 448,
+          "web_y": 448,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_present",
+        "op": "value.string",
+        "name": "Present",
+        "inputs": {
+          "value": "moss"
+        },
+        "editor": {
+          "x": 0,
+          "y": 2000,
+          "web_y": 2000,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_reset_room_arguments",
+        "op": "collection.pack",
+        "name": "Reset room arguments",
+        "inputs": {},
+        "editor": {
+          "x": 600,
+          "y": 590,
+          "web_y": 590,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "arity": 2
+      },
+      {
+        "id": "start_reset_room",
+        "op": "function.invoke",
+        "name": "Reset room",
+        "inputs": {},
+        "editor": {
+          "x": 900,
+          "y": 164,
+          "web_y": 164,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_chase",
+        "op": "entity.get",
+        "name": "Chase",
+        "inputs": {
+          "property": "chase"
+        },
+        "editor": {
+          "x": 300,
+          "y": 284,
+          "web_y": 284,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_begin_chase",
+        "op": "entity.get",
+        "name": "Begin chase",
+        "inputs": {
+          "property": "begin_chase"
+        },
+        "editor": {
+          "x": 600,
+          "y": 142,
+          "web_y": 142,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "start_start_pursuit_arguments",
+        "op": "collection.pack",
+        "name": "Start pursuit arguments",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 2396,
+          "web_y": 2396,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "arity": 0
+      },
+      {
+        "id": "start_start_pursuit",
+        "op": "function.invoke",
+        "name": "Start pursuit",
+        "inputs": {},
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_entry",
+        "op": "event.custom",
+        "name": "Retry this level",
+        "inputs": {
+          "name": "reset"
+        },
+        "editor": {
+          "x": 0,
+          "y": 1076,
+          "web_y": 1076,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_self",
+        "op": "entity.self",
+        "name": "This entity",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 1472,
+          "web_y": 1472,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_scene",
+        "op": "context.scene",
+        "name": "Scene",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 1340,
+          "web_y": 1340,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_chase",
+        "op": "entity.get",
+        "name": "Chase",
+        "inputs": {
+          "property": "chase"
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_checkpoint",
+        "op": "entity.get",
+        "name": "Checkpoint",
+        "inputs": {
+          "property": "reset_checkpoint"
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "reset_retry_from_checkpoint_arguments",
+        "op": "collection.pack",
+        "name": "Retry from checkpoint arguments",
+        "inputs": {},
+        "editor": {
+          "x": 0,
+          "y": 1208,
+          "web_y": 1208,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "arity": 0
+      },
+      {
+        "id": "reset_retry_from_checkpoint",
+        "op": "function.invoke",
+        "name": "Retry from checkpoint",
+        "inputs": {},
+        "editor": {
+          "x": 900,
           "y": 0,
           "web_y": 0,
           "native_layout": true,
@@ -3027,12 +475,257 @@
         }
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "from": [
+          "start_scene",
+          "value"
+        ],
+        "to": [
+          "start_preview_level",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_game",
+          "value"
+        ],
+        "to": [
+          "start_preview_chase_room_arguments",
+          "0"
+        ]
+      },
+      {
+        "from": [
+          "start_level_id",
+          "value"
+        ],
+        "to": [
+          "start_preview_chase_room_arguments",
+          "1"
+        ]
+      },
+      {
+        "from": [
+          "start_preview_level",
+          "value"
+        ],
+        "to": [
+          "start_preview_chase_room",
+          "callback"
+        ]
+      },
+      {
+        "from": [
+          "start_preview_chase_room_arguments",
+          "value"
+        ],
+        "to": [
+          "start_preview_chase_room",
+          "arguments"
+        ]
+      },
+      {
+        "from": [
+          "start_entry",
+          "exec"
+        ],
+        "to": [
+          "start_preview_chase_room",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "start_scene",
+          "value"
+        ],
+        "to": [
+          "start_puzzles",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_scene",
+          "value"
+        ],
+        "to": [
+          "start_active_level",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_puzzles",
+          "value"
+        ],
+        "to": [
+          "start_reset_level",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_active_level",
+          "value"
+        ],
+        "to": [
+          "start_reset_room_arguments",
+          "0"
+        ]
+      },
+      {
+        "from": [
+          "start_present",
+          "value"
+        ],
+        "to": [
+          "start_reset_room_arguments",
+          "1"
+        ]
+      },
+      {
+        "from": [
+          "start_reset_level",
+          "value"
+        ],
+        "to": [
+          "start_reset_room",
+          "callback"
+        ]
+      },
+      {
+        "from": [
+          "start_reset_room_arguments",
+          "value"
+        ],
+        "to": [
+          "start_reset_room",
+          "arguments"
+        ]
+      },
+      {
+        "from": [
+          "start_preview_chase_room",
+          "exec"
+        ],
+        "to": [
+          "start_reset_room",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "start_scene",
+          "value"
+        ],
+        "to": [
+          "start_chase",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_chase",
+          "value"
+        ],
+        "to": [
+          "start_begin_chase",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "start_begin_chase",
+          "value"
+        ],
+        "to": [
+          "start_start_pursuit",
+          "callback"
+        ]
+      },
+      {
+        "from": [
+          "start_start_pursuit_arguments",
+          "value"
+        ],
+        "to": [
+          "start_start_pursuit",
+          "arguments"
+        ]
+      },
+      {
+        "from": [
+          "start_reset_room",
+          "exec"
+        ],
+        "to": [
+          "start_start_pursuit",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "reset_scene",
+          "value"
+        ],
+        "to": [
+          "reset_chase",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "reset_chase",
+          "value"
+        ],
+        "to": [
+          "reset_checkpoint",
+          "entity"
+        ]
+      },
+      {
+        "from": [
+          "reset_checkpoint",
+          "value"
+        ],
+        "to": [
+          "reset_retry_from_checkpoint",
+          "callback"
+        ]
+      },
+      {
+        "from": [
+          "reset_retry_from_checkpoint_arguments",
+          "value"
+        ],
+        "to": [
+          "reset_retry_from_checkpoint",
+          "arguments"
+        ]
+      },
+      {
+        "from": [
+          "reset_entry",
+          "exec"
+        ],
+        "to": [
+          "reset_retry_from_checkpoint",
+          "exec"
+        ]
+      }
+    ],
     "variables": {},
     "functions": {},
     "circuit_version": 2
   },
   "editor": {
     "active_group": "build"
+  },
+  "authoring": {
+    "method": "manual",
+    "description": "Authored level lifecycle events with editable native function and entity connections."
   }
 }

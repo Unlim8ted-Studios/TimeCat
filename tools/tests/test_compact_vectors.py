@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import entities
+import engine.entities as entities
 from render import Canvas, RotatedCanvas
 from editor.art_library import entries, load_class, preview, promote
 from tools.convert_svg import convert
@@ -101,7 +101,7 @@ class VectorTests(unittest.TestCase):
     def draw(self, game, canvas):
         canvas.ellipse(self.x, self.y, 2, 1, (10, 20, 30))
 '''
-            library.write_text("from entities import Entity\n" + definition, encoding="utf-8")
+            library.write_text("from engine.entities import Entity\n" + definition, encoding="utf-8")
             try:
                 self.assertEqual(promote([name], active, library), [name])
                 self.assertIn("class " + name, active.read_text())
