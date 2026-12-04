@@ -13,7 +13,7 @@ class EditorPolishTests(unittest.TestCase):
         import pygame
         from content.files import ROOT
         from editor.native import Editor
-        cls.pg=pygame;cls.app=Editor(pygame,ROOT/'levels/level2.timecat',size=(1920,1080))
+        cls.pg=pygame;cls.app=Editor(pygame,ROOT/'assets/levels/level2.timecat',size=(1920,1080))
 
     def test_default_is_schematic_and_static_artwork_is_cached(self):
         app=self.app

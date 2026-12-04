@@ -5,7 +5,7 @@ from content.files import ROOT,read
 
 def inventory(root=ROOT):
     manual=[];templates=[];remaining=[]
-    for folder in ('levels','assets/entities'):
+    for folder in ('assets/levels','assets/entities'):
         for path in (root/folder).rglob('*.timecat'):
             data=read(path)
             if data.get('blueprint',{}).get('authoring')=='manual':manual.append(path.relative_to(root).as_posix())

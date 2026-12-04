@@ -159,7 +159,7 @@ class SpatialTools:
 
     def sections(self,force=False):
         """Cache on-disk records; always overlay live projects, including undo."""
-        editor=self.editor;root=editor.project.root/'levels';now=time.monotonic()
+        editor=self.editor;root=editor.project.root/'assets/levels';now=time.monotonic()
         if force or getattr(self,'_section_root',None)!=root or now>=getattr(self,'_section_check',0) and not self.drag:
             self._section_root=root;self._section_check=now+1
             cached=getattr(self,'_section_cache',{});updated={}

@@ -42,7 +42,7 @@ class LaboratoryVisualTests(unittest.TestCase):
         self.assertTrue(all(p==(0,0,0) for row in canvas.pixels for p in row))
 
     def test_campaign_aging_increases_and_replayed_rooms_match(self):
-        levels=[read(path)['level'] for path in sorted((ROOT/'levels').glob('level*.timecat'),key=lambda p:int(p.stem[5:]))]
+        levels=[read(path)['level'] for path in sorted((ROOT/'assets/levels').glob('level*.timecat'),key=lambda p:int(p.stem[5:]))]
         previous=0;by_id={room['id']:room for room in levels}
         for room in levels:
             if room['id'].startswith('loop_'):

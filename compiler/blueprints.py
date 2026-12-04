@@ -33,6 +33,8 @@ def entity_tree(data,root=None):
             return value['parameter']
         if isinstance(value,dict) and set(value)=={'tuple'}:
             return 'tuple('+expression(value['tuple'])+')'
+        if isinstance(value,list):return '['+', '.join(expression(v) for v in value)+']'
+        if isinstance(value,dict):return '{'+', '.join(repr(k)+': '+expression(v) for k,v in value.items())+'}'
         return repr(value)
     signature=', '.join(p['name']+('='+repr(p['default']) if 'default' in p else '') for p in parameters)
     imports=list(dict.fromkeys(v for v in (base,constructor_base) if v!='object'))
@@ -61,13 +63,16 @@ def entity_tree(data,root=None):
             lines.extend(['    def '+method+'('+arguments+'):','        return None'])
             continue
         callback='_nodes_'+name+'_'+method
-        callbacks.append(compile_function(graph,callback,event='function' if graph.get('parameters') else method))
+        interface=definition.get('method_interfaces',{}).get(method,{})
+        is_method='parameters' in interface or bool(graph.get('parameters'))
+        callbacks.append(compile_function(graph,callback,event='function' if is_method else method))
         lines.append('    _graph_'+method+'=staticmethod('+callback+')')
-        if graph.get('parameters'):
-            parameters=graph['parameters']
+        if is_method:
+            parameters=interface.get('parameters',graph.get('parameters'))
             if any(not p.isidentifier() or p.startswith('_') for p in parameters):raise ValueError('Invalid method parameter')
             payload='{'+', '.join(repr(p)+': '+p for p in parameters)+'}'
-            lines.extend(['    def '+method+'(self,'+', '.join(parameters)+'):', '        return '+callback+'(self.world.scene,self.world.game,0,owner=self,payload='+payload+')'])
+            if interface.get('property'):lines.append('    @property')
+            lines.extend(['    def '+method+'(self'+(','+', '.join(parameters) if parameters else '')+'):', '        return '+callback+'(self.world.scene,self.world.game,0,owner=self,payload='+payload+')'])
             continue
         arguments='self,game,canvas' if method=='draw' else 'self,game,dt' if method=='update' else 'self,game'
         dt='dt' if method=='update' else '0'

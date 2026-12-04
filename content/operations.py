@@ -12,6 +12,9 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 
 REGISTRY={}
+REGISTRY['context.scene']=spec('Events',{}, {'value':'any'})
+REGISTRY['context.game']=spec('Events',{}, {'value':'any'})
+REGISTRY['draw.material']=spec('Drawing',{'exec':'execution','position':'vector','size':'vector','material':'string','pristine':'boolean','foreground':'boolean'},{'exec':'execution'},{'material':'slab','foreground':True})
 REGISTRY['geometry.transform']=spec('Drawing',{'points':'geometry','origin':'vector','scale':'vector'},{'value':'geometry'},{'origin':[0,0],'scale':[1,1]})
 REGISTRY['animation.sample_frame']=spec('Animation',{'time':'number','fps':'number','offset':'number','loop':'boolean','frames':'number'},{'value':'number'},{'fps':6,'loop':True,'frames':1})
 REGISTRY['draw.vector_asset']=spec('Drawing',{'exec':'execution','entity':'entity','asset':'string','frame':'number'},{'exec':'execution'})
@@ -66,8 +69,17 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 
 
 def execute(ctx,key,op,args):
-    if op not in PURE and op!='draw.vector_asset':ctx.writable()
+    if op not in PURE and op not in ('draw.vector_asset','draw.material'):ctx.writable()
     get=lambda name,default=None:args.get(name,default)
+    if op=='context.scene':return ctx.scene
+    if op=='context.game':return ctx.game
+    if op=='draw.material':
+        from render import draw_masonry,draw_dirt
+        if ctx.canvas is None:return
+        bounds=(*get('position',[0,0]),*get('size',[1,1]))
+        if get('material','slab')=='dirt':draw_dirt(ctx.canvas,bounds)
+        else:draw_masonry(ctx.canvas,bounds,bool(get('pristine',False)),foreground=get('foreground',True))
+        return
     if op=='geometry.transform':
         origin,scale=get('origin',[0,0]),get('scale',[1,1])
         return [(point[0]*scale[0]+origin[0],point[1]*scale[1]+origin[1]) for point in get('points',[])]

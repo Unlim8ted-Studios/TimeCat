@@ -175,7 +175,7 @@ class Converter:
 
 def audit(root=ROOT):
     result={'files':0,'legacy_files':[],'syntax_operations':Counter(),'draw_candidates':[],'blocked_draws':[]}
-    for path in sorted(list((Path(root)/'assets/entities').rglob('*.timecat'))+list((Path(root)/'levels').rglob('*.timecat'))):
+    for path in sorted(list((Path(root)/'assets/entities').rglob('*.timecat'))+list((Path(root)/'assets/levels').rglob('*.timecat'))):
         data=read(path);result['files']+=1
         if not data.get('logic'):continue
         if data['logic'].get('format')=='timecat.syntax':result['legacy_files'].append(str(path.relative_to(root)))
@@ -191,7 +191,7 @@ def audit(root=ROOT):
 
 
 def backup(root=ROOT):
-    files=sorted(list((Path(root)/'assets/entities').rglob('*.timecat'))+list((Path(root)/'levels').rglob('*.timecat')))
+    files=sorted(list((Path(root)/'assets/entities').rglob('*.timecat'))+list((Path(root)/'assets/levels').rglob('*.timecat')))
     digest=hashlib.sha256(b''.join(str(p.relative_to(root)).encode()+p.read_bytes() for p in files)).hexdigest()
     target=user_root()/'private-migration-backups'/digest
     for path in files:

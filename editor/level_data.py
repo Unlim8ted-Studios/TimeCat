@@ -10,7 +10,7 @@ from entities import LooseObject, ButtonPedestal
 from entities import LightFixture, PlacementMark
 from entities import Decoration, Rat, Collapse
 
-DATA_PATH = Path(__file__).resolve().parents[1] / "levels"
+DATA_PATH = Path(__file__).resolve().parents[1] / 'assets/levels'
 TYPES = {
     "color_block",
     "terrain",
@@ -259,7 +259,7 @@ def _point(value, label):
 
 def read_document(path=DATA_PATH):
     import os
-    if os.environ.get("TIMECAT_PROJECT_ROOT") and Path(path)==Path(__file__).resolve().parents[1]/"levels":path=Path(os.environ["TIMECAT_PROJECT_ROOT"])/"levels"
+    if os.environ.get("TIMECAT_PROJECT_ROOT") and Path(path)==Path(__file__).resolve().parents[1]/'assets/levels':path=Path(os.environ["TIMECAT_PROJECT_ROOT"])/'assets/levels'
     from editor.level_source import read_source
     import os
 

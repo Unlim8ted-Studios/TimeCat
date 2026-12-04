@@ -7,8 +7,8 @@ import sys
 from content.files import ROOT, ENGINE_ROOT, install_root, read
 
 LIBRARIES = {
-    "story_chase": "levels/_story_chase.timecat", "story_distrust": "levels/_story_distrust.timecat",
-    "story_finale": "levels/_story_finale.timecat", "story_art": "levels/_story_art.timecat",
+    "story_chase": 'assets/levels/_story_chase.timecat', "story_distrust": 'assets/levels/_story_distrust.timecat',
+    "story_finale": 'assets/levels/_story_finale.timecat', "story_art": 'assets/levels/_story_art.timecat',
     "rat_poses": 'assets/entities/actors/rat.timecat', "vents": 'assets/entities/scenery/vent.timecat',
     "timelapse": 'assets/entities/actors/cat.timecat',
 }
@@ -35,7 +35,7 @@ class NodeModuleFinder(importlib.abc.MetaPathFinder):
             source = ROOT / LIBRARIES[fullname]
             if not source.exists():source=ENGINE_ROOT/LIBRARIES[fullname]
         elif fullname.startswith("levels.level") and fullname.rsplit(".", 1)[1][5:].isdigit():
-            source = ROOT / "levels" / (fullname.rsplit(".", 1)[1] + ".timecat")
+            source = ROOT / 'assets/levels' / (fullname.rsplit(".", 1)[1] + ".timecat")
         else:
             return None
         if source.is_file():

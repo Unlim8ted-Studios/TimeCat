@@ -15,7 +15,7 @@ def activate(root):
         entities_tree._project_wrapper=True
         compiler.generate.entities_tree=entities_tree
     import editor.level_data
-    editor.level_data.DATA_PATH=root/"levels"
+    editor.level_data.DATA_PATH=root/'assets/levels'
     # read_document's default path is fixed at definition time; its repository
     # lookup honours this explicit authoring environment in level_data.
     for name,module in list(__import__("sys").modules.items()):

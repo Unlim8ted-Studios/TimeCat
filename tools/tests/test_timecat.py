@@ -43,7 +43,7 @@ def world():
 class ContentTests(unittest.TestCase):
     def test_all_official_content_is_json_authoritative(self):
         self.assertNotIn('class ',(ROOT/'entities.py').read_text())
-        self.assertGreaterEqual(len(list((ROOT/"levels").glob("level*.timecat"))),38)
+        self.assertGreaterEqual(len(list((ROOT/'assets/levels').glob("level*.timecat"))),38)
         definitions=read(ROOT/'assets/entities/_index.timecat')["definitions"]
         self.assertTrue(definitions)
         self.assertTrue(all((ROOT/'assets/entities'/relative).is_file() for relative in definitions))
@@ -166,7 +166,8 @@ class ContentTests(unittest.TestCase):
         from engine.mechanics import PuzzleWorld
         data=clone_definition(read(ROOT/'assets/entities/puzzles/box.timecat'),"TestBoxCopy")
         namespace=dict(vars(entities))
-        exec(compile(ast.fix_missing_locations(ast.Module(body=[decode(data["logic"])],type_ignores=[])),"<unique-box>","exec"),namespace)
+        from compiler.blueprints import entity_tree
+        exec(compile(ast.fix_missing_locations(ast.Module(body=entity_tree(data),type_ignores=[])),"<unique-box>","exec"),namespace)
         game,scene,_=world();scene.timeline="moss";puzzle=PuzzleWorld(scene,game);scene.puzzles=puzzle
         with patch.object(entities,"TestBoxCopy",namespace["TestBoxCopy"],create=True):
             first=create_actor(puzzle,{"id":"copy_1","type":"box","definition":"TestBoxCopy","entity_class":"TestBoxCopy","x":20,"y":0,"timebox":True,"timeline":"moss"})

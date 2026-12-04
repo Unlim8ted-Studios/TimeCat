@@ -324,8 +324,8 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                     from editor.native import Editor
                     from content.files import ROOT, read
                     scene_data = getattr(getattr(game, "dungeon", None), "active_data", {})
-                    path = next((path for path in sorted((ROOT / "levels").glob("*.timecat"))
-                                 if read(path).get("level", {}).get("id") == scene_data.get("id")), ROOT / "levels/level2.timecat")
+                    path = next((path for path in sorted((ROOT / 'assets/levels').glob("*.timecat"))
+                                 if read(path).get("level", {}).get("id") == scene_data.get("id")), ROOT / 'assets/levels/level2.timecat')
                     workspace = Editor(pygame, path, screen=screen)
                 editing = not editing
                 if editing:workspace.follow_game(game)

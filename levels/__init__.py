@@ -6,7 +6,7 @@ def level_handlers():
     import importlib
     from content.levels import level_files
     from content.files import ROOT
-    paths = level_files(ROOT / "levels")
+    paths = level_files(ROOT / 'assets/levels')
     if paths:
         from content.files import read
         return {read(path)["level"]["id"]: importlib.import_module("levels."+path.stem)

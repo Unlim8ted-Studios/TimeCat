@@ -28,7 +28,7 @@ def inventory(root=ROOT,keep=()):
                 tree.body=[node for node in tree.body if not isinstance(node,ast.Assign) or not any(isinstance(target,ast.Name) and target.id=='ACTORS' for target in node.targets)]
                 text=ast.unparse(tree)
             used.update(references(text))
-    for path in [root/'main.py',root/'game.py',*(root/'levels').glob('*.timecat'),*(root/'assets/entities').glob('_*.timecat')]:
+    for path in [root/'main.py',root/'game.py',*(root/'assets/levels').glob('*.timecat'),*(root/'assets/entities').glob('_*.timecat')]:
         if not path.exists():continue
         data=read(path) if path.suffix=='.timecat' else path.read_text(encoding='utf-8-sig')
         if isinstance(data,dict):data={key:value for key,value in data.items() if key!='definitions'}

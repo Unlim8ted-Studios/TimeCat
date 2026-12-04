@@ -41,7 +41,7 @@ def module_tree(data, release=False):
             module=data["official_module"]
             if not module.startswith("levels.level") or not module.rsplit(".",1)[1][5:].isdigit():raise ValueError("Invalid official level reference")
             leaf=module.rsplit(".",1)[1]
-            body.extend(ast.parse("from content.native import load_official\n_official=load_official("+repr("timecat_official."+leaf)+","+repr("levels/"+leaf+".tcat")+")\nglobals().update({key:value for key,value in vars(_official).items() if not key.startswith('__')})").body)
+            body.extend(ast.parse("from content.native import load_official\n_official=load_official("+repr("timecat_official."+leaf)+","+repr('assets/levels/'+leaf+".tcat")+")\nglobals().update({key:value for key,value in vars(_official).items() if not key.startswith('__')})").body)
         level = apply_circuits(data)
         if release:
             level.pop("editor", None)
@@ -188,7 +188,7 @@ def generated_source(module, root=ROOT, release=False):
     if module in ("entities", "entities_impl"):
         return ast.unparse(entities_tree(root, release)) + "\n"
     if module.startswith("levels.level"):
-        return module_source(read(Path(root) / "levels" / (module.rsplit(".", 1)[1] + ".timecat")), release)
+        return module_source(read(Path(root) / 'assets/levels' / (module.rsplit(".", 1)[1] + ".timecat")), release)
     from content.modules import LIBRARIES as libraries
     if module in libraries:
         data=read(Path(root)/libraries[module])

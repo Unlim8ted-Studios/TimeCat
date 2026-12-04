@@ -73,8 +73,8 @@ def stage(destination,root=ROOT):
     from content.modules import LIBRARIES
     for module in ("entities_impl",*LIBRARIES):
         (source/(module+".py")).write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
-    for path in level_files(Path(root)/"levels"):
-        module="levels."+path.stem;modules[module]="levels/"+path.stem+".tcat";all_levels.append(module)
+    for path in level_files(Path(root)/'assets/levels'):
+        module="levels."+path.stem;modules[module]='assets/levels/'+path.stem+".tcat";all_levels.append(module)
         data=read(path)
         if data["level"].get("scene")!="origin":levels[data["level"]["id"]]=module
         target=source/"levels"/(path.stem+".py");target.parent.mkdir(exist_ok=True)

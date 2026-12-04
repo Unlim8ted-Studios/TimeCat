@@ -59,7 +59,7 @@ def migrate(verify=True):
     write(ROOT / 'assets/entities' / "_index.timecat", index)
     count = 0
     from content.levels import placement_graph
-    for file in sorted((ROOT / "levels").glob("level*.py")):
+    for file in sorted((ROOT / 'assets/levels').glob("level*.py")):
         if not re.fullmatch(r"level\d+\.py", file.name): continue
         text = file.read_text(encoding="utf-8-sig")
         level = builder_document(text)["levels"][0]

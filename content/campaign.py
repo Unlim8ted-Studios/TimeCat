@@ -33,7 +33,7 @@ class CampaignSession:
         self.chase=SimpleNamespace(frozen=False,timeline_changed=lambda:None,camera=lambda camera,dt:False)
         self.boss=SimpleNamespace(active=False)
         self.button=SimpleNamespace(eaten=True);self.rat=SimpleNamespace(sleeping=False)
-        self.handlers={read(path)['level']['id']:importlib.import_module('levels.'+path.stem) for path in level_files(ROOT/'levels')}
+        self.handlers={read(path)['level']['id']:importlib.import_module('levels.'+path.stem) for path in level_files(ROOT/'assets/levels')}
         self.puzzles=PuzzleWorld(self,game)
         game.dungeon=self
         for data in self.layout:load_level(self.puzzles,document,data['id'])
@@ -82,7 +82,7 @@ def project_document():
     path=ROOT/'project.timecat'
     if not path.exists() or read(path).get('official',False):return None
     from editor.level_data import read_document
-    return read_document(ROOT/'levels')
+    return read_document(ROOT/'assets/levels')
 
 
 def initialize_game(game,document):

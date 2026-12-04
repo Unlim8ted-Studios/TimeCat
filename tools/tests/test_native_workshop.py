@@ -15,7 +15,7 @@ class NativeWorkshopTests(unittest.TestCase):
         from content.files import ROOT
         from editor.native import Editor
         cls.pg=pygame
-        cls.app=Editor(pygame,ROOT/'levels/level2.timecat',size=(1440,900))
+        cls.app=Editor(pygame,ROOT/'assets/levels/level2.timecat',size=(1440,900))
         cls.original_project=cls.app.project
         cls.original=copy.deepcopy(cls.app.project.data)
 
@@ -158,7 +158,7 @@ class NativeWorkshopTests(unittest.TestCase):
     def test_library_keeps_current_world_context(self):
         from content.files import ROOT
         app=self.app;identifier=app.project.level['id']
-        app.open_path(ROOT/'levels/_story_chase.timecat')
+        app.open_path(ROOT/'assets/levels/_story_chase.timecat')
         self.assertEqual(app.display_level['id'],identifier)
         app.game_view=False;app.tick([],1/60)
         self.assertEqual(app.display_level['id'],identifier)
@@ -280,7 +280,7 @@ class MapCacheTests(unittest.TestCase):
         from content.files import write
         from editor.world_tools import SpatialTools
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'levels/level1.timecat';path.parent.mkdir()
+            path=Path(folder)/'assets/levels/level1.timecat';path.parent.mkdir()
             level={'id':'test','name':'Room','left':0,'right':100,'floor':0,'checkpoint':[10,0],
                    'objects':[{'id':'box','type':'box','x':20,'y':0}]}
             document={'format':'timecat','version':1,'kind':'level','level':level}
@@ -322,7 +322,7 @@ class TitleEditorTests(unittest.TestCase):
     def test_terminal_playtest_uses_selected_level_timeline_and_spawn(self):
         from editor.playtest import launch_terminal
         from content.files import ROOT
-        project=SimpleNamespace(path=ROOT/'levels/level2.timecat')
+        project=SimpleNamespace(path=ROOT/'assets/levels/level2.timecat')
         with patch('subprocess.Popen') as launch:
             launch_terminal(project,{'id':'timebox'},'lab',[20,5])
         command=launch.call_args.args[0];environment=launch.call_args.kwargs['env']

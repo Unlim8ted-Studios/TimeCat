@@ -22,7 +22,8 @@ def read_document(path):
             levels = [importlib.import_module(name).timecat_level_data() for name in manifest["all_levels"]]
     levels.sort(key=lambda section: section.get("scene") == "origin")
     document={"version":1,"levels":levels}
-    project=Path(path).parent/'project.timecat'
+    from content.files import project_root
+    project=(project_root(path) or Path(path).parent)/'project.timecat'
     if project.exists() and not read(project).get('official',False):document['campaign']='custom'
     return document
 

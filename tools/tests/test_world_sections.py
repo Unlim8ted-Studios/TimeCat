@@ -83,7 +83,7 @@ class WorldSectionTests(unittest.TestCase):
 
     def test_story_and_tools_are_in_the_requested_locations(self):
         for index in range(1,8):self.assertTrue(Path(f'levels/level{index}.timecat').exists())
-        self.assertTrue(Path('levels/level8.timecat').exists())
+        self.assertTrue(Path('assets/levels/level8.timecat').exists())
         self.assertFalse(Path('story/levels').exists());self.assertFalse(Path('story/cutscenes').exists())
         for name in ('edit_levels.cmd','preview.cmd','pygame_full.py'):
             self.assertTrue((Path('tools')/name).exists());self.assertFalse(Path(name).exists())

@@ -41,7 +41,7 @@ def project_root(path):
     """Find an authoring root even inside a categorized entity directory."""
     path=Path(path).resolve()
     for candidate in (path,*path.parents):
-        if (candidate/'levels').is_dir() and (candidate/'assets/entities').is_dir():
+        if (candidate/'assets/levels').is_dir() and (candidate/'assets/entities').is_dir():
             return candidate
     return None
 

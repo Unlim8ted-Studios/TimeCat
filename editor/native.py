@@ -109,9 +109,9 @@ class Editor:
         self._entity_stamp=stamp
         for name,module in list(sys.modules.items()):
             if getattr(module,"__timecat__",None):importlib.reload(module)
-        document=read_document(current_root/"levels")
+        document=read_document(current_root/'assets/levels')
         for project in self.projects.values():
-            if project.level and project.path.parent.resolve()==(current_root/"levels").resolve():
+            if project.level and project.path.parent.resolve()==(current_root/'assets/levels').resolve():
                 document["levels"]=[copy.deepcopy(project.level) if level["id"]==project.level["id"] else level for level in document["levels"]]
         level=self.project.level
         definition=None
@@ -165,7 +165,7 @@ class Editor:
         identifier=level['id'] if level else 'origin'
         if self.display_level and self.display_level['id']==identifier:return
         from content.levels import level_files
-        path=next((path for path in level_files(root/'levels') if read(path)['level']['id']==identifier),None)
+        path=next((path for path in level_files(root/'assets/levels') if read(path)['level']['id']==identifier),None)
         if path:self.open_path(path)
 
     def watch_files(self,elapsed):
@@ -700,11 +700,11 @@ class Editor:
 
     def new_level(self):
         from content.levels import level_files
-        root=self.project.root;files=level_files(root/"levels");number=max(int(f.stem[5:]) for f in files)+1
+        root=self.project.root;files=level_files(root/'assets/levels');number=max(int(f.stem[5:]) for f in files)+1
         previous=max((read(f)["level"] for f in files if read(f)["level"].get("scene")!="origin"),key=lambda item:item["right"])
         left=previous["right"];identifier="custom_level_"+str(number)
         level={"id":identifier,"name":"New chamber","left":left,"right":left+200,"floor":previous["floor"],"checkpoint":[left+12,previous["floor"]+2],"objects":[{"id":identifier+"_floor","type":"block","x":left,"y":previous["floor"]-8,"width":200,"height":8,"timelines":["lab","moss"]}]}
-        path=root/"levels"/("level"+str(number)+".timecat")
+        path=root/'assets/levels'/("level"+str(number)+".timecat")
         write(path,{"format":"timecat","version":1,"kind":"level","module":"levels."+path.stem,"level":level,"graph":{"nodes":[],"links":[]},"editor":{}})
         self.open_path(path)
 
