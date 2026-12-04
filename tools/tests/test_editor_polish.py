@@ -73,7 +73,7 @@ class EditorPolishTests(unittest.TestCase):
         from editor.project import clone_definition
         from content.files import ROOT,read
         from entities import Door
-        data=clone_definition(read(ROOT/'entities/puzzles/door.timecat'),'UniqueManualDoor')
+        data=clone_definition(read(ROOT/'assets/entities/puzzles/door.timecat'),'UniqueManualDoor')
         namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=entity_tree(data),type_ignores=[])),'<unique-door>','exec'),namespace)
         door=namespace['UniqueManualDoor'](self.app.game.dungeon.puzzles,100,100)
         self.assertIsInstance(door,Door)
@@ -84,7 +84,7 @@ class EditorPolishTests(unittest.TestCase):
         from content.files import ROOT,read
         from entities import PressurePlate,Door
         for filename in ('door','pressure_plate'):
-            data=read(ROOT/'entities/puzzles'/(filename+'.timecat'))
+            data=read(ROOT/'assets/entities/puzzles'/(filename+'.timecat'))
             self.assertNotIn('logic',data)
             self.assertEqual(data['blueprint']['authoring'],'manual')
         app=self.app;world=app.game.dungeon.puzzles
@@ -92,6 +92,87 @@ class EditorPolishTests(unittest.TestCase):
         app.game.player.x=102;app.game.player.y=100
         self.assertTrue(plate.weighs(app.game.player))
         plate.sample(app.game);self.assertTrue(plate.pressed)
+
+    def test_timeline_fields_use_named_choices(self):
+        app=self.app
+        record=next(r for r in app.project.level['objects'] if 'timelines' in r)
+        original=list(record['timelines'])
+        try:
+            app.spatial.select(record);app.ui.refresh_inspector()
+            entry=next(widget for widget,action in app.ui.field_actions.items() if action[0]=='timelines')
+            self.assertIn(entry,app.ui.timeline_fields)
+            event=app.pg.event.Event(app.ui.gui.UI_DROP_DOWN_MENU_CHANGED,ui_element=entry,text='Both timelines')
+            app.ui.process(event)
+            self.assertEqual(record['timelines'],['lab','moss'])
+            button=next(button for button,(panel,era) in app.ui.timeline_buttons.items() if era=='moss' and app.ui.field_actions[panel][0]=='timelines')
+            app.ui.process(app.pg.event.Event(app.ui.gui.UI_BUTTON_PRESSED,ui_element=button))
+            self.assertEqual(record['timelines'],['lab'])
+        finally:
+            record['timelines']=original;app.spatial.select(None);app.project.dirty=False;app.rebuild()
+
+    def test_vent_is_searchable_placeable_and_has_two_cover_states(self):
+        from editor.entity_catalog import catalog,create_actor
+        from editor.object_factory import make_object
+        from editor.search import matches
+        from render import Canvas
+        entry=next(e for e in catalog() if e.get('entity_class')=='Vent')
+        self.assertIn('Vent',entry['label'])
+        record=make_object(entry,100,100,'lab',self.app.project.level)
+        world=self.app.game.dungeon.puzzles
+        vent=create_actor(world,record)
+        frames=[]
+        for opened in (False,True):
+            vent.opened=opened;canvas=Canvas(12,12,97,97,(0,0,0));vent.draw(self.app.game,canvas);frames.append(canvas.pixels)
+        self.assertNotEqual(*frames)
+        vent.dead=True
+
+    def test_click_selection_does_not_snapshot_or_rebuild(self):
+        app=self.app;spatial=app.spatial
+        record={'id':'selection_regression','type':'color_block','x':100,'y':10,'width':10,'height':10,'layer':999,'timelines':['lab','moss']}
+        app.project.level['objects'].append(record)
+        app.spatial.select(None)
+        history=len(app.project.history);dirty=app.project.dirty
+        try:
+            pos=app.world_screen(105,15)
+            event=app.pg.event.Event(app.pg.MOUSEBUTTONDOWN,button=1,pos=pos,clicks=1)
+            with patch.object(app,'rebuild') as rebuild:
+                spatial.pointer_down(event,105,15)
+                spatial.process(app.pg.event.Event(app.pg.MOUSEBUTTONUP,button=1,pos=pos))
+                rebuild.assert_not_called()
+            self.assertEqual(len(app.project.history),history)
+            self.assertEqual(app.project.dirty,dirty)
+            self.assertEqual(app.object_id,record['id'])
+        finally:
+            app.project.level['objects'].remove(record);spatial.select(None)
+
+    def test_single_timeline_field_uses_names_and_wire_route_is_visual(self):
+        app=self.app
+        record={'id':'route_regression','type':'wire','x':10,'y':0,'timeline':'lab','timelines':['lab','moss'],'route':[[10,0],[15,-3],[20,0]]}
+        app.project.level['objects'].append(record)
+        try:
+            app.spatial.select(record);app.ui.refresh_inspector()
+            self.assertFalse(any(action[0]=='route' for action in app.ui.field_actions.values()))
+            field=next(widget for widget,action in app.ui.field_actions.items() if action[0]=='timeline')
+            self.assertEqual(app.ui.timeline_fields[field]['Past (November 11)'],'lab')
+            self.assertTrue(any('Edit route' in widget.text for widget in app.ui.inspector_actions))
+        finally:
+            app.project.level['objects'].remove(record);app.spatial.select(None)
+
+    def test_preview_visibility_refreshes_plants_and_wire_endpoints(self):
+        from editor.visibility import visible,apply_preview
+        from types import SimpleNamespace
+        plant=SimpleNamespace(timelines=('lab',),enabled=True,collected=False)
+        records=[{'id':'source','type':'plate','name':'signal','timelines':['lab']},
+                 {'id':'target','type':'door','timelines':['lab','moss']},
+                 {'id':'wire','type':'wire','source':'signal','target':'target','timelines':['lab','moss']},
+                 {'id':'plant','type':'decoration','timelines':['lab']}]
+        level={'objects':records}
+        self.assertTrue(visible(records[2],'lab',level));self.assertFalse(visible(records[2],'moss',level))
+        wire=SimpleNamespace(timelines=('lab','moss'),enabled=True)
+        scene=SimpleNamespace(layout=[level],puzzles=SimpleNamespace(level_objects={'plant':plant,'wire':wire}))
+        game=SimpleNamespace(dungeon=scene,entities=[plant,wire])
+        apply_preview(game,'moss');self.assertFalse(plant.enabled);self.assertNotIn('moss',wire.editor_timelines)
+        apply_preview(game,'lab');self.assertTrue(plant.enabled);self.assertEqual(wire.editor_timelines,('lab',))
 
 
 if __name__=='__main__':unittest.main()

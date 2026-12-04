@@ -81,7 +81,7 @@ def stage(destination,root=ROOT):
         target.write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
     engine_files=["main.py","game.py"]
     engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render","UI","engine") for path in (Path(root)/package).glob("*.py")]
-    engine_files += ["entities/__init__.py","levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
+    engine_files += ['entities.py',"levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
     for filename in engine_files:
         path=source/filename;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
@@ -108,8 +108,8 @@ def run():
     text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.native import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
     main.write_text(text,encoding="utf-8")
     manifest={"version":1,"editor":{"allow_official_project":False},"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
-              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","content/cache.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
-              "public_entities":[read(Path(root)/"entities"/filename).get("public",{"name":read(Path(root)/"entities"/filename)["id"]}) for filename in read(Path(root)/"entities/_index.timecat")["definitions"]]}
+              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
+              "public_entities":[read(Path(root)/'assets/entities'/filename).get("public",{"name":read(Path(root)/'assets/entities'/filename)["id"]}) for filename in read(Path(root)/'assets/entities/_index.timecat')["definitions"]]}
     (work_root(destination)/"plan.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     return source,manifest
 

@@ -535,11 +535,7 @@ class RecoverySequence:
                 self.restore()
                 self.restored = True
                 game.player.tilt = 0
-                from entities import Tail
-
-                for entity in game.entities:
-                    if isinstance(entity, Tail):
-                        entity.nodes = entity.previous_nodes = None
+                game.player.tail_nodes = game.player.tail_previous_nodes = None
                 game.camera.x = game.player.x - game.camera.visible_width * 0.36
                 game.camera.y = game.player.y - 8
         self.finished = self.time >= self.duration

@@ -40,7 +40,8 @@ def draw_scene(editor, area):
     if not level:return
     from editor.entity_catalog import CATALOG
     for record in sorted(level['objects'],key=object_layer):
-        if editor.preview_timeline not in record.get('timelines',['lab','moss']):continue
+        from editor.visibility import visible
+        if not visible(record,editor.preview_timeline,level):continue
         x,y,w,h=bounds(record);kind=record['type']
         if kind!='wire' and (x+w<x0-20 or x>x1+20):continue
         vertices=points(record)
@@ -52,7 +53,7 @@ def draw_scene(editor, area):
             bottom=record.get('bottom',-record.get('settings',{}).get('depth',100))
             polygon=[[vertices[0][0],bottom],*vertices,[vertices[-1][0],bottom]]
             pg.draw.polygon(surface,'#59452e',[editor.world_screen(*p) for p in polygon]);line(vertices,'#91af69',2)
-        elif kind=='wire':line(record.get('route',[]),'#fff2ac' if record['id']==editor.object_id else '#8fc5b2',2)
+        elif kind=='wire':line(record.get('route',[]),'#8fc5b2',2)
         elif kind=='block':
             rect(x,y,w,h,'#bdcbd0' if past else '#667778','#a5b7ae')
             for edge in range(math.ceil(x/12)*12,math.ceil(x+w),12):line([(edge,y),(edge,y+h)],'#8298a3' if past else '#34494b')
@@ -87,16 +88,39 @@ def draw_scene(editor, area):
 
 
 def draw_artwork(editor,area,record):
-    """Reuse authored Draw implementations for vector and custom entity artwork."""
+    """Reuse authored Draw graphs on the same world pixel grid as gameplay."""
     if record['type'] not in ('actor','rat','python_art') and not any(record.get(k) for k in ('artwork','artwork_past','artwork_present')):return False
     scene=editor.game.dungeon
     entity=getattr(getattr(scene,'puzzles',None),'level_objects',{}).get(record['id'])
     if entity is None:entity=next((e for e in editor.game.entities if getattr(e,'editor_id',None)==record['id']),None)
     if entity is None:return False
-    from render.render_full import NativeCanvas,ArtworkCache
-    from render import draw_entity
-    if not hasattr(editor,'_scene_artwork'):editor._scene_artwork=ArtworkCache(editor.pg)
-    # A subsurface gives the existing vector canvas the same local origin as HTML's pane.
-    canvas=NativeCanvas(editor.pg,editor.screen.subsurface(area),editor.game.camera,editor._scene_artwork)
+    from render import Canvas,draw_entity
+    # Rasterize only this object's visible bounds. Enlarging the editor must not
+    # increase character detail or allocate a full-window buffer per object.
+    width=max(entity.width,getattr(entity,'art_width',entity.width))
+    height=max(entity.height,getattr(entity,'art_height',entity.height))
+    radius=math.hypot(width,height)/2+8
+    left=math.floor(entity.x+entity.width/2-radius)
+    bottom=math.floor(entity.y+entity.height/2-radius)
+    right=math.ceil(entity.x+entity.width/2+radius)
+    top=math.ceil(entity.y+entity.height/2+radius)
+    camera=editor.game.camera
+    left=max(left,math.floor(camera.x));bottom=max(bottom,math.floor(camera.y))
+    right=min(right,math.ceil(camera.x+camera.visible_width))
+    top=min(top,math.ceil(camera.y+camera.visible_height))
+    if right<=left or top<=bottom:return True
+    start=editor.world_screen(left,top);end=editor.world_screen(right,bottom)
+    target=(max(1,round(end[0]-start[0])),max(1,round(end[1]-start[1])))
+    canvas=Canvas(right-left,top-bottom,left,bottom,(16,31,28))
+    # Blend translucent artwork against the actual schematic beneath it rather
+    # than a chroma key, which would leave pink edges on glass and silk.
+    source=editor.pg.Rect(round(start[0]),round(start[1]),*target).clip(area)
+    if source.w and source.h:
+        backdrop=editor.pg.transform.scale(editor.screen.subsurface(source),(canvas.width,canvas.height))
+        raw=editor.pg.image.tostring(backdrop,'RGB',True)
+        canvas.pixels=[[tuple(raw[(y*canvas.width+x)*3:(y*canvas.width+x)*3+3]) for x in range(canvas.width)] for y in range(canvas.height)]
     draw_entity(editor.game,entity,canvas)
+    pixels=bytes(channel for row in reversed(canvas.pixels) for pixel in row for channel in pixel)
+    image=editor.pg.image.fromstring(pixels,(canvas.width,canvas.height),'RGB')
+    editor.screen.blit(editor.pg.transform.scale(image,target),start)
     return True

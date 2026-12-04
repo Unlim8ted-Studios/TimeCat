@@ -4,10 +4,17 @@ import random
 import shutil
 import sys
 import time
+from functools import lru_cache
 from engine.helpers import mix
 
 
 from render.vector import VectorCommands
+
+
+@lru_cache(maxsize=16384)
+def _blend_pixel(previous,color,alpha):
+    """Reuse repeated silk, foliage and particle blends without changing pixels."""
+    return mix(previous,color,alpha)
 
 
 class Canvas(VectorCommands):
@@ -52,7 +59,7 @@ class Canvas(VectorCommands):
         x, y = math.floor(x), math.floor(y)
         if 0 <= x < self.width and 0 <= y < self.height:
             self.pixels[y][x] = (
-                color if alpha == 1 else mix(self.pixels[y][x], color, alpha)
+                color if alpha == 1 else _blend_pixel(tuple(self.pixels[y][x]),tuple(color),alpha)
             )
 
     def pixel(self, x, y, color, alpha=1):
@@ -338,51 +345,34 @@ def choose_viewport_size(keyboard):
 
 
 def draw_masonry(canvas, bounds, laboratory=False, foreground=False):
-    if hasattr(canvas, "masonry"):
-        return canvas.masonry(bounds, laboratory, foreground)
     if foreground:
         return draw_solid_material(canvas, bounds, laboratory)
     left, bottom, width, height = bounds
-    scale = canvas.world_units_per_pixel
-    start_x, start_y = canvas.screen_position(left, bottom)
-    end_x, end_y = canvas.screen_position(left + width, bottom + height)
-    mortar = max(0.65, scale * 1.05)
-    base = (
-        ((211, 225, 230) if foreground else (46, 66, 81))
+    if width <= 0 or height <= 0:
+        return
+    face, joint = (
+        ((29, 45, 57), (39, 57, 70))
         if laboratory
-        else ((48, 57, 47) if foreground else (25, 39, 31))
+        else ((19, 31, 25), (28, 42, 34))
     )
-    seam = (
-        ((126, 150, 164) if foreground else (30, 46, 60))
-        if laboratory
-        else ((27, 35, 29) if foreground else (14, 25, 20))
-    )
-    for screen_y in range(
-        max(0, math.floor(start_y)), min(canvas.height, math.ceil(end_y))
-    ):
-        world_y = canvas.y + (screen_y + 0.5) * scale
-        if not bottom <= world_y < bottom + height:
+    canvas.rectangle(left, bottom, width, height, face)
+    # Sparse, world-aligned joints keep the back wall behind the room's objects.
+    right, top = left + width, bottom + height
+    for row in range(math.floor(bottom / 6), math.ceil(top / 6)):
+        y = row * 6
+        if not bottom <= y < top:
             continue
-        row = math.floor(world_y / 4)
-        horizontal = world_y % 4
-        for screen_x in range(
-            max(0, math.floor(start_x)), min(canvas.width, math.ceil(end_x))
-        ):
-            world_x = canvas.x + (screen_x + 0.5) * scale
-            if not left <= world_x < left + width:
+        offset = 7 if row % 2 else 0
+        first = math.floor((left + offset) / 14)
+        last = math.ceil((right + offset) / 14)
+        for column in range(first, last):
+            if (column * 7 + row * 5) % 4 != 0:
                 continue
-            shifted_x = world_x + (4 if row % 2 else 0)
-            vertical = shifted_x % 8
-            column = math.floor(shifted_x / 8)
-            tint = (column * 17 + row * 13) % 7
-            is_seam = (
-                min(horizontal, 4 - horizontal) < mortar / 2
-                or min(vertical, 8 - vertical) < mortar / 2
-            )
-            color = (
-                seam if is_seam else tuple(min(255, channel + tint) for channel in base)
-            )
-            canvas.screen_pixel(screen_x, screen_y, color)
+            x = column * 14 - offset
+            start = max(left, x)
+            end = min(right, x + 6 + (column + row) % 3)
+            if start < end:
+                canvas.rectangle(start, y, end - start, min(1, top - y), joint)
 
 
 def draw_solid_material(canvas, bounds, laboratory=False):
@@ -397,29 +387,23 @@ def draw_solid_material(canvas, bounds, laboratory=False):
     seam = (126, 150, 164) if laboratory else (54, 69, 73)
     highlight = (229, 241, 244) if laboratory else (163, 178, 169)
     rim = max(0.65, scale * 1.1)
-    for sy in range(max(0, math.floor(start_y)), min(canvas.height, math.ceil(end_y))):
-        wy = canvas.y + (sy + 0.5) * scale
-        if not bottom <= wy < bottom + height:
-            continue
-        for sx in range(
-            max(0, math.floor(start_x)), min(canvas.width, math.ceil(end_x))
-        ):
-            wx = canvas.x + (sx + 0.5) * scale
-            if not left <= wx < left + width:
-                continue
-            panel_x, panel_y = wx % 12, wy % 6
-            tint = (math.floor(wx / 12) * 7 + math.floor(wy / 6) * 3) % 7
-            color = tuple(channel + tint for channel in face)
-            if panel_x < rim or panel_y < rim:
-                color = seam
-            elif panel_y > 6 - rim:
-                color = highlight
-            # A continuous light lip separates the physical silhouette from recesses.
-            if left + width - wx < rim or bottom + height - wy < rim:
-                color = highlight
-            elif wx - left < rim or wy - bottom < rim:
-                color = seam
-            canvas.screen_pixel(sx, sy, color)
+    columns=[]
+    for sx in range(max(0,math.floor(start_x)),min(canvas.width,math.ceil(end_x))):
+        wx=canvas.x+(sx+.5)*scale
+        if left<=wx<left+width:columns.append((sx,wx%12<rim,left+width-wx<rim,wx-left<rim))
+    face_tints=[tuple(channel+tint for channel in face) for tint in range(7)]
+    direct=getattr(canvas,'pixels',None)
+    for sy in range(max(0,math.floor(start_y)),min(canvas.height,math.ceil(end_y))):
+        wy=canvas.y+(sy+.5)*scale
+        if not bottom<=wy<bottom+height:continue
+        panel_y=wy%6
+        row_color=seam if panel_y<rim else highlight if panel_y>6-rim else face_tints[(math.floor(wy/6)*3)%7]
+        upper=bottom+height-wy<rim;lower=wy-bottom<rim
+        row=direct[sy] if direct is not None else None
+        for sx,joint,right_edge,left_edge in columns:
+            color=highlight if upper or right_edge else seam if lower or left_edge or joint else row_color
+            if row is not None:row[sx]=color
+            else:canvas.screen_pixel(sx,sy,color)
 
 
 def draw_dirt(canvas, bounds):
@@ -592,30 +576,8 @@ def dark_archive(scene, game, canvas):
         and y + radius >= canvas.y
         and y - radius <= canvas.y + canvas.world_height
     ]
-    player = game.player
-    for py, row in enumerate(canvas.pixels):
-        for px, color in enumerate(row):
-            wx, wy = canvas.world_position(px + 0.5, py + 0.5)
-            intensity = 0.30 if past else 0.065
-            for x, y, radius, strength in sources:
-                distance = math.hypot(wx - x, (wy - y) * 1.2)
-                intensity = max(
-                    intensity, max(0, 1 - distance / radius) ** 1.5 * strength
-                )
-            distance = math.hypot(wx - player.x - 2, wy - player.y - 2)
-            if scene.flashlight_swallow > 0:
-                intensity = max(intensity, max(0, 1 - distance / 12) * 0.8)
-            intensity = max(intensity, max(0, 1 - distance / 9) * 0.32)
-            if scene.flashlight and scene.flashlight_on:
-                dx, dy = (
-                    wx - player.x - 2
-                ) * player.facing_direction, wy - player.y - 3
-                radius = math.hypot(dx, dy)
-                if dx > 0 and abs(dy) < dx * 0.6 + 2 and radius < 65:
-                    intensity = max(intensity, max(0, 1 - radius / 70) * 0.95)
-            if scene.lights_on and wx > scene.return_rat.x - 42:
-                intensity = 1
-            row[px] = tuple(int(channel * min(1, intensity)) for channel in color)
+    from render.lighting import apply_archive
+    apply_archive(canvas,scene,game,sources,past)
 
 
 def terminal_cells(canvas):
@@ -814,10 +776,24 @@ def draw_entity(game, entity, canvas):
             canvas=RotatedCanvas(canvas,*pivot,angle)
         timeline=getattr(getattr(entity,"world",None),"timeline",getattr(getattr(game,"dungeon",None),"timeline","moss"))
         name=getattr(entity,"artwork_past" if timeline=="lab" else "artwork_present",None) or getattr(entity,"artwork",None)
+        variant=getattr(entity,'artwork_variant',None)
+        if variant:
+            import entities
+            owner=getattr(entities,getattr(entity,'artwork_definition',''),type(entity))
+            resource=getattr(owner,'_artwork_resources',{}).get(variant)
+            if resource is not None:
+                from content.vector_artwork import draw
+                from types import SimpleNamespace
+                bounds=SimpleNamespace(x=entity.x,y=entity.y,width=getattr(entity,'art_width',entity.width),height=getattr(entity,'art_height',entity.height))
+                draw(canvas,resource,getattr(entity,'frame',0),bounds,timeline)
+                return
         if name:
             import entities
             drawing=getattr(entities,name,None)
-            if drawing is not None and getattr(drawing,"_editor_art",False):
+            if drawing is not None and getattr(drawing,'_asset_entry',None):
+                from content.drawing import sprite
+                sprite(canvas,name,getattr(entity,'frame',0),(entity.x,entity.y),(getattr(entity,'art_width',entity.width),getattr(entity,'art_height',entity.height)),game=game)
+            elif drawing is not None and getattr(drawing,"_editor_art",False):
                 drawing.draw(entity,game,canvas)
             else:entity.draw(game,canvas)
         else:entity.draw(game,canvas)

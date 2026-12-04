@@ -1,0 +1,500 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "ArtworkEntity",
+  "official": true,
+  "public": {
+    "name": "ArtworkEntity",
+    "properties": {
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "width": {
+        "default": null,
+        "type": "any"
+      },
+      "height": {
+        "default": 16,
+        "type": "number"
+      },
+      "fps": {
+        "default": 6,
+        "type": "number"
+      },
+      "loop": {
+        "default": true,
+        "type": "boolean"
+      },
+      "frame": {
+        "default": 0,
+        "type": "number"
+      },
+      "layer": {
+        "default": 3,
+        "type": "number"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "update"
+    ]
+  },
+  "editor": {
+    "groups": {
+      "ArtworkEntity": "n0",
+      "ArtworkEntity.__init__": "n5",
+      "ArtworkEntity.update": "n88"
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "width",
+        "default": null
+      },
+      {
+        "name": "height",
+        "default": 16
+      },
+      {
+        "name": "fps",
+        "default": 6
+      },
+      {
+        "name": "loop",
+        "default": true
+      },
+      {
+        "name": "frame",
+        "default": 0
+      },
+      {
+        "name": "layer",
+        "default": 3
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      {
+        "parameter": "layer"
+      }
+    ],
+    "initial_state": {
+      "fps": {
+        "parameter": "fps"
+      },
+      "loop": {
+        "parameter": "loop"
+      },
+      "frame": {
+        "parameter": "frame"
+      },
+      "animation_time": 0
+    }
+  },
+  "graphs": {
+    "initialize": {
+      "authoring": "manual",
+      "nodes": [
+        {
+          "id": "spawn",
+          "op": "event.initialize",
+          "name": "Initialize artwork size",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "actor",
+          "op": "entity.self",
+          "name": "This artwork",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "width",
+          "op": "entity.get",
+          "name": "Requested width",
+          "inputs": {
+            "property": "width"
+          },
+          "editor": {
+            "x": 300,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "auto",
+          "op": "logic.is_null",
+          "name": "Use the artwork aspect ratio",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "choose",
+          "op": "control.if",
+          "name": "Automatic width",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "aspect",
+          "op": "entity.get",
+          "name": "Artwork aspect ratio",
+          "inputs": {
+            "property": "artwork_aspect"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "height",
+          "op": "entity.get",
+          "name": "Requested height",
+          "inputs": {
+            "property": "height"
+          },
+          "editor": {
+            "x": 300,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "fit",
+          "op": "math.multiply",
+          "name": "Width from height and aspect",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "set_width",
+          "op": "entity.set",
+          "name": "Set automatic width",
+          "inputs": {
+            "property": "width"
+          },
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "spawn",
+            "exec"
+          ],
+          "to": [
+            "choose",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "width",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "width",
+            "value"
+          ],
+          "to": [
+            "auto",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "auto",
+            "value"
+          ],
+          "to": [
+            "choose",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "aspect",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "height",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "aspect",
+            "value"
+          ],
+          "to": [
+            "fit",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "fit",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "choose",
+            "then"
+          ],
+          "to": [
+            "set_width",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "set_width",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "fit",
+            "value"
+          ],
+          "to": [
+            "set_width",
+            "value"
+          ]
+        }
+      ]
+    },
+    "update": {
+      "authoring": "manual",
+      "nodes": [
+        {
+          "id": "tick",
+          "op": "event.update",
+          "name": "Advance animation",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "actor",
+          "op": "entity.self",
+          "name": "This artwork",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "clock",
+          "op": "entity.get",
+          "name": "Animation clock",
+          "inputs": {
+            "property": "animation_time"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "advance",
+          "op": "math.add",
+          "name": "Add frame duration",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "save",
+          "op": "entity.set",
+          "name": "Advance the animation clock",
+          "inputs": {
+            "property": "animation_time"
+          },
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "tick",
+            "exec"
+          ],
+          "to": [
+            "save",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "clock",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "clock",
+            "value"
+          ],
+          "to": [
+            "advance",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "tick",
+            "dt"
+          ],
+          "to": [
+            "advance",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "actor",
+            "value"
+          ],
+          "to": [
+            "save",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "advance",
+            "value"
+          ],
+          "to": [
+            "save",
+            "value"
+          ]
+        }
+      ]
+    }
+  }
+}

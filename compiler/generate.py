@@ -81,16 +81,20 @@ def module_source(data, release=False):
 
 
 def entities_tree(root=ROOT, release=False):
-    index = read(Path(root) / "entities" / "_index.timecat")
+    index = read(Path(root) / 'assets/entities' / "_index.timecat")
     body = decode(index["logic"]).body
     for filename in index["definitions"]:
-        data = read(Path(root) / "entities" / filename)
+        data = read(Path(root) / 'assets/entities' / filename)
         if data.get('blueprint'):
             from compiler.blueprints import entity_tree
-            body.extend(entity_tree(data))
+            body.extend(entity_tree(data,root))
         elif data.get("logic"):
             node = decode(data["logic"])
             parts = node.body if isinstance(node, ast.Module) else [node]
+            from compiler.blueprints import artwork_fields
+            for item in parts:
+                if isinstance(item,ast.ClassDef) and item.name==data['id']:
+                    for field,value in artwork_fields(data,root).items():item.body.extend(ast.parse(field+'='+repr(value)).body)
             for item in parts:
                 if isinstance(item, ast.ClassDef) and item.name == "Door":
                     for method in item.body:
@@ -185,10 +189,8 @@ def generated_source(module, root=ROOT, release=False):
         return ast.unparse(entities_tree(root, release)) + "\n"
     if module.startswith("levels.level"):
         return module_source(read(Path(root) / "levels" / (module.rsplit(".", 1)[1] + ".timecat")), release)
-    libraries = {"story_chase": "levels/_story_chase.timecat", "story_distrust": "levels/_story_distrust.timecat",
-                 "story_finale": "levels/_story_finale.timecat", "story_art": "levels/_story_art.timecat",
-                 "rat_poses": "entities/_rat_poses.timecat", "vents": "entities/_vents.timecat",
-                 "timelapse": "entities/_timelapse.timecat"}
+    from content.modules import LIBRARIES as libraries
     if module in libraries:
-        return module_source(read(Path(root) / libraries[module]), release)
+        data=read(Path(root)/libraries[module])
+        return module_source(data.get('libraries',{}).get(module,data),release)
     raise KeyError(module)

@@ -11,6 +11,12 @@ Build using the logical world grid rather than the physical screen resolution. Z
 
 Use the era selector to switch between past and present while editing. This is distinct from the **Timeline** programming node, which sequences events and animations.
 
+In the inspector, use **Past** and **Present** buttons to choose where an object exists. Both can be enabled for timeline lists; single-timeline properties select one era. Wires are visible only where their own timeline settings and both endpoints allow them.
+
+Select a wire and click **Edit route** to frame its path in the viewport. Drag numbered handles to move points, double-click a segment to add a point, and right-click an interior handle to remove it. Editing endpoints' positions keeps their wire connections attached.
+
+Level settings and the world inspector expose **Decay** and **Vegetation**, each from 0 to 1. These control decorative cracks, chipped surfaces, floor plants and hanging vines on November 12. They leave collision geometry unchanged. November 11 and restored rooms retain their pristine appearance. Revisited rooms keep the same weathering pattern.
+
 Author baseline geometry and entity configurations in their appropriate eras. Test time travel in both directions. Choose an entity's persistence behavior according to the existing causality rules: changing a past object can affect its present counterpart, while a persistent object may retain its state across a transition.
 
 ## Spatial controls

@@ -9,8 +9,8 @@ from content.files import ROOT, ENGINE_ROOT, install_root, read
 LIBRARIES = {
     "story_chase": "levels/_story_chase.timecat", "story_distrust": "levels/_story_distrust.timecat",
     "story_finale": "levels/_story_finale.timecat", "story_art": "levels/_story_art.timecat",
-    "rat_poses": "entities/_rat_poses.timecat", "vents": "entities/_vents.timecat",
-    "timelapse": "entities/_timelapse.timecat",
+    "rat_poses": 'assets/entities/actors/rat.timecat', "vents": 'assets/entities/scenery/vent.timecat',
+    "timelapse": 'assets/entities/actors/cat.timecat',
 }
 
 
@@ -22,7 +22,10 @@ class NodeModuleLoader(importlib.abc.Loader):
         module.__file__ = str(self.path)
         module.__timecat__ = str(self.path)
         from content.cache import compiled
-        code = compiled([self.path], lambda: module_tree(read(self.path)), self.path)
+        def tree():
+            data=read(self.path)
+            return module_tree(data.get('libraries',{}).get(self.name,data))
+        code = compiled([self.path],tree, str(self.path)+'#'+self.name)
         exec(code, module.__dict__)
 
 
@@ -53,13 +56,13 @@ def load_entities(namespace):
         from content.native import load_official
         module=load_official("entities_impl","entities.tcat")
         namespace.update({key:value for key,value in vars(module).items() if not key.startswith("__")})
-    if ROOT!=ENGINE_ROOT and not release_manifest() and (ENGINE_ROOT/"entities/_index.timecat").exists():
+    if ROOT!=ENGINE_ROOT and not release_manifest() and (ENGINE_ROOT/'assets/entities/_index.timecat').exists():
         from compiler.generate import entities_tree
         exec(compile(entities_tree(ENGINE_ROOT),"<official-entities>","exec"),namespace)
-    if (ROOT / "entities" / "_index.timecat").exists():
+    if (ROOT / 'assets/entities' / "_index.timecat").exists():
         from compiler.generate import entities_tree
         from content.cache import compiled
-        paths = [ROOT / "entities" / "_index.timecat"] + [ROOT / "entities" / file for file in read(ROOT / "entities" / "_index.timecat")["definitions"]]
+        paths = [ROOT / 'assets/entities' / "_index.timecat"] + [ROOT / 'assets/entities' / file for file in read(ROOT / 'assets/entities' / "_index.timecat")["definitions"]]
         code = compiled(paths, entities_tree, paths[0])
         exec(code, namespace)
     elif not release_manifest():

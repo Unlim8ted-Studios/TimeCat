@@ -13,8 +13,8 @@ from content.ids import new_id
 
 
 def definitions(root=ROOT):
-    return [(path, read(path)) for path in (Path(root)/"entities").rglob("*.timecat")
-            if not path.name.startswith("_")]
+    return [(path, read(path)) for path in (Path(root)/'assets/entities').rglob("*.timecat")
+            if not path.name.startswith("_") and read(path).get('kind')=='entity']
 
 
 def definition_path(name, root=ROOT):
@@ -26,13 +26,13 @@ def store_class(node, root=None):
     from content.files import ROOT
     root=root or ROOT
     from tools.migrate_timecat import public_definition
-    path = definition_path(node.name, root) or Path(root)/"entities"/(node.name.lower()+".timecat")
+    path = definition_path(node.name, root) or Path(root)/'assets/entities'/(node.name.lower()+".timecat")
     data = {"format":"timecat","version":1,"kind":"entity","id":node.name,"official":False,
             "public":public_definition(node),"logic":encode(node),"editor":{}}
     write(path,data)
-    index_path = Path(root)/"entities/_index.timecat"
+    index_path = Path(root)/'assets/entities/_index.timecat'
     index = read(index_path)
-    relative=path.relative_to(Path(root)/"entities").as_posix()
+    relative=path.relative_to(Path(root)/'assets/entities').as_posix()
     if relative not in index["definitions"]:
         index["definitions"].append(relative)
         write(index_path,index)
@@ -79,6 +79,7 @@ class Project:
 
     def graph(self, name="graph"):
         self.materialize()
+        if name.startswith('library:'):return self.data['libraries'][name.split(':',1)[1]]['logic']
         if name.startswith('cutscene:'):
             identifier=name.split(':',1)[1]
             return next(n for n in self.data['graph']['nodes'] if n['id']==identifier)['implementation']
@@ -142,7 +143,7 @@ class Project:
         for graph in ([self.data["graph"]] if "graph" in self.data else self.data.get("graphs",{}).values()): validate(graph)
         if self.data.get('blueprint'):
             from compiler.blueprints import entity_tree
-            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(self.data),type_ignores=[])),str(self.path),'exec')
+            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(self.data,self.root),type_ignores=[])),str(self.path),'exec')
         if self.level:
             from content.levels import apply_circuits
             self.data["level"]=apply_circuits(self.data)
@@ -186,16 +187,16 @@ class Project:
 
     def unique(self, record, new_name):
         if not new_name.isidentifier() or keyword.iskeyword(new_name): raise ValueError("Use an identifier for the definition name")
-        root=self.path.parent.parent
+        root=self.root
         from editor.entity_catalog import CATALOG
         original=record.get("definition",record.get("entity_class",CATALOG.get(record["type"],{}).get("class",record["type"])))
         path=definition_path(original,root)
         if path is None: raise ValueError("Choose a custom actor to make unique")
-        destination=root/"entities"/(new_name.lower()+".timecat")
+        destination=root/'assets/entities'/(new_name.lower()+".timecat")
         if destination.exists(): raise ValueError("Definition already exists")
         data=clone_definition(read(path),new_name)
         write(destination,data)
-        index_path=root/"entities/_index.timecat";index=read(index_path)
+        index_path=root/'assets/entities/_index.timecat';index=read(index_path)
         index["definitions"].append(destination.name);write(index_path,index)
         self.checkpoint()
         if record["type"]=="actor":record["entity_class"]=new_name

@@ -2,7 +2,7 @@ from render import Camera
 from engine.collisions import horizontal_limit
 from UI.GUI import UI
 from entities import Earth, Terrain
-from entities import Player, Tail
+from entities import Player
 from entities import Particle
 from engine.particles import ParticleSystem
 
@@ -49,7 +49,6 @@ class Game(UI):
         self.water_level = -100
         self.pressed_keys = set()
         self.player = self.add(Player(self))
-        self.add(Tail(self.player))
         self.camera.reset()
         self.camera.zoom = 1
         if self.level_builder is None:
@@ -181,8 +180,7 @@ class Game(UI):
                         callback=getattr(handler,"timecat_graph_spawn",None)
                         if callback:callback(self.dungeon,self,delta_time,payload={"entity":entity})
                 entity.update(self, delta_time)
-                if (getattr(entity,"_graph_collision",None) is not None or
-                    getattr(entity,"__timecat_graph_entity__",False)) and self.dungeon is not None:
+                if getattr(entity,"_graph_collision",None) is not None and self.dungeon is not None:
                     from engine.helpers import overlaps
                     from engine.collisions import nearby_solids
                     candidates=[self.player]+list(nearby_solids(self,entity.x,entity.width))

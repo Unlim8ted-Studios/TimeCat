@@ -98,8 +98,10 @@ class SpatialTools:
             else:editor.selection.add(identifier)
         else:editor.selection={identifier} if identifier else set()
         editor.object_id=identifier if identifier in editor.selection else next(iter(editor.selection),None)
-        editor.selected=next((node for node in editor.graph().get('nodes',[]) if node['id']==editor.object_id and node['op']=='entity.instance'),None)
+        graph=editor.graph() if editor.nodes_visible else editor.project.data.get('graph',{})
+        editor.selected=next((node for node in graph.get('nodes',[]) if node['id']==editor.object_id and node['op']=='entity.instance'),None)
         editor.focus='world'
+        if record and record.get('type')=='wire':editor.status='Route: drag points; double-click a segment to add; right-click an interior point to remove.'
         if editor.ui:editor.ui.inspector_stamp=None
 
     def sync_routes(self):
@@ -114,7 +116,10 @@ class SpatialTools:
     def pointer_down(self,event,wx,wy):
         editor=self.editor;pg=editor.pg;level=editor.project.level
         if event.button!=1:return False
+        from editor.visibility import visible
+        pane,timeline=editor.pane_at(event.pos)
         record=editor.selected_object()
+        if record and not visible(record,timeline,level):record=None
         if record and record['type']=='wire':
             for index,p in enumerate(record.get('route',[])):
                 if math.dist(editor.world_screen(*p),event.pos)<8:
@@ -123,12 +128,12 @@ class SpatialTools:
             for side,x,y in resize_handles(record):
                 if math.dist(editor.world_screen(x,y),event.pos)<7:
                     editor.project.checkpoint();self.drag=('resize',record,copy.deepcopy(record),side,bounds(record));return True
-        pane,timeline=editor.pane_at(event.pos)
         for side in ('left','right'):
             if abs(editor.world_screen(level[side],wy)[0]-event.pos[0])<7:
                 editor.project.checkpoint();self.drag=('bounds',side);return True
         def hits(record):
-            if timeline not in record.get('timelines',['lab','moss']):return False
+            from editor.visibility import visible
+            if not visible(record,timeline,level):return False
             if record['type']=='wire':return any(segment_distance(event.pos,editor.world_screen(*a),editor.world_screen(*b))<7 for a,b in zip(record.get('route',[]),record.get('route',[])[1:]))
             x,y,w,h=bounds(record);cx=x+w/2;cy=y+h/2;angle=-math.radians(record.get('rotation',0))
             dx,dy=wx-cx,wy-cy;px=cx+dx*math.cos(angle)-dy*math.sin(angle);py=cy+dx*math.sin(angle)+dy*math.cos(angle)
@@ -147,15 +152,14 @@ class SpatialTools:
                         editor.project.checkpoint();route.insert(index+1,[self.snap(wx),self.snap(wy)])
                 else:editor.open_definition(hit)
                 return True
-            editor.project.checkpoint()
             originals={r['id']:copy.deepcopy(r) for r in level['objects'] if r['id'] in editor.selection}
-            self.drag=('objects',originals,(wx,wy));return True
+            self.drag=('objects',originals,(wx,wy),False);return True
         if not shift:self.select(None)
         self.drag=('marquee',(wx,wy),(wx,wy),set(editor.selection),timeline);return True
 
     def sections(self,force=False):
         """Cache on-disk records; always overlay live projects, including undo."""
-        editor=self.editor;root=editor.project.path.parent.parent/'levels';now=time.monotonic()
+        editor=self.editor;root=editor.project.root/'levels';now=time.monotonic()
         if force or getattr(self,'_section_root',None)!=root or now>=getattr(self,'_section_check',0) and not self.drag:
             self._section_root=root;self._section_check=now+1
             cached=getattr(self,'_section_cache',{});updated={}
@@ -303,6 +307,16 @@ class SpatialTools:
             self.map_origin[0]+=before[0]-after[0];self.map_origin[1]+=before[1]-after[1];return True
         if event.type==pg.MOUSEBUTTONDOWN and area.collidepoint(event.pos):
             editor.activate_world()
+            if event.button==3 and not self.map:
+                record=editor.selected_object()
+                if record and record['type']=='wire':
+                    editor.pick_world(event.pos)
+                    from editor.visibility import visible
+                    if not visible(record,editor.preview_timeline,editor.project.level):return False
+                    route=record.get('route',[])
+                    index=next((i for i in range(1,len(route)-1) if math.dist(editor.world_screen(*route[i]),event.pos)<10),None)
+                    if index is not None:
+                        editor.project.checkpoint_level();route.pop(index);editor.rebuild();return True
             if self.map:
                 x,y=self.map_point(event.pos)
                 if event.button==2:self.drag=("map_pan",);return True
@@ -345,7 +359,10 @@ class SpatialTools:
             if mode in ('objects','resize','wire_point','bounds','marquee'):
                 wx,wy=map(self.snap,editor.pick_world(event.pos))
                 if mode=='objects':
-                    originals,start=self.drag[1:];dx=self.snap(wx-start[0]);dy=self.snap(wy-start[1])
+                    originals,start,moved=self.drag[1:];dx=self.snap(wx-start[0]);dy=self.snap(wy-start[1])
+                    if not moved:
+                        if dx==0 and dy==0:return True
+                        editor.project.checkpoint_level();self.drag=('objects',originals,start,True)
                     for record in editor.project.level['objects']:
                         if record['id'] in originals:
                             record.clear();record.update(copy.deepcopy(originals[record['id']]));translate(record,dx,dy)
@@ -386,13 +403,14 @@ class SpatialTools:
             return True
         if event.type==pg.MOUSEBUTTONUP and self.drag:
             changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds")
+            if self.drag[0]=='objects' and not self.drag[3]:changed=False
             if self.drag[0]=='section' and (len(self.drag)<4 or not self.drag[3]):changed=False
             self.drag=None
             if changed:
                 if self.map:editor._preview_dirty=True
                 else:
                     editor.camera=(editor.game.camera.x,editor.game.camera.y,editor.game.camera.zoom);editor.rebuild()
-            if editor.ui:editor.ui.inspector_stamp=None
+            if editor.ui and changed:editor.ui.inspector_stamp=None
             return True
         return False
 
@@ -441,14 +459,23 @@ class SpatialTools:
             pg.draw.line(editor.screen,(238,210,116),(x,y-18),(x,y),2);editor.label('Checkpoint',(x+10,y-19),small=True)
         if not self.map and not editor.game_view and editor.display_level:
             for wire in editor.display_level['objects']:
-                if wire['type']=='wire' and len(wire.get('route',[]))>1:pg.draw.lines(editor.screen,(143,197,178),False,[editor.world_screen(x,y) for x,y in wire['route']],2)
+                from editor.visibility import visible
+                if wire['type']=='wire' and visible(wire,editor.preview_timeline,editor.display_level) and len(wire.get('route',[]))>1:pg.draw.lines(editor.screen,(143,197,178),False,[editor.world_screen(x,y) for x,y in wire['route']],2)
         if not self.map and not editor.playing:
             for record in (editor.display_level or {}).get('objects',[]):
-                if record['id'] not in editor.selection or editor.preview_timeline not in record.get('timelines',['lab','moss']):continue
+                from editor.visibility import visible
+                if record['id'] not in editor.selection or not visible(record,editor.preview_timeline,editor.display_level):continue
                 x,y,w,h=bounds(record);left,top=editor.world_screen(x,y+h);right,bottom=editor.world_screen(x+w,y)
                 pg.draw.rect(editor.screen,'#e9e3a7',(left,top,max(1,right-left),max(1,bottom-top)),1)
                 if record['type']=='wire':
-                    for point in record.get('route',[]):pg.draw.circle(editor.screen,'#e9e3a7',editor.world_screen(*point),4)
+                    route=[editor.world_screen(*point) for point in record.get('route',[])]
+                    if len(route)>1:
+                        pg.draw.lines(editor.screen,'#172925',False,route,5)
+                        pg.draw.aalines(editor.screen,'#f2d387',False,route)
+                    for index,point in enumerate(route):
+                        pg.draw.circle(editor.screen,'#172925',point,7)
+                        pg.draw.circle(editor.screen,'#e9e3a7',point,5,2)
+                        editor.label(str(index+1),(point[0]+8,point[1]-15),'#f2d387',small=True)
                 elif not points(record) and len(editor.selection)==1:
                     for side,x,y in resize_handles(record):
                         sx,sy=editor.world_screen(x,y);pg.draw.rect(editor.screen,'#e9e3a7',(sx-3,sy-3,6,6))

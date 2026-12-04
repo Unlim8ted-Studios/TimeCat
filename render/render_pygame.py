@@ -205,11 +205,13 @@ class PygameRenderer:
                 else "player_avatar"
             )
             if name not in self.art_surfaces:
-                from tools.pygame_full import ArtworkCache
-
-                if not hasattr(self, "vector_artwork"):
-                    self.vector_artwork = ArtworkCache(pygame)
-                self.art_surfaces[name] = self.vector_artwork.get(name, 0, 64)
+                from render import Canvas,draw_artwork,artwork_metadata
+                size=26
+                portrait_canvas=Canvas(size,size,0,0,(19,31,23))
+                width=size*artwork_metadata(name)['aspect']
+                draw_artwork(portrait_canvas,name,0,(size-width)/2,0,width,size)
+                portrait_image=self.pixel_surface(portrait_canvas).copy()
+                self.art_surfaces[name]=portrait_image
             self.screen.blit(
                 pygame.transform.scale(self.art_surfaces[name], (52, 52)),
                 (panel.x + 16, panel.y + 18),

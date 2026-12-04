@@ -54,9 +54,9 @@ def migrate(verify=True):
         if verify: check(node, graph)
         data = {"format": "timecat", "version": 1, "kind": "entity", "id": node.name,
                 "official": True, "public": public_definition(node), "logic": graph, "editor": {"groups": graph["groups"]}}
-        write(ROOT / "entities" / filename, data)
+        write(ROOT / 'assets/entities' / filename, data)
         index["definitions"].append(filename)
-    write(ROOT / "entities" / "_index.timecat", index)
+    write(ROOT / 'assets/entities' / "_index.timecat", index)
     count = 0
     from content.levels import placement_graph
     for file in sorted((ROOT / "levels").glob("level*.py")):

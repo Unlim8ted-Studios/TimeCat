@@ -106,7 +106,10 @@ class UI:
             return canvas, ""
         if self.dungeon is not None:
             self.dungeon.draw_background(self, canvas)
+            from render.laboratory import draw_decay
+            draw_decay(self.dungeon,self,canvas,layer='vegetation')
             self._draw_entities(canvas)
+            draw_decay(self.dungeon,self,canvas)
             self.dungeon.draw_overlay(self, canvas)
         else:
             from levels.level1 import OriginIntro

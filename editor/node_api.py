@@ -29,6 +29,7 @@ def catalog(server):
     for path in server.art_path.rglob("*.timecat"):
         if path.name.startswith("_"):continue
         data=read(path)
+        if data.get('kind')!='entity':continue
         result.append({"id":data["id"],"official":data.get("official",False),
                        "base_definition":data.get("base_definition"),
                        "properties":data.get("properties",data.get("public",{}).get("properties",{})),
@@ -84,7 +85,8 @@ def save(server,payload):
         for graph in current.get("graphs",{}).values():validate(graph)
         if current.get('blueprint'):
             from compiler.blueprints import entity_tree
-            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(current),type_ignores=[])),str(path),'exec')
+            from content.files import project_root
+            compile(ast.fix_missing_locations(ast.Module(body=entity_tree(current,project_root(path)),type_ignores=[])),str(path),'exec')
         elif not current.get("logic"):compile(compile_entity(current),str(path),"exec")
     saved_revision=write(path,current,stamp)
     from editor.level_source import revision as repository_revision

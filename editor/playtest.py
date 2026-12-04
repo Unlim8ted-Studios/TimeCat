@@ -11,8 +11,8 @@ def apply_editor_checkpoint(game,identifier=None,timeline=None,spawn=None):
         import ast, pathlib, entities
         source_path=pathlib.Path(source)
         if source_path.is_dir():
-            from compiler.generate import generated_source
-            text=generated_source("entities",source_path.parent)
+            from content.modules import load_entities
+            load_entities(vars(entities));text=''
         else:text = source_path.read_text(encoding="utf-8")
         for node in ast.parse(text).body:
             if isinstance(node, ast.ClassDef) and any(isinstance(item, ast.Assign) and any(isinstance(target, ast.Name) and target.id in ("_editor_art", "_asset_entry") for target in item.targets) for item in node.body):
@@ -75,7 +75,7 @@ def launch_terminal(project,level,timeline='moss',spawn=None):
     from pathlib import Path
     from content.files import ENGINE_ROOT
     root=Path(project.path).parent.parent
-    env=os.environ.copy();env.update(TIMECAT_PROJECT_ROOT=str(root),ASCIICAT_LEVEL_SOURCE=str(root/'levels'),ASCIICAT_ART_SOURCE=str(root/'entities'),ASCIICAT_EDITOR_LEVEL=level['id'],ASCIICAT_EDITOR_TIMELINE=timeline,ASCIICAT_EDITOR_SPAWN=json.dumps(spawn))
+    env=os.environ.copy();env.update(TIMECAT_PROJECT_ROOT=str(root),ASCIICAT_LEVEL_SOURCE=str(root/'levels'),ASCIICAT_ART_SOURCE=str(root/'assets/entities'),ASCIICAT_EDITOR_LEVEL=level['id'],ASCIICAT_EDITOR_TIMELINE=timeline,ASCIICAT_EDITOR_SPAWN=json.dumps(spawn))
     source=ENGINE_ROOT/'main.py'
     command=[sys.executable]+([str(source)] if source.exists() else [])+['--terminal','--scene','forest' if level.get('scene')=='origin' else 'dungeon']
     return subprocess.Popen(command,cwd=ENGINE_ROOT,env=env,creationflags=subprocess.CREATE_NEW_CONSOLE if os.name=='nt' else 0)

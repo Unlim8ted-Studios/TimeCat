@@ -1,0 +1,261 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Rock",
+  "official": true,
+  "public": {
+    "name": "Rock",
+    "properties": {
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "size": {
+        "default": 10,
+        "type": "number"
+      },
+      "layer": {
+        "default": -2,
+        "type": "number"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "draw"
+    ]
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "size",
+        "default": 10
+      },
+      {
+        "name": "layer",
+        "default": -2
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "size"
+      },
+      {
+        "parameter": "size"
+      },
+      {
+        "parameter": "layer"
+      }
+    ]
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          },
+          "name": "Draw"
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 0
+          },
+          "name": "This entity"
+        },
+        {
+          "id": "position",
+          "op": "entity.get",
+          "inputs": {
+            "property": "position"
+          },
+          "editor": {
+            "x": 520,
+            "y": 0
+          },
+          "name": "World position"
+        },
+        {
+          "id": "size",
+          "op": "entity.get",
+          "inputs": {
+            "property": "width"
+          },
+          "editor": {
+            "x": 780,
+            "y": 0
+          },
+          "name": "Size"
+        },
+        {
+          "id": "scale",
+          "op": "value.vector",
+          "inputs": {
+            "x": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 220
+          },
+          "name": "Artwork scale"
+        },
+        {
+          "id": "shape",
+          "op": "geometry.transform",
+          "inputs": {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.8,
+                0.45
+              ],
+              [
+                0.25,
+                0.6
+              ]
+            ]
+          },
+          "editor": {
+            "x": 260,
+            "y": 220
+          },
+          "name": "Position polygon"
+        },
+        {
+          "id": "paint",
+          "op": "draw.polygon",
+          "inputs": {
+            "color": [
+              73,
+              78,
+              76
+            ],
+            "alpha": 1
+          },
+          "editor": {
+            "x": 520,
+            "y": 220
+          },
+          "name": "Draw polygon"
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "paint",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "position",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "size",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "shape",
+            "origin"
+          ]
+        },
+        {
+          "from": [
+            "size",
+            "value"
+          ],
+          "to": [
+            "scale",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "scale",
+            "value"
+          ],
+          "to": [
+            "shape",
+            "scale"
+          ]
+        },
+        {
+          "from": [
+            "shape",
+            "value"
+          ],
+          "to": [
+            "paint",
+            "points"
+          ]
+        },
+        {
+          "from": [
+            "size",
+            "value"
+          ],
+          "to": [
+            "scale",
+            "x"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

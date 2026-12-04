@@ -1,7 +1,7 @@
-"""Full-window Pygame renderer. Shapes are projected directly to display pixels.
+"""Full-window pixel-grid presentation and reusable vector authoring utilities.
 
-Run tools/full_resolution.cmd --scene dungeon, or python pygame_full.py.
-The terminal Canvas and its small pixel buffer are not used by this backend.
+Gameplay always rasterizes into the shared cell grid before nearest-neighbor scaling.
+NativeCanvas remains available for editing vector artwork, not for gameplay output.
 """
 
 import sys
@@ -311,6 +311,10 @@ class NativeCanvas(VectorCommands):
         self.surface.blit(image, (round(left), round(self.height - bottom - height)))
 
     def masonry(self, bounds, laboratory=False, foreground=False):
+        if not foreground:
+            from render import draw_masonry
+
+            return draw_masonry(self, bounds, laboratory)
         left, bottom, width, height = bounds
         if width <= 0 or height <= 0:
             return
@@ -335,25 +339,9 @@ class NativeCanvas(VectorCommands):
         original_clip = self.surface.get_clip()
         self.surface.set_clip(clip)
         try:
-            cell_width, cell_height = (12, 6) if foreground else (8, 4)
-            seam = (
-                (117, 142, 154)
-                if laboratory and foreground
-                else (
-                    (52, 67, 71)
-                    if foreground
-                    else (28, 44, 57) if laboratory else (13, 24, 20)
-                )
-            )
-            face = (
-                (201, 218, 225)
-                if laboratory and foreground
-                else (
-                    (103, 115, 116)
-                    if foreground
-                    else (39, 61, 74) if laboratory else (26, 40, 32)
-                )
-            )
+            cell_width, cell_height = (12, 6)
+            seam = (117, 142, 154) if laboratory else (52, 67, 71)
+            face = (201, 218, 225) if laboratory else (103, 115, 116)
             self.rectangle(left, bottom, width, height, seam)
             mortar = max(0.24, 1.5 / self.scale)
             for row in range(
@@ -362,17 +350,15 @@ class NativeCanvas(VectorCommands):
                     min(bottom + height, self.y + self.world_height) / cell_height
                 ),
             ):
-                offset = 0 if foreground else (4 if row % 2 else 0)
                 y = row * cell_height
                 for column in range(
-                    math.floor((max(left, self.x) + offset) / cell_width) - 1,
+                    math.floor(max(left, self.x) / cell_width) - 1,
                     math.ceil(
-                        (min(left + width, self.x + self.world_width) + offset)
-                        / cell_width
+                        min(left + width, self.x + self.world_width) / cell_width
                     )
                     + 1,
                 ):
-                    x = column * cell_width - offset
+                    x = column * cell_width
                     tint = (column * 17 + row * 13) % 7
                     self.rectangle(
                         x + mortar / 2,
@@ -381,22 +367,20 @@ class NativeCanvas(VectorCommands):
                         cell_height - mortar,
                         tuple(min(255, c + tint) for c in face),
                     )
-                    if foreground:
-                        self.line(
-                            x + 0.15,
-                            y + cell_height - 0.16,
-                            x + cell_width - 0.15,
-                            y + cell_height - 0.16,
-                            (228, 239, 242) if laboratory else (159, 175, 165),
-                        )
-            if foreground:
-                self.line(
-                    left,
-                    bottom + height,
-                    left + width,
-                    bottom + height,
-                    (231, 242, 243) if laboratory else (167, 183, 167),
-                )
+                    self.line(
+                        x + 0.15,
+                        y + cell_height - 0.16,
+                        x + cell_width - 0.15,
+                        y + cell_height - 0.16,
+                        (228, 239, 242) if laboratory else (159, 175, 165),
+                    )
+            self.line(
+                left,
+                bottom + height,
+                left + width,
+                bottom + height,
+                (231, 242, 243) if laboratory else (167, 183, 167),
+            )
         finally:
             self.surface.set_clip(original_clip)
 
@@ -742,9 +726,6 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
         pygame.display.set_caption("TimeCat")
         artwork = ArtworkCache(pygame)
         renderer = PygameRenderer(pygame, screen)
-        renderer.art_surfaces = {
-            name: artwork.get(name, 0, 64) for name in ("avatar", "player_avatar")
-        }
         from UI.title_screen import pygame_title,configure_game
         choice=pygame_title(pygame,screen) if show_title and max_frames is None else None
         if show_title and max_frames is None and choice is None:return
@@ -850,15 +831,14 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
                     pending.clear()
                     accumulator -= 1 / 120
             if frame_surface is None or not paused or step:
-                frame_surface = pygame.Surface(viewport.size)
-                canvas = NativeCanvas(pygame, frame_surface, game.camera, artwork)
-                _, hint = game.render_frame(canvas)
+                canvas,hint=game.render_frame()
+                frame_surface=pygame.transform.scale(renderer.pixel_surface(canvas),viewport.size)
             screen.fill((10, 16, 17))
             screen.blit(frame_surface, viewport.topleft)
             renderer.viewport = viewport
             screen.blit(
                 renderer.font.render(
-                    f"ASCIICat | FULL RESOLUTION | {game.stage.upper()} | {clock.get_fps():.0f} FPS",
+                    f"TimeCat | GRID | {game.stage.upper()} | {clock.get_fps():.0f} FPS",
                     True,
                     (198, 248, 132),
                 ),

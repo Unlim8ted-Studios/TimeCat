@@ -23,10 +23,10 @@ def svg_image(source,native=False,width=620):
             if name.lower().startswith('on')  or name in ('href','src') and not value.startswith('#') or 'url(' in value and not re.fullmatch(r'url\(#[\w-]+\)',value):del node.attrib[key]
     clean(tree);ET.register_namespace('','http://www.w3.org/2000/svg');data=ET.tostring(tree,encoding='utf-8')
     if not native:return '<img class="docs-diagram" alt="'+html.escape(tree.attrib.get('aria-label','Documentation diagram'),quote=True)+'" src="data:image/svg+xml;base64,'+base64.b64encode(data).decode()+'">'
-    from content.files import user_root
+    from content.cache import cache_directory
     import pygame
     width=max(100,min(1200,int(width)))
-    path=user_root()/'cache/docs'/(hashlib.sha256(b"resvg-v2"+data+str(width).encode()).hexdigest()+'.png')
+    path=cache_directory()/'docs'/(hashlib.sha256(b"resvg-v2"+data+str(width).encode()).hexdigest()+'.png')
     if not path.exists():
         from editor.svg_renderer import png_bytes
         path.parent.mkdir(parents=True,exist_ok=True)

@@ -50,7 +50,7 @@ def placement_graph(level, previous=None):
     old = {node["id"]: node for node in previous.get("nodes", [])}
     nodes = []
     from content.files import ROOT
-    paths=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((ROOT/"entities").rglob("*.timecat")) if not path.name.startswith("_"))
+    paths=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((ROOT/'assets/entities').rglob("*.timecat")) if not path.name.startswith("_"))
     custom_sockets=_custom_sockets(paths)
     names = {record.get("name"): record["id"] for record in level["objects"] if record["type"] == "plate"}
     links = []

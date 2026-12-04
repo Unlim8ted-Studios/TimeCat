@@ -1,0 +1,1749 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "PressurePlate",
+  "official": true,
+  "public": {
+    "name": "PressurePlate",
+    "properties": {
+      "world": {
+        "default": null,
+        "type": "any"
+      },
+      "name": {
+        "default": null,
+        "type": "any"
+      },
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "timelines": {
+        "default": null,
+        "type": "any"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "weighs",
+      "sample",
+      "draw"
+    ]
+  },
+  "editor": {
+    "groups": {
+      "PressurePlate": "n0",
+      "PressurePlate.__init__": "n3",
+      "PressurePlate.weighs": "n86",
+      "PressurePlate.sample": "n147",
+      "PressurePlate.draw": "n231"
+    }
+  },
+  "graphs": {
+    "initialize": {
+      "nodes": [
+        {
+          "id": "start",
+          "op": "event.initialize",
+          "name": "Spawn pressure plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 264,
+            "web_y": 264,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "plate",
+          "op": "entity.self",
+          "name": "This plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "dates",
+          "op": "entity.get",
+          "name": "Timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "date",
+          "op": "era.current",
+          "name": "Current date",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "active",
+          "op": "logic.contains",
+          "name": "Exists on this date",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "enable",
+          "op": "entity.set",
+          "name": "Set enabled",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "dates",
+            "value"
+          ],
+          "to": [
+            "active",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "date",
+            "value"
+          ],
+          "to": [
+            "active",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "enable",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "value"
+          ],
+          "to": [
+            "enable",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "start",
+            "exec"
+          ],
+          "to": [
+            "enable",
+            "exec"
+          ]
+        }
+      ],
+      "authoring": "manual"
+    },
+    "sample": {
+      "nodes": [
+        {
+          "id": "start",
+          "op": "event.custom",
+          "name": "Sample pressure plate",
+          "inputs": {
+            "name": "sample"
+          },
+          "editor": {
+            "x": 0,
+            "y": 396,
+            "web_y": 396,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "plate",
+          "op": "entity.self",
+          "name": "This plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 264,
+            "web_y": 264,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "dates",
+          "op": "entity.get",
+          "name": "Timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 300,
+            "y": 186,
+            "web_y": 186,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "date",
+          "op": "era.current",
+          "name": "Current date",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "active",
+          "op": "logic.contains",
+          "name": "Exists on this date",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "enable",
+          "op": "entity.set",
+          "name": "Set enabled",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 900,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "reset",
+          "op": "entity.set",
+          "name": "Set pressed",
+          "inputs": {
+            "property": "pressed",
+            "value": false
+          },
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "if_active",
+          "op": "control.if",
+          "name": "Only sample active plates",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "mode",
+          "op": "entity.get",
+          "name": "Weight mode",
+          "inputs": {
+            "property": "weight_mode"
+          },
+          "editor": {
+            "x": 300,
+            "y": 328,
+            "web_y": 328,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "allow_cat",
+          "op": "logic.equal",
+          "name": "Can the cat press this plate?",
+          "inputs": {
+            "b": "any"
+          },
+          "editor": {
+            "x": 600,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "cat",
+          "op": "entity.player",
+          "name": "Cat",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "cat_weight",
+          "op": "physics.supports",
+          "name": "Cat standing on plate",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "cat_press",
+          "op": "logic.and",
+          "name": "Allowed cat weight",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "save_cat",
+          "op": "entity.set",
+          "name": "Set pressed",
+          "inputs": {
+            "property": "pressed"
+          },
+          "editor": {
+            "x": 1800,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "boxes",
+          "op": "physics.query",
+          "name": "Boxes near this plate",
+          "inputs": {
+            "definition": "Box",
+            "margin": 1
+          },
+          "editor": {
+            "x": 600,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "each_box",
+          "op": "control.for_each",
+          "name": "Test each box",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "box_enabled",
+          "op": "entity.get",
+          "name": "Box enabled",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 2400,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "box_carried",
+          "op": "entity.get",
+          "name": "Box carried",
+          "inputs": {
+            "property": "carried"
+          },
+          "editor": {
+            "x": 2400,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "not_carried",
+          "op": "logic.not",
+          "name": "Resting box",
+          "inputs": {},
+          "editor": {
+            "x": 2700,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "available",
+          "op": "logic.and",
+          "name": "Box participates in this date",
+          "inputs": {},
+          "editor": {
+            "x": 3000,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "box_weight",
+          "op": "physics.supports",
+          "name": "Box standing on plate",
+          "inputs": {},
+          "editor": {
+            "x": 2400,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "box_press",
+          "op": "logic.and",
+          "name": "Box presses plate",
+          "inputs": {},
+          "editor": {
+            "x": 3300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "if_box",
+          "op": "control.if",
+          "name": "Found a valid weight",
+          "inputs": {},
+          "editor": {
+            "x": 3600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "save_box",
+          "op": "entity.set",
+          "name": "Set pressed",
+          "inputs": {
+            "property": "pressed",
+            "value": true
+          },
+          "editor": {
+            "x": 3900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "dates",
+            "value"
+          ],
+          "to": [
+            "active",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "date",
+            "value"
+          ],
+          "to": [
+            "active",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "enable",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "value"
+          ],
+          "to": [
+            "enable",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "reset",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "start",
+            "exec"
+          ],
+          "to": [
+            "enable",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "enable",
+            "exec"
+          ],
+          "to": [
+            "reset",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "reset",
+            "exec"
+          ],
+          "to": [
+            "if_active",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "mode",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "mode",
+            "value"
+          ],
+          "to": [
+            "allow_cat",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "cat_weight",
+            "support"
+          ]
+        },
+        {
+          "from": [
+            "cat",
+            "value"
+          ],
+          "to": [
+            "cat_weight",
+            "item"
+          ]
+        },
+        {
+          "from": [
+            "allow_cat",
+            "value"
+          ],
+          "to": [
+            "cat_press",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cat_weight",
+            "value"
+          ],
+          "to": [
+            "cat_press",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "save_cat",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "cat_press",
+            "value"
+          ],
+          "to": [
+            "save_cat",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "if_active",
+            "then"
+          ],
+          "to": [
+            "save_cat",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "boxes",
+            "value"
+          ],
+          "to": [
+            "each_box",
+            "collection"
+          ]
+        },
+        {
+          "from": [
+            "save_cat",
+            "exec"
+          ],
+          "to": [
+            "each_box",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "each_box",
+            "item"
+          ],
+          "to": [
+            "box_enabled",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "each_box",
+            "item"
+          ],
+          "to": [
+            "box_carried",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "box_carried",
+            "value"
+          ],
+          "to": [
+            "not_carried",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "box_enabled",
+            "value"
+          ],
+          "to": [
+            "available",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "not_carried",
+            "value"
+          ],
+          "to": [
+            "available",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "box_weight",
+            "support"
+          ]
+        },
+        {
+          "from": [
+            "each_box",
+            "item"
+          ],
+          "to": [
+            "box_weight",
+            "item"
+          ]
+        },
+        {
+          "from": [
+            "available",
+            "value"
+          ],
+          "to": [
+            "box_press",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "box_weight",
+            "value"
+          ],
+          "to": [
+            "box_press",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "box_press",
+            "value"
+          ],
+          "to": [
+            "if_box",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "each_box",
+            "body"
+          ],
+          "to": [
+            "if_box",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "save_box",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "if_box",
+            "then"
+          ],
+          "to": [
+            "save_box",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "boxes",
+            "around"
+          ]
+        },
+        {
+          "from": [
+            "enable",
+            "value"
+          ],
+          "to": [
+            "if_active",
+            "condition"
+          ]
+        }
+      ],
+      "authoring": "manual"
+    },
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "name": "Draw pressure plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "plate",
+          "op": "entity.self",
+          "name": "This plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "position",
+          "op": "entity.get",
+          "name": "Position",
+          "inputs": {
+            "property": "position"
+          },
+          "editor": {
+            "x": 300,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "enabled",
+          "op": "entity.get",
+          "name": "Enabled",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "travel",
+          "op": "entity.get",
+          "name": "Travel",
+          "inputs": {
+            "property": "travel"
+          },
+          "editor": {
+            "x": 300,
+            "y": 426,
+            "web_y": 426,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "pressed",
+          "op": "entity.get",
+          "name": "Pressed",
+          "inputs": {
+            "property": "pressed"
+          },
+          "editor": {
+            "x": 300,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "active",
+          "op": "control.if",
+          "name": "Only draw when enabled",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "base_pos",
+          "op": "math.vector_add",
+          "name": "Base offset",
+          "inputs": {
+            "b": [
+              0,
+              -0.3
+            ]
+          },
+          "editor": {
+            "x": 600,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "base",
+          "op": "draw.rectangle",
+          "name": "Draw base",
+          "inputs": {
+            "size": [
+              9,
+              1.5
+            ],
+            "color": [
+              34,
+              43,
+              48
+            ]
+          },
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "rim_pos",
+          "op": "math.vector_add",
+          "name": "Rim offset",
+          "inputs": {
+            "b": [
+              0.5,
+              0
+            ]
+          },
+          "editor": {
+            "x": 600,
+            "y": 448,
+            "web_y": 448,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "rim",
+          "op": "draw.rectangle",
+          "name": "Draw rim",
+          "inputs": {
+            "size": [
+              8,
+              1
+            ],
+            "color": [
+              84,
+              99,
+              106
+            ]
+          },
+          "editor": {
+            "x": 1200,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "travel_amount",
+          "op": "math.multiply",
+          "name": "Plate depression distance",
+          "inputs": {
+            "b": 0.95
+          },
+          "editor": {
+            "x": 600,
+            "y": 590,
+            "web_y": 590,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "tread_y",
+          "op": "math.subtract",
+          "name": "Tread height",
+          "inputs": {
+            "a": 1.1
+          },
+          "editor": {
+            "x": 900,
+            "y": 208,
+            "web_y": 208,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "tread_offset",
+          "op": "value.vector",
+          "name": "Tread offset",
+          "inputs": {
+            "x": 1
+          },
+          "editor": {
+            "x": 1200,
+            "y": 350,
+            "web_y": 350,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "tread_pos",
+          "op": "math.vector_add",
+          "name": "Tread world position",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "tread",
+          "op": "draw.rectangle",
+          "name": "Draw moving tread",
+          "inputs": {
+            "size": [
+              7,
+              0.6
+            ],
+            "color": [
+              176,
+              191,
+              166
+            ]
+          },
+          "editor": {
+            "x": 1800,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "line_y",
+          "op": "math.add",
+          "name": "Indicator height",
+          "inputs": {
+            "b": 0.6
+          },
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "line_start_offset",
+          "op": "value.vector",
+          "name": "Indicator line_start",
+          "inputs": {
+            "x": 1
+          },
+          "editor": {
+            "x": 1500,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "line_start",
+          "op": "math.vector_add",
+          "name": "World line_start",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "line_end_offset",
+          "op": "value.vector",
+          "name": "Indicator line_end",
+          "inputs": {
+            "x": 8
+          },
+          "editor": {
+            "x": 1500,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "line_end",
+          "op": "math.vector_add",
+          "name": "World line_end",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "color",
+          "op": "logic.select",
+          "name": "Green when pressed, amber otherwise",
+          "inputs": {
+            "true": [
+              132,
+              252,
+              167
+            ],
+            "false": [
+              235,
+              168,
+              72
+            ]
+          },
+          "editor": {
+            "x": 600,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "indicator",
+          "op": "draw.line",
+          "name": "Draw pressure indicator",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "position",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "enabled",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "travel",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "pressed",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "enabled",
+            "value"
+          ],
+          "to": [
+            "active",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "active",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "base_pos",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "base_pos",
+            "value"
+          ],
+          "to": [
+            "base",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "rim_pos",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rim_pos",
+            "value"
+          ],
+          "to": [
+            "rim",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "then"
+          ],
+          "to": [
+            "base",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "base",
+            "exec"
+          ],
+          "to": [
+            "rim",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "travel",
+            "value"
+          ],
+          "to": [
+            "travel_amount",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "travel_amount",
+            "value"
+          ],
+          "to": [
+            "tread_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "tread_y",
+            "value"
+          ],
+          "to": [
+            "tread_offset",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "tread_pos",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "tread_offset",
+            "value"
+          ],
+          "to": [
+            "tread_pos",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "tread_pos",
+            "value"
+          ],
+          "to": [
+            "tread",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "rim",
+            "exec"
+          ],
+          "to": [
+            "tread",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "tread_y",
+            "value"
+          ],
+          "to": [
+            "line_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "line_y",
+            "value"
+          ],
+          "to": [
+            "line_start_offset",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "line_start",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "line_start_offset",
+            "value"
+          ],
+          "to": [
+            "line_start",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "line_y",
+            "value"
+          ],
+          "to": [
+            "line_end_offset",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "line_end",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "line_end_offset",
+            "value"
+          ],
+          "to": [
+            "line_end",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "pressed",
+            "value"
+          ],
+          "to": [
+            "color",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "line_start",
+            "value"
+          ],
+          "to": [
+            "indicator",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "line_end",
+            "value"
+          ],
+          "to": [
+            "indicator",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "color",
+            "value"
+          ],
+          "to": [
+            "indicator",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "tread",
+            "exec"
+          ],
+          "to": [
+            "indicator",
+            "exec"
+          ]
+        }
+      ],
+      "authoring": "manual"
+    },
+    "weighs": {
+      "authoring": "manual",
+      "parameters": [
+        "item"
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "op": "event.function",
+          "name": "Check a weight",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 264,
+            "web_y": 264,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "plate",
+          "op": "entity.self",
+          "name": "This plate",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "item",
+          "op": "function.parameter",
+          "name": "Item to weigh",
+          "inputs": {
+            "name": "item"
+          },
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "weight",
+          "op": "physics.supports",
+          "name": "Item standing on this plate",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "result",
+          "op": "function.return",
+          "name": "Standing on plate",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "start",
+            "exec"
+          ],
+          "to": [
+            "result",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "plate",
+            "value"
+          ],
+          "to": [
+            "weight",
+            "support"
+          ]
+        },
+        {
+          "from": [
+            "item",
+            "value"
+          ],
+          "to": [
+            "weight",
+            "item"
+          ]
+        },
+        {
+          "from": [
+            "weight",
+            "value"
+          ],
+          "to": [
+            "result",
+            "value"
+          ]
+        }
+      ]
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "name"
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      9,
+      2,
+      7
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "name": {
+        "parameter": "name"
+      },
+      "timelines": {
+        "tuple": {
+          "parameter": "timelines"
+        }
+      },
+      "pressed": false,
+      "weight_mode": "any",
+      "travel": 0.0,
+      "enabled": true
+    }
+  }
+}

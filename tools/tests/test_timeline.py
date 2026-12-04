@@ -193,7 +193,7 @@ class TimelineTests(unittest.TestCase):
         import hashlib,json
         references=json.loads((ROOT/'tools/tests/fixtures/visual_art_reference.json').read_text())['frames']
         for name in ('box','door'):
-            data=read(ROOT/'entities'/(name+'.timecat'));tree=decode(data['logic'])
+            data=read(ROOT/'assets/entities'/(name+'.timecat'));tree=decode(data['logic'])
             if 'draw' in data.get('graph_overrides',[]):
                 self.assertFalse(any(isinstance(n,ast.FunctionDef) and n.name=='draw' for n in tree.body))
                 migrated=callback(data['graphs']['draw'],'draw')

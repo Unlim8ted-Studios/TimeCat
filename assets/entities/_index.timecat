@@ -1,0 +1,403 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity_index",
+  "definitions": [
+    "geometry/entity.timecat",
+    "geometry/artwork_entity.timecat",
+    "geometry/terrain.timecat",
+    "scenery/branch.timecat",
+    "scenery/grass.timecat",
+    "scenery/tree.timecat",
+    "scenery/rock.timecat",
+    "effects/light_beam.timecat",
+    "scenery/starfish.timecat",
+    "scenery/volcano.timecat",
+    "scenery/earth.timecat",
+    "geometry/dungeon_block.timecat",
+    "scenery/loose_object.timecat",
+    "puzzles/button.timecat",
+    "geometry/timeline_block.timecat",
+    "puzzles/box.timecat",
+    "puzzles/pressure_plate.timecat",
+    "puzzles/door.timecat",
+    "puzzles/wire.timecat",
+    "puzzles/piston.timecat",
+    "puzzles/swinging_platform.timecat",
+    "scenery/decoration.timecat",
+    "actors/rat.timecat",
+    "puzzles/collapse.timecat",
+    "scenery/light_fixture.timecat",
+    "scenery/placement_mark.timecat",
+    "actors/cat.timecat",
+    "effects/particle.timecat",
+    "effects/flying_leaf.timecat",
+    "effects/flying_branch.timecat",
+    "effects/bubble.timecat",
+    "effects/web_strand.timecat",
+    "actors/spider.timecat",
+    "geometry/deferred_actor.timecat",
+    "scenery/warm_house.timecat",
+    "scenery/house_furniture.timecat",
+    "scenery/house_prop.timecat",
+    "geometry/falling_soil.timecat",
+    "geometry/falling_earth.timecat",
+    "effects/sludge_drop.timecat",
+    "scenery/sludge_stain.timecat",
+    "scenery/wood_floor.timecat",
+    "scenery/hanging_lamp.timecat",
+    "geometry/collision_object.timecat",
+    "geometry/color_block.timecat",
+    "scenery/calendar.timecat",
+    "scenery/vent.timecat"
+  ],
+  "logic": {
+    "format": "timecat.program",
+    "version": 1,
+    "root": "program_4295502bc8f640aa99988c96f1b61698",
+    "root_kind": "module",
+    "nodes": [
+      {
+        "id": "program_4295502bc8f640aa99988c96f1b61698",
+        "op": "control.entry",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {},
+          "outputs": {
+            "body": "execution"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_1297ccf1fd8b491da756bd585524d314",
+        "op": "control.evaluate",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "any",
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 300,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        }
+      },
+      {
+        "id": "program_45f8bf65ca0d4433a4aaa08d966c73bd",
+        "op": "value.literal",
+        "inputs": {
+          "value": "World actors, scenery, puzzle objects and particle entities."
+        },
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "value": "string"
+          },
+          "outputs": {
+            "value": "string"
+          }
+        },
+        "editor": {
+          "x": 0,
+          "y": 132,
+          "web_y": 132,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "name": "World actors, scenery, puzzle objects and par"
+      },
+      {
+        "id": "program_e692893063f946219c7513ff3ba6ac21",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 600,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "module": null,
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "math",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_e85ca8f55769482da86e6cf46e5b0491",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 900,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "module": null,
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "random",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1200,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "module": "engine.helpers",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "clamp",
+            "alias": null
+          },
+          {
+            "name": "mix",
+            "alias": null
+          },
+          {
+            "name": "PAST",
+            "alias": null
+          },
+          {
+            "name": "PRESENT",
+            "alias": null
+          },
+          {
+            "name": "BOTH",
+            "alias": null
+          },
+          {
+            "name": "overlaps",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1500,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "module": "engine.collisions",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "support_height",
+            "alias": null
+          },
+          {
+            "name": "overlap_depth",
+            "alias": null
+          },
+          {
+            "name": "move_on_terrain",
+            "alias": null
+          }
+        ]
+      },
+      {
+        "id": "program_56577b664d1a4cdaba41e0533b3bef96",
+        "op": "capability.import",
+        "inputs": {},
+        "scope": "",
+        "interface": {
+          "inputs": {
+            "exec": "execution"
+          },
+          "outputs": {
+            "value": "any",
+            "exec": "execution"
+          }
+        },
+        "editor": {
+          "x": 1800,
+          "y": 0,
+          "web_y": 0,
+          "native_layout": true,
+          "web_layout": true
+        },
+        "module": "render",
+        "relative_level": 0,
+        "bindings": [
+          {
+            "name": "draw_masonry",
+            "alias": null
+          },
+          {
+            "name": "draw_dirt",
+            "alias": null
+          },
+          {
+            "name": "draw_world",
+            "alias": null
+          },
+          {
+            "name": "lettering",
+            "alias": null
+          },
+          {
+            "name": "RoomCanvas",
+            "alias": null
+          },
+          {
+            "name": "silk_thread",
+            "alias": null
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "from": [
+          "program_45f8bf65ca0d4433a4aaa08d966c73bd",
+          "value"
+        ],
+        "to": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "value"
+        ]
+      },
+      {
+        "from": [
+          "program_4295502bc8f640aa99988c96f1b61698",
+          "body"
+        ],
+        "to": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_1297ccf1fd8b491da756bd585524d314",
+          "exec"
+        ],
+        "to": [
+          "program_e692893063f946219c7513ff3ba6ac21",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e692893063f946219c7513ff3ba6ac21",
+          "exec"
+        ],
+        "to": [
+          "program_e85ca8f55769482da86e6cf46e5b0491",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_e85ca8f55769482da86e6cf46e5b0491",
+          "exec"
+        ],
+        "to": [
+          "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_3d8f1e55e7b34f4fb2d02c8bbcec0ea4",
+          "exec"
+        ],
+        "to": [
+          "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+          "exec"
+        ]
+      },
+      {
+        "from": [
+          "program_235cbf4a36e54cbb8b29d9019c7f2d87",
+          "exec"
+        ],
+        "to": [
+          "program_56577b664d1a4cdaba41e0533b3bef96",
+          "exec"
+        ]
+      }
+    ],
+    "groups": {},
+    "views": {},
+    "editor": {
+      "readable_views": 2
+    }
+  }
+}

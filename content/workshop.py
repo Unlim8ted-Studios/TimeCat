@@ -126,7 +126,7 @@ class GraphVM:
         self.incoming={tuple(l['to']):l['from'] for l in self.graph.get('links',[])}
         self.variables=safe_value(copy.deepcopy(graph.get('variables',{})))
         self.entities=entities or EntityAccess();self.self_handle=self_handle;self.previous={}
-        self.steps=0;self.depth=0;self.running=False;self.cache={};self.payload={}
+        self.steps=0;self.depth=0;self.running=False;self.cache={};self.payload={};self.results={}
 
     def guard(self):
         self.steps+=1
@@ -144,6 +144,7 @@ class GraphVM:
                 value=[get('x',0),get('y',0)] if op=='value.vector' else get('value',0)
             elif op=='entity.self':value=self.self_handle
             elif op=='entity.reference':value=self.entities.reference(get('id',''))
+            elif op=='entity.set':value=self.results.get(identifier)
             elif op=='entity.get':value=self.entities.get(get('entity'),get('property',''))
             elif op=='variable.get':value=self.variables.get(get('name',''))
             elif op in ('array.make','dictionary.make'):value=get('items',[] if op=='array.make' else {})
@@ -182,7 +183,8 @@ class GraphVM:
             elif op=='control.while':
                 while get('condition',False):self.guard();self.branch(identifier,'body')
             elif op=='variable.set':self.variables[get('name','')]=safe_value(get('value'));safe_value(self.variables)
-            elif op=='entity.set':self.entities.set(get('entity'),get('property',''),get('value'))
+            elif op=='entity.set':
+                handle=get('entity');property=get('property','');self.entities.set(handle,property,get('value'));self.results[identifier]=self.entities.get(handle,property)
             elif op=='event.emit':self.run(get('name',''),get('payload',{}))
             elif op not in FLOW:raise ValueError('Not a community execution operation: '+op)
             self.branch(identifier)

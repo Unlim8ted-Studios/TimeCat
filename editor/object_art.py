@@ -133,4 +133,6 @@ def compile_art(data):
     exec(compile(code,"<edited artwork>","exec"),namespace)
     preview=DrawingPreview(aspect)
     namespace[name](preview,0,0,aspect,1)
-    return {"name":name,"aspect":aspect,"code":code,"shapes":preview.shapes,"editable_shapes":shapes,"replace_class":data.get("replace_class"),"timeline":data.get("timeline")}
+    from content.vector_artwork import Recorder
+    vector=Recorder();namespace[name](vector,0,0,1,1)
+    return {"vector_calls":vector.calls,"name":name,"aspect":aspect,"code":code,"shapes":preview.shapes,"editable_shapes":shapes,"replace_class":data.get("replace_class"),"timeline":data.get("timeline")}

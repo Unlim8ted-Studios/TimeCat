@@ -187,7 +187,7 @@ class Widgets:
     def refresh_inspector(self):
         editor=self.editor;gui=self.gui;pg=self.pg
         for item in self.inspector_widgets:item.kill()
-        self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.node_detail_actions={}
+        self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
         w,h=editor.screen.get_size();x=w-editor.inspector_width+12;width=editor.inspector_width-26
         record=editor.selected_object();node=editor.selected
         level_target=editor.project.level if record is None and node is None else None
@@ -228,7 +228,16 @@ class Widgets:
         for key,value in values.items():
             if key in ("id","type","op"):continue
             label=gui.elements.UILabel(pg.Rect(2,top,width-18,21),key.replace("_"," "),self.manager,container=scroll)
-            if isinstance(value,bool):
+            if key=='route' and record is not None and isinstance(value,list):
+                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),f'Edit route: {len(value)} points',self.manager,container=scroll)
+                self.inspector_actions[entry]=lambda:self.edit_route()
+                self.inspector_widgets.extend((label,entry));top+=61
+                continue
+            if key in ('timeline','exit_timeline') and value in ('lab','moss'):
+                entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
+            elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
+                entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
+            elif isinstance(value,bool):
                 entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'On' if value else 'Off',self.manager,container=scroll);self.boolean_fields.add(entry)
                 if value:entry.select()
             else:
@@ -249,7 +258,11 @@ class Widgets:
             self.inspector_widgets.append(fields);top=0
             for key,value in node_values.items():
                 label=gui.elements.UILabel(pg.Rect(1,top,node_width-32,21),node.get('socket_labels',{}).get(key,key),self.manager,container=fields)
-                if isinstance(value,bool):
+                if key in ('timeline','exit_timeline') and value in ('lab','moss'):
+                    entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
+                elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
+                    entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
+                elif isinstance(value,bool):
                     entry=gui.elements.UIButton(pg.Rect(1,top+23,node_width-32,28),'On' if value else 'Off',self.manager,container=fields);self.boolean_fields.add(entry)
                     if value:entry.select()
                 else:
@@ -298,6 +311,30 @@ class Widgets:
                 if target['type']=='piston' and target.get('source')==source.get('name'):target['source']=next(iter(target['inputs']),None)
         self.refresh_inspector()
 
+    def timeline_field(self,rect,container,value):
+        choices={'Both timelines':['lab','moss'],'Past (November 11)':['lab'],
+                 'Present (November 12)':['moss'],'Neither timeline':[]}
+        if isinstance(value,str):choices={label:eras[0] for label,eras in choices.items() if len(eras)==1}
+        entry=self.gui.elements.UIPanel(rect,manager=self.manager,container=container,starting_layer_height=1)
+        inner_width,inner_height=entry.get_container().get_size()
+        for index,(era,label,date) in enumerate((('lab','Past','November 11'),('moss','Present','November 12'))):
+            button=self.gui.elements.UIButton(self.pg.Rect(index*inner_width//2,0,inner_width//2-2,inner_height),label,self.manager,container=entry,tool_tip_text=date)
+            if era==value or isinstance(value,(list,tuple)) and era in value:button.select()
+            self.timeline_buttons[button]=(entry,era)
+        self.timeline_fields[entry]=choices
+        return entry
+
+    def edit_route(self):
+        self.editor.focus='world';self.editor.spatial.mode='select'
+        record=self.editor.selected_object()
+        if record and record.get('route'):
+            from editor.world_tools import bounds
+            x,y,w,h=bounds(record);camera=self.editor.game.camera
+            camera.zoom=max(camera.zoom,w/max(1,camera.viewport_width*.8),h/max(1,camera.viewport_height*.7))
+            camera.x=x+w/2-camera.visible_width/2;camera.y=y+h/2-camera.visible_height/2
+            self.editor.camera=(camera.x,camera.y,camera.zoom)
+        self.editor.status='Drag route points. Double-click a segment to add a point. Right-click an interior point to remove it.'
+
     def apply_field(self,event):
         key,original,record,node=self.field_actions[event.ui_element];text=event.text
         value=json.loads(text) if isinstance(original,(dict,list,tuple,bool)) or original is None else float(text) if isinstance(original,(int,float)) else text
@@ -333,7 +370,7 @@ class Widgets:
         self.more_actions={
             'Reload .timecat':editor.rebuild,'Import SVG':self.import_svg,
             'Open content':self.open,'New entity':self.new_entity,'Artwork':self.open_art,
-            'Entity properties':self.values,'Graph groups':self.groups,
+            'Entity properties':self.values,'Graph groups':self.groups,'Entity helper graphs':self.entity_helpers,
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
             'Timeline':self.timeline,'Arrange nodes':editor.arrange_nodes,
             'Append statement':editor.append_statement,'Audio on/off':self.toggle_audio,
@@ -447,6 +484,14 @@ class Widgets:
         else:
             choices=["graph"] if self.editor.project.level else list(self.editor.project.data.get("graphs",{}))
             self.prompt("Open graph (initialize, update, draw, collision, death, time_travel or a custom event)",self.editor.group,lambda text:self.choose_group(text),False)
+
+    def entity_helpers(self):
+        libraries=self.editor.project.data.get('libraries',{})
+        if not libraries:self.editor.status='This entity has no additional helper graphs.';return
+        def choose(name):
+            if name not in libraries:raise ValueError('Choose one of: '+', '.join(libraries))
+            self.editor.group='library:'+name;self.editor.syntax_root=None;self.editor.pan=[20,20];self.editor.nodes_visible=True;self.refresh_panels(force=True)
+        self.prompt('Open entity helper graph: '+', '.join(libraries),next(iter(libraries)),choose)
     def choose_group(self,name):
         if not name.isidentifier():raise ValueError("Use an identifier for the event")
         editor=self.editor
@@ -664,8 +709,21 @@ class Widgets:
             step=float(event.text)
             if not math.isfinite(step) or step<.05:raise ValueError('Snap must be at least 0.05')
             self.editor.snap=step;return True
+        if event.type==gui.UI_DROP_DOWN_MENU_CHANGED and event.ui_element in getattr(self,'timeline_fields',{}):
+            from types import SimpleNamespace
+            value=self.timeline_fields[event.ui_element][event.text]
+            self.apply_field(SimpleNamespace(ui_element=event.ui_element,text=json.dumps(value)))
+            self.refresh_inspector();return True
         if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in self.field_actions:self.apply_field(event);return True
         if event.type==gui.UI_BUTTON_PRESSED:
+            if event.ui_element in getattr(self,'timeline_buttons',{}):
+                from types import SimpleNamespace
+                entry,era=self.timeline_buttons[event.ui_element]
+                original=self.field_actions[entry][1]
+                if isinstance(original,str):value=era
+                else:value=[item for item in ('lab','moss') if (item in original) != (item==era)]
+                self.apply_field(SimpleNamespace(ui_element=entry,text=json.dumps(value) if not isinstance(original,str) else value))
+                self.refresh_inspector();return True
             if event.ui_element in self.boolean_fields:
                 from types import SimpleNamespace
                 original=self.field_actions[event.ui_element][1]

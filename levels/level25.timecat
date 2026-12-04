@@ -13,7 +13,9 @@
       4926,
       -144
     ],
-    "refs": {},
+    "refs": {
+      "entry_vent": "branch_entry_vent"
+    },
     "signals": [],
     "objects": [
       {
@@ -39,8 +41,30 @@
         "y": -144,
         "width": 4,
         "height": 40
+      },
+      {
+        "id": "branch_entry_vent",
+        "type": "actor",
+        "entity_class": "Vent",
+        "name": "Entry vent",
+        "x": 4923,
+        "y": -128,
+        "width": 6,
+        "height": 5,
+        "settings": {
+          "opened": true
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
       }
-    ]
+    ],
+    "visuals": {
+      "decay": 0.697,
+      "vegetation": 0.626,
+      "seed": 4337
+    }
   },
   "logic": {
     "format": "timecat.program",
@@ -2798,6 +2822,17 @@
         "sockets": {},
         "editor": {
           "x": 480,
+          "y": 0
+        }
+      },
+      {
+        "id": "branch_entry_vent",
+        "op": "entity.instance",
+        "entity": "branch_entry_vent",
+        "definition": "Vent",
+        "sockets": {},
+        "editor": {
+          "x": 720,
           "y": 0
         }
       },

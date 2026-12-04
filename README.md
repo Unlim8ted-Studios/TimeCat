@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="Docs/images/timecat-banner.png" alt="TimeCat: one cat, two timelines" width="100%">
+  <img src="assets/images/timecat-banner.png" alt="TimeCat: one cat, two timelines" width="100%">
 </p>
 
 <p align="center">
-  A Unity platform adventure about a cat moving between the past and present.
+  A Python puzzle-platform adventure about a cat moving between the past and present.
 </p>
 
 <p align="center">
-  <strong><a href="https://unlim8ted.com/products/games/TimeCat/">Play the demo</a></strong>
-  &nbsp; &middot; &nbsp;
+  <strong><a href="https://unlim8ted.com/products/games/TimeCat/">Play the legacy Unity demo</a></strong><br>
+  <sub>An archived prototype, not representative of the current version.</sub><br><br>
   <a href="#getting-started">Getting started</a>
   &nbsp; &middot; &nbsp;
   <a href="#editing-the-art">Editing the art</a>
@@ -18,46 +18,48 @@
 
 ## One cat. Two timelines.
 
-Explore forests and laboratories, climb through the environment, and switch between past and present. TimeCat brings platforming, environmental puzzles, and a spider boss encounter together across nine scenes.
+Explore forests and laboratories, climb through the environment, and switch between past and present. Move boxes, manipulate machinery, and use changes across the two dates to find a way forward.
 
 | Travel through time | Find a way forward | Face what follows |
 | :--- | :--- | :--- |
-| Switch between the past and present. | Climb, move objects, and work through doors and obstacles. | Navigate hazards and survive the spider encounter. |
+| Switch between the past and present. | Solve puzzles with boxes, TimeBoxes, doors, and machinery. | Survive mechanical spiders, dangerous chambers, and desperate chases. |
+
+The current version uses a custom Python engine, a pixel-grid Pygame renderer, a terminal fallback, and an integrated level editor. Development is ongoing: some rooms are placeholders, and the manual node migration is not yet complete.
 
 ## Getting started
 
-**Unity 2021.3.45f1** &middot; Open `Assets/Scenes/Title.unity`
+**Python + Pygame** &middot; Run `main.py`
 
-1. Install **Unity 2021.3.45f1** through Unity Hub.
-2. Add this folder as a project and let Unity restore the packages and import the assets.
-3. Open the **Title** scene and press **Play**.
+1. Open a terminal in the project folder and create or activate a Python virtual environment. The current development environment uses Python 3.9.
+2. Install the dependencies with `python -m pip install -r requirements.txt`.
+3. Start the game with `python main.py`.
 
-The project includes the title screen, opening level, and seven laboratory levels. All nine scenes are listed in Build Settings.
+Use `python main.py --terminal` for terminal rendering. Open **Level editor** from the title screen or run `python -m editor`. On Windows, the launchers in `tools/` use `.venv-preview` when it is available.
 
 ### Build the game
 
-Install the platform module you need through Unity Hub, then open **File &rarr; Build Settings** and select your target platform. Build outputs are generated locally.
+The release compiler generates Python from official `.timecat` content, builds native modules with Nuitka, and packages the audio. Release builds additionally require Nuitka, cryptography, ffmpeg, and a native compiler toolchain.
 
-For Linux IL2CPP builds, also install Unity's matching Linux toolchain.
+```sh
+python -m compiler --generate-only --output dist/TimeCat
+python -m compiler --output dist/TimeCat
+```
+
+The first command generates release sources for inspection; the second builds the distribution. Build outputs are generated locally.
 
 ## Editing the art
 
-Editable SVGs live in [`ArtSources`](ArtSources). Their rendered textures live in `Assets/Art` and `Assets/Resources`; Unity uses those textures directly.
-
-**With Python 3.12:**
+Artwork, animation, entity properties, and level logic are edited through the native editor and saved in JSON-based `.timecat` files. Reusable definitions live under [`assets/entities`](assets/entities), with each entity's artwork and helper graphs stored in its own definition. Source music and sound effects also live in [`assets`](assets).
 
 ```sh
-python -m pip install -r Tools/requirements.txt
-python Tools/update_art.py
+python -m editor
 ```
 
-On Windows, use `py -3.12` in place of `python`.
+Select an object to edit its properties, open its definition, or use the artwork tools. SVG artwork can be imported through the editor. Press **F1** for the built-in documentation, including the world, node, artwork, and timeline guides.
 
-Edit an SVG, run the updater, and return to Unity to see the imported texture. The updater matches each SVG to an existing texture by its relative folder and filename, without a manifest.
+**Game View** toggles the engine preview. Press **F4** during Pygame play to switch between the game and editor. Editor previews start muted, and **Main menu** returns from editing with an unsaved-changes check.
 
-Keep filenames, relative folders, and canvas dimensions unchanged so the existing sprite slices and references continue to work. The updater preserves Unity's `.meta` files, including asset GUIDs and import settings.
-
-Python is only needed to update artwork. You can open and play the Unity project without it.
+The application icon's editable source is [`assets/icons/timecat.svg`](assets/icons/timecat.svg). Rebuild its PNG and Windows ICO exports with `python -m tools.build_icon`.
 
 ## Inside the project
 
@@ -66,18 +68,17 @@ Python is only needed to update artwork. You can open and play the Unity project
 
 | Folder | Contents |
 | :--- | :--- |
-| [`Assets/Scripts`](Assets/Scripts) | Player movement, climbing, timeline switching, enemies, audio, and UI |
-| [`Assets/Scenes`](Assets/Scenes) | Title, opening level, and seven laboratory levels |
-| [`Assets/Prefabs`](Assets/Prefabs) | Reusable game objects |
-| [`Assets/Animations`](Assets/Animations) | Character clips, controllers, and the boss state graph |
-| [`Assets/Art`](Assets/Art) | Textures and sprite sheets rendered from SVGs |
-| [`Assets/Resources`](Assets/Resources) | Assets loaded at runtime |
-| [`Assets/ThirdParty`](Assets/ThirdParty) | Joystick controls and particle-pack dependencies |
-| [`Assets/Settings`](Assets/Settings) | Rendering and lighting assets |
-| [`ArtSources`](ArtSources) | Editable SVG artwork |
-| [`Packages`](Packages) | Unity package dependencies |
-| [`ProjectSettings`](ProjectSettings) | Input, physics, rendering, and build configuration |
-| [`Tools`](Tools) | Python art updater and its dependencies |
+| [`engine`](engine) | World mechanics, physics, animation, effects, audio, and recovery |
+| [`render`](render) | Shared grid drawing, Pygame presentation, and terminal output |
+| [`UI`](UI) | Title screens, game interface, and keyboard input |
+| [`levels`](levels) | Individual `.timecat` levels and shared story definitions |
+| [`assets/entities`](assets/entities) | Actors, puzzle objects, geometry, scenery, effects, and their embedded artwork |
+| [`content`](content) | Content loading, graph execution, project data, and asset lookup |
+| [`editor`](editor) | Native world, node, artwork, and timeline editor |
+| [`editor/docs`](editor/docs) | Editor guides available in the built-in documentation viewer |
+| [`assets`](assets) | Music, sound effects, application icons, and presentation artwork |
+| [`compiler`](compiler) | Content compilation, native release builds, and audio packaging |
+| [`tools`](tools) | Launchers, artwork tools, content audits, formatting, and tests |
 
 </details>
 
@@ -85,5 +86,5 @@ Python is only needed to update artwork. You can open and play the Unity project
 
 <p align="center">
   <a href="https://unlim8ted.com/products/games/TimeCat/">TimeCat &middot; Unlim8ted Studios</a><br>
-  <sub>Copyright and usage terms: <a href="LICENSE.txt">LICENSE.txt</a>. Third-party packages retain their own licenses.</sub>
+  <sub>Developed by Unlim8ted Studios. Third-party dependencies retain their own licenses.</sub>
 </p>

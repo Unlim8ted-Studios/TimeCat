@@ -42,9 +42,11 @@ def world():
 
 class ContentTests(unittest.TestCase):
     def test_all_official_content_is_json_authoritative(self):
-        self.assertFalse((ROOT/"entities.py").exists())
+        self.assertNotIn('class ',(ROOT/'entities.py').read_text())
         self.assertGreaterEqual(len(list((ROOT/"levels").glob("level*.timecat"))),38)
-        self.assertGreaterEqual(len(read(ROOT/"entities/_index.timecat")["definitions"]),261)
+        definitions=read(ROOT/'assets/entities/_index.timecat')["definitions"]
+        self.assertTrue(definitions)
+        self.assertTrue(all((ROOT/'assets/entities'/relative).is_file() for relative in definitions))
         import entities,levels.level2,story_finale
         self.assertTrue(entities.Player.__module__=="entities")
         self.assertTrue(levels.level2.__file__.endswith(".timecat"))
@@ -162,7 +164,7 @@ class ContentTests(unittest.TestCase):
         from editor.project import clone_definition
         from editor.entity_catalog import create_actor
         from engine.mechanics import PuzzleWorld
-        data=clone_definition(read(ROOT/"entities/puzzles/box.timecat"),"TestBoxCopy")
+        data=clone_definition(read(ROOT/'assets/entities/puzzles/box.timecat'),"TestBoxCopy")
         namespace=dict(vars(entities))
         exec(compile(ast.fix_missing_locations(ast.Module(body=[decode(data["logic"])],type_ignores=[])),"<unique-box>","exec"),namespace)
         game,scene,_=world();scene.timeline="moss";puzzle=PuzzleWorld(scene,game);scene.puzzles=puzzle

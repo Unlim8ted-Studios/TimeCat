@@ -1,0 +1,219 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "TimelineBlock",
+  "official": true,
+  "public": {
+    "name": "TimelineBlock",
+    "properties": {
+      "world": {
+        "default": null,
+        "type": "any"
+      },
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "width": {
+        "default": null,
+        "type": "any"
+      },
+      "height": {
+        "default": null,
+        "type": "any"
+      },
+      "timelines": {
+        "default": null,
+        "type": "any"
+      }
+    },
+    "entry_points": [
+      "__init__"
+    ]
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "DungeonBlock",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "width"
+      },
+      {
+        "name": "height"
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      }
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "timelines": {
+        "tuple": {
+          "parameter": "timelines"
+        }
+      }
+    }
+  },
+  "graphs": {
+    "initialize": {
+      "nodes": [
+        {
+          "id": "initialize",
+          "op": "event.initialize",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 0
+          }
+        },
+        {
+          "id": "timelines",
+          "op": "entity.get",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 520,
+            "y": 0
+          }
+        },
+        {
+          "id": "era",
+          "op": "era.current",
+          "inputs": {},
+          "editor": {
+            "x": 780,
+            "y": 0
+          }
+        },
+        {
+          "id": "visible",
+          "op": "logic.contains",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 220
+          }
+        },
+        {
+          "id": "enabled",
+          "op": "entity.set",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 260,
+            "y": 220
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "initialize",
+            "exec"
+          ],
+          "to": [
+            "enabled",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "timelines",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "enabled",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "era",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "timelines",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "visible",
+            "value"
+          ],
+          "to": [
+            "enabled",
+            "value"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

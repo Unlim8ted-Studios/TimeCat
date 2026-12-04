@@ -52,6 +52,8 @@ class EditorRenderer:
             scene.button_eaten = scene.button.eaten = scene.time_unlocked = scene.gap_seen = scene.rat_spoken = True
             scene.rat.sleeping = False
             scene.timeline = timeline
+            from editor.visibility import apply_preview
+            apply_preview(game,timeline)
             for block in scene.puzzles.blocks:
                 block.enabled = timeline in block.timelines
             for box in scene.puzzles.boxes:

@@ -78,8 +78,8 @@ def create(name,directory=None):
     write(root/'levels/level1.timecat',{'format':'timecat','version':1,'kind':'level','module':'levels.level1','level':level,'graph':{'nodes':[],'links':[]}})
     from content.examples import write_examples
     from content.program import encode
-    write_examples(root/'entities')
-    write(root/'entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':['examplebutton.timecat','exampledoor.timecat'],'logic':encode(ast.parse(''))})
+    write_examples(root/'assets/entities')
+    write(root/'assets/entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':['examplebutton.timecat','exampledoor.timecat'],'logic':encode(ast.parse(''))})
     return root
 
 

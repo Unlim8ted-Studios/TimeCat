@@ -132,9 +132,9 @@ class ArtCanvas:
             name='ArtEdited'+uuid.uuid4().hex[:10]
             if self.save_mode.selected_option=='Replace original class drawing':
                 result.update(replace_class=draft['class'],timeline=timeline)
-                replace_class_artwork({name:result},ROOT/'entities')
+                replace_class_artwork({name:result},ROOT/'assets/entities')
             else:
-                save_artwork({name:result},ROOT/'entities')
+                save_artwork({name:result},ROOT/'assets/entities')
                 draft['record']['artwork_past' if timeline=='lab' else 'artwork_present']=name
                 draft['record']['art_width']=draft['width'];draft['record']['art_height']=draft['height']
         self.close();self.editor.rebuild()

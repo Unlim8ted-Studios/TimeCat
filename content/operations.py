@@ -12,6 +12,10 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 
 REGISTRY={}
+REGISTRY['geometry.transform']=spec('Drawing',{'points':'geometry','origin':'vector','scale':'vector'},{'value':'geometry'},{'origin':[0,0],'scale':[1,1]})
+REGISTRY['animation.sample_frame']=spec('Animation',{'time':'number','fps':'number','offset':'number','loop':'boolean','frames':'number'},{'value':'number'},{'fps':6,'loop':True,'frames':1})
+REGISTRY['draw.vector_asset']=spec('Drawing',{'exec':'execution','entity':'entity','asset':'string','frame':'number'},{'exec':'execution'})
+REGISTRY['physics.query']=spec('Physics',{'around':'entity','definition':'string','margin':'number'},{'value':'array'},{'margin':1})
 REGISTRY['physics.supports']=spec('Physics',{'support':'entity','item':'entity','inset':'number','tolerance':'number'},{'value':'boolean'},{'inset':.5,'tolerance':.9})
 REGISTRY['signal.any']=spec('Signals',{'names':'array'},{'value':'boolean'})
 
@@ -62,8 +66,11 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 
 
 def execute(ctx,key,op,args):
-    if op not in PURE:ctx.writable()
+    if op not in PURE and op!='draw.vector_asset':ctx.writable()
     get=lambda name,default=None:args.get(name,default)
+    if op=='geometry.transform':
+        origin,scale=get('origin',[0,0]),get('scale',[1,1])
+        return [(point[0]*scale[0]+origin[0],point[1]*scale[1]+origin[1]) for point in get('points',[])]
     if op=='math.clamp':return max(get('min',0),min(get('max',1),get('value',0)))
     if op=='math.map_range':
         span=get('max',1)-get('min',0)
@@ -121,6 +128,26 @@ def execute(ctx,key,op,args):
         if op=='input.held':return keyboard.down(key)
         return key in getattr(ctx.game,'node_released_keys',set())
     if op=='input.enable':ctx.game.node_input_locked=not get('enabled',True);return
+    if op=='animation.sample_frame':
+        index=int(get('time',0)*get('fps',6))+get('offset',0);count=max(1,int(get('frames',1)))
+        return index%count if get('loop',True) else min(count-1,max(0,index))
+    if op=='draw.vector_asset':
+        from content.vector_artwork import draw
+        entity=get('entity');resource=getattr(entity,'_artwork_resources',{}).get(get('asset'))
+        if resource is None:raise ValueError('Vector resource is not bound to this entity')
+        scene=getattr(ctx.game,'dungeon',None)
+        timeline=getattr(getattr(entity,'world',None),'timeline',getattr(scene,'timeline','moss'))
+        if getattr(scene,'restored',False):timeline='lab'
+        draw(ctx.canvas,resource,get('frame',0),entity,timeline);return
+    if op=='physics.query':
+        from entities import Entity
+        import entities
+        from engine.collisions import nearby_solids
+        anchor=get('around');kind=getattr(entities,get('definition',''),None)
+        if anchor is None or not isinstance(kind,type) or not issubclass(kind,Entity):return []
+        margin=max(0,min(1000,get('margin',1)))
+        candidates=nearby_solids(ctx.game,anchor.x-margin,anchor.width+margin*2) if hasattr(ctx.game,'solids') else getattr(ctx.scene.puzzles,'boxes',ctx.game.entities)
+        return [item for item in candidates if isinstance(item,kind) and not item.dead and item.x+item.width>anchor.x-margin and item.x<anchor.x+anchor.width+margin and item.y+item.height>anchor.y-margin and item.y<anchor.y+anchor.height+margin]
     if op=='physics.supports':
         support,item=get('support'),get('item')
         return bool(support is not None and item is not None and item.x+item.width>support.x+get('inset',.5) and item.x<support.x+support.width-get('inset',.5) and abs(item.y-support.y)<get('tolerance',.9))

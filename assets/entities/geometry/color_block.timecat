@@ -1,0 +1,446 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "ColorBlock",
+  "official": true,
+  "public": {
+    "name": "ColorBlock",
+    "properties": {
+      "world": {
+        "default": null,
+        "type": "any"
+      },
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "width": {
+        "default": 12,
+        "type": "number"
+      },
+      "height": {
+        "default": 8,
+        "type": "number"
+      },
+      "color": {
+        "default": [
+          161,
+          126,
+          87
+        ],
+        "type": "any"
+      },
+      "opacity": {
+        "default": 1,
+        "type": "number"
+      },
+      "layer": {
+        "default": 1,
+        "type": "number"
+      },
+      "timelines": {
+        "default": null,
+        "type": "any"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "draw"
+    ]
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "width",
+        "default": 12
+      },
+      {
+        "name": "height",
+        "default": 8
+      },
+      {
+        "name": "color",
+        "default": [
+          161,
+          126,
+          87
+        ]
+      },
+      {
+        "name": "opacity",
+        "default": 1
+      },
+      {
+        "name": "layer",
+        "default": 1
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      {
+        "parameter": "layer"
+      }
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "color": {
+        "tuple": {
+          "parameter": "color"
+        }
+      },
+      "opacity": {
+        "parameter": "opacity"
+      },
+      "timelines": {
+        "tuple": {
+          "parameter": "timelines"
+        }
+      }
+    }
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 0
+          }
+        },
+        {
+          "id": "position",
+          "op": "entity.get",
+          "inputs": {
+            "property": "position"
+          },
+          "editor": {
+            "x": 520,
+            "y": 0
+          }
+        },
+        {
+          "id": "width",
+          "op": "entity.get",
+          "inputs": {
+            "property": "width"
+          },
+          "editor": {
+            "x": 780,
+            "y": 0
+          }
+        },
+        {
+          "id": "height",
+          "op": "entity.get",
+          "inputs": {
+            "property": "height"
+          },
+          "editor": {
+            "x": 0,
+            "y": 220
+          }
+        },
+        {
+          "id": "color",
+          "op": "entity.get",
+          "inputs": {
+            "property": "color"
+          },
+          "editor": {
+            "x": 260,
+            "y": 220
+          }
+        },
+        {
+          "id": "opacity",
+          "op": "entity.get",
+          "inputs": {
+            "property": "opacity"
+          },
+          "editor": {
+            "x": 520,
+            "y": 220
+          }
+        },
+        {
+          "id": "timelines",
+          "op": "entity.get",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 780,
+            "y": 220
+          }
+        },
+        {
+          "id": "size",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 440
+          }
+        },
+        {
+          "id": "era",
+          "op": "era.current",
+          "inputs": {},
+          "editor": {
+            "x": 260,
+            "y": 440
+          }
+        },
+        {
+          "id": "visible",
+          "op": "logic.contains",
+          "inputs": {},
+          "editor": {
+            "x": 520,
+            "y": 440
+          }
+        },
+        {
+          "id": "check",
+          "op": "control.if",
+          "inputs": {},
+          "editor": {
+            "x": 780,
+            "y": 440
+          }
+        },
+        {
+          "id": "rectangle",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 660
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "position",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "width",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "height",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "color",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "opacity",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "timelines",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "check",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "timelines",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "era",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "visible",
+            "value"
+          ],
+          "to": [
+            "check",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "check",
+            "then"
+          ],
+          "to": [
+            "rectangle",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "rectangle",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "width",
+            "value"
+          ],
+          "to": [
+            "size",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "size",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "size",
+            "value"
+          ],
+          "to": [
+            "rectangle",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "color",
+            "value"
+          ],
+          "to": [
+            "rectangle",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "opacity",
+            "value"
+          ],
+          "to": [
+            "rectangle",
+            "alpha"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

@@ -26,10 +26,10 @@ out connected nodes without changing their wiring.
 
 ## Entity behavior and appearance
 
-Reusable definitions live in `entities/*.timecat`. Open an instance's definition
+Reusable definitions live in `assets/entities/**/*.timecat`. Open an instance's definition
 to edit its named methods and their graphs. Instance properties remain independent.
 Drawing calls, values, assignments and state phases have descriptive node labels.
-Underscore-prefixed content files hold shared implementations and campaign data.
+Artwork and entity-specific helper graphs are embedded in the owning entity file. Use **More tools > Entity helper graphs** to open an embedded helper. The cat owns its tail and timelapse behavior; the rat owns its pose helpers; the vent owns its cover drawings and climbing helpers.
 
 ## Engine and tooling
 

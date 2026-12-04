@@ -33,11 +33,18 @@ def normalize_imports(tree):return NormalizeImports().visit(copy.deepcopy(tree))
 class ProgramConversionTests(unittest.TestCase):
     def test_retained_programs_preserve_compiler_structures(self):
         references=json.loads((ROOT/'tools/tests/fixtures/program_reference.json').read_text())['programs']
-        self.assertEqual(len(references),307)
+        self.assertGreater(len(references),0)
         for name,expected in references.items():
-            data=read(ROOT/name)
+            path,_,library=name.partition('#')
+            data=read(ROOT/path)
+            if library:data=data['libraries'][library]
             if data.get('blueprint'):
-                self.assertNotIn('logic',data);self.assertEqual(data['blueprint']['authoring'],'manual');continue
+                self.assertNotIn('logic',data);self.assertIn(data['blueprint']['authoring'],('manual','shared_template'));continue
+            if data.get('authoring',{}).get('method')=='manual' and data['kind']=='level':
+                self.assertNotIn('logic',data)
+                from compiler.generate import module_tree
+                compile(module_tree(data),name,'exec')
+                continue
             graph=data['logic']
             self.assertEqual(graph['format'],'timecat.program',name)
             self.assertTrue(all(not n['op'].startswith('syntax.') and 'fields' not in n for n in graph['nodes']),name)

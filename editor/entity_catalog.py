@@ -35,6 +35,7 @@ CATALOG = {
     "particles": {"label": "Particle system", "class": "Particle", "color": "#e6b8da"},
 }
 ACTORS = (
+    "Vent",
     "Calendar",
     "SludgeStain",
     "WoodFloor",
@@ -56,7 +57,6 @@ ACTORS = (
     "FlyingBranch",
     "Bubble",
     "Particle",
-    "Tail",
     "WebStrand",
     "MechanicalSpider",
 )

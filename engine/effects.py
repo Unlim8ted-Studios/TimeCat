@@ -191,16 +191,15 @@ def spider_impact_system(x, y, sparks=False):
 
 
 def sludge_wash_system(player):
-    from entities import SludgeDrop, Tail
+    from entities import SludgeDrop
     emission_index = 0
     def position(game):
         nonlocal emission_index
         index = emission_index % 8
         emission_index += 1
         if index == 7:
-            tail=next((entity for entity in game.entities if isinstance(entity,Tail) and entity.player is player),None)
-            if tail is not None and tail.nodes:
-                node=tail.nodes[1+emission_index%(len(tail.nodes)-1)]
+            if player.tail_nodes:
+                node=player.tail_nodes[1+emission_index%(len(player.tail_nodes)-1)]
                 return node[0],node[1]
         anchors=((-1.7,1.6),(-.5,.6),(.8,1.5),(2.2,2.3),(1.4,3.5),(-1.4,-.5),(1.5,-.5),(0,2))
         x,y=anchors[index]

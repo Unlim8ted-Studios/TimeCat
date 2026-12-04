@@ -1,0 +1,6476 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Door",
+  "official": true,
+  "public": {
+    "name": "Door",
+    "properties": {
+      "world": {
+        "default": null,
+        "type": "any"
+      },
+      "x": {
+        "default": null,
+        "type": "any"
+      },
+      "y": {
+        "default": null,
+        "type": "any"
+      },
+      "inputs": {
+        "default": [],
+        "type": "any"
+      },
+      "timelines": {
+        "default": null,
+        "type": "any"
+      },
+      "latch": {
+        "default": false,
+        "type": "boolean"
+      }
+    },
+    "entry_points": [
+      "__init__",
+      "evaluate",
+      "draw"
+    ]
+  },
+  "editor": {
+    "groups": {
+      "Door": "n0",
+      "Door.__init__": "n7",
+      "Door.evaluate": "n99",
+      "Door.draw": "n252"
+    }
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "node_185af54c224b40139bf8ca56f74a50d8",
+          "op": "event.draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 390,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_29c7f25d00a94cc996009da817cd4da3",
+          "op": "logic.contains",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 780,
+            "native_layout": true
+          },
+          "output_type": "boolean"
+        },
+        {
+          "id": "node_ea354cc3933d4a228bf835340e61c4af",
+          "op": "entity.get",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5850,
+            "native_layout": true
+          },
+          "output_type": "array",
+          "name": "Timelines"
+        },
+        {
+          "id": "node_58577e2eb9e1465193d1454cceae9caf",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 2990,
+            "native_layout": true
+          },
+          "output_type": "entity"
+        },
+        {
+          "id": "node_db8fe49d177647039dee37cbee7fa1a2",
+          "op": "era.current",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 7930,
+            "native_layout": true
+          },
+          "output_type": "string"
+        },
+        {
+          "id": "node_9415d3a9d6a04f43aec77a28f91c9942",
+          "op": "logic.not",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1430,
+            "native_layout": true
+          },
+          "output_type": "boolean"
+        },
+        {
+          "id": "node_0362e9dbad3546c3a01adbdc7ae5037e",
+          "op": "control.if",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_7ae97b310b214e7f9694978728447091",
+          "op": "function.return",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 390,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_f168cf0d80be40f0b63b665e8a351609",
+          "op": "logic.select",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 4420,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_e7a81658aa6441eb9bb333b9fec4ef3a",
+          "op": "entity.get",
+          "inputs": {
+            "property": "powered"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5460,
+            "native_layout": true
+          },
+          "output_type": "boolean",
+          "name": "Powered"
+        },
+        {
+          "id": "node_4f3370a51ee4476eb5898b36a6bd2fd4",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              116,
+              242,
+              170
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 2730,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_b1f43d47a24e419bab9cc1228c954798",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              211,
+              107,
+              79
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 5980,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_3b6044671e4b494f94ed2b0dc96b214e",
+          "op": "entity.get",
+          "inputs": {
+            "property": "broken"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1430,
+            "native_layout": true
+          },
+          "output_type": "boolean",
+          "name": "Broken"
+        },
+        {
+          "id": "node_28945e3ad8df4d7bad9127bcea68a58c",
+          "op": "control.if",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_1fc780934067402bb51665ae77cd2d0c",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 260,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_36cde7a6195a404baed546e8fee3d8fd",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 520,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_2be6cfd1ab5b42cb9396bc5733899780",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 910,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_44c2e2fe211e4044989fadcdfd20dc07",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1560,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_81a836e07c8f43159f8f4a32405bc2d5",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 4420,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_dd6a811a1f534aac851cc38f1a5c3a74",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5070,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_4ae0dca3f84b4d869eb7a82f5976db57",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 650,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_2202823d3982476cb4858a4a03061902",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 650,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_e96f34729c4c4da49974d47a420b6514",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5720,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_d35ea340ef4c4dc4b156c28b11f32900",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 7150,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_1f682b8613aa463cb48c895afe5eb5f6",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 520,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_56fbb6d126c342c084299986bf8df931",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 2210,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_eb5f89fca23c451590907714db3feb25",
+          "op": "value.number",
+          "inputs": {
+            "value": 7
+          },
+          "editor": {
+            "x": 0,
+            "y": 8580,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_8982afcd5334450fbba3e266322ccd60",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              126,
+              149,
+              155
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 4680,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_47e8da900a2341f5a4d84640d8fd6c4e",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 181,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_f620472403cd4b129ffdedd05d51f95e",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 2340,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_0b6a336748ee493092e7dca45e9cde99",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_de2354071cff4ac49b24f66d35dfe56d",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5200,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_1cf310c9a8814a508ad8f8189fdffed0",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 650,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_d626ffb55c3f4fe7ad0fdfd18e98a932",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 4030,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_cbadc8d9fd7842748f208d562e864464",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4680,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_3c977b29153c41efa686a36c2543ed88",
+          "op": "value.number",
+          "inputs": {
+            "value": 7
+          },
+          "editor": {
+            "x": 0,
+            "y": 1690,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_cd397952536047c9a853d819b703990c",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1950,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_9e6a8b4ca8a245008a0633a5d0382511",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3640,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_611d86e95e334ab48954d9727b1886b3",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 2340,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_64e06e5195cc4a68afd81c2689033059",
+          "op": "value.number",
+          "inputs": {
+            "value": 5
+          },
+          "editor": {
+            "x": 0,
+            "y": 3510,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_9b92f5c826604a4c8fb95caa19ae37a7",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3510,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_8624ca3f978f4494bfb19d43c45a23c2",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3120,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_c484c9cf58d345fe94a827b27ebad3e9",
+          "op": "value.number",
+          "inputs": {
+            "value": 6
+          },
+          "editor": {
+            "x": 0,
+            "y": 6630,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_a54178e92c1c4760a7603bbe2660bcbf",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              126,
+              149,
+              155
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 5590,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_83bb2ea3b5994b07bf2b75ee3bdffab7",
+          "op": "draw.polygon",
+          "inputs": {},
+          "editor": {
+            "x": 2400,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_622ea5e54b514806be3f949f682f3252",
+          "op": "collection.pack",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "geometry",
+          "arity": 4
+        },
+        {
+          "id": "node_b9ba6e53575a45678b6ca8acf455ffe5",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1690,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_4af9c0db43454692929ded82383d3235",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1690,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ac9ab20759a34d378e142e52268b48e0",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4030,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_d61c3c3d47f2453997fd8b7f24f9d6db",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 7410,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_98595d68b60b406ca43bddc0fdb845c4",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3510,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_1bfc502892de436fa4eb90b43eb79296",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_48cae9d9671846019d416cb31240fd64",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1560,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_f59b74982771422192c620df42ba8d0c",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 6370,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_e3648ef20ae14e809869b2da896e797e",
+          "op": "value.number",
+          "inputs": {
+            "value": 6
+          },
+          "editor": {
+            "x": 0,
+            "y": 8060,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_86c55f26568442159268118b627edf8a",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2860,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ed5c99df7619451b92e5388cdc1b2ac7",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5980,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_0ba1ed1c8bc9434a8d265b27020adc34",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_4daab910ce4442aa9f811b20c152cae2",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 780,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_8d10ee23c71c425586bdefd7e867b2d1",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3120,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_23ef7dcc3de240bd8fb8bfafb646dd2d",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 520,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_956cd7f8d3ba4f1aa66b6b6fdb9319f1",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 5070,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_7f5d36fde4e74398b38332e890a6151c",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2730,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_db204a2eeea142b88bdec8edaadf4c48",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4940,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_c32ad87f03ce407e9b1d1aea57ffc7a0",
+          "op": "value.number",
+          "inputs": {
+            "value": 5
+          },
+          "editor": {
+            "x": 0,
+            "y": 6370,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_30732235cbf64d7180db5f231d81a47d",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 390,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_7df3429f21974c00875437c829c9dcaf",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2600,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_50c7511b84f245be87b320da93727889",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1950,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_662cafbc95004b4eb5cc87dc50fc21dc",
+          "op": "value.number",
+          "inputs": {
+            "value": 3
+          },
+          "editor": {
+            "x": 0,
+            "y": 3770,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ec4be449aa334421ac7b78d32356c7fe",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 4290,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_a234399f82ff45919df97999064a4bc4",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3640,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_f66d9ce7792746d58225df8bfd0052ad",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 9100,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_da71830192c8404e948aa4997d1ecb50",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              64,
+              84,
+              91
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 7670,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_1cac1f49fd054f9eae92215afb5d2e17",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 2700,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_d771310b4e034d10beef395812ffeb70",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 2080,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_9fdb4a41a57e4a0882c867d26babfce9",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3770,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_37b379977dad42349b9c22d0b6d12b53",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1170,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_ffddbbbc09984b78a8c594ce401b879b",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 9490,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_93a7e9acee1144e494619a10be145b68",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3380,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_0c81784239714cbc880b29708e32b019",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_3fc5038ca1d3498f84541b95eb3b0fd9",
+          "op": "value.number",
+          "inputs": {
+            "value": 6
+          },
+          "editor": {
+            "x": 0,
+            "y": 1950,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_1a2609756a3446ea845d5aeda1aeda53",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_3e695198da40468fa02f785ff60b202e",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1170,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_37c5006b995943beb7f27f764cedfeb1",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1300,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_4b8d5043df8a4800aa687cecc142ee61",
+          "op": "value.number",
+          "inputs": {
+            "value": 2
+          },
+          "editor": {
+            "x": 0,
+            "y": 2470,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_57a6b28f5a2c407db813e253f541c0ca",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1820,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_b1ebc99e7e8940baa5d4f17d0ef12f9e",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4420,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_ab77dc2e879c4fa8ad389f372cc6a598",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 5850,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_d97528086d934bb3a5b4d28543aa6917",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              156,
+              118,
+              70
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 7540,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_7debb85f0e1248dca4f11046c21eb99a",
+          "op": "function.return",
+          "inputs": {},
+          "editor": {
+            "x": 3000,
+            "y": 130,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_8a67c21ca50c4a59b98394d32afb98b3",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 831,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_a97da215688d4580ae64bdb73101d673",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1560,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_3f1558197de445dfb161d7ff41445f6f",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1300,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_f4ccf14641a54e3ea989ede667ca1156",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 6240,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_603f3e02dce14b05b53e04832d1d966c",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.6
+          },
+          "editor": {
+            "x": 0,
+            "y": 3250,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_a4f496801f924ee5916308de8fa7b88e",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3770,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_70e01b0901c8492d83fec979801c0162",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 2730,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_fa0a8d179362498ca914c2bfc00203d7",
+          "op": "value.number",
+          "inputs": {
+            "value": 6.2
+          },
+          "editor": {
+            "x": 0,
+            "y": 9230,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_6f2851dd50c24c858474568f594bee90",
+          "op": "value.number",
+          "inputs": {
+            "value": 7.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 4030,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_236d512b7d084bc5973e48926c25a0f8",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              34,
+              45,
+              52
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 910,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_3bf1839f703e437e8200d3ba1ff0db06",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_2525d082b9984a2cbf5ce4b7651be19c",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_8e2e0f6addd84ad4a11df98afe42b901",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3250,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_214a06d6ba95412ea79a816f127a39ee",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 390,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_baf179eb3463496ab8fcac0add887bf8",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.3
+          },
+          "editor": {
+            "x": 0,
+            "y": 6110,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_778764c4011140bba62ce0f6d67ac297",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2340,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_31e37d2791b3441a851013e72c2e8062",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 910,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_2250618ab61e4216a207e0e268d1adf0",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.3
+          },
+          "editor": {
+            "x": 0,
+            "y": 780,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_e96554ceaed24293abc005bf9cb9dd9b",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 5590,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_daae65f084c042e28adc4c73b4fccee8",
+          "op": "value.number",
+          "inputs": {
+            "value": 5.6
+          },
+          "editor": {
+            "x": 0,
+            "y": 7800,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_e9e95b90e5cb401294d74131698b4887",
+          "op": "value.number",
+          "inputs": {
+            "value": 7.3
+          },
+          "editor": {
+            "x": 0,
+            "y": 8320,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_cfdbde6c366d465299a5ee91816250db",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              126,
+              149,
+              155
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 6890,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_a88e55487e424858aa362480497bbcd0",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 2400,
+            "y": 162,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_64540409381d4862b587cf6dbe500062",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1040,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_92bb0feeb72a4650a67b77b46c834bfe",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3380,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_e201fd4244f14e58836a504325cfd92f",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 4160,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_2d829e11041741d4afe91b86711f74a6",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 780,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_d3b16811cb8a4a12ae227236f1845b90",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.4
+          },
+          "editor": {
+            "x": 0,
+            "y": 7280,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_d5d2e54c05ef4d82a40eadabab766307",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 4810,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_954bb927d42641048a3e4a48cef57ed4",
+          "op": "value.number",
+          "inputs": {
+            "value": 5
+          },
+          "editor": {
+            "x": 0,
+            "y": 4940,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_6598e125a2ae4cb384423f9cf37160ad",
+          "op": "value.number",
+          "inputs": {
+            "value": 6.7
+          },
+          "editor": {
+            "x": 0,
+            "y": 3640,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_47583dd44c04409fa531a3367edcbaa5",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              13,
+              23,
+              28
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 2210,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_8ff2d175c2334126af38847759f3727e",
+          "op": "math.multiply",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1300,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_a836fdbacfb7458fbbbe27a37be6d377",
+          "op": "value.number",
+          "inputs": {
+            "value": 6.6
+          },
+          "editor": {
+            "x": 0,
+            "y": 5720,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_6410b836ac2046f09c87be5e82e25909",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1950,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_71fba83d6fb84ce3a45baf2d62020bbe",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 4160,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_f1663149643b4911a472698a69e65fcd",
+          "op": "entity.get",
+          "inputs": {
+            "property": "open_amount"
+          },
+          "editor": {
+            "x": 300,
+            "y": 6110,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Open Amount"
+        },
+        {
+          "id": "node_6f3f51dc338f4f5a86507b976b3271c6",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 422,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_653c5f6a76ce4bce91d016f28222c830",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1170,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ff5840dd16394bd99f7fecd5ea9e7766",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 4563,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_bbdc71242e9f422aae2c1bf53e0162e9",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4550,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_d15dd9f9293b41ffae946dcac24d7159",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 7020,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_9cb2a9ed0f9f4a019dd76729f2983559",
+          "op": "value.number",
+          "inputs": {
+            "value": 6.6
+          },
+          "editor": {
+            "x": 0,
+            "y": 5200,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_963a54758acb4609859f358be052cbb4",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 2700,
+            "y": 181,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_8df4fa1f11c64726980955cdb04797cd",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 520,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_396cbcc402274a3d932117c89bc85506",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1040,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_1f48aa2590c743f9ad31c5cf3ab9905d",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_524aea9534714b87976bcb7004a5dac7",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.2
+          },
+          "editor": {
+            "x": 0,
+            "y": 2860,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ea2e0e0bc8254a51a5864ad84fef4d10",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 552,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_bc8ee66f9a7840239d921bbaf4cf67b4",
+          "op": "value.number",
+          "inputs": {
+            "value": 4.6
+          },
+          "editor": {
+            "x": 0,
+            "y": 6240,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_3b055904722c487c8c19db8e6d0814b7",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              77,
+              99,
+              106
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 1430,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_334a70e7fb7b4932ba47b1b0dc1bdffd",
+          "op": "logic.greater",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "boolean"
+        },
+        {
+          "id": "node_82e3f84d19b44e5696eb0cf323d8a409",
+          "op": "value.number",
+          "inputs": {
+            "value": 4
+          },
+          "editor": {
+            "x": 0,
+            "y": 4550,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_361e6b6efde2448c83daeb02549ea402",
+          "op": "control.if",
+          "inputs": {},
+          "editor": {
+            "x": 3000,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_0eb3fad634a14f529c4ed081b42baf58",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 3300,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_984ed0cb9b154a0c8c022493427456a1",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 622,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_c4fc464e66744854b8fe06cfa2e37009",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 3900,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_b0f7968020d344c789c7d69278f8986c",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4290,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_0ad9245f941a4daeb99a5090ef75214c",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_09d53a0745b24ef5941e1ab4a8fe721f",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 0,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_993847fae6694ed3b21b93623c6ebb02",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 650,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_ea74e32d5cd34a0991421d9936fc7036",
+          "op": "value.number",
+          "inputs": {
+            "value": 2.2
+          },
+          "editor": {
+            "x": 0,
+            "y": 8450,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_64285095af0240e799b1bb08fff9c17f",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 2470,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_f25f1d90567c4f62807c73a6119df6de",
+          "op": "value.number",
+          "inputs": {
+            "value": 3.3
+          },
+          "editor": {
+            "x": 0,
+            "y": 8970,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_64d84b26ba92411e8a6306f931b2630c",
+          "op": "value.number",
+          "inputs": {
+            "value": 1.2
+          },
+          "editor": {
+            "x": 0,
+            "y": 3380,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_438a10e19f614634b024b3275668ba92",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              21,
+              46,
+              54
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 2080,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_03cedf9a95ec4225b8775c0af7b991d1",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 3600,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_4bf5cfbf8afc48728973c27f5c1d2bd8",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 362,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_74d54715ab4f49af94a4b382243693bd",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2210,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_4bfa41d4bd364e379a7453a1a415d36b",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1690,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_25f48e929eb348a1b5da222a196802ce",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 1040,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_7d1b071e3f9f4045a39692724f267cec",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 701,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_bd91d058ff7f4a4d9ced9b1c82a2dc04",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 780,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_339ebe586ace450c97dada01f935d050",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 1300,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_76ff6d33745b466e8bcdfe5a3cece691",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 492,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_03d7b9657e2a4c3fab78912b6055bea3",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_32c8de43b4334109ba7318a17d8a93c3",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1040,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_1449b6d5b12446bdaf63b397916446c3",
+          "op": "value.number",
+          "inputs": {
+            "value": 3.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_8a9ec8f2e83440e79bff5ad4fc2cd832",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 1012,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_442182b06bac47fc9c09e4f8f70b0837",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_8d2b6e0a276142efbd8d2b91267d0870",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 4810,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_fccf1a427e3748659d527954a98be0df",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              147,
+              187,
+              189
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 9360,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 3900,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_26f530f93be640559228ee655f73c4f7",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 441,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_0717beb6ab82485caa3276d548959f24",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_e4b984a6d12543c38ff09a049a64dddc",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 5330,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_7aa6de37ef1443bfa8e758a59283d599",
+          "op": "value.number",
+          "inputs": {
+            "value": 3.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 4290,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_717efc4e06614673ae9d9e7ecc0c4305",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 260,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_1b9ae8815a25434e9293a7b791c1d43f",
+          "op": "value.number",
+          "inputs": {
+            "value": 2
+          },
+          "editor": {
+            "x": 0,
+            "y": 520,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_8338b9f5d59a4523b9b6d4bdf7ff6acd",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 2990,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_c4307410d0f24c9cb83cadd5c4c51cb8",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 6500,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_6dc7cd67be894c8bb60e71d79d5f53f1",
+          "op": "value.number",
+          "inputs": {
+            "value": 1.2
+          },
+          "editor": {
+            "x": 0,
+            "y": 3900,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_edd4d57afccf4847b5bdf135d227cff0",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              207,
+              190,
+              130
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 8840,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 4200,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_6dca440979204646bbcc8a63cf3804b3",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 571,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_136d4b6190ba44ae9dd840744080c63f",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 390,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_a9239324a52f4b688024cd4130274b13",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3900,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_a069e73cf2fb42c79fea1e74dbffc9bc",
+          "op": "value.number",
+          "inputs": {
+            "value": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 5460,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_cdf37b7219254b82a4b81f4080b51690",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 910,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_3bc69a456f074e6f8db5dfcf1a8af539",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 1560,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_1d5c500667d946c490cd3c714ec8afc0",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_8894bae7d61e49b684c9545d82435900",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2990,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_170c1a2fa2f34324b79d1652297419a9",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 130,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_ecbae0d1722e424d8a1cdd2fb99c8576",
+          "op": "value.number",
+          "inputs": {
+            "value": 3
+          },
+          "editor": {
+            "x": 0,
+            "y": 8710,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_f94c8ca62c3d410aa65450e34a59e9bf",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 1040,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_cbbfe6d4d6c34927b767036a41636677",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.8
+          },
+          "editor": {
+            "x": 0,
+            "y": 6760,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_493bb73a7b97412b8f2b429b578b1a95",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              46,
+              65,
+              73
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 2340,
+            "native_layout": true
+          },
+          "output_type": "color"
+        },
+        {
+          "id": "node_b8094ed6d03e41dba2574d3fd4c89707",
+          "op": "draw.rectangle",
+          "inputs": {},
+          "editor": {
+            "x": 4500,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_d9d3472eeb9045f28b9dd0f9dc86cdb2",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 2210,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_b08965ca79c1457789b95cb4871cc58f",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 4160,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_4535b4e2886442f985cbbb05ee227e1e",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 1430,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_4cc39864811546109d77014ccf2feec8",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 1820,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_3e2892e2aa2f4fb3ba5a690916d8c72a",
+          "op": "value.number",
+          "inputs": {
+            "value": 7.3
+          },
+          "editor": {
+            "x": 0,
+            "y": 1820,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_5292a04f52604019964ff54a491f8f5f",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 2080,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_28bb548fd36e464fa7335fd8a4526231",
+          "op": "value.number",
+          "inputs": {
+            "value": 5
+          },
+          "editor": {
+            "x": 0,
+            "y": 1170,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_4dafa6c9f2d34ecca668330e0c125f53",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 2600,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_31b752d431234c218b5709aab4a8db45",
+          "op": "draw.line",
+          "inputs": {},
+          "editor": {
+            "x": 4800,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "node_bbee07cd764a4b07af66cf3b0fb28191",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1820,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_77e94bc0c8c94eb984be1d8fdb7f284a",
+          "op": "math.subtract",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2470,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_2557d17383e84987a366cb8a079ed52b",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 650,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_e6c6d1a8bf38428388a6c90a883ed7c8",
+          "op": "value.number",
+          "inputs": {
+            "value": 0.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 8190,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_86c6b3f6809249ebb6fb82f16ef54a7a",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 3250,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_61cd3fc5cccd4069b0e0cd84dfbecd73",
+          "op": "value.vector",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 910,
+            "native_layout": true
+          },
+          "output_type": "vector"
+        },
+        {
+          "id": "node_6da8a039c2b64f33b502c8b8c3cbb833",
+          "op": "math.add",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2080,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_73c874e59d2840c3aaff6c4ca1d714e3",
+          "op": "entity.get",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 300,
+            "y": 2860,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "X"
+        },
+        {
+          "id": "node_9de10c04c56d4b6d8b6cb16c9b1b460f",
+          "op": "value.number",
+          "inputs": {
+            "value": 5.5
+          },
+          "editor": {
+            "x": 0,
+            "y": 5330,
+            "native_layout": true
+          },
+          "output_type": "number"
+        },
+        {
+          "id": "node_68a810450b9748e9a237e8a30030829c",
+          "op": "entity.get",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 2600,
+            "native_layout": true
+          },
+          "output_type": "number",
+          "name": "Y"
+        },
+        {
+          "id": "node_5cbc6bad61934c9b9b33c51c6d737e00",
+          "op": "value.color",
+          "inputs": {
+            "value": [
+              170,
+              185,
+              168
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 3120,
+            "native_layout": true
+          },
+          "output_type": "color"
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_ea354cc3933d4a228bf835340e61c4af",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_ea354cc3933d4a228bf835340e61c4af",
+            "value"
+          ],
+          "to": [
+            "node_29c7f25d00a94cc996009da817cd4da3",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_db8fe49d177647039dee37cbee7fa1a2",
+            "value"
+          ],
+          "to": [
+            "node_29c7f25d00a94cc996009da817cd4da3",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_29c7f25d00a94cc996009da817cd4da3",
+            "value"
+          ],
+          "to": [
+            "node_9415d3a9d6a04f43aec77a28f91c9942",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "node_9415d3a9d6a04f43aec77a28f91c9942",
+            "value"
+          ],
+          "to": [
+            "node_0362e9dbad3546c3a01adbdc7ae5037e",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "node_185af54c224b40139bf8ca56f74a50d8",
+            "exec"
+          ],
+          "to": [
+            "node_0362e9dbad3546c3a01adbdc7ae5037e",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_0362e9dbad3546c3a01adbdc7ae5037e",
+            "then"
+          ],
+          "to": [
+            "node_7ae97b310b214e7f9694978728447091",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_e7a81658aa6441eb9bb333b9fec4ef3a",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_e7a81658aa6441eb9bb333b9fec4ef3a",
+            "value"
+          ],
+          "to": [
+            "node_f168cf0d80be40f0b63b665e8a351609",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "node_4f3370a51ee4476eb5898b36a6bd2fd4",
+            "value"
+          ],
+          "to": [
+            "node_f168cf0d80be40f0b63b665e8a351609",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "node_b1f43d47a24e419bab9cc1228c954798",
+            "value"
+          ],
+          "to": [
+            "node_f168cf0d80be40f0b63b665e8a351609",
+            "false"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_3b6044671e4b494f94ed2b0dc96b214e",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_3b6044671e4b494f94ed2b0dc96b214e",
+            "value"
+          ],
+          "to": [
+            "node_28945e3ad8df4d7bad9127bcea68a58c",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "node_0362e9dbad3546c3a01adbdc7ae5037e",
+            "else"
+          ],
+          "to": [
+            "node_28945e3ad8df4d7bad9127bcea68a58c",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_28945e3ad8df4d7bad9127bcea68a58c",
+            "then"
+          ],
+          "to": [
+            "node_1fc780934067402bb51665ae77cd2d0c",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_44c2e2fe211e4044989fadcdfd20dc07",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_44c2e2fe211e4044989fadcdfd20dc07",
+            "value"
+          ],
+          "to": [
+            "node_2be6cfd1ab5b42cb9396bc5733899780",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_81a836e07c8f43159f8f4a32405bc2d5",
+            "value"
+          ],
+          "to": [
+            "node_2be6cfd1ab5b42cb9396bc5733899780",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_2be6cfd1ab5b42cb9396bc5733899780",
+            "value"
+          ],
+          "to": [
+            "node_36cde7a6195a404baed546e8fee3d8fd",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_dd6a811a1f534aac851cc38f1a5c3a74",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_dd6a811a1f534aac851cc38f1a5c3a74",
+            "value"
+          ],
+          "to": [
+            "node_36cde7a6195a404baed546e8fee3d8fd",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_36cde7a6195a404baed546e8fee3d8fd",
+            "value"
+          ],
+          "to": [
+            "node_1fc780934067402bb51665ae77cd2d0c",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_e96f34729c4c4da49974d47a420b6514",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_e96f34729c4c4da49974d47a420b6514",
+            "value"
+          ],
+          "to": [
+            "node_2202823d3982476cb4858a4a03061902",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_d35ea340ef4c4dc4b156c28b11f32900",
+            "value"
+          ],
+          "to": [
+            "node_2202823d3982476cb4858a4a03061902",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_2202823d3982476cb4858a4a03061902",
+            "value"
+          ],
+          "to": [
+            "node_4ae0dca3f84b4d869eb7a82f5976db57",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_56fbb6d126c342c084299986bf8df931",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_56fbb6d126c342c084299986bf8df931",
+            "value"
+          ],
+          "to": [
+            "node_1f682b8613aa463cb48c895afe5eb5f6",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_eb5f89fca23c451590907714db3feb25",
+            "value"
+          ],
+          "to": [
+            "node_1f682b8613aa463cb48c895afe5eb5f6",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_1f682b8613aa463cb48c895afe5eb5f6",
+            "value"
+          ],
+          "to": [
+            "node_4ae0dca3f84b4d869eb7a82f5976db57",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_4ae0dca3f84b4d869eb7a82f5976db57",
+            "value"
+          ],
+          "to": [
+            "node_1fc780934067402bb51665ae77cd2d0c",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_8982afcd5334450fbba3e266322ccd60",
+            "value"
+          ],
+          "to": [
+            "node_1fc780934067402bb51665ae77cd2d0c",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_1fc780934067402bb51665ae77cd2d0c",
+            "exec"
+          ],
+          "to": [
+            "node_47e8da900a2341f5a4d84640d8fd6c4e",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_de2354071cff4ac49b24f66d35dfe56d",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_de2354071cff4ac49b24f66d35dfe56d",
+            "value"
+          ],
+          "to": [
+            "node_0b6a336748ee493092e7dca45e9cde99",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_1cf310c9a8814a508ad8f8189fdffed0",
+            "value"
+          ],
+          "to": [
+            "node_0b6a336748ee493092e7dca45e9cde99",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_0b6a336748ee493092e7dca45e9cde99",
+            "value"
+          ],
+          "to": [
+            "node_f620472403cd4b129ffdedd05d51f95e",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_cbadc8d9fd7842748f208d562e864464",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_cbadc8d9fd7842748f208d562e864464",
+            "value"
+          ],
+          "to": [
+            "node_d626ffb55c3f4fe7ad0fdfd18e98a932",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_3c977b29153c41efa686a36c2543ed88",
+            "value"
+          ],
+          "to": [
+            "node_d626ffb55c3f4fe7ad0fdfd18e98a932",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_d626ffb55c3f4fe7ad0fdfd18e98a932",
+            "value"
+          ],
+          "to": [
+            "node_f620472403cd4b129ffdedd05d51f95e",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_f620472403cd4b129ffdedd05d51f95e",
+            "value"
+          ],
+          "to": [
+            "node_47e8da900a2341f5a4d84640d8fd6c4e",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_611d86e95e334ab48954d9727b1886b3",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_611d86e95e334ab48954d9727b1886b3",
+            "value"
+          ],
+          "to": [
+            "node_9e6a8b4ca8a245008a0633a5d0382511",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_64e06e5195cc4a68afd81c2689033059",
+            "value"
+          ],
+          "to": [
+            "node_9e6a8b4ca8a245008a0633a5d0382511",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_9e6a8b4ca8a245008a0633a5d0382511",
+            "value"
+          ],
+          "to": [
+            "node_cd397952536047c9a853d819b703990c",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_8624ca3f978f4494bfb19d43c45a23c2",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_8624ca3f978f4494bfb19d43c45a23c2",
+            "value"
+          ],
+          "to": [
+            "node_9b92f5c826604a4c8fb95caa19ae37a7",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_c484c9cf58d345fe94a827b27ebad3e9",
+            "value"
+          ],
+          "to": [
+            "node_9b92f5c826604a4c8fb95caa19ae37a7",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_9b92f5c826604a4c8fb95caa19ae37a7",
+            "value"
+          ],
+          "to": [
+            "node_cd397952536047c9a853d819b703990c",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_cd397952536047c9a853d819b703990c",
+            "value"
+          ],
+          "to": [
+            "node_47e8da900a2341f5a4d84640d8fd6c4e",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_a54178e92c1c4760a7603bbe2660bcbf",
+            "value"
+          ],
+          "to": [
+            "node_47e8da900a2341f5a4d84640d8fd6c4e",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_47e8da900a2341f5a4d84640d8fd6c4e",
+            "exec"
+          ],
+          "to": [
+            "node_83bb2ea3b5994b07bf2b75ee3bdffab7",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_ac9ab20759a34d378e142e52268b48e0",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_ac9ab20759a34d378e142e52268b48e0",
+            "value"
+          ],
+          "to": [
+            "node_4af9c0db43454692929ded82383d3235",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_d61c3c3d47f2453997fd8b7f24f9d6db",
+            "value"
+          ],
+          "to": [
+            "node_4af9c0db43454692929ded82383d3235",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_4af9c0db43454692929ded82383d3235",
+            "value"
+          ],
+          "to": [
+            "node_b9ba6e53575a45678b6ca8acf455ffe5",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_98595d68b60b406ca43bddc0fdb845c4",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_98595d68b60b406ca43bddc0fdb845c4",
+            "value"
+          ],
+          "to": [
+            "node_b9ba6e53575a45678b6ca8acf455ffe5",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_b9ba6e53575a45678b6ca8acf455ffe5",
+            "value"
+          ],
+          "to": [
+            "node_622ea5e54b514806be3f949f682f3252",
+            "0"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_f59b74982771422192c620df42ba8d0c",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_f59b74982771422192c620df42ba8d0c",
+            "value"
+          ],
+          "to": [
+            "node_48cae9d9671846019d416cb31240fd64",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_e3648ef20ae14e809869b2da896e797e",
+            "value"
+          ],
+          "to": [
+            "node_48cae9d9671846019d416cb31240fd64",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_48cae9d9671846019d416cb31240fd64",
+            "value"
+          ],
+          "to": [
+            "node_1bfc502892de436fa4eb90b43eb79296",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_ed5c99df7619451b92e5388cdc1b2ac7",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_ed5c99df7619451b92e5388cdc1b2ac7",
+            "value"
+          ],
+          "to": [
+            "node_86c55f26568442159268118b627edf8a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_0ba1ed1c8bc9434a8d265b27020adc34",
+            "value"
+          ],
+          "to": [
+            "node_86c55f26568442159268118b627edf8a",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_86c55f26568442159268118b627edf8a",
+            "value"
+          ],
+          "to": [
+            "node_1bfc502892de436fa4eb90b43eb79296",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_1bfc502892de436fa4eb90b43eb79296",
+            "value"
+          ],
+          "to": [
+            "node_622ea5e54b514806be3f949f682f3252",
+            "1"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_23ef7dcc3de240bd8fb8bfafb646dd2d",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_23ef7dcc3de240bd8fb8bfafb646dd2d",
+            "value"
+          ],
+          "to": [
+            "node_8d10ee23c71c425586bdefd7e867b2d1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_956cd7f8d3ba4f1aa66b6b6fdb9319f1",
+            "value"
+          ],
+          "to": [
+            "node_8d10ee23c71c425586bdefd7e867b2d1",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_8d10ee23c71c425586bdefd7e867b2d1",
+            "value"
+          ],
+          "to": [
+            "node_4daab910ce4442aa9f811b20c152cae2",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_db204a2eeea142b88bdec8edaadf4c48",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_db204a2eeea142b88bdec8edaadf4c48",
+            "value"
+          ],
+          "to": [
+            "node_7f5d36fde4e74398b38332e890a6151c",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_c32ad87f03ce407e9b1d1aea57ffc7a0",
+            "value"
+          ],
+          "to": [
+            "node_7f5d36fde4e74398b38332e890a6151c",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_7f5d36fde4e74398b38332e890a6151c",
+            "value"
+          ],
+          "to": [
+            "node_4daab910ce4442aa9f811b20c152cae2",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_4daab910ce4442aa9f811b20c152cae2",
+            "value"
+          ],
+          "to": [
+            "node_622ea5e54b514806be3f949f682f3252",
+            "2"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_50c7511b84f245be87b320da93727889",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_50c7511b84f245be87b320da93727889",
+            "value"
+          ],
+          "to": [
+            "node_7df3429f21974c00875437c829c9dcaf",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_662cafbc95004b4eb5cc87dc50fc21dc",
+            "value"
+          ],
+          "to": [
+            "node_7df3429f21974c00875437c829c9dcaf",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_7df3429f21974c00875437c829c9dcaf",
+            "value"
+          ],
+          "to": [
+            "node_30732235cbf64d7180db5f231d81a47d",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_a234399f82ff45919df97999064a4bc4",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_a234399f82ff45919df97999064a4bc4",
+            "value"
+          ],
+          "to": [
+            "node_ec4be449aa334421ac7b78d32356c7fe",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_f66d9ce7792746d58225df8bfd0052ad",
+            "value"
+          ],
+          "to": [
+            "node_ec4be449aa334421ac7b78d32356c7fe",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_ec4be449aa334421ac7b78d32356c7fe",
+            "value"
+          ],
+          "to": [
+            "node_30732235cbf64d7180db5f231d81a47d",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_30732235cbf64d7180db5f231d81a47d",
+            "value"
+          ],
+          "to": [
+            "node_622ea5e54b514806be3f949f682f3252",
+            "3"
+          ]
+        },
+        {
+          "from": [
+            "node_622ea5e54b514806be3f949f682f3252",
+            "value"
+          ],
+          "to": [
+            "node_83bb2ea3b5994b07bf2b75ee3bdffab7",
+            "points"
+          ]
+        },
+        {
+          "from": [
+            "node_da71830192c8404e948aa4997d1ecb50",
+            "value"
+          ],
+          "to": [
+            "node_83bb2ea3b5994b07bf2b75ee3bdffab7",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_83bb2ea3b5994b07bf2b75ee3bdffab7",
+            "exec"
+          ],
+          "to": [
+            "node_1cac1f49fd054f9eae92215afb5d2e17",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_37b379977dad42349b9c22d0b6d12b53",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_37b379977dad42349b9c22d0b6d12b53",
+            "value"
+          ],
+          "to": [
+            "node_9fdb4a41a57e4a0882c867d26babfce9",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_ffddbbbc09984b78a8c594ce401b879b",
+            "value"
+          ],
+          "to": [
+            "node_9fdb4a41a57e4a0882c867d26babfce9",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_9fdb4a41a57e4a0882c867d26babfce9",
+            "value"
+          ],
+          "to": [
+            "node_d771310b4e034d10beef395812ffeb70",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_0c81784239714cbc880b29708e32b019",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_0c81784239714cbc880b29708e32b019",
+            "value"
+          ],
+          "to": [
+            "node_93a7e9acee1144e494619a10be145b68",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_3fc5038ca1d3498f84541b95eb3b0fd9",
+            "value"
+          ],
+          "to": [
+            "node_93a7e9acee1144e494619a10be145b68",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_93a7e9acee1144e494619a10be145b68",
+            "value"
+          ],
+          "to": [
+            "node_d771310b4e034d10beef395812ffeb70",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_d771310b4e034d10beef395812ffeb70",
+            "value"
+          ],
+          "to": [
+            "node_1cac1f49fd054f9eae92215afb5d2e17",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_37c5006b995943beb7f27f764cedfeb1",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_37c5006b995943beb7f27f764cedfeb1",
+            "value"
+          ],
+          "to": [
+            "node_3e695198da40468fa02f785ff60b202e",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_4b8d5043df8a4800aa687cecc142ee61",
+            "value"
+          ],
+          "to": [
+            "node_3e695198da40468fa02f785ff60b202e",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_3e695198da40468fa02f785ff60b202e",
+            "value"
+          ],
+          "to": [
+            "node_1a2609756a3446ea845d5aeda1aeda53",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_b1ebc99e7e8940baa5d4f17d0ef12f9e",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_b1ebc99e7e8940baa5d4f17d0ef12f9e",
+            "value"
+          ],
+          "to": [
+            "node_57a6b28f5a2c407db813e253f541c0ca",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_ab77dc2e879c4fa8ad389f372cc6a598",
+            "value"
+          ],
+          "to": [
+            "node_57a6b28f5a2c407db813e253f541c0ca",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_57a6b28f5a2c407db813e253f541c0ca",
+            "value"
+          ],
+          "to": [
+            "node_1a2609756a3446ea845d5aeda1aeda53",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_1a2609756a3446ea845d5aeda1aeda53",
+            "value"
+          ],
+          "to": [
+            "node_1cac1f49fd054f9eae92215afb5d2e17",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_d97528086d934bb3a5b4d28543aa6917",
+            "value"
+          ],
+          "to": [
+            "node_1cac1f49fd054f9eae92215afb5d2e17",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_1cac1f49fd054f9eae92215afb5d2e17",
+            "exec"
+          ],
+          "to": [
+            "node_7debb85f0e1248dca4f11046c21eb99a",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_28945e3ad8df4d7bad9127bcea68a58c",
+            "else"
+          ],
+          "to": [
+            "node_8a67c21ca50c4a59b98394d32afb98b3",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_f4ccf14641a54e3ea989ede667ca1156",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_f4ccf14641a54e3ea989ede667ca1156",
+            "value"
+          ],
+          "to": [
+            "node_3f1558197de445dfb161d7ff41445f6f",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_603f3e02dce14b05b53e04832d1d966c",
+            "value"
+          ],
+          "to": [
+            "node_3f1558197de445dfb161d7ff41445f6f",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_3f1558197de445dfb161d7ff41445f6f",
+            "value"
+          ],
+          "to": [
+            "node_a97da215688d4580ae64bdb73101d673",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_a4f496801f924ee5916308de8fa7b88e",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_a4f496801f924ee5916308de8fa7b88e",
+            "value"
+          ],
+          "to": [
+            "node_a97da215688d4580ae64bdb73101d673",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_a97da215688d4580ae64bdb73101d673",
+            "value"
+          ],
+          "to": [
+            "node_8a67c21ca50c4a59b98394d32afb98b3",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_fa0a8d179362498ca914c2bfc00203d7",
+            "value"
+          ],
+          "to": [
+            "node_70e01b0901c8492d83fec979801c0162",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f2851dd50c24c858474568f594bee90",
+            "value"
+          ],
+          "to": [
+            "node_70e01b0901c8492d83fec979801c0162",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_70e01b0901c8492d83fec979801c0162",
+            "value"
+          ],
+          "to": [
+            "node_8a67c21ca50c4a59b98394d32afb98b3",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_236d512b7d084bc5973e48926c25a0f8",
+            "value"
+          ],
+          "to": [
+            "node_8a67c21ca50c4a59b98394d32afb98b3",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_8a67c21ca50c4a59b98394d32afb98b3",
+            "exec"
+          ],
+          "to": [
+            "node_3bf1839f703e437e8200d3ba1ff0db06",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_214a06d6ba95412ea79a816f127a39ee",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_214a06d6ba95412ea79a816f127a39ee",
+            "value"
+          ],
+          "to": [
+            "node_8e2e0f6addd84ad4a11df98afe42b901",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_baf179eb3463496ab8fcac0add887bf8",
+            "value"
+          ],
+          "to": [
+            "node_8e2e0f6addd84ad4a11df98afe42b901",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_8e2e0f6addd84ad4a11df98afe42b901",
+            "value"
+          ],
+          "to": [
+            "node_2525d082b9984a2cbf5ce4b7651be19c",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_31e37d2791b3441a851013e72c2e8062",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_31e37d2791b3441a851013e72c2e8062",
+            "value"
+          ],
+          "to": [
+            "node_778764c4011140bba62ce0f6d67ac297",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_2250618ab61e4216a207e0e268d1adf0",
+            "value"
+          ],
+          "to": [
+            "node_778764c4011140bba62ce0f6d67ac297",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_778764c4011140bba62ce0f6d67ac297",
+            "value"
+          ],
+          "to": [
+            "node_2525d082b9984a2cbf5ce4b7651be19c",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_2525d082b9984a2cbf5ce4b7651be19c",
+            "value"
+          ],
+          "to": [
+            "node_3bf1839f703e437e8200d3ba1ff0db06",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_daae65f084c042e28adc4c73b4fccee8",
+            "value"
+          ],
+          "to": [
+            "node_e96554ceaed24293abc005bf9cb9dd9b",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_e9e95b90e5cb401294d74131698b4887",
+            "value"
+          ],
+          "to": [
+            "node_e96554ceaed24293abc005bf9cb9dd9b",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_e96554ceaed24293abc005bf9cb9dd9b",
+            "value"
+          ],
+          "to": [
+            "node_3bf1839f703e437e8200d3ba1ff0db06",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_cfdbde6c366d465299a5ee91816250db",
+            "value"
+          ],
+          "to": [
+            "node_3bf1839f703e437e8200d3ba1ff0db06",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_3bf1839f703e437e8200d3ba1ff0db06",
+            "exec"
+          ],
+          "to": [
+            "node_a88e55487e424858aa362480497bbcd0",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_92bb0feeb72a4650a67b77b46c834bfe",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_92bb0feeb72a4650a67b77b46c834bfe",
+            "value"
+          ],
+          "to": [
+            "node_64540409381d4862b587cf6dbe500062",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_2d829e11041741d4afe91b86711f74a6",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_2d829e11041741d4afe91b86711f74a6",
+            "value"
+          ],
+          "to": [
+            "node_e201fd4244f14e58836a504325cfd92f",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_d3b16811cb8a4a12ae227236f1845b90",
+            "value"
+          ],
+          "to": [
+            "node_e201fd4244f14e58836a504325cfd92f",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_e201fd4244f14e58836a504325cfd92f",
+            "value"
+          ],
+          "to": [
+            "node_64540409381d4862b587cf6dbe500062",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_64540409381d4862b587cf6dbe500062",
+            "value"
+          ],
+          "to": [
+            "node_a88e55487e424858aa362480497bbcd0",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_954bb927d42641048a3e4a48cef57ed4",
+            "value"
+          ],
+          "to": [
+            "node_d5d2e54c05ef4d82a40eadabab766307",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6598e125a2ae4cb384423f9cf37160ad",
+            "value"
+          ],
+          "to": [
+            "node_d5d2e54c05ef4d82a40eadabab766307",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_d5d2e54c05ef4d82a40eadabab766307",
+            "value"
+          ],
+          "to": [
+            "node_a88e55487e424858aa362480497bbcd0",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_47583dd44c04409fa531a3367edcbaa5",
+            "value"
+          ],
+          "to": [
+            "node_a88e55487e424858aa362480497bbcd0",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_a836fdbacfb7458fbbbe27a37be6d377",
+            "value"
+          ],
+          "to": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_71fba83d6fb84ce3a45baf2d62020bbe",
+            "value"
+          ],
+          "to": [
+            "node_6410b836ac2046f09c87be5e82e25909",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_f1663149643b4911a472698a69e65fcd",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_f1663149643b4911a472698a69e65fcd",
+            "value"
+          ],
+          "to": [
+            "node_6410b836ac2046f09c87be5e82e25909",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_6410b836ac2046f09c87be5e82e25909",
+            "value"
+          ],
+          "to": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_bbdc71242e9f422aae2c1bf53e0162e9",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_bbdc71242e9f422aae2c1bf53e0162e9",
+            "value"
+          ],
+          "to": [
+            "node_ff5840dd16394bd99f7fecd5ea9e7766",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_d15dd9f9293b41ffae946dcac24d7159",
+            "value"
+          ],
+          "to": [
+            "node_ff5840dd16394bd99f7fecd5ea9e7766",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_ff5840dd16394bd99f7fecd5ea9e7766",
+            "value"
+          ],
+          "to": [
+            "node_653c5f6a76ce4bce91d016f28222c830",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_9cb2a9ed0f9f4a019dd76729f2983559",
+            "value"
+          ],
+          "to": [
+            "node_653c5f6a76ce4bce91d016f28222c830",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_653c5f6a76ce4bce91d016f28222c830",
+            "value"
+          ],
+          "to": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_a88e55487e424858aa362480497bbcd0",
+            "exec"
+          ],
+          "to": [
+            "node_963a54758acb4609859f358be052cbb4",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_1f48aa2590c743f9ad31c5cf3ab9905d",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_1f48aa2590c743f9ad31c5cf3ab9905d",
+            "value"
+          ],
+          "to": [
+            "node_396cbcc402274a3d932117c89bc85506",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_524aea9534714b87976bcb7004a5dac7",
+            "value"
+          ],
+          "to": [
+            "node_396cbcc402274a3d932117c89bc85506",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_396cbcc402274a3d932117c89bc85506",
+            "value"
+          ],
+          "to": [
+            "node_8df4fa1f11c64726980955cdb04797cd",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_8df4fa1f11c64726980955cdb04797cd",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_8df4fa1f11c64726980955cdb04797cd",
+            "value"
+          ],
+          "to": [
+            "node_963a54758acb4609859f358be052cbb4",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_bc8ee66f9a7840239d921bbaf4cf67b4",
+            "value"
+          ],
+          "to": [
+            "node_ea2e0e0bc8254a51a5864ad84fef4d10",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_ea2e0e0bc8254a51a5864ad84fef4d10",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_ea2e0e0bc8254a51a5864ad84fef4d10",
+            "value"
+          ],
+          "to": [
+            "node_963a54758acb4609859f358be052cbb4",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_3b055904722c487c8c19db8e6d0814b7",
+            "value"
+          ],
+          "to": [
+            "node_963a54758acb4609859f358be052cbb4",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_334a70e7fb7b4932ba47b1b0dc1bdffd",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_82e3f84d19b44e5696eb0cf323d8a409",
+            "value"
+          ],
+          "to": [
+            "node_334a70e7fb7b4932ba47b1b0dc1bdffd",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_334a70e7fb7b4932ba47b1b0dc1bdffd",
+            "value"
+          ],
+          "to": [
+            "node_361e6b6efde2448c83daeb02549ea402",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "node_963a54758acb4609859f358be052cbb4",
+            "exec"
+          ],
+          "to": [
+            "node_361e6b6efde2448c83daeb02549ea402",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_361e6b6efde2448c83daeb02549ea402",
+            "then"
+          ],
+          "to": [
+            "node_0eb3fad634a14f529c4ed081b42baf58",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_b0f7968020d344c789c7d69278f8986c",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_b0f7968020d344c789c7d69278f8986c",
+            "value"
+          ],
+          "to": [
+            "node_c4fc464e66744854b8fe06cfa2e37009",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_0ad9245f941a4daeb99a5090ef75214c",
+            "value"
+          ],
+          "to": [
+            "node_c4fc464e66744854b8fe06cfa2e37009",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_c4fc464e66744854b8fe06cfa2e37009",
+            "value"
+          ],
+          "to": [
+            "node_984ed0cb9b154a0c8c022493427456a1",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_993847fae6694ed3b21b93623c6ebb02",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_993847fae6694ed3b21b93623c6ebb02",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_993847fae6694ed3b21b93623c6ebb02",
+            "value"
+          ],
+          "to": [
+            "node_09d53a0745b24ef5941e1ab4a8fe721f",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_ea74e32d5cd34a0991421d9936fc7036",
+            "value"
+          ],
+          "to": [
+            "node_09d53a0745b24ef5941e1ab4a8fe721f",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_09d53a0745b24ef5941e1ab4a8fe721f",
+            "value"
+          ],
+          "to": [
+            "node_984ed0cb9b154a0c8c022493427456a1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_984ed0cb9b154a0c8c022493427456a1",
+            "value"
+          ],
+          "to": [
+            "node_0eb3fad634a14f529c4ed081b42baf58",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_f25f1d90567c4f62807c73a6119df6de",
+            "value"
+          ],
+          "to": [
+            "node_64285095af0240e799b1bb08fff9c17f",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_64d84b26ba92411e8a6306f931b2630c",
+            "value"
+          ],
+          "to": [
+            "node_64285095af0240e799b1bb08fff9c17f",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_64285095af0240e799b1bb08fff9c17f",
+            "value"
+          ],
+          "to": [
+            "node_0eb3fad634a14f529c4ed081b42baf58",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_438a10e19f614634b024b3275668ba92",
+            "value"
+          ],
+          "to": [
+            "node_0eb3fad634a14f529c4ed081b42baf58",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_0eb3fad634a14f529c4ed081b42baf58",
+            "exec"
+          ],
+          "to": [
+            "node_03cedf9a95ec4225b8775c0af7b991d1",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_4bfa41d4bd364e379a7453a1a415d36b",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_4bfa41d4bd364e379a7453a1a415d36b",
+            "value"
+          ],
+          "to": [
+            "node_74d54715ab4f49af94a4b382243693bd",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_25f48e929eb348a1b5da222a196802ce",
+            "value"
+          ],
+          "to": [
+            "node_74d54715ab4f49af94a4b382243693bd",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_74d54715ab4f49af94a4b382243693bd",
+            "value"
+          ],
+          "to": [
+            "node_4bf5cfbf8afc48728973c27f5c1d2bd8",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_bd91d058ff7f4a4d9ced9b1c82a2dc04",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_bd91d058ff7f4a4d9ced9b1c82a2dc04",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_bd91d058ff7f4a4d9ced9b1c82a2dc04",
+            "value"
+          ],
+          "to": [
+            "node_7d1b071e3f9f4045a39692724f267cec",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_339ebe586ace450c97dada01f935d050",
+            "value"
+          ],
+          "to": [
+            "node_7d1b071e3f9f4045a39692724f267cec",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_7d1b071e3f9f4045a39692724f267cec",
+            "value"
+          ],
+          "to": [
+            "node_4bf5cfbf8afc48728973c27f5c1d2bd8",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_4bf5cfbf8afc48728973c27f5c1d2bd8",
+            "value"
+          ],
+          "to": [
+            "node_03cedf9a95ec4225b8775c0af7b991d1",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_32c8de43b4334109ba7318a17d8a93c3",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_32c8de43b4334109ba7318a17d8a93c3",
+            "value"
+          ],
+          "to": [
+            "node_03d7b9657e2a4c3fab78912b6055bea3",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_1449b6d5b12446bdaf63b397916446c3",
+            "value"
+          ],
+          "to": [
+            "node_03d7b9657e2a4c3fab78912b6055bea3",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_03d7b9657e2a4c3fab78912b6055bea3",
+            "value"
+          ],
+          "to": [
+            "node_76ff6d33745b466e8bcdfe5a3cece691",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_442182b06bac47fc9c09e4f8f70b0837",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_8ff2d175c2334126af38847759f3727e",
+            "value"
+          ],
+          "to": [
+            "node_442182b06bac47fc9c09e4f8f70b0837",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_442182b06bac47fc9c09e4f8f70b0837",
+            "value"
+          ],
+          "to": [
+            "node_8a9ec8f2e83440e79bff5ad4fc2cd832",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_8d2b6e0a276142efbd8d2b91267d0870",
+            "value"
+          ],
+          "to": [
+            "node_8a9ec8f2e83440e79bff5ad4fc2cd832",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_8a9ec8f2e83440e79bff5ad4fc2cd832",
+            "value"
+          ],
+          "to": [
+            "node_76ff6d33745b466e8bcdfe5a3cece691",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_76ff6d33745b466e8bcdfe5a3cece691",
+            "value"
+          ],
+          "to": [
+            "node_03cedf9a95ec4225b8775c0af7b991d1",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_fccf1a427e3748659d527954a98be0df",
+            "value"
+          ],
+          "to": [
+            "node_03cedf9a95ec4225b8775c0af7b991d1",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_03cedf9a95ec4225b8775c0af7b991d1",
+            "exec"
+          ],
+          "to": [
+            "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_e4b984a6d12543c38ff09a049a64dddc",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_e4b984a6d12543c38ff09a049a64dddc",
+            "value"
+          ],
+          "to": [
+            "node_0717beb6ab82485caa3276d548959f24",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_7aa6de37ef1443bfa8e758a59283d599",
+            "value"
+          ],
+          "to": [
+            "node_0717beb6ab82485caa3276d548959f24",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_0717beb6ab82485caa3276d548959f24",
+            "value"
+          ],
+          "to": [
+            "node_26f530f93be640559228ee655f73c4f7",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_717efc4e06614673ae9d9e7ecc0c4305",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_1b9ae8815a25434e9293a7b791c1d43f",
+            "value"
+          ],
+          "to": [
+            "node_717efc4e06614673ae9d9e7ecc0c4305",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_717efc4e06614673ae9d9e7ecc0c4305",
+            "value"
+          ],
+          "to": [
+            "node_26f530f93be640559228ee655f73c4f7",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_26f530f93be640559228ee655f73c4f7",
+            "value"
+          ],
+          "to": [
+            "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_c4307410d0f24c9cb83cadd5c4c51cb8",
+            "value"
+          ],
+          "to": [
+            "node_8338b9f5d59a4523b9b6d4bdf7ff6acd",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6dc7cd67be894c8bb60e71d79d5f53f1",
+            "value"
+          ],
+          "to": [
+            "node_8338b9f5d59a4523b9b6d4bdf7ff6acd",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_8338b9f5d59a4523b9b6d4bdf7ff6acd",
+            "value"
+          ],
+          "to": [
+            "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_edd4d57afccf4847b5bdf135d227cff0",
+            "value"
+          ],
+          "to": [
+            "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_e5bb1f2fdd314fd282b44bf2a5487c87",
+            "exec"
+          ],
+          "to": [
+            "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_a9239324a52f4b688024cd4130274b13",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_a9239324a52f4b688024cd4130274b13",
+            "value"
+          ],
+          "to": [
+            "node_136d4b6190ba44ae9dd840744080c63f",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_a069e73cf2fb42c79fea1e74dbffc9bc",
+            "value"
+          ],
+          "to": [
+            "node_136d4b6190ba44ae9dd840744080c63f",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_136d4b6190ba44ae9dd840744080c63f",
+            "value"
+          ],
+          "to": [
+            "node_6dca440979204646bbcc8a63cf3804b3",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_cdf37b7219254b82a4b81f4080b51690",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_3bc69a456f074e6f8db5dfcf1a8af539",
+            "value"
+          ],
+          "to": [
+            "node_cdf37b7219254b82a4b81f4080b51690",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_cdf37b7219254b82a4b81f4080b51690",
+            "value"
+          ],
+          "to": [
+            "node_6dca440979204646bbcc8a63cf3804b3",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_6dca440979204646bbcc8a63cf3804b3",
+            "value"
+          ],
+          "to": [
+            "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_170c1a2fa2f34324b79d1652297419a9",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_170c1a2fa2f34324b79d1652297419a9",
+            "value"
+          ],
+          "to": [
+            "node_8894bae7d61e49b684c9545d82435900",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_ecbae0d1722e424d8a1cdd2fb99c8576",
+            "value"
+          ],
+          "to": [
+            "node_8894bae7d61e49b684c9545d82435900",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_8894bae7d61e49b684c9545d82435900",
+            "value"
+          ],
+          "to": [
+            "node_1d5c500667d946c490cd3c714ec8afc0",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_6f3f51dc338f4f5a86507b976b3271c6",
+            "value"
+          ],
+          "to": [
+            "node_f94c8ca62c3d410aa65450e34a59e9bf",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_cbbfe6d4d6c34927b767036a41636677",
+            "value"
+          ],
+          "to": [
+            "node_f94c8ca62c3d410aa65450e34a59e9bf",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_f94c8ca62c3d410aa65450e34a59e9bf",
+            "value"
+          ],
+          "to": [
+            "node_1d5c500667d946c490cd3c714ec8afc0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_1d5c500667d946c490cd3c714ec8afc0",
+            "value"
+          ],
+          "to": [
+            "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_493bb73a7b97412b8f2b429b578b1a95",
+            "value"
+          ],
+          "to": [
+            "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_a7f05f44e41d4d8a8f7dcae10d2e2778",
+            "exec"
+          ],
+          "to": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_361e6b6efde2448c83daeb02549ea402",
+            "else"
+          ],
+          "to": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_b08965ca79c1457789b95cb4871cc58f",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_b08965ca79c1457789b95cb4871cc58f",
+            "value"
+          ],
+          "to": [
+            "node_d9d3472eeb9045f28b9dd0f9dc86cdb2",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_4cc39864811546109d77014ccf2feec8",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_4cc39864811546109d77014ccf2feec8",
+            "value"
+          ],
+          "to": [
+            "node_4535b4e2886442f985cbbb05ee227e1e",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_3e2892e2aa2f4fb3ba5a690916d8c72a",
+            "value"
+          ],
+          "to": [
+            "node_4535b4e2886442f985cbbb05ee227e1e",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_4535b4e2886442f985cbbb05ee227e1e",
+            "value"
+          ],
+          "to": [
+            "node_d9d3472eeb9045f28b9dd0f9dc86cdb2",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_d9d3472eeb9045f28b9dd0f9dc86cdb2",
+            "value"
+          ],
+          "to": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "node_28bb548fd36e464fa7335fd8a4526231",
+            "value"
+          ],
+          "to": [
+            "node_5292a04f52604019964ff54a491f8f5f",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_4dafa6c9f2d34ecca668330e0c125f53",
+            "value"
+          ],
+          "to": [
+            "node_5292a04f52604019964ff54a491f8f5f",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_5292a04f52604019964ff54a491f8f5f",
+            "value"
+          ],
+          "to": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "node_f168cf0d80be40f0b63b665e8a351609",
+            "value"
+          ],
+          "to": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "color"
+          ]
+        },
+        {
+          "from": [
+            "node_b8094ed6d03e41dba2574d3fd4c89707",
+            "exec"
+          ],
+          "to": [
+            "node_31b752d431234c218b5709aab4a8db45",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_2557d17383e84987a366cb8a079ed52b",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_2557d17383e84987a366cb8a079ed52b",
+            "value"
+          ],
+          "to": [
+            "node_77e94bc0c8c94eb984be1d8fdb7f284a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_e6c6d1a8bf38428388a6c90a883ed7c8",
+            "value"
+          ],
+          "to": [
+            "node_77e94bc0c8c94eb984be1d8fdb7f284a",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_77e94bc0c8c94eb984be1d8fdb7f284a",
+            "value"
+          ],
+          "to": [
+            "node_bbee07cd764a4b07af66cf3b0fb28191",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_86c6b3f6809249ebb6fb82f16ef54a7a",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_86c6b3f6809249ebb6fb82f16ef54a7a",
+            "value"
+          ],
+          "to": [
+            "node_bbee07cd764a4b07af66cf3b0fb28191",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_bbee07cd764a4b07af66cf3b0fb28191",
+            "value"
+          ],
+          "to": [
+            "node_31b752d431234c218b5709aab4a8db45",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_73c874e59d2840c3aaff6c4ca1d714e3",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_73c874e59d2840c3aaff6c4ca1d714e3",
+            "value"
+          ],
+          "to": [
+            "node_6da8a039c2b64f33b502c8b8c3cbb833",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "node_9de10c04c56d4b6d8b6cb16c9b1b460f",
+            "value"
+          ],
+          "to": [
+            "node_6da8a039c2b64f33b502c8b8c3cbb833",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "node_6da8a039c2b64f33b502c8b8c3cbb833",
+            "value"
+          ],
+          "to": [
+            "node_61cd3fc5cccd4069b0e0cd84dfbecd73",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "node_58577e2eb9e1465193d1454cceae9caf",
+            "value"
+          ],
+          "to": [
+            "node_68a810450b9748e9a237e8a30030829c",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "node_68a810450b9748e9a237e8a30030829c",
+            "value"
+          ],
+          "to": [
+            "node_61cd3fc5cccd4069b0e0cd84dfbecd73",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "node_61cd3fc5cccd4069b0e0cd84dfbecd73",
+            "value"
+          ],
+          "to": [
+            "node_31b752d431234c218b5709aab4a8db45",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "node_5cbc6bad61934c9b9b33c51c6d737e00",
+            "value"
+          ],
+          "to": [
+            "node_31b752d431234c218b5709aab4a8db45",
+            "color"
+          ]
+        }
+      ],
+      "variables": {}
+    },
+    "evaluate": {
+      "nodes": [
+        {
+          "id": "evaluate",
+          "op": "event.custom",
+          "name": "Evaluate door",
+          "inputs": {
+            "name": "evaluate"
+          },
+          "editor": {
+            "x": 0,
+            "y": 264,
+            "web_y": 264,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "door",
+          "op": "entity.self",
+          "name": "This door",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "date",
+          "op": "era.current",
+          "name": "Current date",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "dates",
+          "op": "entity.get",
+          "name": "Door exists on these dates",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "active",
+          "op": "logic.contains",
+          "name": "Door exists today",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "inputs",
+          "op": "entity.get",
+          "name": "Connected pressure plates",
+          "inputs": {
+            "property": "inputs"
+          },
+          "editor": {
+            "x": 300,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "signal",
+          "op": "signal.any",
+          "name": "Any connected plate pressed",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 570,
+            "web_y": 570,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "latch_inputs",
+          "op": "entity.get",
+          "name": "Permanent unlock inputs",
+          "inputs": {
+            "property": "latch_inputs"
+          },
+          "editor": {
+            "x": 300,
+            "y": 426,
+            "web_y": 426,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "unlock",
+          "op": "signal.any",
+          "name": "Permanent unlock signal",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 702,
+            "web_y": 702,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "latch",
+          "op": "entity.get",
+          "name": "Remember plate presses",
+          "inputs": {
+            "property": "latch"
+          },
+          "editor": {
+            "x": 300,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "remember",
+          "op": "logic.and",
+          "name": "Pressed a latching door",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "should_latch",
+          "op": "logic.or",
+          "name": "Remember this unlock",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "latched",
+          "op": "entity.get",
+          "name": "Unlock history by date",
+          "inputs": {
+            "property": "latched"
+          },
+          "editor": {
+            "x": 300,
+            "y": 568,
+            "web_y": 568,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "remember_if",
+          "op": "control.if",
+          "name": "Latch when unlocked",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 164,
+            "web_y": 164,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "save_unlock",
+          "op": "dictionary.set",
+          "name": "Save permanent unlock",
+          "inputs": {
+            "value": true
+          },
+          "editor": {
+            "x": 1800,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "history",
+          "op": "dictionary.get",
+          "name": "Unlocked on this date",
+          "inputs": {
+            "default": false
+          },
+          "editor": {
+            "x": 600,
+            "y": 406,
+            "web_y": 406,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "normally_open",
+          "op": "entity.get",
+          "name": "Normally open",
+          "inputs": {
+            "property": "normally_open"
+          },
+          "editor": {
+            "x": 300,
+            "y": 710,
+            "web_y": 710,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "open_signal",
+          "op": "logic.or",
+          "name": "Plate or permanent unlock",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "open_default",
+          "op": "logic.or",
+          "name": "Requested open state",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "override",
+          "op": "entity.get",
+          "name": "Level graph open input",
+          "inputs": {
+            "property": "open_override"
+          },
+          "editor": {
+            "x": 300,
+            "y": 852,
+            "web_y": 852,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "has_override",
+          "op": "logic.is_null",
+          "name": "No level graph override",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 274,
+            "web_y": 274,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "choose_input",
+          "op": "logic.select",
+          "name": "Prefer connected level logic",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "powered",
+          "op": "logic.and",
+          "name": "Powered only on active dates",
+          "inputs": {},
+          "editor": {
+            "x": 1800,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "set_powered",
+          "op": "entity.set",
+          "name": "Set door power",
+          "inputs": {
+            "property": "powered"
+          },
+          "editor": {
+            "x": 2100,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "closed",
+          "op": "logic.not",
+          "name": "Door wants to close",
+          "inputs": {},
+          "editor": {
+            "x": 2100,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "solid",
+          "op": "logic.and",
+          "name": "Active closed door",
+          "inputs": {},
+          "editor": {
+            "x": 2400,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "player",
+          "op": "entity.reference",
+          "name": "Cat",
+          "inputs": {
+            "id": "player"
+          },
+          "editor": {
+            "x": 0,
+            "y": 396,
+            "web_y": 396,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "touching",
+          "op": "physics.overlap",
+          "name": "Cat is in the doorway",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 994,
+            "web_y": 994,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "clear",
+          "op": "logic.not",
+          "name": "Doorway is clear",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "enabled",
+          "op": "logic.and",
+          "name": "Safe to make solid",
+          "inputs": {},
+          "editor": {
+            "x": 2700,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "set_enabled",
+          "op": "entity.set",
+          "name": "Enable collision",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 3000,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "inputs",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "latch_inputs",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "latch",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "latched",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "normally_open",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "override",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "set_powered",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "set_enabled",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "dates",
+            "value"
+          ],
+          "to": [
+            "active",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "date",
+            "value"
+          ],
+          "to": [
+            "active",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "inputs",
+            "value"
+          ],
+          "to": [
+            "signal",
+            "names"
+          ]
+        },
+        {
+          "from": [
+            "latch_inputs",
+            "value"
+          ],
+          "to": [
+            "unlock",
+            "names"
+          ]
+        },
+        {
+          "from": [
+            "latch",
+            "value"
+          ],
+          "to": [
+            "remember",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "signal",
+            "value"
+          ],
+          "to": [
+            "remember",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "remember",
+            "value"
+          ],
+          "to": [
+            "should_latch",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "unlock",
+            "value"
+          ],
+          "to": [
+            "should_latch",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "should_latch",
+            "value"
+          ],
+          "to": [
+            "remember_if",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "latched",
+            "value"
+          ],
+          "to": [
+            "save_unlock",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "date",
+            "value"
+          ],
+          "to": [
+            "save_unlock",
+            "key"
+          ]
+        },
+        {
+          "from": [
+            "latched",
+            "value"
+          ],
+          "to": [
+            "history",
+            "dictionary"
+          ]
+        },
+        {
+          "from": [
+            "date",
+            "value"
+          ],
+          "to": [
+            "history",
+            "key"
+          ]
+        },
+        {
+          "from": [
+            "signal",
+            "value"
+          ],
+          "to": [
+            "open_signal",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "history",
+            "value"
+          ],
+          "to": [
+            "open_signal",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "normally_open",
+            "value"
+          ],
+          "to": [
+            "open_default",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "open_signal",
+            "value"
+          ],
+          "to": [
+            "open_default",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "override",
+            "value"
+          ],
+          "to": [
+            "has_override",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "has_override",
+            "value"
+          ],
+          "to": [
+            "choose_input",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "open_default",
+            "value"
+          ],
+          "to": [
+            "choose_input",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "override",
+            "value"
+          ],
+          "to": [
+            "choose_input",
+            "false"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "value"
+          ],
+          "to": [
+            "powered",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "choose_input",
+            "value"
+          ],
+          "to": [
+            "powered",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "powered",
+            "value"
+          ],
+          "to": [
+            "set_powered",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "closed",
+            "value"
+          ],
+          "to": [
+            "solid",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "value"
+          ],
+          "to": [
+            "solid",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "door",
+            "value"
+          ],
+          "to": [
+            "touching",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "player",
+            "value"
+          ],
+          "to": [
+            "touching",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "touching",
+            "value"
+          ],
+          "to": [
+            "clear",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "solid",
+            "value"
+          ],
+          "to": [
+            "enabled",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "clear",
+            "value"
+          ],
+          "to": [
+            "enabled",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "enabled",
+            "value"
+          ],
+          "to": [
+            "set_enabled",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "evaluate",
+            "exec"
+          ],
+          "to": [
+            "remember_if",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "remember_if",
+            "then"
+          ],
+          "to": [
+            "save_unlock",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "save_unlock",
+            "exec"
+          ],
+          "to": [
+            "set_powered",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "remember_if",
+            "else"
+          ],
+          "to": [
+            "set_powered",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "set_powered",
+            "exec"
+          ],
+          "to": [
+            "set_enabled",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "set_powered",
+            "value"
+          ],
+          "to": [
+            "closed",
+            "value"
+          ]
+        }
+      ],
+      "method": "evaluate",
+      "authoring": "manual",
+      "description": "Plate activation, date-specific latching, level-graph override and safe doorway collision."
+    }
+  },
+  "graph_overrides": [
+    "draw"
+  ],
+  "migration": {
+    "draw": {
+      "source_sha256": "9476b0c84ddae98cdc30b34f6596fbf20e6a4bc39918132e0ed91a8c864f6327",
+      "representation": "semantic_graph"
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "TimelineBlock",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "inputs",
+        "default": []
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "name": "latch",
+        "default": false
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "world"
+      },
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      5,
+      7,
+      {
+        "parameter": "timelines"
+      }
+    ],
+    "initial_state": {
+      "inputs": {
+        "tuple": {
+          "parameter": "inputs"
+        }
+      },
+      "latch": {
+        "parameter": "latch"
+      },
+      "latch_inputs": [],
+      "normally_open": false,
+      "broken": false,
+      "latched": {
+        "lab": false,
+        "moss": false
+      },
+      "powered": false,
+      "open_amount": 0.0
+    },
+    "flags": {
+      "draw_when_disabled": true
+    }
+  }
+}

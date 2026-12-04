@@ -39,6 +39,7 @@ def active_assets():
 
 
 def asset_catalog():
+    from editor.entity_catalog import ACTORS
     metadata = {name: entry[0] for name, entry in entries().items()}
     metadata.update(active_assets())
     return [
@@ -46,7 +47,7 @@ def asset_catalog():
          "label": "Art / " + data["label"] + (" (animated)" if data["animated"] else ""),
          "color": "#cba5db", "asset": True, "frames": data["frames"],
          "defaults": {"width": round(data["aspect"] * 16, 3), "height": 16, "fps": 6, "loop": True, "frame": 0, "layer": 3}}
-        for name, data in metadata.items()
+        for name, data in metadata.items() if name not in ACTORS
     ]
 
 

@@ -23,10 +23,10 @@ Project/
 |-- levels/
 |   |-- level1.timecat
 |   `-- level2.timecat
-|-- entities/
-|   |-- custom_door.timecat
-|   `-- custom_enemy.timecat
 `-- assets/
+    |-- entities/
+    |   |-- custom_door.timecat
+    |   `-- custom_enemy.timecat
     |-- audio/
     `-- icons/
 ```

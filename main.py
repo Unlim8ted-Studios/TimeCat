@@ -13,7 +13,7 @@ from render import choose_viewport_size
 
 
 def main(arguments=None):
-    parser = argparse.ArgumentParser(description="Play ASCIICat.")
+    parser = argparse.ArgumentParser(description="Play TimeCat.")
     parser.add_argument(
         "--scene",
         choices=(
@@ -72,13 +72,13 @@ def main(arguments=None):
     parser.add_argument(
         "--pygame-full",
         action="store_true",
-        help="Draw directly at the window resolution using Pygame.",
+        help="Use a large Pygame window while preserving the pixel grid.",
     )
     parser.add_argument(
-        "--window-width", type=int, default=1280, help="Full-resolution window width."
+        "--window-width", type=int, default=1280, help="Pygame window width."
     )
     parser.add_argument(
-        "--window-height", type=int, default=720, help="Full-resolution window height."
+        "--window-height", type=int, default=720, help="Pygame window height."
     )
     parser.add_argument(
         "--width", type=int, default=100, help="Pygame test viewport width in pixels."

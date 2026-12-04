@@ -13,6 +13,14 @@ from render import artwork_metadata, draw_artwork
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def authoring_root(path):
+    from content.files import project_root
+    found=project_root(path)
+    if found:return found
+    if path.name=='entities':return path.parent.parent if path.parent.name=='assets' else path.parent
+    return path.parent if path.suffix=='.py' else path
+
+
 from render.vector import VectorCommands
 
 
@@ -71,11 +79,13 @@ def save_artwork(pending, path=ROOT / "entities.py"):
     import ast
 
     path = Path(path)
-    node_storage = not path.is_file() or path.is_dir()
+    node_storage = path.resolve()==(ROOT/'entities.py').resolve() or not path.is_file() or path.is_dir()
     if node_storage:
-        from compiler.generate import generated_source
-        text = generated_source("entities")
-    else:text = path.read_text(encoding="utf-8")
+        from editor.vector_resources import save
+        from content.modules import load_entities
+        root=authoring_root(path)
+        save(pending,root);load_entities(vars(entities));return
+    text = path.read_text(encoding="utf-8")
     definitions = []
     for name, result in pending.items():
         if hasattr(entities, name):
@@ -94,12 +104,6 @@ def save_artwork(pending, path=ROOT / "entities.py"):
         definitions.append(definition)
         text += definition
     ast.parse(text)
-    if node_storage:
-        from editor.project import store_class
-        for definition in definitions:
-            store_class(ast.parse(definition).body[0],path.parent if path.is_dir() else None)
-            exec(compile(definition,str(path),"exec"),entities.__dict__)
-        return
     backups = path.parent / ".backups"
     backups.mkdir(exist_ok=True)
     shutil.copy2(
@@ -125,7 +129,12 @@ def replace_class_artwork(pending, path=ROOT / "entities.py"):
     if not pending:return
     import ast, textwrap
     path=Path(path)
-    node_storage=not path.is_file() or path.is_dir()
+    node_storage=path.resolve()==(ROOT/'entities.py').resolve() or not path.is_file() or path.is_dir()
+    if node_storage:
+        from editor.vector_resources import replace_imported
+        from content.modules import load_entities
+        root=authoring_root(path)
+        if replace_imported(pending,root):load_entities(vars(entities));return
     if node_storage:
         from compiler.generate import generated_source
         source=generated_source("entities")

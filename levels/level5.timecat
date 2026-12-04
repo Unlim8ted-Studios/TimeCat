@@ -249,8 +249,33 @@
           "moss"
         ],
         "seed": 6
+      },
+      {
+        "id": "warning_exit_vent",
+        "x": 743,
+        "y": -16,
+        "type": "actor",
+        "entity_class": "Vent",
+        "name": "Escape vent",
+        "width": 6,
+        "height": 5,
+        "settings": {
+          "opened": false
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
       }
-    ]
+    ],
+    "visuals": {
+      "decay": 0.23,
+      "vegetation": 0.146,
+      "seed": 1597
+    },
+    "refs": {
+      "warning_escape": "warning_exit_vent"
+    }
   },
   "logic": {
     "format": "timecat.program",
@@ -2620,6 +2645,17 @@
         }
       },
       {
+        "id": "warning_exit_vent",
+        "op": "entity.instance",
+        "entity": "warning_exit_vent",
+        "definition": "Vent",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 450
+        }
+      },
+      {
         "id": "story_DistrustStory_update",
         "op": "story.reference",
         "name": "DistrustStory / update",
@@ -2646,9 +2682,9 @@
         "source_cutscene": "cutscene_DistrustStory",
         "editor": {
           "in_graph": true,
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
+          "x": 6.0499999999999945,
+          "y": -117.37,
+          "web_y": -117.37,
           "native_layout": true,
           "web_layout": true
         }
@@ -2663,9 +2699,9 @@
         "source_cutscene": "cutscene_DistrustStory",
         "editor": {
           "in_graph": true,
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
+          "x": 319.36000000000007,
+          "y": -111.32000000000002,
+          "web_y": -111.32000000000002,
           "native_layout": true,
           "web_layout": true
         }

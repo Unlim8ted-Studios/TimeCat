@@ -432,7 +432,7 @@ def load_level(world, document, level_id):
             item.layer = data["layer"]
         if kind != "particles":
             item.editor_base_class=type(item).__name__
-            for key in ("artwork","artwork_past","artwork_present"):
+            for key in ("artwork","artwork_past","artwork_present","artwork_variant","artwork_definition"):
                 if data.get(key):setattr(item,key,data[key])
             item.art_width=data.get("art_width",data.get("width",item.width))
             item.art_height=data.get("art_height",data.get("height",item.height))

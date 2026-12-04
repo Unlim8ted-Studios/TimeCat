@@ -99,7 +99,7 @@ class Editor:
         from content.modules import load_entities
         from engine.scene_audio import SceneAudio
         SceneAudio.stop_music()
-        stamp=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((current_root/"entities").rglob("*.timecat")))
+        stamp=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((current_root/'assets/entities').rglob('*.timecat')))
         if hasattr(self,"_entity_stamp") and self._entity_stamp!=stamp:
             load_entities(vars(entities))
             if not release_manifest():
@@ -255,7 +255,7 @@ class Editor:
                 if getattr(self,'_port_stamp',None)!=signature:
                     from editor.node_api import catalog
                     from types import SimpleNamespace
-                    self._port_definitions={item['id']:item for item in catalog(SimpleNamespace(art_path=self.project.root/'entities'))}
+                    self._port_definitions={item['id']:item for item in catalog(SimpleNamespace(art_path=self.project.root/'assets/entities'))}
                     self._port_stamp=signature
                 definition=self._port_definitions.get(node.get('definition'),{})
                 edited=next((project.data for project in self.projects.values() if project.data.get('id')==node.get('definition')),None)
@@ -693,14 +693,14 @@ class Editor:
 
     def new_entity(self,name):
         if not name.isidentifier():raise ValueError("Use a valid identifier")
-        root=self.project.path.parent.parent
-        path=root/"entities"/(name.lower()+".timecat")
+        root=self.project.root
+        path=root/'assets/entities'/(name.lower()+".timecat")
         if path.exists():raise ValueError("Definition exists")
         self.stack.append((self.project,self.group,self.syntax_root));self.project=create_entity(path,name);self.group="update";self.syntax_root=None;self.pan=[20,20]
 
     def new_level(self):
         from content.levels import level_files
-        root=self.project.path.parent.parent;files=level_files(root/"levels");number=max(int(f.stem[5:]) for f in files)+1
+        root=self.project.root;files=level_files(root/"levels");number=max(int(f.stem[5:]) for f in files)+1
         previous=max((read(f)["level"] for f in files if read(f)["level"].get("scene")!="origin"),key=lambda item:item["right"])
         left=previous["right"];identifier="custom_level_"+str(number)
         level={"id":identifier,"name":"New chamber","left":left,"right":left+200,"floor":previous["floor"],"checkpoint":[left+12,previous["floor"]+2],"objects":[{"id":identifier+"_floor","type":"block","x":left,"y":previous["floor"]-8,"width":200,"height":8,"timelines":["lab","moss"]}]}
@@ -760,7 +760,8 @@ class Editor:
         if self.playing:return
         scene=self.game.dungeon
         if scene is None:return
-        scene.timeline=timeline
+        from editor.visibility import apply_preview
+        apply_preview(self.game,timeline)
         for block in scene.puzzles.blocks:block.enabled=timeline in block.timelines
         for box in scene.puzzles.boxes:box.enabled=not box.timebox or box.timeline==timeline
         for piston in scene.puzzles.pistons:
@@ -793,10 +794,11 @@ class Editor:
             self.screen.blit(pg.transform.scale(image,world.size),world)
         else:
             from editor.scene_view import draw_scene
-            key=(id(self.game),timeline,world.size,self.game.camera.x,self.game.camera.y,self.game.camera.zoom,self.game.camera.viewport_width,self.game.camera.viewport_height,self.project.edit_version,self.object_id)
+            key=(id(self.game),timeline,world.size,self.game.camera.x,self.game.camera.y,self.game.camera.zoom,self.game.camera.viewport_width,self.game.camera.viewport_height,self.project.edit_version)
             cache=getattr(self,'_scene_images',{})
             cached=cache.get(timeline)
-            moving_geometry=self.drag and self.drag[0] in ('object','boundary')
+            spatial_drag=self.spatial.drag
+            moving_geometry=(self.drag and self.drag[0] in ('object','boundary')) or (spatial_drag and spatial_drag[0] in ('objects','resize','wire_point','vertex','bounds'))
             if moving_geometry or not cached or cached[0]!=key:
                 self.apply_preview_timeline(timeline)
                 draw_scene(self,world)
@@ -804,7 +806,8 @@ class Editor:
             else:self.screen.blit(cached[1],world)
         if not self.playing and self.display_level:
             for record in self.display_level["objects"]:
-                if "x" not in record or self.preview_timeline not in record.get("timelines",["lab","moss"]):continue
+                from editor.visibility import visible
+                if "x" not in record or not visible(record,self.preview_timeline,self.display_level):continue
                 x,y=self.world_screen(record["x"],record["y"]+record.get("height",5));right,bottom=self.world_screen(record["x"]+record.get("width",5),record["y"])
                 rect=pg.Rect(x,y,max(3,right-x),max(3,bottom-y))
                 if record['id']==self.object_id:pg.draw.rect(self.screen,(255,211,113) if record["id"]==self.object_id else (81,130,151),rect,2 if record["id"]==self.object_id else 1)

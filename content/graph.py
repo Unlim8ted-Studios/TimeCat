@@ -38,7 +38,7 @@ NODES = {
     "entity.self": spec("Entities", outputs={"value": "entity"}),
     "entity.reference": spec("Entities", {"id": "string"}, {"value": "entity"}),
     "entity.get": spec("Entities", {"entity": "entity", "property": "string"}),
-    "entity.set": spec("Entities", {"exec": "execution", "entity": "entity", "property": "string", "value": "any"}, {"exec": "execution"}),
+    "entity.set": spec("Entities", {"exec": "execution", "entity": "entity", "property": "string", "value": "any"}, {"exec": "execution", "value":"any"}),
     "entity.spawn": spec("Entities", {"exec": "execution", "definition": "string", "position": "vector", "properties": "dictionary"}, {"exec": "execution", "entity": "entity"}),
     "entity.destroy": spec("Entities", {"exec": "execution", "entity": "entity"}, {"exec": "execution"}),
     "control.if": spec("Control flow", {"exec": "execution", "condition": "boolean"}, {"then": "execution", "else": "execution"}),
@@ -281,7 +281,7 @@ def compile_function(graph, name, event="update"):
             elif op == "array.get": result = f"({inp(node, 'array', [])})[int({inp(node, 'index', 0)})]"
             elif op == "dictionary.get": result = f"({inp(node, 'dictionary', {})}).get({inp(node, 'key', '')}, {inp(node, 'default')})"
             elif op == "function.parameter": result = f"ctx.payload.get({inp(node, 'name', '')})"
-            elif op in ("entity.spawn", "function.call"): result = f"ctx.results.get({identifier!r})"
+            elif op in ("entity.spawn", "entity.set", "function.call"): result = f"ctx.results.get({identifier!r})"
             elif op == "control.for": result = f"ctx.results.get({identifier!r}, 0)"
             elif op=='control.for_each':result=f"ctx.results.get({identifier!r}, {{}}).get({port!r})"
             elif op in ('control.toggle','control.gate'):result=f"ctx.control_state.get({identifier!r}, False)"
@@ -374,7 +374,7 @@ def compile_function(graph, name, event="update"):
             return
         elif op == "variable.set": emit(f"ctx.set_variable({inp(node,'name','')}, {inp(node,'value')})")
         elif op == "variable.global_set": emit(f"ctx.global_set({inp(node,'name','')}, {inp(node,'value')})")
-        elif op == "entity.set": emit(f"ctx.set_property({inp(node,'entity')}, {inp(node,'property','')}, {inp(node,'value')})")
+        elif op == "entity.set": emit(f"ctx.results[{identifier!r}] = ctx.set_property({inp(node,'entity')}, {inp(node,'property','')}, {inp(node,'value')})")
         elif op == "entity.destroy": emit(f"ctx.set_property({inp(node,'entity')}, 'dead', True)")
         elif op == "entity.spawn": emit(f"ctx.results[{identifier!r}] = ctx.spawn({inp(node,'definition','')}, {inp(node,'position',[0,0])}, {inp(node,'properties',{})})")
         elif op.startswith("physics."): emit(f"ctx.physics({op.split('.')[1]!r}, {inp(node,'entity')}, {inp(node, 'value' if 'value' in ports(node) else 'delta' if op == 'physics.move' else 'strength', 40 if op=='physics.gravity' else [0,0])})")
@@ -577,6 +577,7 @@ class Context:
     def get_property(self, entity, name):
         if entity is None: return None
         if name == "position": return (entity.x, entity.y)
+        if name == "artwork_aspect":return getattr(entity,"_asset_entry",{}).get("aspect",1)
         if name == "open_override":return getattr(entity,"_graph_open",None)
         if name == "velocity": return (entity.velocity_x, entity.velocity_y)
         if name == "open": return getattr(entity,"_graph_open",getattr(entity,"powered",False))
@@ -613,6 +614,7 @@ class Context:
         self.writable()
         if entity is None: return
         if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
+        if name in ("open_override","artwork_aspect"):raise ValueError("Read-only engine property")
         if name == "signal" or (name=="powered" and hasattr(entity,"target_pose") and hasattr(entity,"active_timelines")):
             entity._graph_signal=bool(value)
         elif name == "open": entity._graph_open = bool(value)
@@ -620,6 +622,7 @@ class Context:
         elif name == "velocity": entity.velocity_x, entity.velocity_y = value
         else: setattr(entity, name, value)
         if isinstance(getattr(entity,"state",None),dict) and name in entity.state: entity.state[name] = copy.deepcopy(value)
+        return self.get_property(entity,name)
     def set_variable(self, name, value):
         self.writable()
         self.variables[name] = value
@@ -688,6 +691,7 @@ def get_context(scene, game, dt, owner, canvas, payload, key, defaults, permitte
     if key not in host._timecat_contexts: host._timecat_contexts[key] = Context(scene,game,owner,defaults)
     ctx=host._timecat_contexts[key]
     ctx.scene,ctx.game=scene,game
+    ctx.audio.game=game
     ctx.dt,ctx.canvas,ctx.payload,ctx.steps=dt,canvas,payload or {},0
     ctx.allowed_globals=set(permitted or [])
     return ctx
@@ -697,6 +701,8 @@ def emit_event(scene,game,event,dt=0,payload=None):
     handler=scene.handlers.get(scene.active_data["id"])
     callback=getattr(handler,"timecat_graph_"+event,None)
     if callback:callback(scene,game,dt,payload=payload)
+    # Intrinsic entity Update runs once through Game.update, never via broadcast.
+    if event=="update":return
     for entity in game.entities:
         callback=getattr(entity,"timecat_event",None)
         if callback:callback(event,game,dt,payload)
