@@ -365,7 +365,9 @@ class SpatialTools:
                         editor.project.checkpoint_level();self.drag=('objects',originals,start,True)
                     for record in editor.project.level['objects']:
                         if record['id'] in originals:
-                            record.clear();record.update(copy.deepcopy(originals[record['id']]));translate(record,dx,dy)
+                            original=copy.deepcopy(originals[record['id']])
+                            translate(original,dx,dy)
+                            record.clear();record.update(original)
                     self.sync_routes()
                 elif mode=='resize':
                     record,original,side,(x,y,w,h)=self.drag[1:]

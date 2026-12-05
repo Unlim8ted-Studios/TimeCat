@@ -1,4 +1,6 @@
 """Project picker shown before entering the native workshop."""
+
+from render.display import set_mode
 from pathlib import Path
 from editor import project_library as library
 
@@ -49,7 +51,7 @@ class ProjectPicker:
         try:
             if event.type==pg.QUIT:self.quit_requested=True;self.running=False
             elif event.type==pg.VIDEORESIZE:
-                self.close_modal();self.screen=pg.display.set_mode((max(900,event.w),max(600,event.h)),pg.RESIZABLE);self.manager.set_window_resolution(self.screen.get_size());self.build()
+                self.close_modal();self.screen=set_mode(pg,(max(900,event.w),max(600,event.h)),pg.RESIZABLE);self.manager.set_window_resolution(self.screen.get_size());self.build()
             elif event.type==pg.KEYDOWN and event.key==pg.K_ESCAPE:
                 if self.modal:self.close_modal()
                 else:self.running=False
@@ -90,7 +92,7 @@ class ProjectPicker:
 
 
 def select_project(pg,screen):
-    if screen.get_width()<900 or screen.get_height()<600:screen=pg.display.set_mode((max(1100,screen.get_width()),max(720,screen.get_height())),pg.RESIZABLE)
+    if screen.get_width()<900 or screen.get_height()<600:screen=set_mode(pg,(max(1100,screen.get_width()),max(720,screen.get_height())),pg.RESIZABLE)
     app=ProjectPicker(pg,screen);clock=pg.time.Clock()
     while app.running:app.tick(elapsed=min(.1,clock.tick(60)/1000))
     return False if app.quit_requested else app.result

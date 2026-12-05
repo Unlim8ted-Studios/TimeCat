@@ -4,6 +4,8 @@ Run: python main.py --pygame --scene eruption
 F4: toggle the integrated editor. F1/F2/F3: switch scenes. P: pause. Period: advance one simulation step.
 """
 
+from render.display import set_mode
+
 import os
 
 from game import Game
@@ -95,12 +97,8 @@ class PygameRenderer:
 
     def pixel_surface(self, canvas):
         # Canvas has Y up; window images have Y down.
-        self.pixel_bytes = bytes(
-            channel
-            for row in reversed(canvas.pixels)
-            for pixel in row
-            for channel in pixel
-        )
+        from render.pixel_buffer import rgb_bytes
+        self.pixel_bytes = rgb_bytes(canvas)
         return self.pygame.image.frombuffer(
             self.pixel_bytes, (canvas.width, canvas.height), "RGB"
         )
@@ -280,7 +278,7 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
     set_window_icon(pygame)
 
     try:
-        screen = pygame.display.set_mode(
+        screen = set_mode(pygame,
             (
                 width * scale,
                 height * scale
@@ -356,7 +354,7 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                 if event.type == pygame.QUIT:
                     running = False
                 elif event.type == pygame.VIDEORESIZE:
-                    screen = pygame.display.set_mode(
+                    screen = set_mode(pygame,
                         (max(320, event.w), max(200, event.h)), pygame.RESIZABLE
                     )
                     renderer.screen = screen

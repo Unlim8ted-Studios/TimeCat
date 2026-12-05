@@ -4,6 +4,8 @@ Gameplay always rasterizes into the shared cell grid before nearest-neighbor sca
 NativeCanvas remains available for editing vector artwork, not for gameplay output.
 """
 
+from render.display import set_mode
+
 import sys
 from pathlib import Path
 
@@ -722,7 +724,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
     try:
         from content.assets import set_window_icon
         set_window_icon(pygame)
-        screen = pygame.display.set_mode((width, height), pygame.RESIZABLE)
+        screen = set_mode(pygame,(width, height), pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat")
         artwork = ArtworkCache(pygame)
         renderer = PygameRenderer(pygame, screen)
@@ -759,7 +761,7 @@ def run(scene="forest", width=1280, height=720, view_width=100, max_frames=None,
                 if event.type == pygame.QUIT:
                     running = False
                 elif event.type == pygame.VIDEORESIZE:
-                    screen = pygame.display.set_mode(
+                    screen = set_mode(pygame,
                         (max(640, event.w), max(360, event.h)), pygame.RESIZABLE
                     )
                     renderer.screen = screen

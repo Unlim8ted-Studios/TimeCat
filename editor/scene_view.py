@@ -7,10 +7,10 @@ import math
 from editor.world_tools import bounds,base_bounds,points,object_layer
 
 
-def draw_scene(editor, area):
+def draw_scene(editor, area, *, only=None, exclude=(), background=True):
     pg=editor.pg;surface=editor.screen;camera=editor.game.camera
     past=editor.preview_timeline=='lab'
-    surface.fill('#1b303a' if past else '#101f1c',area)
+    if background:surface.fill('#1b303a' if past else '#101f1c',area)
     step=20 if area.w/camera.visible_width<2 else 10
     transform=None
     def project(point):
@@ -34,12 +34,14 @@ def draw_scene(editor, area):
             else:pg.draw.polygon(surface,color,polygon)
         if border:pg.draw.polygon(surface,border,polygon,1)
     x0,y0=camera.x,camera.y;x1=x0+camera.visible_width;y1=y0+camera.visible_height
-    for x in range(math.floor(x0/step)*step,math.ceil(x1),step):line([(x,y0),(x,y1)],'#253b39')
-    for y in range(math.floor(y0/step)*step,math.ceil(y1),step):line([(x0,y),(x1,y)],'#253b39')
+    if background:
+        for x in range(math.floor(x0/step)*step,math.ceil(x1),step):line([(x,y0),(x,y1)],'#253b39')
+        for y in range(math.floor(y0/step)*step,math.ceil(y1),step):line([(x0,y),(x1,y)],'#253b39')
     level=getattr(editor,"display_level",editor.project.level)
     if not level:return
     from editor.entity_catalog import CATALOG
     for record in sorted(level['objects'],key=object_layer):
+        if record['id'] in exclude or only is not None and record['id'] not in only:continue
         from editor.visibility import visible
         if not visible(record,editor.preview_timeline,level):continue
         x,y,w,h=bounds(record);kind=record['type']
@@ -80,6 +82,7 @@ def draw_scene(editor, area):
             rect(x,y,w,h,tuple(int(pg.Color(color)[i])//3 for i in range(3)),color)
             editor.label(record.get('entity_class',record.get('kind',kind)),editor.world_screen(x,y+h+1),'#b9c9c5',small=True)
     transform=None
+    if not background:return
     for label,edge in [('Left',level['left']),('Right',level['right'])]:
         line([(edge,y0),(edge,y1)],'#dcae65',2)
         sx,sy=editor.world_screen(edge,y0+camera.visible_height/2)
@@ -95,15 +98,20 @@ def draw_artwork(editor,area,record):
     if entity is None:entity=next((e for e in editor.game.entities if getattr(e,'editor_id',None)==record['id']),None)
     if entity is None:return False
     from render import Canvas,draw_entity
+    dx=dy=0
+    drag=editor.spatial.drag
+    if drag and drag[0]=='objects':
+        original=drag[1].get(record['id'])
+        if original:dx=record.get('x',0)-original.get('x',0);dy=record.get('y',0)-original.get('y',0)
     # Rasterize only this object's visible bounds. Enlarging the editor must not
     # increase character detail or allocate a full-window buffer per object.
     width=max(entity.width,getattr(entity,'art_width',entity.width))
     height=max(entity.height,getattr(entity,'art_height',entity.height))
     radius=math.hypot(width,height)/2+8
-    left=math.floor(entity.x+entity.width/2-radius)
-    bottom=math.floor(entity.y+entity.height/2-radius)
-    right=math.ceil(entity.x+entity.width/2+radius)
-    top=math.ceil(entity.y+entity.height/2+radius)
+    left=math.floor(entity.x+dx+entity.width/2-radius)
+    bottom=math.floor(entity.y+dy+entity.height/2-radius)
+    right=math.ceil(entity.x+dx+entity.width/2+radius)
+    top=math.ceil(entity.y+dy+entity.height/2+radius)
     camera=editor.game.camera
     left=max(left,math.floor(camera.x));bottom=max(bottom,math.floor(camera.y))
     right=min(right,math.ceil(camera.x+camera.visible_width))
@@ -119,8 +127,9 @@ def draw_artwork(editor,area,record):
         backdrop=editor.pg.transform.scale(editor.screen.subsurface(source),(canvas.width,canvas.height))
         raw=editor.pg.image.tostring(backdrop,'RGB',True)
         canvas.pixels=[[tuple(raw[(y*canvas.width+x)*3:(y*canvas.width+x)*3+3]) for x in range(canvas.width)] for y in range(canvas.height)]
-    draw_entity(editor.game,entity,canvas)
-    pixels=bytes(channel for row in reversed(canvas.pixels) for pixel in row for channel in pixel)
+    draw_entity(editor.game,entity,canvas.local(dx,dy) if dx or dy else canvas)
+    from render.pixel_buffer import rgb_bytes
+    pixels=rgb_bytes(canvas)
     image=editor.pg.image.fromstring(pixels,(canvas.width,canvas.height),'RGB')
     editor.screen.blit(editor.pg.transform.scale(image,target),start)
     return True

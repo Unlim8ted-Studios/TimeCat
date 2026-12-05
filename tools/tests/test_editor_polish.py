@@ -27,6 +27,26 @@ class EditorPolishTests(unittest.TestCase):
             self.assertEqual(draw.call_count,4)
         app.project.dirty=False
 
+    def test_drag_reuses_room_background_and_redraws_only_selected_objects(self):
+        import copy
+        from editor.scene_view import draw_scene
+        app=self.app;app.game_view=False;app.playing=False
+        record=app.project.level['objects'][0];original=copy.deepcopy(record)
+        app.spatial.drag=('objects',{record['id']:original},(record['x'],record['y']),True)
+        app._drag_backgrounds={}
+        try:
+            with patch('editor.scene_view.draw_scene',wraps=draw_scene) as draw:
+                record['x']+=1;app.draw()
+                record['x']+=1;app.draw()
+                backgrounds=[call for call in draw.call_args_list if 'exclude' in call.kwargs]
+                foregrounds=[call for call in draw.call_args_list if 'only' in call.kwargs]
+                self.assertEqual(len(backgrounds),2)
+                self.assertEqual(len(foregrounds),4)
+                self.assertTrue(all(call.kwargs['only']=={record['id']} for call in foregrounds))
+        finally:
+            record.clear();record.update(original);app.spatial.drag=None
+            app._scene_images={};app._drag_backgrounds={}
+
     def test_main_menu_cancel_preserves_unsaved_work(self):
         app=self.app;app.running=True;app.project.dirty=True
         app.main_menu()

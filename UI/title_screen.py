@@ -1,4 +1,6 @@
 """Keyboard/mouse title screens and local checkpoint saves."""
+
+from render.display import set_mode
 import json
 import os
 from pathlib import Path
@@ -40,11 +42,13 @@ class TitleMenu:
         self.settings.setdefault("fps",60)
         self.settings.setdefault("text_speed",42)
         self.settings.setdefault("reduced_motion",False)
+        self.settings.setdefault("gpu",True)
+        if not isinstance(self.settings['gpu'],bool):self.settings['gpu']=True
         if self.settings["fps"] not in (25,30,60):self.settings["fps"]=60
         if self.settings["text_speed"] not in (24,42,72):self.settings["text_speed"]=42
 
     def entries(self):
-        if self.page=="settings":return ["Frame limit: "+str(self.settings["fps"]),"Dialogue speed: "+str(self.settings["text_speed"]),"Reduced motion: "+("On" if self.settings["reduced_motion"] else "Off"),"Back"]
+        if self.page=="settings":return ["Frame limit: "+str(self.settings["fps"]),"Dialogue speed: "+str(self.settings["text_speed"]),"Reduced motion: "+("On" if self.settings["reduced_motion"] else "Off"),"GPU rendering: "+("On (automatic)" if self.settings['gpu'] else "Off"),"Back"]
         if self.page=="saves":return ["Slot "+str(i)+": "+self.profile["saves"].get(str(i),{}).get("label","Empty") for i in range(1,4)]+["Back"]
         return ["Start","Saves","Settings","Level editor" if not self.terminal else "Level editor (graphical only)","Quit"]
 
@@ -61,6 +65,7 @@ class TitleMenu:
             elif self.index==1:
                 values=[24,42,72];self.settings["text_speed"]=values[(values.index(self.settings["text_speed"])+direction)%len(values)]
             elif self.index==2:self.settings["reduced_motion"]=not self.settings["reduced_motion"]
+            elif self.index==3:self.settings['gpu']=not self.settings['gpu']
             else:self.page="title";self.index=0
         elif key in ("enter","space"):
             if self.page=="saves":
@@ -138,7 +143,7 @@ def pygame_title(pygame,screen):
     while not menu.done:
         for event in pygame.event.get():
             if event.type==pygame.QUIT:menu.done=True
-            elif event.type==pygame.VIDEORESIZE:screen=pygame.display.set_mode((max(640,event.w),max(360,event.h)),pygame.RESIZABLE)
+            elif event.type==pygame.VIDEORESIZE:screen=set_mode(pygame,(max(640,event.w),max(360,event.h)),pygame.RESIZABLE)
             elif event.type==pygame.MOUSEMOTION:
                 for i,rect in enumerate(rects):
                     if rect.collidepoint(event.pos):menu.index=i
@@ -162,4 +167,6 @@ def pygame_title(pygame,screen):
         label=small.render("Arrows / W,S: select   Enter: confirm   Esc: back",True,(173,193,180));screen.blit(label,(w//2-label.get_width()//2,h-42))
         pygame.display.flip();clock.tick(60)
     write_profile(menu.profile)
+    from render.display import status
+    if status()['enabled']!=menu.settings['gpu']:set_mode(pygame,screen.get_size(),gpu=menu.settings['gpu'])
     return menu.result

@@ -1,4 +1,6 @@
 """Native Python world and typed-node editor using the actual game renderer."""
+
+from render.display import set_mode
 import argparse
 import copy
 import json
@@ -20,9 +22,9 @@ COLORS={"execution":(230,237,232),"number":(164,212,129),"boolean":(236,129,148)
 class Editor:
     def __init__(self, pygame, path, size=(1600,1000), screen=None):
         self.pg=pygame;pygame.display.init();pygame.font.init()
-        self.screen=screen if screen is not None else pygame.display.set_mode(size,pygame.RESIZABLE)
+        self.screen=screen if screen is not None else set_mode(pygame,size,pygame.RESIZABLE)
         if screen is not None and (screen.get_width()<1100 or screen.get_height()<720):
-            self.screen=pygame.display.set_mode((max(1100,screen.get_width()),max(720,screen.get_height())),pygame.RESIZABLE)
+            self.screen=set_mode(pygame,(max(1100,screen.get_width()),max(720,screen.get_height())),pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat | World + Nodes")
         from content.assets import set_window_icon
         set_window_icon(pygame)
@@ -426,7 +428,7 @@ class Editor:
     def handle(self,event):
         pg=self.pg
         if event.type==pg.QUIT:self.close();return
-        if event.type==pg.VIDEORESIZE:self.screen=pg.display.set_mode((max(900,event.w),max(540,event.h)),pg.RESIZABLE);return
+        if event.type==pg.VIDEORESIZE:self.screen=set_mode(pg,(max(900,event.w),max(540,event.h)),pg.RESIZABLE);return
         if self.input_text is not None:
             if event.type==pg.TEXTINPUT:self.input_text+=event.text
             if event.type==pg.KEYDOWN:
@@ -827,7 +829,20 @@ class Editor:
             cached=cache.get(timeline)
             spatial_drag=self.spatial.drag
             moving_geometry=(self.drag and self.drag[0] in ('object','boundary')) or (spatial_drag and spatial_drag[0] in ('objects','resize','wire_point','vertex','bounds'))
-            if moving_geometry or not cached or cached[0]!=key:
+            if spatial_drag and spatial_drag[0]=='objects':
+                # The room is static while selected objects move. Rasterize it
+                # once without those objects, then paint only the moving layer.
+                moving=set(spatial_drag[1]);drag_key=(key,id(spatial_drag[1]))
+                backgrounds=getattr(self,'_drag_backgrounds',{})
+                previous=backgrounds.get(timeline)
+                if not previous or previous[0]!=drag_key:
+                    self.apply_preview_timeline(timeline)
+                    draw_scene(self,world,exclude=moving)
+                    previous=(drag_key,self.screen.subsurface(world).copy())
+                    backgrounds[timeline]=previous;self._drag_backgrounds=backgrounds
+                self.screen.blit(previous[1],world)
+                draw_scene(self,world,only=moving,background=False)
+            elif moving_geometry or not cached or cached[0]!=key:
                 self.apply_preview_timeline(timeline)
                 draw_scene(self,world)
                 cache[timeline]=(key,self.screen.subsurface(world).copy());self._scene_images=cache
@@ -1027,7 +1042,7 @@ def main(arguments=None):
             app=Editor(pygame,path)
         else:
             pygame.display.init();pygame.font.init()
-            screen=pygame.display.set_mode((1280,800),pygame.RESIZABLE)
+            screen=set_mode(pygame,(1280,800),pygame.RESIZABLE)
             if options.smoke_frames:
                 from editor.project_picker import ProjectPicker
                 picker=ProjectPicker(pygame,screen)

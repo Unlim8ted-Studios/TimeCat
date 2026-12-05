@@ -1,4 +1,6 @@
 """pygame_gui widgets around the engine viewport and node canvas."""
+
+from render.display import set_mode
 import json
 import io
 from editor.search import matches,object_matches
@@ -662,7 +664,7 @@ class Widgets:
         gui=self.gui
         if event.type==self.pg.VIDEORESIZE:
             size=(max(900,event.w),max(600,event.h))
-            self.editor.screen=self.pg.display.set_mode(size,self.pg.RESIZABLE)
+            self.editor.screen=set_mode(self.pg,size,self.pg.RESIZABLE)
             self.manager.set_window_resolution(size);self.build_toolbar();self.refresh_panels(force=True)
             return True
         consumed=self.manager.process_events(event)
