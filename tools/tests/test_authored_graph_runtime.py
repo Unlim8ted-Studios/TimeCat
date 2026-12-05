@@ -15,6 +15,51 @@ def callback(graph, event='function'):
 
 
 class AuthoredGraphRuntimeTests(unittest.TestCase):
+    def test_ground_collapse_preview_uses_its_scene_and_seeks_deterministically(self):
+        from content.files import ROOT
+        from editor.project import Project
+        from editor.timeline_panel import TimelinePanel
+        from game import Game
+        from tools.tests.test_story import Keyboard
+        editor=SimpleNamespace(project=Project(ROOT/'assets/levels/level1.timecat'))
+        def rebuild():editor.game=Game(Keyboard(),100,54)
+        editor.rebuild=rebuild
+        panel=TimelinePanel(editor,'timeline:cutscene:cutscene_ground_collapse:update:fall')
+        try:
+            panel.seek(.5)
+            first=(editor.game.player.x,editor.game.player.y,editor.game.camera.zoom)
+            self.assertEqual(panel.preview.owner.x,editor.game.origin_x+436)
+            panel.seek(.1);panel.seek(.5)
+            self.assertEqual(first,(editor.game.player.x,editor.game.player.y,editor.game.camera.zoom))
+        finally:
+            if panel.preview:panel.preview.close()
+
+    def test_library_constants_and_preview_graphs_are_editable(self):
+        from content.files import ROOT
+        from editor.project import Project
+        from compiler.generate import module_tree
+        project=Project(ROOT/'assets/levels/level24.timecat')
+        library=project.data['libraries']['story_distrust']
+        self.assertNotIn('logic',library)
+        self.assertEqual(set(library['functions']),{'preview_iteration','preview_warning','preview_branch','encounter_lines'})
+        self.assertTrue(project.graph('library:story_distrust:preview_warning')['nodes'])
+        self.assertIn('independent_lab_4',next(node for node in library['functions']['encounter_lines']['graph']['nodes'] if node['id']=='lines')['inputs']['items'])
+        compile(module_tree(library),'<distrust preview functions>','exec')
+
+    def test_draw_random_streams_are_repeatable_without_advancing_global_random(self):
+        import random
+        graph=Graph('draw')
+        generator=graph.add('generator','random.generator',{'seed':9})
+        graph.add('store','local.set',{'name':'rng'},value=generator);graph.connect('entry','store')
+        local=graph.add('local','local.get',{'name':'rng'})
+        graph.add('sample','random.sample',{'distribution':'uniform','min':-2,'max':4},generator=local)
+        graph.connect('store','sample');graph.add('return','function.return',value=('sample','value'));graph.connect('sample','return')
+        run=callback(graph.result(),'draw');owner=SimpleNamespace();before=random.getstate()
+        expected=random.Random(9).uniform(-2,4)
+        self.assertEqual(run(None,None,0,owner=owner),expected)
+        self.assertEqual(run(None,None,0,owner=owner),expected)
+        self.assertEqual(random.getstate(),before)
+
     def test_waking_cutscene_is_an_editable_level_graph_and_releases_control(self):
         from content.files import ROOT,read
         from compiler.blueprints import entity_tree

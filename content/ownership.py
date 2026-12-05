@@ -20,6 +20,13 @@ def sources(level,directory):
         path=directory/filename
         if not path.exists():continue
         data=read(path)
+        owner,_,method=group.partition('.')
+        if owner in data.get('classes',{}) and method in data['classes'][owner]['graphs']:
+            result.append({'path':str(path),'module':data['module'],'kind':data['kind'],'id':data['level']['id'],'group':group,'method':method,'class':owner})
+            continue
+        if group in data.get('functions',{}):
+            result.append({'path':str(path),'module':data['module'],'kind':data['kind'],'id':data['level']['id'],'group':group,'function':group})
+            continue
         implementation=data.get('logic',{});cutscene=None;module=data['module']
         for node in data.get('graph',{}).get('nodes',[]):
             if node.get('op')=='cutscene.definition' and node['implementation'].get('blueprint'):

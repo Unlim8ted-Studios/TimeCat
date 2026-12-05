@@ -73,13 +73,13 @@ def preview(name, index=0):
     return dict(data, shapes=recorder.shapes)
 
 
-def save_artwork(pending, path=ROOT / "entities.py"):
+def save_artwork(pending, path=ROOT / "assets/entities/_index.timecat"):
     if not pending:
         return
     import ast
 
     path = Path(path)
-    node_storage = path.resolve()==(ROOT/'entities.py').resolve() or not path.is_file() or path.is_dir()
+    node_storage = path.resolve()==(ROOT/'assets/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
     if node_storage:
         from editor.vector_resources import save
         from content.modules import load_entities
@@ -119,17 +119,17 @@ def save_artwork(pending, path=ROOT / "entities.py"):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-    if path.resolve() == (ROOT / "entities.py").resolve():
+    if path.resolve() == (ROOT / "assets/entities/_index.timecat").resolve():
         for definition in definitions:
             exec(compile(definition, str(path), "exec"), entities.__dict__)
 
 
-def replace_class_artwork(pending, path=ROOT / "entities.py"):
+def replace_class_artwork(pending, path=ROOT / "assets/entities/_index.timecat"):
     """Replace only an entity's drawing, preserving its constructor and mechanics."""
     if not pending:return
     import ast, textwrap
     path=Path(path)
-    node_storage=path.resolve()==(ROOT/'entities.py').resolve() or not path.is_file() or path.is_dir()
+    node_storage=path.resolve()==(ROOT/'assets/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
     if node_storage:
         from editor.vector_resources import replace_imported
         from content.modules import load_entities
@@ -177,7 +177,7 @@ def replace_class_artwork(pending, path=ROOT / "entities.py"):
     shutil.copy2(path,backups/("entities.class-art."+datetime.now().strftime("%Y%m%d-%H%M%S-%f")+".py"))
     from editor.art_library import atomic_write
     atomic_write(path,source)
-    if path.resolve()==(ROOT/"entities.py").resolve():
+    if path.resolve()==(ROOT/"assets/entities/_index.timecat").resolve():
         for name,method in functions:
             namespace=dict(vars(entities));exec(compile(method,str(path),"exec"),namespace)
             getattr(entities,name).draw=namespace["draw"]

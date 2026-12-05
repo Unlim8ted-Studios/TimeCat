@@ -12,16 +12,23 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 
 REGISTRY={}
+REGISTRY['entity.is_type']=spec('Entities',{'entity':'any','type':'any'},{'value':'boolean'})
+REGISTRY['string.format']=spec('Strings',{'template':'string','values':'dictionary'},{'value':'string'})
 REGISTRY['string.character']=spec('Strings',{'text':'string','index':'number'},{'value':'string'})
+REGISTRY['string.starts_with']=spec('Strings',{'text':'any','prefix':'string'},{'value':'boolean'})
+REGISTRY['string.slice']=spec('Strings',{'text':'string','start':'number','stop':'number'},{'value':'string'},{'stop':None})
+REGISTRY['collection.map_tree']=spec('Variables',{'exec':'execution','value':'any','callback':'any'},{'exec':'execution','value':'any'})
 REGISTRY['local.get']=spec('Variables',{'name':'string','default':'any'})
 REGISTRY['local.set']=spec('Variables',{'exec':'execution','name':'string','value':'any'},{'exec':'execution'})
 REGISTRY['local.append']=spec('Variables',{'exec':'execution','name':'string','value':'any'},{'exec':'execution'})
+REGISTRY['local.assign']=spec('Variables',{'exec':'execution','name':'string','index':'number','value':'any'},{'exec':'execution'})
 REGISTRY['context.scene']=spec('Events',{}, {'value':'any'})
 REGISTRY['context.game']=spec('Events',{}, {'value':'any'})
 REGISTRY['function.invoke']=spec('Functions',{'exec':'execution','callback':'any','arguments':'array','keywords':'dictionary'},{'exec':'execution','value':'any'})
 REGISTRY['function.delegate']=spec('Functions',{'name':'string','arguments':'dictionary','parameters':'array'},{'value':'any'})
 REGISTRY['function.reference']=spec('Functions',{'module':'string','name':'string'},{'value':'any'})
 REGISTRY['function.method']=spec('Functions',{'receiver':'any','name':'string'},{'value':'any'})
+REGISTRY['function.evaluate']=spec('Functions',{'receiver':'any','name':'string','arguments':'dictionary'})
 REGISTRY['physics.surface']=spec('Physics',{'x':'number'},{'value':'any'})
 REGISTRY['physics.solve_limb']=spec('Physics',{'origin':'vector','target':'vector','upper_length':'number','lower_length':'number','bend':'number'},{'knee':'vector','paw':'vector'},{'upper_length':2.4,'lower_length':2.4,'bend':1})
 REGISTRY['validation.require']=spec('Logic',{'exec':'execution','condition':'boolean','message':'string'},{'exec':'execution'})
@@ -29,16 +36,32 @@ REGISTRY['draw.material']=spec('Drawing',{'exec':'execution','position':'vector'
 REGISTRY['draw.pixel']=spec('Drawing',{'exec':'execution','position':'vector','color':'color','alpha':'number'},{'exec':'execution'},{'alpha':1})
 REGISTRY['draw.text']=spec('Drawing',{'exec':'execution','text':'string','position':'vector','color':'color','scale':'number'},{'exec':'execution'},{'scale':.6})
 REGISTRY['draw.tint']=spec('Drawing',{'exec':'execution','color':'color','alpha':'number'},{'exec':'execution'},{'alpha':1})
-REGISTRY['draw.distort_rows']=spec('Drawing',{'exec':'execution','time':'number'},{'exec':'execution'})
+REGISTRY['draw.distort_rows']=spec('Drawing',{'exec':'execution','time':'number','strength':'number'},{'exec':'execution'},{'strength':1})
 REGISTRY['draw.viewport']=spec('Drawing',{}, {'position':'vector','size':'vector','pixel_size':'number'})
+REGISTRY['draw.viewport']['outputs']['pixels']='vector'
+REGISTRY['draw.world_position']=spec('Drawing',{'pixel':'vector'},{'value':'vector'})
+REGISTRY['draw.screen_pixel']=spec('Drawing',{'exec':'execution','position':'vector','color':'color','alpha':'number'},{'exec':'execution'},{'alpha':1})
+REGISTRY['draw.terrain']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution','value':'boolean'})
+REGISTRY['draw.monitor']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution','value':'boolean'})
+REGISTRY['draw.archive_lighting']=spec('Drawing',{'exec':'execution','scene':'entity'},{'exec':'execution'})
 REGISTRY['draw.snap_to_pixel']=spec('Drawing',{'position':'vector'},{'value':'vector'})
 REGISTRY['draw.sphere']=spec('Drawing',{'exec':'execution','position':'vector','radius':'number','shader':'any','arguments':'array','atmosphere':'color','halo_width':'number','glow_strength':'number'},{'exec':'execution'},{'atmosphere':[81,140,178],'halo_width':.8,'glow_strength':.18})
+REGISTRY['draw.polyline']=spec('Drawing',{'exec':'execution','points':'geometry','color':'color','alpha':'number'},{'exec':'execution'},{'alpha':1})
 REGISTRY['color.mix']=spec('Drawing',{'a':'color','b':'color','factor':'number'},{'value':'color'})
 REGISTRY['geometry.transform']=spec('Drawing',{'points':'geometry','origin':'vector','scale':'vector'},{'value':'geometry'},{'origin':[0,0],'scale':[1,1]})
 REGISTRY['geometry.bounds']=spec('Drawing',{'points':'geometry'},{'position':'vector','size':'vector'})
+REGISTRY['geometry.profile_height']=spec('Geometry',{'points':'geometry','x':'number'},{'value':'any'})
+REGISTRY['geometry.profile_spans']=spec('Geometry',{'points':'geometry','y':'number','bottom':'number'},{'value':'array'})
 REGISTRY['animation.sample_frame']=spec('Animation',{'time':'number','fps':'number','offset':'number','loop':'boolean','frames':'number'},{'value':'number'},{'fps':6,'loop':True,'frames':1})
 REGISTRY['animation.rig_point']=spec('Animation',{'entity':'entity','point':'vector'},{'value':'vector'})
+REGISTRY['animation.rig_points']=spec('Animation',{'entity':'entity','points':'geometry'},{'value':'geometry'})
+REGISTRY['animation.pose']=spec('Animation',{'exec':'execution','entity':'entity','scale':'vector','bob':'number'},{'exec':'execution'},{'scale':[1,1]})
+REGISTRY['physics.verlet_chain']=spec('Physics',{'exec':'execution','nodes':'array','previous':'array','anchor':'vector','count':'number','length':'number','damping':'number','iterations':'number','dt':'number','initialize':'any','force':'any','reset_distance':'number','clearance':'number'},{'exec':'execution','value':'dictionary'},{'nodes':None,'previous':None,'count':7,'length':1.2,'damping':.94,'iterations':7,'reset_distance':12,'clearance':.5})
 REGISTRY['draw.vector_asset']=spec('Drawing',{'exec':'execution','entity':'entity','asset':'string','frame':'number','position':'vector','size':'vector'},{'exec':'execution'},{'position':None,'size':None})
+REGISTRY['draw.actor']=spec('Drawing',{'exec':'execution','entity':'entity','properties':'dictionary','frame':'any','bounds':'any'},{'exec':'execution'})
+REGISTRY['draw.view']=spec('Drawing',{'canvas':'any','position':'vector','scale':'vector'},{'value':'any'},{'scale':[1,1]})
+REGISTRY['draw.world']=spec('Drawing',{'exec':'execution','include_particles':'boolean'},{'exec':'execution'})
+REGISTRY['draw.water']=spec('Drawing',{'exec':'execution'},{'exec':'execution','value':'boolean'})
 REGISTRY['physics.query']=spec('Physics',{'around':'entity','definition':'string','margin':'number'},{'value':'array'},{'margin':1})
 REGISTRY['physics.supports']=spec('Physics',{'support':'entity','item':'entity','inset':'number','tolerance':'number'},{'value':'boolean'},{'inset':.5,'tolerance':.9})
 REGISTRY['signal.any']=spec('Signals',{'names':'array'},{'value':'boolean'})
@@ -47,9 +70,13 @@ for name in ('clamp','map_range'):
     REGISTRY['math.'+name]=spec('Mathematics',{'value':'number','min':'number','max':'number',**({'out_min':'number','out_max':'number'} if name=='map_range' else {})},{'value':'number'},{'min':0,'max':1,'out_min':0,'out_max':1})
 for name in ('round','degrees','radians','normalize_angle','trunc'):
     REGISTRY['math.'+name]=spec('Mathematics',{'value':'number'},{'value':'number'})
+REGISTRY['math.round']['inputs']['digits']='number'
+REGISTRY['math.round']['defaults']['digits']=0
 REGISTRY['math.atan2']=spec('Mathematics',{'x':'number','y':'number'},{'value':'number'})
 REGISTRY['math.distance']=spec('Mathematics',{'a':'vector','b':'vector'},{'value':'number'},{'a':[0,0],'b':[0,0]})
 REGISTRY['math.random']=spec('Mathematics',{'min':'number','max':'number','seed':'number'},{'value':'number'},{'min':0,'max':1,'seed':0})
+REGISTRY['random.generator']=spec('Mathematics',{'seed':'number'},{'value':'any'})
+REGISTRY['random.sample']=spec('Mathematics',{'exec':'execution','generator':'any','distribution':'string','min':'number','max':'number','choices':'array'},{'exec':'execution','value':'any'},{'distribution':'uniform','min':0,'max':1})
 REGISTRY['math.vector_x']=spec('Mathematics',{'vector':'vector'},{'value':'number'},{'vector':[0,0]})
 REGISTRY['math.vector_y']=copy.deepcopy(REGISTRY['math.vector_x'])
 for name in ('not_equal','contains'):
@@ -58,6 +85,12 @@ for name in ('is_null','valid','changed'):
     REGISTRY['logic.'+name]=spec('Logic',{'value':'any'},{'value':'boolean'})
 for name in ('length','copy','sorted'):
     REGISTRY['collection.'+name]=spec('Variables',{'collection':'any'})
+REGISTRY['collection.slice']=spec('Variables',{'collection':'array','start':'number','stop':'number'},{'value':'array'},{'start':0,'stop':None})
+REGISTRY['collection.to_set']=spec('Variables',{'collection':'any'},{'value':'any'})
+REGISTRY['collection.to_tuple']=spec('Variables',{'collection':'any'},{'value':'array'})
+REGISTRY['geometry.text_strokes']=spec('Geometry',{'text':'string','position':'vector','scale':'number'},{'value':'geometry'},{'scale':.3})
+REGISTRY['geometry.sample_strokes']=spec('Geometry',{'strokes':'geometry','progress':'number'},{'value':'vector'})
+REGISTRY['collection.updated']=spec('Variables',{'collection':'array','index':'number','value':'any'},{'value':'array'})
 for name in ('insert','remove','clear','assign'):
     REGISTRY['collection.'+name]=spec('Variables',{'exec':'execution','collection':'any','index':'number','value':'any'},{'exec':'execution'})
 REGISTRY['entity.player']=spec('Entities',{}, {'value':'entity'})
@@ -74,6 +107,7 @@ REGISTRY['camera.lock']=spec('Camera',{'exec':'execution','locked':'boolean'},{'
 REGISTRY['camera.restore']=spec('Camera',{'exec':'execution'},{'exec':'execution'})
 for name in ('pressed','held','released'):
     REGISTRY['input.'+name]=spec('Input',{'action':'string'},{'value':'boolean'},{'action':'jump'})
+REGISTRY['input.key_pressed']=spec('Input',{'key':'string'},{'value':'boolean'},{'key':'enter'})
 REGISTRY['input.enable']=spec('Input',{'exec':'execution','enabled':'boolean'},{'exec':'execution'},{'enabled':True})
 REGISTRY['era.current']=spec('Time travel',{}, {'value':'string'})
 REGISTRY['era.change']=spec('Time travel',{'exec':'execution','era':'string'},{'exec':'execution'},{'era':'moss'})
@@ -81,29 +115,111 @@ REGISTRY['era.enable']=spec('Time travel',{'exec':'execution','enabled':'boolean
 REGISTRY['time.elapsed']=spec('Time',{}, {'value':'number'})
 REGISTRY['time.delta']=spec('Time',{}, {'value':'number'})
 REGISTRY['timeline.control']=spec('Animation',{'exec':'execution','id':'string','command':'string','time':'number'},{'exec':'execution'},{'command':'pause','time':0})
+REGISTRY['timeline.marker_time']=spec('Animation',{'timeline':'string','marker':'string','default':'number'},{'value':'number'})
 REGISTRY['dialogue.show']=spec('Dialogue',{'exec':'execution','speaker':'string','text':'string'},{'exec':'execution'})
 REGISTRY['dialogue.completed']=spec('Dialogue',{}, {'value':'boolean'})
 REGISTRY['dialogue.hide']=spec('Dialogue',{'exec':'execution'},{'exec':'execution'})
 REGISTRY['audio.music']=spec('Audio',{'exec':'execution','name':'string','volume':'number'},{'exec':'execution'},{'volume':.5})
 REGISTRY['audio.stop_music']=spec('Audio',{'exec':'execution'},{'exec':'execution'})
+REGISTRY['effects.clear']=spec('Effects',{'exec':'execution'},{'exec':'execution'})
+REGISTRY['save.invalidate']=spec('Saves',{'exec':'execution'},{'exec':'execution'})
 PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['inputs']}
 
 
 def execute(ctx,key,op,args):
-    if op not in PURE and op not in ('local.set','local.append','draw.vector_asset','draw.material','draw.pixel','draw.text','draw.tint','draw.distort_rows','draw.sphere'):ctx.writable()
+    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.actor','draw.world','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
     get=lambda name,default=None:args.get(name,default)
+    if op=='entity.is_type':return isinstance(get('entity'),get('type'))
+    if op=='string.format':
+        import string
+        template=get('template','')
+        for _,field,format_spec,_ in string.Formatter().parse(template):
+            if field is not None and (not field.isidentifier() or '{' in format_spec or '}' in format_spec):raise ValueError('Format fields must be simple variable names')
+        return template.format_map(get('values',{}))
+    if op=='string.starts_with':return isinstance(get('text'),str) and get('text').startswith(get('prefix',''))
+    if op=='string.slice':return get('text','')[int(get('start',0)):None if get('stop') is None else int(get('stop'))]
+    if op=='collection.map_tree':
+        callback=get('callback')
+        if not callable(callback):raise ValueError('Choose an authored value mapper')
+        def visit(value,depth=0):
+            ctx.guard()
+            if depth>128:raise ValueError('Collection nesting limit exceeded')
+            if isinstance(value,list):return [visit(item,depth+1) for item in value]
+            if isinstance(value,dict):return {key:visit(item,depth+1) for key,item in value.items()}
+            return callback(value)
+        return visit(get('value'))
+    if op=='collection.updated':
+        original=get('collection',[]);result=list(original);result[int(get('index',0))]=get('value')
+        return tuple(result) if isinstance(original,tuple) else result
+    if op=='draw.view':
+        canvas=get('canvas') or ctx.canvas
+        return canvas.local(*get('position',[0,0]),*get('scale',[1,1]))
+    if op=='draw.world':
+        if ctx.canvas is not None:ctx.game._draw_entities(ctx.canvas,get('include_particles',False))
+        return
+    if op=='draw.water':
+        if ctx.canvas is None or not hasattr(ctx.canvas,'water'):return False
+        ctx.canvas.water(ctx.game)
+        return True
+    if op=='function.evaluate':
+        from content.graph import evaluate_pure
+        return evaluate_pure(get('receiver'),get('name'),get('arguments',{}),getattr(ctx,'game',None))
+    if op=='draw.actor':
+        from engine.entities import Entity
+        actor=get('entity')
+        if not isinstance(actor,Entity) or actor is getattr(ctx.game,'player',None) or any(actor is entity for entity in getattr(ctx.game,'entities',[])):
+            raise RuntimeError('Draw actors must be separate from gameplay entities')
+        allowed={'x','y','tilt','grounded','velocity_x','velocity_y','sleep_amount','eating_time','facing_direction','color'}
+        for name,value in get('properties',{}).items():
+            if name not in allowed:raise ValueError('This property is not part of an actor pose: '+name)
+            setattr(actor,name,value)
+        if ctx.canvas is not None:
+            if get('frame') is None and get('bounds') is None:actor.draw(ctx.game,ctx.canvas)
+            else:actor.draw(ctx.game,ctx.canvas,frame=get('frame'),bounds=get('bounds'))
+        return
+    if op=='save.invalidate':
+        ctx.game._last_saved_checkpoint=None
+        return
+    if op=='collection.to_set':return set(get('collection',[]))
+    if op=='collection.to_tuple':return tuple(get('collection',[]))
+    if op=='geometry.text_strokes':
+        from engine.rig import text_strokes
+        return text_strokes(get('text',''),*get('position',[0,0]),get('scale',.3))
+    if op=='geometry.sample_strokes':
+        from engine.rig import writing_target
+        return writing_target(get('strokes',[]),get('progress',0))
+    if op=='effects.clear':
+        for system in ctx.game.particle_systems:system.clear()
+        ctx.game.particle_systems=[];ctx.game._effect_groups={}
+        return
+    if op=='draw.archive_lighting':
+        from render import dark_archive
+        if ctx.canvas is not None:dark_archive(get('scene'),ctx.game,ctx.canvas)
+        return
     if op=='string.character':return get('text','')[int(get('index',0))]
     if op=='local.get':return ctx.locals.get(get('name'),get('default'))
+    if op=='random.generator':return ctx.new_random(get('seed',0))
+    if op=='random.sample':return ctx.sample_random(get('generator'),get('distribution'),get('min'),get('max'),get('choices',[]))
     if op=='local.set':ctx.locals[get('name')]=get('value');return
     if op=='local.append':
         ctx.locals[get('name')]=list(ctx.locals.get(get('name'),[]))+[get('value')]
+        return
+    if op=='local.assign':
+        values=list(ctx.locals.get(get('name'),[]));values[int(get('index',0))]=get('value');ctx.locals[get('name')]=values
         return
     if op=='context.scene':return ctx.scene
     if op=='color.mix':
         from engine.helpers import mix
         return mix(get('a'),get('b'),get('factor',0))
     if op=='draw.viewport':
-        return {'position':(ctx.canvas.x,ctx.canvas.y),'size':(ctx.canvas.world_width,ctx.canvas.world_height),'pixel_size':ctx.canvas.world_units_per_pixel}
+        return {'position':(ctx.canvas.x,ctx.canvas.y),'size':(ctx.canvas.world_width,ctx.canvas.world_height),'pixel_size':ctx.canvas.world_units_per_pixel,'pixels':(ctx.canvas.width,ctx.canvas.height)}
+    if op=='draw.world_position':return ctx.canvas.world_position(*get('pixel'))
+    if op=='draw.terrain':
+        if ctx.canvas is not None and hasattr(ctx.canvas,'terrain'):ctx.canvas.terrain(get('entity'));return True
+        return False
+    if op=='draw.monitor':
+        if ctx.canvas is not None and hasattr(ctx.canvas,'monitor'):ctx.canvas.monitor(get('entity'),ctx.game);return True
+        return False
     if op=='draw.snap_to_pixel':
         x,y=ctx.canvas.screen_position(*get('position'))
         return ctx.canvas.world_position(math.floor(x),math.floor(y))
@@ -112,11 +228,16 @@ def execute(ctx,key,op,args):
         if ctx.canvas is not None:draw(ctx.canvas,get('position'),get('radius'),get('shader'),get('arguments',[]),tuple(get('atmosphere')),get('halo_width',.8),get('glow_strength',.18))
         return
     if op=='draw.pixel':ctx.draw('pixel',args);return
+    if op=='draw.screen_pixel':ctx.draw('screen_pixel',args);return
+    if op=='draw.polyline':
+        from render import silk_thread
+        if ctx.canvas is not None:silk_thread(ctx.canvas,get('points',[]),tuple(get('color')),get('alpha',1))
+        return
     if op=='draw.tint':
         if ctx.canvas is not None:ctx.canvas.tint(tuple(get('color')),get('alpha',1))
         return
     if op=='draw.distort_rows':
-        if ctx.canvas is not None:ctx.canvas.distort_rows(get('time',0))
+        if ctx.canvas is not None:ctx.canvas.distort_rows(get('time',0),strength=get('strength',1))
         return
     if op=='draw.text':
         from render import lettering
@@ -125,6 +246,16 @@ def execute(ctx,key,op,args):
     if op=='context.game':return ctx.game
     if op=='physics.surface':return ctx.game.surface(get('x',0))
     if op=='animation.rig_point':return get('entity').transform_point(*get('point'))
+    if op=='animation.rig_points':return [get('entity').transform_point(*point) for point in get('points',[])]
+    if op=='animation.pose':
+        entity=get('entity')
+        if entity is not ctx.owner:raise ValueError('A pose belongs to the entity drawing it')
+        entity.pose_scale_x,entity.pose_scale_y=get('scale',[1,1])
+        entity.pose_bob=get('bob',0)
+        return
+    if op=='physics.verlet_chain':
+        from engine.rig import verlet_chain
+        return verlet_chain(get('nodes'),get('previous'),get('anchor'),get('count'),get('length'),get('damping'),get('iterations'),get('dt'),get('initialize'),get('force'),ctx.game.surface,get('reset_distance'),get('clearance'))
     if op=='physics.solve_limb':
         from engine.rig import solve_limb
         knee,paw=solve_limb(get('origin'),get('target'),get('upper_length'),get('lower_length'),bend=get('bend'))
@@ -165,6 +296,25 @@ def execute(ctx,key,op,args):
     if op=='geometry.transform':
         origin,scale=get('origin',[0,0]),get('scale',[1,1])
         return [(point[0]*scale[0]+origin[0],point[1]*scale[1]+origin[1]) for point in get('points',[])]
+    if op=='geometry.profile_height':
+        points,x=get('points',[]),get('x',0)
+        for (sx,sy),(ex,ey) in zip(points,points[1:]):
+            if sx<=x<=ex:return sy+(ey-sy)*(x-sx)/(ex-sx)
+        return None
+    if op=='geometry.profile_spans':
+        points,y=get('points',[]),get('y',0)
+        if y<get('bottom',0):return []
+        spans=[]
+        for (sx,sy),(ex,ey) in zip(points,points[1:]):
+            if y>=max(sy,ey):continue
+            left,right=sx,ex
+            if y>min(sy,ey):
+                crossing=sx+(y-sy)*(ex-sx)/(ey-sy)
+                if sy<ey:left=crossing
+                else:right=crossing
+            if spans and left<=spans[-1][1]+1e-6:spans[-1]=(spans[-1][0],right)
+            else:spans.append((left,right))
+        return spans
     if op=='geometry.bounds':
         points=get('points',[])
         if not points:return {'position':(0,0),'size':(0,0)}
@@ -175,7 +325,10 @@ def execute(ctx,key,op,args):
         span=get('max',1)-get('min',0)
         if span==0:raise ValueError('Map Range input span cannot be zero')
         return get('out_min',0)+(get('value',0)-get('min',0))/span*(get('out_max',1)-get('out_min',0))
-    if op in ('math.round','math.degrees','math.radians','math.trunc'):return {'math.round':round,'math.degrees':math.degrees,'math.radians':math.radians,'math.trunc':math.trunc}[op](get('value',0))
+    if op=='math.round':
+        digits=max(-308,min(308,int(get('digits',0))))
+        return round(get('value',0),digits) if digits else round(get('value',0))
+    if op in ('math.degrees','math.radians','math.trunc'):return {'math.degrees':math.degrees,'math.radians':math.radians,'math.trunc':math.trunc}[op](get('value',0))
     if op=='math.normalize_angle':return (get('value',0)+180)%360-180
     if op=='math.atan2':return math.atan2(get('y',0),get('x',0))
     if op=='math.distance':return math.hypot(*(a-b for a,b in zip(get('a',[0,0]),get('b',[0,0]))))
@@ -195,6 +348,7 @@ def execute(ctx,key,op,args):
     if op=='logic.valid':return get('value') is not None and (not isinstance(get('value'),float) or math.isfinite(get('value')))
     if op=='collection.length':return len(get('collection',[]))
     if op=='collection.copy':return copy.deepcopy(get('collection'))
+    if op=='collection.slice':return get('collection',[])[int(get('start',0)):None if get('stop') is None else int(get('stop'))]
     if op=='collection.sorted':return sorted(get('collection',[]))
     if op=='collection.insert':get('collection').insert(int(get('index',0)),get('value'));return
     if op=='collection.remove':get('collection').remove(get('value'));return
@@ -219,6 +373,7 @@ def execute(ctx,key,op,args):
     if op=='camera.follow':camera.node_follow=get('entity');camera.node_offset=get('offset',[0,0]);camera.node_locked=False;return
     if op=='camera.lock':camera.node_locked=get('locked',True);return
     if op=='camera.restore':camera.node_locked=False;camera.node_follow=None;return
+    if op=='input.key_pressed':return ctx.game.key_pressed(get('key','enter'))
     if op.startswith('input.') and op!='input.enable':
         action=get('action','jump');bindings=getattr(ctx.game,'node_actions',{'jump':'space','left':'a','right':'d','interact':'e','time_travel':'f'})
         if action not in bindings:raise ValueError('Unknown input action: '+action)
@@ -266,7 +421,14 @@ def execute(ctx,key,op,args):
     if op=='time.delta':return ctx.dt
     if op=='timeline.control':
         key=get('id') or (ctx.timeline_stack[-1] if ctx.timeline_stack else '')
-        state=ctx.timelines[key];ctx.timeline_command(key,get('command','pause'),get('time',0),state.speed,state.reverse,state.loop);return
+        state=ctx.ensure_timeline(key);ctx.timeline_command(key,get('command','pause'),get('time',0),state.speed,state.reverse,state.loop);return
+    if op=='timeline.marker_time':
+        key=get('timeline') or (ctx.timeline_stack[-1] if ctx.timeline_stack else '')
+        playback=ctx.timelines.get(key)
+        if playback is not None:
+            for marker in playback.definition.get('graph',{}).get('nodes',[]):
+                if marker['op']=='timeline.event' and marker['id']==get('marker'):return marker['time']
+        return get('default',0)
     if op=='dialogue.show':
         from engine.mechanics import Dialogue
         ctx.scene.dialogue=Dialogue([(get('speaker',''),get('text',''))]);ctx.scene.popup=True;return

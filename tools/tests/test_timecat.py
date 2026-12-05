@@ -42,13 +42,13 @@ def world():
 
 class ContentTests(unittest.TestCase):
     def test_all_official_content_is_json_authoritative(self):
-        self.assertNotIn('class ',(ROOT/'entities.py').read_text())
+        self.assertNotIn('class ',(ROOT/'engine/entities.py').read_text())
         self.assertGreaterEqual(len(list((ROOT/'assets/levels').glob("level*.timecat"))),38)
         definitions=read(ROOT/'assets/entities/_index.timecat')["definitions"]
         self.assertTrue(definitions)
         self.assertTrue(all((ROOT/'assets/entities'/relative).is_file() for relative in definitions))
         import engine.entities as entities,levels.level2,story_finale
-        self.assertTrue(entities.Player.__module__=="entities")
+        self.assertTrue(entities.Player.__module__=="engine.entities")
         self.assertTrue(levels.level2.__file__.endswith(".timecat"))
         self.assertTrue(story_finale.__file__.endswith(".timecat"))
 

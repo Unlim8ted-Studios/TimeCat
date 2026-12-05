@@ -48,6 +48,8 @@ class TimelinePreview:
         try:
             with self.rng():
                 self.update(self.scene,self.game,dt,self.owner)
+                if self.owner is not None and hasattr(self.owner,'_graph_camera'):
+                    self.owner.camera(self.game.camera,dt)
                 dialogue=getattr(self.scene,'dialogue',None)
                 if dialogue is not None:
                     dialogue.update(self.game,dt)

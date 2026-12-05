@@ -16,11 +16,7 @@ class TimelinePanel:
 
     @property
     def definition(self):
-        parts=self.path.split(':')[1:];group=self.editor.project.graph(parts.pop(0))
-        for identifier in parts:
-            node=next(n for n in group['nodes'] if n['id']==identifier)
-            group=node['graph']
-        return node
+        return self.editor.project.timeline_definition(self.path)
 
     def tracks(self):return [n for n in self.definition['graph']['nodes'] if n['op'] in ('timeline.event','timeline.interpolate')]
     def active(self):return next((n for n in self.tracks() if n['id']==self.track_id),None)
@@ -112,6 +108,49 @@ class TimelinePanel:
             if scene is None:
                 scene=SimpleNamespace(active_data={'id':'timeline-preview'},handlers={},puzzles=SimpleNamespace(level_objects={}))
             owner=next((e for e in game.entities if type(e).__name__==self.editor.project.data['id']),None) if self.editor.project.data['kind']=='entity' else None
+            parts=self.path.split(':')[1:]
+            if parts[0]=='cutscene':
+                import importlib
+                card=next(node for node in self.editor.project.data['graph']['nodes'] if node['id']==parts[1])
+                definition=card['implementation']
+                preview_scene=definition.get('preview',{}).get('scene')
+                if preview_scene:
+                    from engine.scenes import start_scene
+                    from engine.scene_audio import SceneAudio
+                    game._timecat_preview_seeking=True
+                    with SceneAudio.silenced():start_scene(game,preview_scene)
+                    if game.dungeon is not None:scene=game.dungeon
+                module=importlib.import_module(card.get('export_module',self.editor.project.data['module']))
+                controller=getattr(module,definition['id'])
+                candidates=[game.cutscene,game.dungeon,*game.entities]
+                if game.dungeon is not None:candidates.extend(value for key,value in vars(game.dungeon).items() if not key.startswith('_'))
+                owner_path=definition.get('preview',{}).get('owner_path')
+                if owner_path:
+                    candidate=game.dungeon
+                    for field in owner_path.split('.'):
+                        if not field.isidentifier() or field.startswith('_'):raise ValueError('Invalid preview owner path')
+                        candidate=getattr(candidate,field)
+                    candidates.insert(0,candidate)
+                owner=next((value for value in candidates if isinstance(value,controller)),None)
+                if owner is None:
+                    parameters=definition['blueprint'].get('parameters',[])
+                    missing=[p['name'] for p in parameters if p['name']!='game' and 'default' not in p]
+                    if missing:raise ValueError('Cutscene preview needs these constructor properties: '+', '.join(missing))
+                    owner=controller(**({'game':game} if any(p['name']=='game' for p in parameters) else {}))
+                game._timecat_preview_seeking=True
+                setup=getattr(controller,'_graph_preview',None)
+                if setup:setup(scene,game,0,owner=owner)
+                for field,value in self.definition.get('preview',{}).get('properties',{}).items():
+                    if not field.isidentifier() or field.startswith('_'):raise ValueError('Invalid preview property')
+                    setattr(owner,field,copy.deepcopy(value))
+                setup_graph=self.definition.get('preview',{}).get('setup_graph')
+                if setup_graph:
+                    if not setup_graph.isidentifier() or setup_graph.startswith('_'):raise ValueError('Invalid preview setup graph')
+                    callback=getattr(controller,'_graph_'+setup_graph,None)
+                    if callback is None:raise ValueError('Unknown preview setup graph: '+setup_graph)
+                    callback(scene,game,0,owner=owner)
+                update=definition['blueprint'].get('method_interfaces',{}).get('update',{})
+                if owner is not game.dungeon and hasattr(owner,'update') and 'game' in update.get('parameters',[]):game.cutscene=owner
             return scene,game,owner
         self.preview=TimelinePreview(self.definition,factory)
     def seek(self,time):

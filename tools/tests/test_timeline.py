@@ -193,13 +193,9 @@ class TimelineTests(unittest.TestCase):
         import hashlib,json
         references=json.loads((ROOT/'tools/tests/fixtures/visual_art_reference.json').read_text())['frames']
         for name in ('box','door'):
-            data=read(ROOT/'assets/entities'/(name+'.timecat'));tree=decode(data['logic'])
-            if 'draw' in data.get('graph_overrides',[]):
-                self.assertFalse(any(isinstance(n,ast.FunctionDef) and n.name=='draw' for n in tree.body))
-                migrated=callback(data['graphs']['draw'],'draw')
-            else:
-                function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='draw')
-                migrated=callback(Converter().draw_function(function),'draw')
+            data=read(ROOT/'assets/entities/puzzles'/(name+'.timecat'))
+            self.assertNotIn('logic',data)
+            migrated=callback(data['graphs']['draw'],'draw')
             for enabled in (False,True):
                 for variant in (False,True):
                     for amount in (0,.25,.5,1):

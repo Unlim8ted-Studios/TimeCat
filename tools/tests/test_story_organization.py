@@ -15,14 +15,14 @@ class StoryOrganizationTests(unittest.TestCase):
         project=Project(ROOT/'assets/levels/level1.timecat')
         node=next(n for n in project.graph()['nodes'] if n['id']=='cutscene_ground_collapse')
         self.assertEqual(node['op'],'cutscene.definition')
-        self.assertIs(project.graph('cutscene:'+node['id']),node['implementation'])
-        self.assertNotIn('GroundCollapse',project.data['logic']['groups'])
-        tree=decode(node['implementation'])
-        if isinstance(tree,ast.Module):tree=next(item for item in tree.body if isinstance(item,ast.ClassDef) and item.name=='GroundCollapse')
-        duration=next(n for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id=='DURATION')
-        duration.value=ast.Constant(9.25)
-        from content.program import encode
-        node['implementation']=encode(tree)
+        definition=node['implementation']
+        self.assertEqual(definition['blueprint']['authoring'],'manual')
+        self.assertIs(project.graph('cutscene:'+node['id']+':update'),definition['graphs']['update'])
+        self.assertNotIn('GroundCollapse',project.data.get('logic',{}).get('groups',{}))
+        timeline=project.timeline_definition('timeline:cutscene:'+node['id']+':update:fall')
+        self.assertEqual(timeline['duration'],5.4)
+        self.assertTrue(any(n['op']=='timeline.event' and n['id']=='fall_complete' for n in timeline['graph']['nodes']))
+        definition['blueprint']['flags']['DURATION']=9.25
         compiled=implementation_tree(project.data)
         fall=next(n for n in compiled.body if isinstance(n,ast.ClassDef) and n.name=='GroundCollapse')
         self.assertIn('DURATION = 9.25',ast.unparse(fall))
@@ -36,7 +36,11 @@ class StoryOrganizationTests(unittest.TestCase):
             validate(data.get('graph',{}))
             for entry in sources(data['level'],path.parent):
                 target=Project(entry['path']);group='cutscene:'+entry['cutscene'] if entry.get('cutscene') else 'logic'
-                if entry.get('method'):
+                if entry.get('class'):
+                    self.assertTrue(target.graph('class:'+entry['class']+':'+entry['method'])['nodes'])
+                elif entry.get('function'):
+                    self.assertTrue(target.graph('module:'+entry['function'])['nodes'])
+                elif entry.get('method'):
                     self.assertTrue(target.graph(group+':'+entry['method'])['nodes'])
                 else:self.assertEqual(target.graph(group)['groups'][entry['group']],entry['root'])
                 entries+=1

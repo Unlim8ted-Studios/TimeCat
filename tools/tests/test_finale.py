@@ -325,7 +325,7 @@ class NativeFinaleTests(unittest.TestCase):
     def test_standalone_music_fallback_stops_between_scenes(self):
         from engine.scene_audio import SceneAudio
         audio = SceneAudio(Game(Keyboard(), 100, 44))
-        with patch("engine.scene_audio.Path.is_file", return_value=False):
+        with patch("pathlib.Path.is_file", return_value=False):
             audio.music("BeachDanceIntro-full-mysterious.wav")
         channel = SceneAudio._music_channel
         self.assertIsNotNone(channel)

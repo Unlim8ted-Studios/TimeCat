@@ -57,6 +57,8 @@ class Project:
 
     def normalize(self):
         if self.data['kind']=='level':
+            from content.ids import ensure_object_ids
+            ensure_object_ids(self.data['level'])
             from content.levels import placement_graph
             self.data['graph']=placement_graph(self.data['level'],self.data.get('graph'))
         if self.data.get('logic',{}).get('format')=='timecat.program':
@@ -79,11 +81,22 @@ class Project:
 
     def graph(self, name="graph"):
         self.materialize()
+        if name.startswith('class:'):
+            _,component,method=name.split(':',2)
+            return self.data['classes'][component]['graphs'][method]
+        if name.startswith('module:'):
+            return self.data['functions'][name.split(':',1)[1]]['graph']
         if name.startswith('library:'):
             parts=name.split(':',2);library=self.data['libraries'][parts[1]]
+            if len(parts)>2 and '.' in parts[2]:
+                component,method=parts[2].split('.',1)
+                return library['classes'][component]['graphs'][method]
             if library.get('functions'):
                 function=parts[2] if len(parts)>2 else next(iter(library['functions']))
                 return library['functions'][function]['graph']
+            if library.get('classes'):
+                component=next(iter(library['classes'].values()))
+                return component['graphs'].get('update',next(iter(component['graphs'].values())))
             return library['logic']
         if name.startswith('cutscene:'):
             parts=name.split(':',2);identifier=parts[1]
@@ -93,11 +106,7 @@ class Project:
                 return implementation['graphs'][method]
             return implementation
         if name.startswith('timeline:'):
-            parts=name.split(':')[1:];group=self.graph(parts.pop(0))
-            for identifier in parts:
-                node=next(n for n in group['nodes'] if n['id']==identifier and n['op']=='timeline')
-                group=node.setdefault('graph',{'nodes':[],'links':[]})
-            return group
+            return self.timeline_definition(name).setdefault('graph',{'nodes':[],'links':[]})
         if name.startswith("function:"):
             host=self.data if self.data["kind"]=="entity" else self.data.setdefault("graph",{})
             return host.setdefault("functions",{}).setdefault(name.split(":",1)[1],{"nodes":[],"links":[]})
@@ -105,6 +114,24 @@ class Project:
         if self.data["kind"] == "entity":
             return self.data.setdefault("graphs",{}).setdefault(name,{"nodes":[],"links":[],"variables":{}})
         return self.data.setdefault("graph",{"nodes":[],"links":[],"variables":{}})
+
+    def timeline_definition(self,path):
+        parts=path.split(':')[1:]
+        count=1
+        if parts[0]=='cutscene':
+            count=2
+            definition=next(node['implementation'] for node in self.data['graph']['nodes'] if node['id']==parts[1])
+            if len(parts)>2 and parts[2] in definition.get('graphs',{}):count=3
+        elif parts[0]=='library':
+            count=2
+            if len(parts)>2 and (parts[2] in self.data['libraries'][parts[1]].get('functions',{}) or '.' in parts[2]):count=3
+        elif parts[0]=='class':count=3
+        elif parts[0]=='module':count=2
+        group=self.graph(':'.join(parts[:count]))
+        for identifier in parts[count:]:
+            node=next(node for node in group['nodes'] if node['id']==identifier and node['op']=='timeline')
+            group=node.setdefault('graph',{'nodes':[],'links':[]})
+        return node
 
     def checkpoint(self):
         self.edit_version+=1

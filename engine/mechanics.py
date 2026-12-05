@@ -453,7 +453,7 @@ class PuzzleWorld:
 
 class Dialogue:
     def __init__(self, lines, on_finish=None):
-        self.lines = lines
+        self.lines = [(speaker,text) for speaker,text in lines]
         self.index = 0
         self.time = 0.0
         self.revealed = 0

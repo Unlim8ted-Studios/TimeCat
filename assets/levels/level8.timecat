@@ -194,5269 +194,6 @@
       "seed": 2008
     }
   },
-  "logic": {
-    "format": "timecat.program",
-    "version": 1,
-    "root": "program_674bd811f354416e99afd39d082ecbed",
-    "root_kind": "module",
-    "nodes": [
-      {
-        "id": "program_674bd811f354416e99afd39d082ecbed",
-        "op": "control.entry",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {},
-          "outputs": {
-            "body": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_796626015f164e63a7800d601efe448f",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_83bf8a06014a4e7b909894557fb17ed7",
-        "op": "value.literal",
-        "inputs": {
-          "value": "Continuous chamber geometry; shared encounter logic lives in mechanics."
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Continuous chamber geometry; shared encounter"
-      },
-      {
-        "id": "program_f5e12c7122d34aeeaa763f243f509bd7",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Engine capabilities",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "editor.level_data",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "load_level",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_afe6863dc6194491896a8459f7a2d005",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Engine capabilities",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "engine.mechanics",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "PuzzleLevel",
-            "alias": null
-          },
-          {
-            "name": "Dialogue",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_3bb9f3b798584856999cb0c4263e8583",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Engine capabilities",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": null,
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "math",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_759fd9ef1f624be18a42a594618984ec",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Engine capabilities",
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "engine.helpers",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "PAST",
-            "alias": null
-          },
-          {
-            "name": "PRESENT",
-            "alias": null
-          },
-          {
-            "name": "BOTH",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_78cac4efbf7c4b499ea3c4bf57be369f",
-        "op": "function.define",
-        "inputs": {
-          "name": "build"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 1800,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "build",
-        "body_scope": "build",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "document"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_a19de61e728344128ad5c7cf2f6a2715",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 900,
-          "y": 274,
-          "web_y": 274,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1
-      },
-      {
-        "id": "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 600,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "load level",
-        "argument_count": 3
-      },
-      {
-        "id": "program_fb4b646b174c4616a4e6bf1695258eeb",
-        "op": "variable.read",
-        "inputs": {
-          "name": "load_level"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 3036,
-          "web_y": 3036,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "load level"
-      },
-      {
-        "id": "program_707fb1a798bd4d6eb9fa544ef540e420",
-        "op": "property.read",
-        "inputs": {
-          "property": "puzzles"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get puzzles"
-      },
-      {
-        "id": "program_30ab523a6e514c189a32b519a61f6fac",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_4b92971009474e6bb9d624b33b2e77fa",
-        "op": "variable.read",
-        "inputs": {
-          "name": "document"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "document"
-      },
-      {
-        "id": "program_6df96aeda7384b72b2169b1510e47875",
-        "op": "value.literal",
-        "inputs": {
-          "value": "boss"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 1452,
-          "web_y": 1452,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "boss"
-      },
-      {
-        "id": "program_63605077a9a8424b9b3a0c150e06bf3c",
-        "op": "collection.unpack_tuple",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "item:0": "any",
-            "item:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "item_count": 2
-      },
-      {
-        "id": "program_56d8b78f2e6548c0ba447c031464ae8b",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_332c3a5f0a634646a94d508054d5a031",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "_"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "_"
-      },
-      {
-        "id": "program_f184d68de31241108d900b8271492763",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set boss"
-      },
-      {
-        "id": "program_d83d42aad2e34d80b792391712883931",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 438,
-          "web_y": 438,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "SpiderBossEncounter",
-        "argument_count": 2
-      },
-      {
-        "id": "program_749ab19d0ecb4bfc9a59b5c432f193f5",
-        "op": "variable.read",
-        "inputs": {
-          "name": "SpiderBossEncounter"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 1716,
-          "web_y": 1716,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "SpiderBossEncounter"
-      },
-      {
-        "id": "program_d53efea1cc1c40e58da71a7c046f342c",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 2640,
-          "web_y": 2640,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_ea1597724f7145138ec6cafd4f347aca",
-        "op": "property.read",
-        "inputs": {
-          "property": "game"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get game"
-      },
-      {
-        "id": "program_a3f19d56d83f4ecd809e061eec5ef99c",
-        "op": "property.read",
-        "inputs": {
-          "property": "puzzles"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 852,
-          "web_y": 852,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get puzzles"
-      },
-      {
-        "id": "program_9a65cd3167504fac86b4bde15b0090d7",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 1980,
-          "web_y": 1980,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_6ac10a33064f4a65b25fb1ecf7e76cb0",
-        "op": "property.reference",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "boss"
-      },
-      {
-        "id": "program_5f7aed77f2614376af74aff3b3ebebfe",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 1320,
-          "web_y": 1320,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_421dd4f06c2f41cbbcdbe0a0ccfde443",
-        "op": "function.return",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any",
-            "argument:3": "any",
-            "argument:4": "any",
-            "argument:5": "any",
-            "argument:6": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "PuzzleLevel",
-        "argument_count": 7
-      },
-      {
-        "id": "program_9be12ed01d2f41e1aeee921f70c10844",
-        "op": "variable.read",
-        "inputs": {
-          "name": "PuzzleLevel"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 2112,
-          "web_y": 2112,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "PuzzleLevel"
-      },
-      {
-        "id": "program_a75fcbe4364d401999b6e75031412015",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 994,
-          "web_y": 994,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_8bf8d9432e264d50a067f1b60a65a28c",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 1848,
-          "web_y": 1848,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_aa59502d883a4bca9fa4bc111ced4a09",
-        "op": "value.literal",
-        "inputs": {
-          "value": "name"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 2376,
-          "web_y": 2376,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "name"
-      },
-      {
-        "id": "program_8a75c0a92df145b8993c93c527b0c5e4",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 710,
-          "web_y": 710,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_6eea44425acd4b4685498ecd18c87f97",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 1584,
-          "web_y": 1584,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_574fdc5396c04fc59136f62f4d538b2d",
-        "op": "value.literal",
-        "inputs": {
-          "value": "left"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 1056,
-          "web_y": 1056,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "left"
-      },
-      {
-        "id": "program_885011c9e0ea41fd9dc79ced1904a9e4",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 568,
-          "web_y": 568,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_a331c612d63f4fe5ad269eaef30c27a8",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 2244,
-          "web_y": 2244,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_1d7ecedf8cd54132a46cfb2b90b3232a",
-        "op": "value.literal",
-        "inputs": {
-          "value": "right"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "right"
-      },
-      {
-        "id": "program_4058424b257e469f86f20739793cd05b",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_50df89c33fe141018e5e9d4a73954e2f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_507798533dd24a35b7f77500388bf4cb",
-        "op": "value.literal",
-        "inputs": {
-          "value": "floor"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "floor"
-      },
-      {
-        "id": "program_1712b60d86874f79ac98d14746cde715",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "tuple",
-        "argument_count": 1
-      },
-      {
-        "id": "program_de70bd265e6d4df2be5a26dad5a321f1",
-        "op": "variable.read",
-        "inputs": {
-          "name": "tuple"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 2904,
-          "web_y": 2904,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "tuple"
-      },
-      {
-        "id": "program_c4259cb3176f47f98755b04ee0b3c2cc",
-        "op": "collection.index",
-        "inputs": {},
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "collection": "any",
-            "index": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Collections",
-        "editor": {
-          "x": 300,
-          "y": 1136,
-          "web_y": 1136,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_d72c5c9cdb984635bbea9b50eed40f55",
-        "op": "variable.read",
-        "inputs": {
-          "name": "data"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 2772,
-          "web_y": 2772,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "data"
-      },
-      {
-        "id": "program_d381ce437b874049a8329965cbd61739",
-        "op": "value.literal",
-        "inputs": {
-          "value": "checkpoint"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 2508,
-          "web_y": 2508,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "checkpoint"
-      },
-      {
-        "id": "program_5972865b74d946f0b6f0f86ff32756ac",
-        "op": "value.literal",
-        "inputs": {
-          "value": "moss"
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "string"
-          },
-          "outputs": {
-            "value": "string"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 1188,
-          "web_y": 1188,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "moss"
-      },
-      {
-        "id": "program_07cccdc816fe476bb2e7c398fc178b1b",
-        "op": "value.literal",
-        "inputs": {
-          "value": null
-        },
-        "scope": "build",
-        "interface": {
-          "inputs": {
-            "value": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Value"
-      },
-      {
-        "id": "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-        "op": "function.define",
-        "inputs": {
-          "name": "player_in_acid"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "default:0": "any",
-            "default:1": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 2100,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "player in acid",
-        "body_scope": "player_in_acid",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "player",
-            "floor",
-            "left",
-            "right"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 2,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_b2a7d9c9f5af4a76a03b9d74cd6451de",
-        "op": "value.literal",
-        "inputs": {
-          "value": 1950
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "1950"
-      },
-      {
-        "id": "program_d9b71eac1fba4cb98bc3da11cc1890d6",
-        "op": "value.literal",
-        "inputs": {
-          "value": 2160
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "2160"
-      },
-      {
-        "id": "program_826c5fa772c541ca89e4ec75cc250e87",
-        "op": "function.return",
-        "inputs": {},
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_901055e9c456447d90ff5558d04943cf",
-        "op": "logic.and",
-        "inputs": {},
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "operand:0": "any",
-            "operand:1": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "category": "Logic",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "operand_count": 2
-      },
-      {
-        "id": "program_175c4e90039b411f93ff0541630689d9",
-        "op": "logic.compare",
-        "inputs": {},
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "a": "any",
-            "operand:0": "any",
-            "operand:1": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "category": "Logic",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "comparisons": [
-          "less",
-          "less"
-        ],
-        "operand_count": 2
-      },
-      {
-        "id": "program_c0986bf8f13948ae8a3e25c08ec0d204",
-        "op": "variable.read",
-        "inputs": {
-          "name": "left"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "left"
-      },
-      {
-        "id": "program_9c988a0aac0c406d8108285d6ebc7859",
-        "op": "property.read",
-        "inputs": {
-          "property": "x"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get x"
-      },
-      {
-        "id": "program_55d48594ab09444bbde2a98297cc503c",
-        "op": "variable.read",
-        "inputs": {
-          "name": "player"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "player"
-      },
-      {
-        "id": "program_fcb05851ab2949f287b3ac5a8974cf9f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "right"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "right"
-      },
-      {
-        "id": "program_5e7d6f801d3241fc89a246478a77810d",
-        "op": "logic.compare",
-        "inputs": {},
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "a": "any",
-            "operand:0": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "category": "Logic",
-        "editor": {
-          "x": 600,
-          "y": 164,
-          "web_y": 164,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "comparisons": [
-          "less"
-        ],
-        "operand_count": 1
-      },
-      {
-        "id": "program_ee63ddb82af04fd38d288faaebbf73d8",
-        "op": "property.read",
-        "inputs": {
-          "property": "y"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get y"
-      },
-      {
-        "id": "program_e416d9546a9f4992bae6827aadcbe2ee",
-        "op": "variable.read",
-        "inputs": {
-          "name": "player"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "player"
-      },
-      {
-        "id": "program_c251c7dff6e7449d8622ca3ff041800e",
-        "op": "math.subtract",
-        "inputs": {},
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "a": "any",
-            "b": "any"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Mathematics",
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Subtract"
-      },
-      {
-        "id": "program_35ab318a33b0463e926b6c0fc76cc532",
-        "op": "variable.read",
-        "inputs": {
-          "name": "floor"
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "floor"
-      },
-      {
-        "id": "program_11ea3a27a31b4a789d04cf773acd2fbb",
-        "op": "value.literal",
-        "inputs": {
-          "value": 0.8
-        },
-        "scope": "player_in_acid",
-        "interface": {
-          "inputs": {
-            "value": "number"
-          },
-          "outputs": {
-            "value": "number"
-          }
-        },
-        "category": "Values",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "0.8"
-      },
-      {
-        "id": "program_c34bb30e66ca4b11ab28ceb9d52dd404",
-        "op": "function.define",
-        "inputs": {
-          "name": "update"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 2400,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update",
-        "body_scope": "update",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "game",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_3e606d23756c4981bfcef46c2d80221f",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_3e10f4ab09d148349f742ebe01226e87",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call update",
-        "argument_count": 1
-      },
-      {
-        "id": "program_c49cee4c4f6c45cbace4fe0d84e1152c",
-        "op": "property.read",
-        "inputs": {
-          "property": "update"
-        },
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get update"
-      },
-      {
-        "id": "program_c74a51dafa21489091a4b302253f1e79",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_a855faf1f70b419187358b60794ddb8f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_ecdddd517e9f46a9aa9ec8b19c1fa6fb",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      },
-      {
-        "id": "program_0a3afb259361493292e1f6480d810db1",
-        "op": "function.define",
-        "inputs": {
-          "name": "locked"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 2700,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "locked",
-        "body_scope": "locked",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_3686f865d8f3448690b07b1ca31bd1e5",
-        "op": "function.return",
-        "inputs": {},
-        "scope": "locked",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_28d51940c44b4758b58802ec448d314d",
-        "op": "property.read",
-        "inputs": {
-          "property": "locked"
-        },
-        "scope": "locked",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get locked"
-      },
-      {
-        "id": "program_1562fd0c3fb246cb9b67ba5732ae2aa6",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "locked",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_8c29be11391d4b53b32c6abc791d631d",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "locked",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_04fa2258169f4f269478bde544a2014d",
-        "op": "function.define",
-        "inputs": {
-          "name": "reset"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 3000,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "reset",
-        "body_scope": "reset",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "game"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_bba61088c96c49c183a24abcd2b5e006",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 600,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set timeline"
-      },
-      {
-        "id": "program_3de015c4af8248f9a2b46d286e6fcb88",
-        "op": "variable.read",
-        "inputs": {
-          "name": "PRESENT"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "PRESENT"
-      },
-      {
-        "id": "program_40eef3eaf12444f6a7fa0a39ae3df528",
-        "op": "property.reference",
-        "inputs": {
-          "property": "timeline"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "timeline"
-      },
-      {
-        "id": "program_7cf611774460463e852f21f679da7790",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_ec739ffc91644df5bcd6d58379185236",
-        "op": "control.for_each",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "target": "any",
-            "collection": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 900,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_dca4de31be3f4a0d81dccf725fb92da2",
-        "op": "variable.reference",
-        "inputs": {
-          "name": "block"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "block"
-      },
-      {
-        "id": "program_7e57c9e5e8414ab8b5edbb644d6d564f",
-        "op": "property.read",
-        "inputs": {
-          "property": "blocks"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get blocks"
-      },
-      {
-        "id": "program_ef0ab11368904c378f21831bbf9cf4b0",
-        "op": "property.read",
-        "inputs": {
-          "property": "puzzles"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 710,
-          "web_y": 710,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get puzzles"
-      },
-      {
-        "id": "program_3d78a22881554e8fa5e455ad22514de5",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_65b69c5732f14e4bbbfa56fe3364359b",
-        "op": "variable.assign",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "target:0": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 1200,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "target_count": 1,
-        "name": "Set enabled"
-      },
-      {
-        "id": "program_424a2d1e66024d98b7423315cdea9d45",
-        "op": "logic.compare",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "a": "any",
-            "operand:0": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "category": "Logic",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "comparisons": [
-          "contains_item"
-        ],
-        "operand_count": 1
-      },
-      {
-        "id": "program_55d305a9c2a94f3d999f149f291321be",
-        "op": "property.read",
-        "inputs": {
-          "property": "timeline"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 284,
-          "web_y": 284,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get timeline"
-      },
-      {
-        "id": "program_6e9c0d53c6fc485d8a59004409c00022",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_390916bcf70143d2afe1787a937c158f",
-        "op": "property.read",
-        "inputs": {
-          "property": "timelines"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get timelines"
-      },
-      {
-        "id": "program_40f64b990e324c7f8e4390da00cfde2d",
-        "op": "variable.read",
-        "inputs": {
-          "name": "block"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "block"
-      },
-      {
-        "id": "program_849043f6e76a440bb6a1ee9ad87a520a",
-        "op": "property.reference",
-        "inputs": {
-          "property": "enabled"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "boolean"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 568,
-          "web_y": 568,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "enabled"
-      },
-      {
-        "id": "program_239ede51554046a4bf94f06988108cd3",
-        "op": "variable.read",
-        "inputs": {
-          "name": "block"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "block"
-      },
-      {
-        "id": "program_01688fcde70844ebb2af68d808ba04c2",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_108023394bf845efbbf004b9df012afd",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "function": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call reset",
-        "argument_count": 0
-      },
-      {
-        "id": "program_7bbf21eba75044d9b95a72e7b3d10ab4",
-        "op": "property.read",
-        "inputs": {
-          "property": "reset"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get reset"
-      },
-      {
-        "id": "program_83dff2ed7182419688481cef12448a3f",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 426,
-          "web_y": 426,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_480928fdfcaf4439b083f3ced1eaf548",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "reset",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_b6cca598ea1c4fc4b49b7464af0b5694",
-        "op": "function.define",
-        "inputs": {
-          "name": "draw_background"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 3300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "draw background",
-        "body_scope": "draw_background",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "game",
-            "canvas"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_df60f096ea984a3daef3c74f08dd8c56",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7eaab82fd27a48d59651946a42de43f4",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call draw background",
-        "argument_count": 1
-      },
-      {
-        "id": "program_c01f798f6eb24676bd6d03ff171a70cc",
-        "op": "property.read",
-        "inputs": {
-          "property": "draw_background"
-        },
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get draw background"
-      },
-      {
-        "id": "program_d0b72042947c484eb37218024da3c4ad",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_8e6a03eda82e4548a3eeb2cdf87d5fae",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_5422dd28ca794f6b84efd0098c6260be",
-        "op": "variable.read",
-        "inputs": {
-          "name": "canvas"
-        },
-        "scope": "draw_background",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "canvas"
-      },
-      {
-        "id": "program_70619c8598fd432a958a9ed851dd6af8",
-        "op": "function.define",
-        "inputs": {
-          "name": "draw_overlay"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 3600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "draw overlay",
-        "body_scope": "draw_overlay",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "scene",
-            "game",
-            "canvas"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_b0e1ed34a7fa41d5b99722f6ac1ed9d0",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_4ec4f174e53e42e78a8b8a7af38a35c4",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call draw overlay",
-        "argument_count": 1
-      },
-      {
-        "id": "program_119aa4771bdd4332b08275d64f155566",
-        "op": "property.read",
-        "inputs": {
-          "property": "draw_overlay"
-        },
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get draw overlay"
-      },
-      {
-        "id": "program_e32155a5ca1f4abcb818b8583cce764a",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_9da62f66466a449594ddb158e59e1219",
-        "op": "variable.read",
-        "inputs": {
-          "name": "scene"
-        },
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "scene"
-      },
-      {
-        "id": "program_bcce6086a60543dbb18db6bd6e04850b",
-        "op": "variable.read",
-        "inputs": {
-          "name": "canvas"
-        },
-        "scope": "draw_overlay",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "canvas"
-      },
-      {
-        "id": "program_835e5aa2462a4c4d839f35e2071a8286",
-        "op": "function.define",
-        "inputs": {
-          "name": "update_game"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 3900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update game",
-        "body_scope": "update_game",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "game",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_bc55bdd1804549beb197050b9c263b7a",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7573323d71174f89bbed6377971bf55b",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call update",
-        "argument_count": 2
-      },
-      {
-        "id": "program_dc38e701913b416da313c11d4ffe4970",
-        "op": "property.read",
-        "inputs": {
-          "property": "update"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get update"
-      },
-      {
-        "id": "program_312e09c332e041fd9b8acc44e36e7cb3",
-        "op": "property.read",
-        "inputs": {
-          "property": "dungeon"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get dungeon"
-      },
-      {
-        "id": "program_a2ea9f20b8224438b7ac56968367850f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_cd9041874edc43408569ac9037e15dfd",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_8b581be7c39042f6b079d79c6690927e",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update_game",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      },
-      {
-        "id": "program_81c2b5e590cb4371b3d9e2033ca8d233",
-        "op": "function.define",
-        "inputs": {
-          "name": "update_camera"
-        },
-        "scope": "",
-        "interface": {
-          "inputs": {
-            "name": "string",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "body": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 4200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "update camera",
-        "body_scope": "update_camera",
-        "decorator_count": 0,
-        "parameters": {
-          "positional_only": [],
-          "positional": [
-            "game",
-            "camera",
-            "delta_time"
-          ],
-          "keyword_only": [],
-          "variadic": null,
-          "keywords": null
-        },
-        "default_count": 0,
-        "keyword_default_count": 0
-      },
-      {
-        "id": "program_c5f21cd8ea0f4d9f96980eb99394818d",
-        "op": "control.if",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "condition": "boolean",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "then": "execution",
-            "else": "execution",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1200,
-          "y": 164,
-          "web_y": 164,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_457f7620d1c24d4d959c2de5df06f520",
-        "op": "property.read",
-        "inputs": {
-          "property": "active"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 900,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get active"
-      },
-      {
-        "id": "program_0a3f994cbe5e46199a955d17ffad96de",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_e832fc9a570c414984b1d470b5866f79",
-        "op": "property.read",
-        "inputs": {
-          "property": "dungeon"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 328,
-          "web_y": 328,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get dungeon"
-      },
-      {
-        "id": "program_36bbcdc771e94021ab91696a805f4eac",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 132,
-          "web_y": 132,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_10365fd709df4369b6fb2f83f64ef1de",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1500,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_0a8694b108c64a2da59e89c1e7de057e",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 1200,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "Call update camera",
-        "argument_count": 2
-      },
-      {
-        "id": "program_6e7a3e4f0a5c41b88efe859c42b3d18a",
-        "op": "property.read",
-        "inputs": {
-          "property": "update_camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 900,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get update camera"
-      },
-      {
-        "id": "program_b3ba85d18f944f1f850aca781a99090c",
-        "op": "property.read",
-        "inputs": {
-          "property": "boss"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 600,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get boss"
-      },
-      {
-        "id": "program_8e9c95c4747946e1b3e4d2bd27675871",
-        "op": "property.read",
-        "inputs": {
-          "property": "dungeon"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "property": "string",
-            "object": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Properties",
-        "editor": {
-          "x": 300,
-          "y": 186,
-          "web_y": 186,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "Get dungeon"
-      },
-      {
-        "id": "program_714df39c536c4f269f5b1f0688600b8c",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 396,
-          "web_y": 396,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_1245f0e124184ba899c6071e2f74a676",
-        "op": "variable.read",
-        "inputs": {
-          "name": "camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "camera"
-      },
-      {
-        "id": "program_f33dcdacbd9b43108f9b0f33001e1597",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 792,
-          "web_y": 792,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      },
-      {
-        "id": "program_905d342a1f434f659b9dd0b9ab93ac71",
-        "op": "capability.import",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Engine capabilities",
-        "editor": {
-          "x": 1500,
-          "y": 142,
-          "web_y": 142,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "module": "engine.helpers",
-        "relative_level": 0,
-        "bindings": [
-          {
-            "name": "follow_camera",
-            "alias": null
-          }
-        ]
-      },
-      {
-        "id": "program_ef3f26601cfc4f70a964cb9214be6455",
-        "op": "control.evaluate",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "value": "any",
-            "exec": "execution"
-          },
-          "outputs": {
-            "value": "any",
-            "exec": "execution"
-          }
-        },
-        "category": "Control flow",
-        "editor": {
-          "x": 1800,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "program_7c485f3f46e24609aaab2264d36c63ed",
-        "op": "function.invoke",
-        "inputs": {},
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "function": "any",
-            "argument:0": "any",
-            "argument:1": "any",
-            "argument:2": "any"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Functions",
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "keyword_names": [],
-        "name": "follow camera",
-        "argument_count": 3
-      },
-      {
-        "id": "program_fcdd937c6dd8457798ddd12827a5c7ea",
-        "op": "variable.read",
-        "inputs": {
-          "name": "follow_camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 924,
-          "web_y": 924,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "follow camera"
-      },
-      {
-        "id": "program_8ec08795818c46f3bc55957f3eede08f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "game"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 528,
-          "web_y": 528,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "game"
-      },
-      {
-        "id": "program_f0c0384d25fb47ed9c89e47d3de5535f",
-        "op": "variable.read",
-        "inputs": {
-          "name": "camera"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 660,
-          "web_y": 660,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "camera"
-      },
-      {
-        "id": "program_5ff394fc81c241a0bc76482eb0fa9ef0",
-        "op": "variable.read",
-        "inputs": {
-          "name": "delta_time"
-        },
-        "scope": "update_camera",
-        "interface": {
-          "inputs": {
-            "name": "string"
-          },
-          "outputs": {
-            "value": "any"
-          }
-        },
-        "category": "Variables",
-        "editor": {
-          "x": 0,
-          "y": 264,
-          "web_y": 264,
-          "native_layout": true,
-          "web_layout": true
-        },
-        "name": "delta time"
-      }
-    ],
-    "links": [
-      {
-        "from": [
-          "program_83bf8a06014a4e7b909894557fb17ed7",
-          "value"
-        ],
-        "to": [
-          "program_796626015f164e63a7800d601efe448f",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_674bd811f354416e99afd39d082ecbed",
-          "body"
-        ],
-        "to": [
-          "program_796626015f164e63a7800d601efe448f",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_796626015f164e63a7800d601efe448f",
-          "exec"
-        ],
-        "to": [
-          "program_f5e12c7122d34aeeaa763f243f509bd7",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_f5e12c7122d34aeeaa763f243f509bd7",
-          "exec"
-        ],
-        "to": [
-          "program_afe6863dc6194491896a8459f7a2d005",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_afe6863dc6194491896a8459f7a2d005",
-          "exec"
-        ],
-        "to": [
-          "program_3bb9f3b798584856999cb0c4263e8583",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_3bb9f3b798584856999cb0c4263e8583",
-          "exec"
-        ],
-        "to": [
-          "program_759fd9ef1f624be18a42a594618984ec",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_fb4b646b174c4616a4e6bf1695258eeb",
-          "value"
-        ],
-        "to": [
-          "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_30ab523a6e514c189a32b519a61f6fac",
-          "value"
-        ],
-        "to": [
-          "program_707fb1a798bd4d6eb9fa544ef540e420",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_707fb1a798bd4d6eb9fa544ef540e420",
-          "value"
-        ],
-        "to": [
-          "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_4b92971009474e6bb9d624b33b2e77fa",
-          "value"
-        ],
-        "to": [
-          "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_6df96aeda7384b72b2169b1510e47875",
-          "value"
-        ],
-        "to": [
-          "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_ebad250bd82b4eec9e46c2cf000eb7cb",
-          "value"
-        ],
-        "to": [
-          "program_a19de61e728344128ad5c7cf2f6a2715",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_56d8b78f2e6548c0ba447c031464ae8b",
-          "value"
-        ],
-        "to": [
-          "program_63605077a9a8424b9b3a0c150e06bf3c",
-          "item:0"
-        ]
-      },
-      {
-        "from": [
-          "program_332c3a5f0a634646a94d508054d5a031",
-          "value"
-        ],
-        "to": [
-          "program_63605077a9a8424b9b3a0c150e06bf3c",
-          "item:1"
-        ]
-      },
-      {
-        "from": [
-          "program_63605077a9a8424b9b3a0c150e06bf3c",
-          "value"
-        ],
-        "to": [
-          "program_a19de61e728344128ad5c7cf2f6a2715",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_78cac4efbf7c4b499ea3c4bf57be369f",
-          "body"
-        ],
-        "to": [
-          "program_a19de61e728344128ad5c7cf2f6a2715",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_749ab19d0ecb4bfc9a59b5c432f193f5",
-          "value"
-        ],
-        "to": [
-          "program_d83d42aad2e34d80b792391712883931",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_d53efea1cc1c40e58da71a7c046f342c",
-          "value"
-        ],
-        "to": [
-          "program_d83d42aad2e34d80b792391712883931",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_9a65cd3167504fac86b4bde15b0090d7",
-          "value"
-        ],
-        "to": [
-          "program_a3f19d56d83f4ecd809e061eec5ef99c",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_a3f19d56d83f4ecd809e061eec5ef99c",
-          "value"
-        ],
-        "to": [
-          "program_ea1597724f7145138ec6cafd4f347aca",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_ea1597724f7145138ec6cafd4f347aca",
-          "value"
-        ],
-        "to": [
-          "program_d83d42aad2e34d80b792391712883931",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_d83d42aad2e34d80b792391712883931",
-          "value"
-        ],
-        "to": [
-          "program_f184d68de31241108d900b8271492763",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_5f7aed77f2614376af74aff3b3ebebfe",
-          "value"
-        ],
-        "to": [
-          "program_6ac10a33064f4a65b25fb1ecf7e76cb0",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_6ac10a33064f4a65b25fb1ecf7e76cb0",
-          "value"
-        ],
-        "to": [
-          "program_f184d68de31241108d900b8271492763",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_a19de61e728344128ad5c7cf2f6a2715",
-          "exec"
-        ],
-        "to": [
-          "program_f184d68de31241108d900b8271492763",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_9be12ed01d2f41e1aeee921f70c10844",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_8bf8d9432e264d50a067f1b60a65a28c",
-          "value"
-        ],
-        "to": [
-          "program_a75fcbe4364d401999b6e75031412015",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_aa59502d883a4bca9fa4bc111ced4a09",
-          "value"
-        ],
-        "to": [
-          "program_a75fcbe4364d401999b6e75031412015",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_a75fcbe4364d401999b6e75031412015",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_6eea44425acd4b4685498ecd18c87f97",
-          "value"
-        ],
-        "to": [
-          "program_8a75c0a92df145b8993c93c527b0c5e4",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_574fdc5396c04fc59136f62f4d538b2d",
-          "value"
-        ],
-        "to": [
-          "program_8a75c0a92df145b8993c93c527b0c5e4",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_8a75c0a92df145b8993c93c527b0c5e4",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_a331c612d63f4fe5ad269eaef30c27a8",
-          "value"
-        ],
-        "to": [
-          "program_885011c9e0ea41fd9dc79ced1904a9e4",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_1d7ecedf8cd54132a46cfb2b90b3232a",
-          "value"
-        ],
-        "to": [
-          "program_885011c9e0ea41fd9dc79ced1904a9e4",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_885011c9e0ea41fd9dc79ced1904a9e4",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_50df89c33fe141018e5e9d4a73954e2f",
-          "value"
-        ],
-        "to": [
-          "program_4058424b257e469f86f20739793cd05b",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_507798533dd24a35b7f77500388bf4cb",
-          "value"
-        ],
-        "to": [
-          "program_4058424b257e469f86f20739793cd05b",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_4058424b257e469f86f20739793cd05b",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:3"
-        ]
-      },
-      {
-        "from": [
-          "program_de70bd265e6d4df2be5a26dad5a321f1",
-          "value"
-        ],
-        "to": [
-          "program_1712b60d86874f79ac98d14746cde715",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_d72c5c9cdb984635bbea9b50eed40f55",
-          "value"
-        ],
-        "to": [
-          "program_c4259cb3176f47f98755b04ee0b3c2cc",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_d381ce437b874049a8329965cbd61739",
-          "value"
-        ],
-        "to": [
-          "program_c4259cb3176f47f98755b04ee0b3c2cc",
-          "index"
-        ]
-      },
-      {
-        "from": [
-          "program_c4259cb3176f47f98755b04ee0b3c2cc",
-          "value"
-        ],
-        "to": [
-          "program_1712b60d86874f79ac98d14746cde715",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_1712b60d86874f79ac98d14746cde715",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:4"
-        ]
-      },
-      {
-        "from": [
-          "program_5972865b74d946f0b6f0f86ff32756ac",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:5"
-        ]
-      },
-      {
-        "from": [
-          "program_07cccdc816fe476bb2e7c398fc178b1b",
-          "value"
-        ],
-        "to": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "argument:6"
-        ]
-      },
-      {
-        "from": [
-          "program_6ceab5b6a0d14aa7ac75a32973ee659e",
-          "value"
-        ],
-        "to": [
-          "program_421dd4f06c2f41cbbcdbe0a0ccfde443",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_f184d68de31241108d900b8271492763",
-          "exec"
-        ],
-        "to": [
-          "program_421dd4f06c2f41cbbcdbe0a0ccfde443",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_759fd9ef1f624be18a42a594618984ec",
-          "exec"
-        ],
-        "to": [
-          "program_78cac4efbf7c4b499ea3c4bf57be369f",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_b2a7d9c9f5af4a76a03b9d74cd6451de",
-          "value"
-        ],
-        "to": [
-          "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-          "default:0"
-        ]
-      },
-      {
-        "from": [
-          "program_d9b71eac1fba4cb98bc3da11cc1890d6",
-          "value"
-        ],
-        "to": [
-          "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-          "default:1"
-        ]
-      },
-      {
-        "from": [
-          "program_c0986bf8f13948ae8a3e25c08ec0d204",
-          "value"
-        ],
-        "to": [
-          "program_175c4e90039b411f93ff0541630689d9",
-          "a"
-        ]
-      },
-      {
-        "from": [
-          "program_55d48594ab09444bbde2a98297cc503c",
-          "value"
-        ],
-        "to": [
-          "program_9c988a0aac0c406d8108285d6ebc7859",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_9c988a0aac0c406d8108285d6ebc7859",
-          "value"
-        ],
-        "to": [
-          "program_175c4e90039b411f93ff0541630689d9",
-          "operand:0"
-        ]
-      },
-      {
-        "from": [
-          "program_fcb05851ab2949f287b3ac5a8974cf9f",
-          "value"
-        ],
-        "to": [
-          "program_175c4e90039b411f93ff0541630689d9",
-          "operand:1"
-        ]
-      },
-      {
-        "from": [
-          "program_175c4e90039b411f93ff0541630689d9",
-          "value"
-        ],
-        "to": [
-          "program_901055e9c456447d90ff5558d04943cf",
-          "operand:0"
-        ]
-      },
-      {
-        "from": [
-          "program_e416d9546a9f4992bae6827aadcbe2ee",
-          "value"
-        ],
-        "to": [
-          "program_ee63ddb82af04fd38d288faaebbf73d8",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_ee63ddb82af04fd38d288faaebbf73d8",
-          "value"
-        ],
-        "to": [
-          "program_5e7d6f801d3241fc89a246478a77810d",
-          "a"
-        ]
-      },
-      {
-        "from": [
-          "program_35ab318a33b0463e926b6c0fc76cc532",
-          "value"
-        ],
-        "to": [
-          "program_c251c7dff6e7449d8622ca3ff041800e",
-          "a"
-        ]
-      },
-      {
-        "from": [
-          "program_11ea3a27a31b4a789d04cf773acd2fbb",
-          "value"
-        ],
-        "to": [
-          "program_c251c7dff6e7449d8622ca3ff041800e",
-          "b"
-        ]
-      },
-      {
-        "from": [
-          "program_c251c7dff6e7449d8622ca3ff041800e",
-          "value"
-        ],
-        "to": [
-          "program_5e7d6f801d3241fc89a246478a77810d",
-          "operand:0"
-        ]
-      },
-      {
-        "from": [
-          "program_5e7d6f801d3241fc89a246478a77810d",
-          "value"
-        ],
-        "to": [
-          "program_901055e9c456447d90ff5558d04943cf",
-          "operand:1"
-        ]
-      },
-      {
-        "from": [
-          "program_901055e9c456447d90ff5558d04943cf",
-          "value"
-        ],
-        "to": [
-          "program_826c5fa772c541ca89e4ec75cc250e87",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-          "body"
-        ],
-        "to": [
-          "program_826c5fa772c541ca89e4ec75cc250e87",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_78cac4efbf7c4b499ea3c4bf57be369f",
-          "exec"
-        ],
-        "to": [
-          "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_a855faf1f70b419187358b60794ddb8f",
-          "value"
-        ],
-        "to": [
-          "program_c74a51dafa21489091a4b302253f1e79",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_c74a51dafa21489091a4b302253f1e79",
-          "value"
-        ],
-        "to": [
-          "program_c49cee4c4f6c45cbace4fe0d84e1152c",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_c49cee4c4f6c45cbace4fe0d84e1152c",
-          "value"
-        ],
-        "to": [
-          "program_3e10f4ab09d148349f742ebe01226e87",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_ecdddd517e9f46a9aa9ec8b19c1fa6fb",
-          "value"
-        ],
-        "to": [
-          "program_3e10f4ab09d148349f742ebe01226e87",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_3e10f4ab09d148349f742ebe01226e87",
-          "value"
-        ],
-        "to": [
-          "program_3e606d23756c4981bfcef46c2d80221f",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_c34bb30e66ca4b11ab28ceb9d52dd404",
-          "body"
-        ],
-        "to": [
-          "program_3e606d23756c4981bfcef46c2d80221f",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-          "exec"
-        ],
-        "to": [
-          "program_c34bb30e66ca4b11ab28ceb9d52dd404",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_8c29be11391d4b53b32c6abc791d631d",
-          "value"
-        ],
-        "to": [
-          "program_1562fd0c3fb246cb9b67ba5732ae2aa6",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_1562fd0c3fb246cb9b67ba5732ae2aa6",
-          "value"
-        ],
-        "to": [
-          "program_28d51940c44b4758b58802ec448d314d",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_28d51940c44b4758b58802ec448d314d",
-          "value"
-        ],
-        "to": [
-          "program_3686f865d8f3448690b07b1ca31bd1e5",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_0a3afb259361493292e1f6480d810db1",
-          "body"
-        ],
-        "to": [
-          "program_3686f865d8f3448690b07b1ca31bd1e5",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_c34bb30e66ca4b11ab28ceb9d52dd404",
-          "exec"
-        ],
-        "to": [
-          "program_0a3afb259361493292e1f6480d810db1",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_3de015c4af8248f9a2b46d286e6fcb88",
-          "value"
-        ],
-        "to": [
-          "program_bba61088c96c49c183a24abcd2b5e006",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_7cf611774460463e852f21f679da7790",
-          "value"
-        ],
-        "to": [
-          "program_40eef3eaf12444f6a7fa0a39ae3df528",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_40eef3eaf12444f6a7fa0a39ae3df528",
-          "value"
-        ],
-        "to": [
-          "program_bba61088c96c49c183a24abcd2b5e006",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_04fa2258169f4f269478bde544a2014d",
-          "body"
-        ],
-        "to": [
-          "program_bba61088c96c49c183a24abcd2b5e006",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_dca4de31be3f4a0d81dccf725fb92da2",
-          "value"
-        ],
-        "to": [
-          "program_ec739ffc91644df5bcd6d58379185236",
-          "target"
-        ]
-      },
-      {
-        "from": [
-          "program_3d78a22881554e8fa5e455ad22514de5",
-          "value"
-        ],
-        "to": [
-          "program_ef0ab11368904c378f21831bbf9cf4b0",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_ef0ab11368904c378f21831bbf9cf4b0",
-          "value"
-        ],
-        "to": [
-          "program_7e57c9e5e8414ab8b5edbb644d6d564f",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_7e57c9e5e8414ab8b5edbb644d6d564f",
-          "value"
-        ],
-        "to": [
-          "program_ec739ffc91644df5bcd6d58379185236",
-          "collection"
-        ]
-      },
-      {
-        "from": [
-          "program_6e9c0d53c6fc485d8a59004409c00022",
-          "value"
-        ],
-        "to": [
-          "program_55d305a9c2a94f3d999f149f291321be",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_55d305a9c2a94f3d999f149f291321be",
-          "value"
-        ],
-        "to": [
-          "program_424a2d1e66024d98b7423315cdea9d45",
-          "a"
-        ]
-      },
-      {
-        "from": [
-          "program_40f64b990e324c7f8e4390da00cfde2d",
-          "value"
-        ],
-        "to": [
-          "program_390916bcf70143d2afe1787a937c158f",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_390916bcf70143d2afe1787a937c158f",
-          "value"
-        ],
-        "to": [
-          "program_424a2d1e66024d98b7423315cdea9d45",
-          "operand:0"
-        ]
-      },
-      {
-        "from": [
-          "program_424a2d1e66024d98b7423315cdea9d45",
-          "value"
-        ],
-        "to": [
-          "program_65b69c5732f14e4bbbfa56fe3364359b",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_239ede51554046a4bf94f06988108cd3",
-          "value"
-        ],
-        "to": [
-          "program_849043f6e76a440bb6a1ee9ad87a520a",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_849043f6e76a440bb6a1ee9ad87a520a",
-          "value"
-        ],
-        "to": [
-          "program_65b69c5732f14e4bbbfa56fe3364359b",
-          "target:0"
-        ]
-      },
-      {
-        "from": [
-          "program_ec739ffc91644df5bcd6d58379185236",
-          "body"
-        ],
-        "to": [
-          "program_65b69c5732f14e4bbbfa56fe3364359b",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_bba61088c96c49c183a24abcd2b5e006",
-          "exec"
-        ],
-        "to": [
-          "program_ec739ffc91644df5bcd6d58379185236",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_480928fdfcaf4439b083f3ced1eaf548",
-          "value"
-        ],
-        "to": [
-          "program_83dff2ed7182419688481cef12448a3f",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_83dff2ed7182419688481cef12448a3f",
-          "value"
-        ],
-        "to": [
-          "program_7bbf21eba75044d9b95a72e7b3d10ab4",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_7bbf21eba75044d9b95a72e7b3d10ab4",
-          "value"
-        ],
-        "to": [
-          "program_108023394bf845efbbf004b9df012afd",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_108023394bf845efbbf004b9df012afd",
-          "value"
-        ],
-        "to": [
-          "program_01688fcde70844ebb2af68d808ba04c2",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_ec739ffc91644df5bcd6d58379185236",
-          "exec"
-        ],
-        "to": [
-          "program_01688fcde70844ebb2af68d808ba04c2",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_0a3afb259361493292e1f6480d810db1",
-          "exec"
-        ],
-        "to": [
-          "program_04fa2258169f4f269478bde544a2014d",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_8e6a03eda82e4548a3eeb2cdf87d5fae",
-          "value"
-        ],
-        "to": [
-          "program_d0b72042947c484eb37218024da3c4ad",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_d0b72042947c484eb37218024da3c4ad",
-          "value"
-        ],
-        "to": [
-          "program_c01f798f6eb24676bd6d03ff171a70cc",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_c01f798f6eb24676bd6d03ff171a70cc",
-          "value"
-        ],
-        "to": [
-          "program_7eaab82fd27a48d59651946a42de43f4",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_5422dd28ca794f6b84efd0098c6260be",
-          "value"
-        ],
-        "to": [
-          "program_7eaab82fd27a48d59651946a42de43f4",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_7eaab82fd27a48d59651946a42de43f4",
-          "value"
-        ],
-        "to": [
-          "program_df60f096ea984a3daef3c74f08dd8c56",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_b6cca598ea1c4fc4b49b7464af0b5694",
-          "body"
-        ],
-        "to": [
-          "program_df60f096ea984a3daef3c74f08dd8c56",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_04fa2258169f4f269478bde544a2014d",
-          "exec"
-        ],
-        "to": [
-          "program_b6cca598ea1c4fc4b49b7464af0b5694",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_9da62f66466a449594ddb158e59e1219",
-          "value"
-        ],
-        "to": [
-          "program_e32155a5ca1f4abcb818b8583cce764a",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_e32155a5ca1f4abcb818b8583cce764a",
-          "value"
-        ],
-        "to": [
-          "program_119aa4771bdd4332b08275d64f155566",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_119aa4771bdd4332b08275d64f155566",
-          "value"
-        ],
-        "to": [
-          "program_4ec4f174e53e42e78a8b8a7af38a35c4",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_bcce6086a60543dbb18db6bd6e04850b",
-          "value"
-        ],
-        "to": [
-          "program_4ec4f174e53e42e78a8b8a7af38a35c4",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_4ec4f174e53e42e78a8b8a7af38a35c4",
-          "value"
-        ],
-        "to": [
-          "program_b0e1ed34a7fa41d5b99722f6ac1ed9d0",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_70619c8598fd432a958a9ed851dd6af8",
-          "body"
-        ],
-        "to": [
-          "program_b0e1ed34a7fa41d5b99722f6ac1ed9d0",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_b6cca598ea1c4fc4b49b7464af0b5694",
-          "exec"
-        ],
-        "to": [
-          "program_70619c8598fd432a958a9ed851dd6af8",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_a2ea9f20b8224438b7ac56968367850f",
-          "value"
-        ],
-        "to": [
-          "program_312e09c332e041fd9b8acc44e36e7cb3",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_312e09c332e041fd9b8acc44e36e7cb3",
-          "value"
-        ],
-        "to": [
-          "program_dc38e701913b416da313c11d4ffe4970",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_dc38e701913b416da313c11d4ffe4970",
-          "value"
-        ],
-        "to": [
-          "program_7573323d71174f89bbed6377971bf55b",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_cd9041874edc43408569ac9037e15dfd",
-          "value"
-        ],
-        "to": [
-          "program_7573323d71174f89bbed6377971bf55b",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_8b581be7c39042f6b079d79c6690927e",
-          "value"
-        ],
-        "to": [
-          "program_7573323d71174f89bbed6377971bf55b",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_7573323d71174f89bbed6377971bf55b",
-          "value"
-        ],
-        "to": [
-          "program_bc55bdd1804549beb197050b9c263b7a",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_835e5aa2462a4c4d839f35e2071a8286",
-          "body"
-        ],
-        "to": [
-          "program_bc55bdd1804549beb197050b9c263b7a",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_70619c8598fd432a958a9ed851dd6af8",
-          "exec"
-        ],
-        "to": [
-          "program_835e5aa2462a4c4d839f35e2071a8286",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_36bbcdc771e94021ab91696a805f4eac",
-          "value"
-        ],
-        "to": [
-          "program_e832fc9a570c414984b1d470b5866f79",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_e832fc9a570c414984b1d470b5866f79",
-          "value"
-        ],
-        "to": [
-          "program_0a3f994cbe5e46199a955d17ffad96de",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_0a3f994cbe5e46199a955d17ffad96de",
-          "value"
-        ],
-        "to": [
-          "program_457f7620d1c24d4d959c2de5df06f520",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_457f7620d1c24d4d959c2de5df06f520",
-          "value"
-        ],
-        "to": [
-          "program_c5f21cd8ea0f4d9f96980eb99394818d",
-          "condition"
-        ]
-      },
-      {
-        "from": [
-          "program_714df39c536c4f269f5b1f0688600b8c",
-          "value"
-        ],
-        "to": [
-          "program_8e9c95c4747946e1b3e4d2bd27675871",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_8e9c95c4747946e1b3e4d2bd27675871",
-          "value"
-        ],
-        "to": [
-          "program_b3ba85d18f944f1f850aca781a99090c",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_b3ba85d18f944f1f850aca781a99090c",
-          "value"
-        ],
-        "to": [
-          "program_6e7a3e4f0a5c41b88efe859c42b3d18a",
-          "object"
-        ]
-      },
-      {
-        "from": [
-          "program_6e7a3e4f0a5c41b88efe859c42b3d18a",
-          "value"
-        ],
-        "to": [
-          "program_0a8694b108c64a2da59e89c1e7de057e",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_1245f0e124184ba899c6071e2f74a676",
-          "value"
-        ],
-        "to": [
-          "program_0a8694b108c64a2da59e89c1e7de057e",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_f33dcdacbd9b43108f9b0f33001e1597",
-          "value"
-        ],
-        "to": [
-          "program_0a8694b108c64a2da59e89c1e7de057e",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_0a8694b108c64a2da59e89c1e7de057e",
-          "value"
-        ],
-        "to": [
-          "program_10365fd709df4369b6fb2f83f64ef1de",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_c5f21cd8ea0f4d9f96980eb99394818d",
-          "then"
-        ],
-        "to": [
-          "program_10365fd709df4369b6fb2f83f64ef1de",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_c5f21cd8ea0f4d9f96980eb99394818d",
-          "else"
-        ],
-        "to": [
-          "program_905d342a1f434f659b9dd0b9ab93ac71",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_fcdd937c6dd8457798ddd12827a5c7ea",
-          "value"
-        ],
-        "to": [
-          "program_7c485f3f46e24609aaab2264d36c63ed",
-          "function"
-        ]
-      },
-      {
-        "from": [
-          "program_8ec08795818c46f3bc55957f3eede08f",
-          "value"
-        ],
-        "to": [
-          "program_7c485f3f46e24609aaab2264d36c63ed",
-          "argument:0"
-        ]
-      },
-      {
-        "from": [
-          "program_f0c0384d25fb47ed9c89e47d3de5535f",
-          "value"
-        ],
-        "to": [
-          "program_7c485f3f46e24609aaab2264d36c63ed",
-          "argument:1"
-        ]
-      },
-      {
-        "from": [
-          "program_5ff394fc81c241a0bc76482eb0fa9ef0",
-          "value"
-        ],
-        "to": [
-          "program_7c485f3f46e24609aaab2264d36c63ed",
-          "argument:2"
-        ]
-      },
-      {
-        "from": [
-          "program_7c485f3f46e24609aaab2264d36c63ed",
-          "value"
-        ],
-        "to": [
-          "program_ef3f26601cfc4f70a964cb9214be6455",
-          "value"
-        ]
-      },
-      {
-        "from": [
-          "program_905d342a1f434f659b9dd0b9ab93ac71",
-          "exec"
-        ],
-        "to": [
-          "program_ef3f26601cfc4f70a964cb9214be6455",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_81c2b5e590cb4371b3d9e2033ca8d233",
-          "body"
-        ],
-        "to": [
-          "program_c5f21cd8ea0f4d9f96980eb99394818d",
-          "exec"
-        ]
-      },
-      {
-        "from": [
-          "program_835e5aa2462a4c4d839f35e2071a8286",
-          "exec"
-        ],
-        "to": [
-          "program_81c2b5e590cb4371b3d9e2033ca8d233",
-          "exec"
-        ]
-      }
-    ],
-    "groups": {
-      "build": "program_78cac4efbf7c4b499ea3c4bf57be369f",
-      "player_in_acid": "program_f78ec72f1fc340f09c4f4d16f31ba87d",
-      "update": "program_c34bb30e66ca4b11ab28ceb9d52dd404",
-      "locked": "program_0a3afb259361493292e1f6480d810db1",
-      "reset": "program_04fa2258169f4f269478bde544a2014d",
-      "draw_background": "program_b6cca598ea1c4fc4b49b7464af0b5694",
-      "draw_overlay": "program_70619c8598fd432a958a9ed851dd6af8",
-      "update_game": "program_835e5aa2462a4c4d839f35e2071a8286",
-      "update_camera": "program_81c2b5e590cb4371b3d9e2033ca8d233"
-    },
-    "views": {},
-    "editor": {
-      "readable_views": 2
-    }
-  },
   "graph": {
     "version": 1,
     "nodes": [
@@ -146566,5 +141303,2925 @@
   },
   "editor": {
     "active_group": "build"
+  },
+  "imports": [
+    {
+      "module": "math"
+    },
+    {
+      "module": "engine.helpers",
+      "names": [
+        "PAST",
+        "PRESENT",
+        "BOTH"
+      ]
+    },
+    {
+      "module": "engine.mechanics",
+      "names": [
+        "Dialogue"
+      ]
+    }
+  ],
+  "functions": {
+    "build": {
+      "parameters": [
+        "scene",
+        "document"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 274,
+              "web_y": 274,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 1106,
+              "web_y": 1106,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 974,
+              "web_y": 974,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "world",
+            "op": "entity.get",
+            "name": "World",
+            "inputs": {
+              "property": "puzzles"
+            },
+            "editor": {
+              "x": 300,
+              "y": 284,
+              "web_y": 284,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "document",
+            "op": "function.parameter",
+            "name": "Document",
+            "inputs": {
+              "name": "document"
+            },
+            "editor": {
+              "x": 0,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "load_room_factory",
+            "op": "function.reference",
+            "name": "Load room factory",
+            "inputs": {
+              "module": "editor.level_data",
+              "name": "load_level"
+            },
+            "editor": {
+              "x": 0,
+              "y": 548,
+              "web_y": 548,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "load_room_args",
+            "op": "collection.pack",
+            "name": "Load room args",
+            "inputs": {
+              "2": "boss"
+            },
+            "editor": {
+              "x": 600,
+              "y": 962,
+              "web_y": 962,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 3,
+            "output_type": "array"
+          },
+          {
+            "id": "load_room",
+            "op": "function.invoke",
+            "name": "Load room",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "save_loaded",
+            "op": "local.set",
+            "name": "Save loaded",
+            "inputs": {
+              "name": "loaded"
+            },
+            "editor": {
+              "x": 1200,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "local_loaded",
+            "op": "local.get",
+            "name": "Local loaded",
+            "inputs": {
+              "name": "loaded"
+            },
+            "editor": {
+              "x": 0,
+              "y": 690,
+              "web_y": 690,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "data",
+            "op": "array.get",
+            "name": "Data",
+            "inputs": {
+              "index": 0
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "puzzles",
+            "op": "entity.get",
+            "name": "Puzzles",
+            "inputs": {
+              "property": "puzzles"
+            },
+            "editor": {
+              "x": 300,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "game",
+            "op": "entity.get",
+            "name": "Game",
+            "inputs": {
+              "property": "game"
+            },
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_factory",
+            "op": "function.reference",
+            "name": "Boss factory",
+            "inputs": {
+              "module": "levels.level8",
+              "name": "SpiderBossEncounter"
+            },
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_args",
+            "op": "collection.pack",
+            "name": "Boss args",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 2,
+            "output_type": "array"
+          },
+          {
+            "id": "boss",
+            "op": "function.invoke",
+            "name": "Boss",
+            "inputs": {},
+            "editor": {
+              "x": 1500,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "remember_boss",
+            "op": "entity.set",
+            "name": "Remember boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 1800,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "key_checkpoint",
+            "op": "dictionary.get",
+            "name": "Key checkpoint",
+            "inputs": {
+              "key": "checkpoint",
+              "default": null
+            },
+            "editor": {
+              "x": 600,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "spawn_x",
+            "op": "array.get",
+            "name": "Spawn x",
+            "inputs": {
+              "index": 0
+            },
+            "editor": {
+              "x": 900,
+              "y": 328,
+              "web_y": 328,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "spawn_y",
+            "op": "array.get",
+            "name": "Spawn y",
+            "inputs": {
+              "index": 1
+            },
+            "editor": {
+              "x": 900,
+              "y": 470,
+              "web_y": 470,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "spawn",
+            "op": "collection.pack",
+            "name": "Spawn",
+            "inputs": {},
+            "editor": {
+              "x": 1200,
+              "y": 164,
+              "web_y": 164,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 2,
+            "output_type": "array",
+            "container": "tuple"
+          },
+          {
+            "id": "key_name",
+            "op": "dictionary.get",
+            "name": "Key name",
+            "inputs": {
+              "key": "name",
+              "default": null
+            },
+            "editor": {
+              "x": 600,
+              "y": 634,
+              "web_y": 634,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "key_left",
+            "op": "dictionary.get",
+            "name": "Key left",
+            "inputs": {
+              "key": "left",
+              "default": null
+            },
+            "editor": {
+              "x": 600,
+              "y": 470,
+              "web_y": 470,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "key_right",
+            "op": "dictionary.get",
+            "name": "Key right",
+            "inputs": {
+              "key": "right",
+              "default": null
+            },
+            "editor": {
+              "x": 600,
+              "y": 798,
+              "web_y": 798,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "key_floor",
+            "op": "dictionary.get",
+            "name": "Key floor",
+            "inputs": {
+              "key": "floor",
+              "default": null
+            },
+            "editor": {
+              "x": 600,
+              "y": 306,
+              "web_y": 306,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "no_exit_y",
+            "op": "local.get",
+            "name": "No exit y",
+            "inputs": {
+              "name": "none"
+            },
+            "editor": {
+              "x": 0,
+              "y": 832,
+              "web_y": 832,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "level_factory",
+            "op": "function.reference",
+            "name": "Level factory",
+            "inputs": {
+              "module": "engine.mechanics",
+              "name": "PuzzleLevel"
+            },
+            "editor": {
+              "x": 0,
+              "y": 406,
+              "web_y": 406,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "level_args",
+            "op": "collection.pack",
+            "name": "Level args",
+            "inputs": {
+              "5": "moss"
+            },
+            "editor": {
+              "x": 1500,
+              "y": 186,
+              "web_y": 186,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 7,
+            "output_type": "array"
+          },
+          {
+            "id": "level",
+            "op": "function.invoke",
+            "name": "Level",
+            "inputs": {},
+            "editor": {
+              "x": 2100,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "return",
+            "op": "function.return",
+            "name": "Return",
+            "inputs": {},
+            "editor": {
+              "x": 2400,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "world",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "world",
+              "value"
+            ],
+            "to": [
+              "load_room_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "document",
+              "value"
+            ],
+            "to": [
+              "load_room_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "load_room_factory",
+              "value"
+            ],
+            "to": [
+              "load_room",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "load_room_args",
+              "value"
+            ],
+            "to": [
+              "load_room",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "load_room",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "load_room",
+              "value"
+            ],
+            "to": [
+              "save_loaded",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "load_room",
+              "exec"
+            ],
+            "to": [
+              "save_loaded",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "local_loaded",
+              "value"
+            ],
+            "to": [
+              "data",
+              "array"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "puzzles",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "puzzles",
+              "value"
+            ],
+            "to": [
+              "game",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "game",
+              "value"
+            ],
+            "to": [
+              "boss_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "boss_factory",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "boss_args",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "save_loaded",
+              "exec"
+            ],
+            "to": [
+              "boss",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "remember_boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "remember_boss",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "exec"
+            ],
+            "to": [
+              "remember_boss",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "data",
+              "value"
+            ],
+            "to": [
+              "key_checkpoint",
+              "dictionary"
+            ]
+          },
+          {
+            "from": [
+              "key_checkpoint",
+              "value"
+            ],
+            "to": [
+              "spawn_x",
+              "array"
+            ]
+          },
+          {
+            "from": [
+              "key_checkpoint",
+              "value"
+            ],
+            "to": [
+              "spawn_y",
+              "array"
+            ]
+          },
+          {
+            "from": [
+              "spawn_x",
+              "value"
+            ],
+            "to": [
+              "spawn",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "spawn_y",
+              "value"
+            ],
+            "to": [
+              "spawn",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "data",
+              "value"
+            ],
+            "to": [
+              "key_name",
+              "dictionary"
+            ]
+          },
+          {
+            "from": [
+              "data",
+              "value"
+            ],
+            "to": [
+              "key_left",
+              "dictionary"
+            ]
+          },
+          {
+            "from": [
+              "data",
+              "value"
+            ],
+            "to": [
+              "key_right",
+              "dictionary"
+            ]
+          },
+          {
+            "from": [
+              "data",
+              "value"
+            ],
+            "to": [
+              "key_floor",
+              "dictionary"
+            ]
+          },
+          {
+            "from": [
+              "key_name",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "key_left",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "key_right",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "2"
+            ]
+          },
+          {
+            "from": [
+              "key_floor",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "3"
+            ]
+          },
+          {
+            "from": [
+              "spawn",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "4"
+            ]
+          },
+          {
+            "from": [
+              "no_exit_y",
+              "value"
+            ],
+            "to": [
+              "level_args",
+              "6"
+            ]
+          },
+          {
+            "from": [
+              "level_factory",
+              "value"
+            ],
+            "to": [
+              "level",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "level_args",
+              "value"
+            ],
+            "to": [
+              "level",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "remember_boss",
+              "exec"
+            ],
+            "to": [
+              "level",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "level",
+              "value"
+            ],
+            "to": [
+              "return",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "level",
+              "exec"
+            ],
+            "to": [
+              "return",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function"
+    },
+    "player_in_acid": {
+      "parameters": [
+        "player",
+        "floor",
+        "left",
+        "right"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 660,
+              "web_y": 660,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "player",
+            "op": "function.parameter",
+            "name": "Player",
+            "inputs": {
+              "name": "player"
+            },
+            "editor": {
+              "x": 0,
+              "y": 396,
+              "web_y": 396,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "x",
+            "op": "entity.get",
+            "name": "X",
+            "inputs": {
+              "property": "x"
+            },
+            "editor": {
+              "x": 300,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "left",
+            "op": "function.parameter",
+            "name": "Left",
+            "inputs": {
+              "name": "left"
+            },
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "after_left",
+            "op": "logic.greater",
+            "name": "After left",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "right",
+            "op": "function.parameter",
+            "name": "Right",
+            "inputs": {
+              "name": "right"
+            },
+            "editor": {
+              "x": 0,
+              "y": 528,
+              "web_y": 528,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "x_before_right",
+            "op": "logic.less",
+            "name": "X before right",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "before_right",
+            "op": "logic.and",
+            "name": "Before right",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "y",
+            "op": "entity.get",
+            "name": "Y",
+            "inputs": {
+              "property": "y"
+            },
+            "editor": {
+              "x": 300,
+              "y": 284,
+              "web_y": 284,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "floor",
+            "op": "function.parameter",
+            "name": "Floor",
+            "inputs": {
+              "name": "floor"
+            },
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "acid_surface",
+            "op": "math.subtract",
+            "name": "Acid surface",
+            "inputs": {
+              "b": 0.8
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "y_below_floor",
+            "op": "logic.less",
+            "name": "Y below floor",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 284,
+              "web_y": 284,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "below_floor",
+            "op": "logic.and",
+            "name": "Below floor",
+            "inputs": {},
+            "editor": {
+              "x": 1200,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "return",
+            "op": "function.return",
+            "name": "Return",
+            "inputs": {},
+            "editor": {
+              "x": 1500,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "player",
+              "value"
+            ],
+            "to": [
+              "x",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "x",
+              "value"
+            ],
+            "to": [
+              "after_left",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "left",
+              "value"
+            ],
+            "to": [
+              "after_left",
+              "b"
+            ]
+          },
+          {
+            "from": [
+              "x",
+              "value"
+            ],
+            "to": [
+              "x_before_right",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "right",
+              "value"
+            ],
+            "to": [
+              "x_before_right",
+              "b"
+            ]
+          },
+          {
+            "from": [
+              "after_left",
+              "value"
+            ],
+            "to": [
+              "before_right",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "x_before_right",
+              "value"
+            ],
+            "to": [
+              "before_right",
+              "b"
+            ]
+          },
+          {
+            "from": [
+              "player",
+              "value"
+            ],
+            "to": [
+              "y",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "floor",
+              "value"
+            ],
+            "to": [
+              "acid_surface",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "y",
+              "value"
+            ],
+            "to": [
+              "y_below_floor",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "acid_surface",
+              "value"
+            ],
+            "to": [
+              "y_below_floor",
+              "b"
+            ]
+          },
+          {
+            "from": [
+              "before_right",
+              "value"
+            ],
+            "to": [
+              "below_floor",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "y_below_floor",
+              "value"
+            ],
+            "to": [
+              "below_floor",
+              "b"
+            ]
+          },
+          {
+            "from": [
+              "below_floor",
+              "value"
+            ],
+            "to": [
+              "return",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "return",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function",
+      "defaults": {
+        "left": 1950,
+        "right": 2160
+      }
+    },
+    "update": {
+      "parameters": [
+        "scene",
+        "game",
+        "delta_time"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 396,
+              "web_y": 396,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "delta_time",
+            "op": "function.parameter",
+            "name": "Delta time",
+            "inputs": {
+              "name": "delta_time"
+            },
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "call",
+            "op": "function.invoke",
+            "name": "Call",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "parameters": {
+              "delta_time": "any"
+            }
+          },
+          {
+            "id": "encounter_method",
+            "op": "function.method",
+            "name": "Encounter update",
+            "inputs": {
+              "name": "update"
+            },
+            "editor": {}
+          },
+          {
+            "id": "arguments",
+            "op": "collection.pack",
+            "arity": 1,
+            "output_type": "array",
+            "inputs": {},
+            "editor": {}
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "call",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "encounter_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "encounter_method",
+              "value"
+            ],
+            "to": [
+              "call",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "arguments",
+              "value"
+            ],
+            "to": [
+              "call",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "delta_time",
+              "value"
+            ],
+            "to": [
+              "arguments",
+              "0"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function"
+    },
+    "draw_background": {
+      "parameters": [
+        "scene",
+        "game",
+        "canvas"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.draw",
+            "name": "Draw",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "call",
+            "op": "function.invoke",
+            "name": "Call",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "parameters": {}
+          },
+          {
+            "id": "encounter_method",
+            "op": "function.method",
+            "name": "Encounter draw background",
+            "inputs": {
+              "name": "draw_background"
+            },
+            "editor": {}
+          },
+          {
+            "id": "arguments",
+            "op": "collection.pack",
+            "arity": 1,
+            "output_type": "array",
+            "inputs": {},
+            "editor": {}
+          },
+          {
+            "id": "canvas",
+            "op": "function.parameter",
+            "inputs": {
+              "name": "canvas"
+            },
+            "editor": {}
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "call",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "encounter_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "encounter_method",
+              "value"
+            ],
+            "to": [
+              "call",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "arguments",
+              "value"
+            ],
+            "to": [
+              "call",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "canvas",
+              "value"
+            ],
+            "to": [
+              "arguments",
+              "0"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "draw"
+    },
+    "draw_overlay": {
+      "parameters": [
+        "scene",
+        "game",
+        "canvas"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.draw",
+            "name": "Draw",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "call",
+            "op": "function.invoke",
+            "name": "Call",
+            "inputs": {},
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "parameters": {}
+          },
+          {
+            "id": "encounter_method",
+            "op": "function.method",
+            "name": "Encounter draw overlay",
+            "inputs": {
+              "name": "draw_overlay"
+            },
+            "editor": {}
+          },
+          {
+            "id": "arguments",
+            "op": "collection.pack",
+            "arity": 1,
+            "output_type": "array",
+            "inputs": {},
+            "editor": {}
+          },
+          {
+            "id": "canvas",
+            "op": "function.parameter",
+            "inputs": {
+              "name": "canvas"
+            },
+            "editor": {}
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "call",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "encounter_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "encounter_method",
+              "value"
+            ],
+            "to": [
+              "call",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "arguments",
+              "value"
+            ],
+            "to": [
+              "call",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "canvas",
+              "value"
+            ],
+            "to": [
+              "arguments",
+              "0"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "draw"
+    },
+    "locked": {
+      "parameters": [
+        "scene"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_locked",
+            "op": "entity.get",
+            "name": "Boss locked",
+            "inputs": {
+              "property": "locked"
+            },
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "return",
+            "op": "function.return",
+            "name": "Return",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "boss_locked",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "boss_locked",
+              "value"
+            ],
+            "to": [
+              "return",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "return",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function"
+    },
+    "reset": {
+      "parameters": [
+        "scene",
+        "game"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 396,
+              "web_y": 396,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "function.parameter",
+            "name": "Scene",
+            "inputs": {
+              "name": "scene"
+            },
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "set_timeline",
+            "op": "entity.set",
+            "name": "Set timeline",
+            "inputs": {
+              "property": "timeline",
+              "value": "moss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "world",
+            "op": "entity.get",
+            "name": "World",
+            "inputs": {
+              "property": "puzzles"
+            },
+            "editor": {
+              "x": 300,
+              "y": 328,
+              "web_y": 328,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "world_blocks",
+            "op": "entity.get",
+            "name": "World blocks",
+            "inputs": {
+              "property": "blocks"
+            },
+            "editor": {
+              "x": 600,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "blocks",
+            "op": "control.for_each",
+            "name": "Blocks",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "eras",
+            "op": "entity.get",
+            "name": "Eras",
+            "inputs": {
+              "property": "timelines"
+            },
+            "editor": {
+              "x": 1200,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "present",
+            "op": "logic.contains",
+            "name": "Present",
+            "inputs": {
+              "b": "moss"
+            },
+            "editor": {
+              "x": 1500,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "enabled",
+            "op": "entity.set",
+            "name": "Enabled",
+            "inputs": {
+              "property": "enabled"
+            },
+            "editor": {
+              "x": 1800,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "reset_boss_method",
+            "op": "function.method",
+            "name": "Reset boss method",
+            "inputs": {
+              "name": "reset"
+            },
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "reset_boss_args",
+            "op": "collection.pack",
+            "name": "Reset boss args",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 0,
+            "output_type": "array"
+          },
+          {
+            "id": "reset_boss",
+            "op": "function.invoke",
+            "name": "Reset boss",
+            "inputs": {},
+            "editor": {
+              "x": 1200,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "set_timeline",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "set_timeline",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "world",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "world",
+              "value"
+            ],
+            "to": [
+              "world_blocks",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "world_blocks",
+              "value"
+            ],
+            "to": [
+              "blocks",
+              "collection"
+            ]
+          },
+          {
+            "from": [
+              "set_timeline",
+              "exec"
+            ],
+            "to": [
+              "blocks",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "blocks",
+              "item"
+            ],
+            "to": [
+              "eras",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "eras",
+              "value"
+            ],
+            "to": [
+              "present",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "blocks",
+              "item"
+            ],
+            "to": [
+              "enabled",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "present",
+              "value"
+            ],
+            "to": [
+              "enabled",
+              "value"
+            ]
+          },
+          {
+            "from": [
+              "blocks",
+              "body"
+            ],
+            "to": [
+              "enabled",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "reset_boss_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "reset_boss_method",
+              "value"
+            ],
+            "to": [
+              "reset_boss",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "reset_boss_args",
+              "value"
+            ],
+            "to": [
+              "reset_boss",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "blocks",
+              "exec"
+            ],
+            "to": [
+              "reset_boss",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function"
+    },
+    "update_game": {
+      "parameters": [
+        "game",
+        "delta_time"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 396,
+              "web_y": 396,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "game",
+            "op": "function.parameter",
+            "name": "Game",
+            "inputs": {
+              "name": "game"
+            },
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "entity.get",
+            "name": "Scene",
+            "inputs": {
+              "property": "dungeon"
+            },
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "delta_time",
+            "op": "function.parameter",
+            "name": "Delta time",
+            "inputs": {
+              "name": "delta_time"
+            },
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "update_scene_method",
+            "op": "function.method",
+            "name": "Update scene method",
+            "inputs": {
+              "name": "update"
+            },
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "update_scene_args",
+            "op": "collection.pack",
+            "name": "Update scene args",
+            "inputs": {},
+            "editor": {
+              "x": 300,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 2,
+            "output_type": "array"
+          },
+          {
+            "id": "update_scene",
+            "op": "function.invoke",
+            "name": "Update scene",
+            "inputs": {},
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "game",
+              "value"
+            ],
+            "to": [
+              "scene",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "update_scene_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "game",
+              "value"
+            ],
+            "to": [
+              "update_scene_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "delta_time",
+              "value"
+            ],
+            "to": [
+              "update_scene_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "update_scene_method",
+              "value"
+            ],
+            "to": [
+              "update_scene",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "update_scene_args",
+              "value"
+            ],
+            "to": [
+              "update_scene",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "update_scene",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      },
+      "event": "function"
+    },
+    "update_camera": {
+      "parameters": [
+        "game",
+        "camera",
+        "delta_time"
+      ],
+      "graph": {
+        "nodes": [
+          {
+            "id": "entry",
+            "op": "event.function",
+            "name": "Function",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 396,
+              "web_y": 396,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "self",
+            "op": "entity.self",
+            "name": "This entity",
+            "inputs": {},
+            "editor": {
+              "x": 0,
+              "y": 934,
+              "web_y": 934,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "game",
+            "op": "function.parameter",
+            "name": "Game",
+            "inputs": {
+              "name": "game"
+            },
+            "editor": {
+              "x": 0,
+              "y": 802,
+              "web_y": 802,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "scene",
+            "op": "entity.get",
+            "name": "Scene",
+            "inputs": {
+              "property": "dungeon"
+            },
+            "editor": {
+              "x": 300,
+              "y": 306,
+              "web_y": 306,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss",
+            "op": "entity.get",
+            "name": "Boss",
+            "inputs": {
+              "property": "boss"
+            },
+            "editor": {
+              "x": 600,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "active",
+            "op": "entity.get",
+            "name": "Active",
+            "inputs": {
+              "property": "active"
+            },
+            "editor": {
+              "x": 900,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_active",
+            "op": "control.if",
+            "name": "Boss active",
+            "inputs": {},
+            "editor": {
+              "x": 1200,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "camera",
+            "op": "function.parameter",
+            "name": "Camera",
+            "inputs": {
+              "name": "camera"
+            },
+            "editor": {
+              "x": 0,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "delta_time",
+            "op": "function.parameter",
+            "name": "Delta time",
+            "inputs": {
+              "name": "delta_time"
+            },
+            "editor": {
+              "x": 0,
+              "y": 264,
+              "web_y": 264,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_camera_method",
+            "op": "function.method",
+            "name": "Boss camera method",
+            "inputs": {
+              "name": "update_camera"
+            },
+            "editor": {
+              "x": 900,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "boss_camera_args",
+            "op": "collection.pack",
+            "name": "Boss camera args",
+            "inputs": {},
+            "editor": {
+              "x": 300,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 2,
+            "output_type": "array"
+          },
+          {
+            "id": "boss_camera",
+            "op": "function.invoke",
+            "name": "Boss camera",
+            "inputs": {},
+            "editor": {
+              "x": 1500,
+              "y": 0,
+              "web_y": 0,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "camera_follow",
+            "op": "function.parameter",
+            "name": "Camera follow",
+            "inputs": {
+              "name": "camera"
+            },
+            "editor": {
+              "x": 0,
+              "y": 132,
+              "web_y": 132,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "follow_dt",
+            "op": "function.parameter",
+            "name": "Follow dt",
+            "inputs": {
+              "name": "delta_time"
+            },
+            "editor": {
+              "x": 0,
+              "y": 528,
+              "web_y": 528,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "follow_factory",
+            "op": "function.reference",
+            "name": "Follow factory",
+            "inputs": {
+              "module": "engine.helpers",
+              "name": "follow_camera"
+            },
+            "editor": {
+              "x": 0,
+              "y": 660,
+              "web_y": 660,
+              "native_layout": true,
+              "web_layout": true
+            }
+          },
+          {
+            "id": "follow_args",
+            "op": "collection.pack",
+            "name": "Follow args",
+            "inputs": {},
+            "editor": {
+              "x": 300,
+              "y": 142,
+              "web_y": 142,
+              "native_layout": true,
+              "web_layout": true
+            },
+            "arity": 3,
+            "output_type": "array"
+          },
+          {
+            "id": "follow",
+            "op": "function.invoke",
+            "name": "Follow",
+            "inputs": {},
+            "editor": {
+              "x": 1500,
+              "y": 186,
+              "web_y": 186,
+              "native_layout": true,
+              "web_layout": true
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": [
+              "game",
+              "value"
+            ],
+            "to": [
+              "scene",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "scene",
+              "value"
+            ],
+            "to": [
+              "boss",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "active",
+              "entity"
+            ]
+          },
+          {
+            "from": [
+              "active",
+              "value"
+            ],
+            "to": [
+              "boss_active",
+              "condition"
+            ]
+          },
+          {
+            "from": [
+              "entry",
+              "exec"
+            ],
+            "to": [
+              "boss_active",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "boss",
+              "value"
+            ],
+            "to": [
+              "boss_camera_method",
+              "receiver"
+            ]
+          },
+          {
+            "from": [
+              "camera",
+              "value"
+            ],
+            "to": [
+              "boss_camera_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "delta_time",
+              "value"
+            ],
+            "to": [
+              "boss_camera_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "boss_camera_method",
+              "value"
+            ],
+            "to": [
+              "boss_camera",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "boss_camera_args",
+              "value"
+            ],
+            "to": [
+              "boss_camera",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "boss_active",
+              "then"
+            ],
+            "to": [
+              "boss_camera",
+              "exec"
+            ]
+          },
+          {
+            "from": [
+              "game",
+              "value"
+            ],
+            "to": [
+              "follow_args",
+              "0"
+            ]
+          },
+          {
+            "from": [
+              "camera_follow",
+              "value"
+            ],
+            "to": [
+              "follow_args",
+              "1"
+            ]
+          },
+          {
+            "from": [
+              "follow_dt",
+              "value"
+            ],
+            "to": [
+              "follow_args",
+              "2"
+            ]
+          },
+          {
+            "from": [
+              "follow_factory",
+              "value"
+            ],
+            "to": [
+              "follow",
+              "callback"
+            ]
+          },
+          {
+            "from": [
+              "follow_args",
+              "value"
+            ],
+            "to": [
+              "follow",
+              "arguments"
+            ]
+          },
+          {
+            "from": [
+              "boss_active",
+              "else"
+            ],
+            "to": [
+              "follow",
+              "exec"
+            ]
+          }
+        ],
+        "variables": {}
+      }
+    }
+  },
+  "authoring": {
+    "method": "manual",
+    "description": "First spider arena construction, acid query, reset, rendering and camera hooks."
   }
 }

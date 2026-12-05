@@ -372,6 +372,8 @@ class Editor:
         self.pg.key.start_text_input()
 
     def properties(self,node):
+        if self.ui:
+            self.ui.refresh_inspector();return
         if self.syntax():
             value=copy.deepcopy(node.get("fields",{}))
             if node["op"]=="literal":value={"value":node["value"]}
@@ -388,6 +390,8 @@ class Editor:
     def edit_object(self):
         record=self.selected_object()
         if not record:return
+        if self.ui:
+            self.ui.refresh_inspector();return
         def apply(text):
             value=json.loads(text);self.project.checkpoint();record.clear();record.update(value);self.rebuild()
         self.prompt("Instance properties (JSON)",json.dumps(record,ensure_ascii=False),apply,True)
@@ -553,6 +557,10 @@ class Editor:
                             elif node['op']=='cutscene.definition':
                                 self.stack.append((self.project,self.group,self.syntax_root))
                                 self.group='cutscene:'+node['id'];self.syntax_root=None;self.selected=None;self.arrange_nodes(False)
+                                sequence=node['implementation'].get('cutscene')
+                                if sequence:
+                                    self.group='cutscene:'+node['id']+':'+sequence['graph']
+                                    self.open_timeline(next(item for item in self.graph()['nodes'] if item['id']==sequence['timeline']))
                             elif node['op']=='story.reference':
                                 self.open_story_source(node)
                             elif node['op']=='timeline':self.open_timeline(node)
@@ -643,6 +651,13 @@ class Editor:
         if self.project.path.resolve()!=path.resolve():self.open_path(path)
         cutscene=source.get('cutscene') or source.get('source_cutscene')
         group=source.get('group') or source.get('source_group')
+        component,_,method=(group or '').partition('.')
+        if component in self.project.data.get('classes',{}) and method in self.project.data['classes'][component]['graphs']:
+            self.group='class:'+component+':'+method;self.syntax_root=None
+            self.selected=None;self.arrange_nodes(False);return
+        if group in self.project.data.get('functions',{}):
+            self.group='module:'+group;self.syntax_root=None
+            self.selected=None;self.arrange_nodes(False);return
         self.group='cutscene:'+cutscene if cutscene else 'logic'
         if cutscene:
             definition=next(node['implementation'] for node in self.project.data['graph']['nodes'] if node['id']==cutscene)

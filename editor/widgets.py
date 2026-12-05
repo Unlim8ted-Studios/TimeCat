@@ -2,6 +2,7 @@
 import json
 import io
 from editor.search import matches,object_matches
+from editor.inspector_fields import fields as inspector_fields, label as field_label, assign as assign_field
 from pathlib import Path
 
 
@@ -32,6 +33,9 @@ class Widgets:
         w,h=editor.screen.get_size();level=editor.project.level
         owner=editor.project if level else editor.world_owner or next((project for project,_,_ in reversed(editor.stack) if project.level),None)
         if owner:level=owner.level
+        if level:
+            from content.ids import ensure_object_ids
+            ensure_object_ids(level)
         panel_y=editor.toolbar_bottom+7
         stamp=(str(editor.project.path),w,h,tuple((record["id"],record.get("name"),record.get("type")) for record in (level or {}).get("objects",[])))
         if stamp!=self.panel_stamp or force:
@@ -59,7 +63,7 @@ class Widgets:
             self.object_search=keep(gui.elements.UITextEntryLine(pg.Rect(10,objects_y+28,editor.sidebar_width-20,27),self.manager))
             self.object_search.set_text(self.object_filter)
             records=[record for record in (level or {}).get('objects',[]) if object_matches(self.object_filter,record)]
-            labels=[record.get("name",record["id"])+" / "+record["type"] for record in records]
+            labels=[record.get("name",record["id"])+" / "+record.get("type","object") for record in records]
             self.object_labels={label:record['id'] for label,record in zip(labels,records)}
             self.objects=keep(gui.elements.UISelectionList(pg.Rect(8,objects_y+61,editor.sidebar_width-16,max(45,h-objects_y-223)),labels,self.manager))
             keep(gui.elements.UILabel(pg.Rect(10,h-155,editor.sidebar_width-20,23),"PLAYTEST",self.manager))
@@ -208,10 +212,11 @@ class Widgets:
             values=level_values(level_target)
         if node and node["op"]=="literal":values={"value":node["value"]}
         if node and not editor.syntax() and not record:
-            from content.graph import ports
+            from content.graph import ports,NODES
             fallback={"number":0,"boolean":False,"string":"","vector":[0,0],"color":[255,255,255],"geometry":[],"array":[],"dictionary":{}}
-            values={name:values.get(name,fallback.get(kind)) for name,kind in ports(node).items() if kind not in ("execution","entity")}
-            metadata={'timeline':{'name':'Timeline','duration':1,'restart_on_start':False},
+            defaults=NODES.get(node['op'],{}).get('defaults',{})
+            values={name:values.get(name,defaults.get(name,fallback.get(kind))) for name,kind in ports(node).items() if kind not in ("execution","entity")}
+            metadata={'timeline':{'name':'Timeline','duration':1,'restart_on_start':False,'autostart':False},
                       'timeline.event':{'name':'Event','time':0},
                       'timeline.interpolate':{'name':'Track','clamp':False,'shortest_path':True}}
             values={**{key:node.get(key,default) for key,default in metadata.get(node['op'],{}).items()},**values}
@@ -225,9 +230,9 @@ class Widgets:
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
             else:values={}
         top=0
-        for key,value in values.items():
+        for key,value in inspector_fields(values):
             if key in ("id","type","op"):continue
-            label=gui.elements.UILabel(pg.Rect(2,top,width-18,21),key.replace("_"," "),self.manager,container=scroll)
+            label=gui.elements.UILabel(pg.Rect(2,top,width-18,21),field_label(key),self.manager,container=scroll)
             if key=='route' and record is not None and isinstance(value,list):
                 entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),f'Edit route: {len(value)} points',self.manager,container=scroll)
                 self.inspector_actions[entry]=lambda:self.edit_route()
@@ -238,15 +243,16 @@ class Widgets:
             elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                 entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
             elif isinstance(value,bool):
-                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'On' if value else 'Off',self.manager,container=scroll);self.boolean_fields.add(entry)
+                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'[x]' if value else '[ ]',self.manager,container=scroll);self.boolean_fields.add(entry)
                 if value:entry.select()
             else:
                 entry=gui.elements.UITextEntryLine(pg.Rect(2,top+23,width-18,29),self.manager,container=scroll)
-                entry.set_text(json.dumps(value) if isinstance(value,(dict,list,tuple)) or value is None else str(value))
+                entry.set_text("" if value is None else "No items" if isinstance(value,(dict,list,tuple)) else str(value))
+                if isinstance(value,(dict,list,tuple)):entry.disable()
             self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,record,None if node and editor.nodes_visible else node)
             top+=61
         scroll.set_scrollable_area_dimensions((width-14,max(top,80)))
-        button=gui.elements.UIButton(pg.Rect(x,h-63,width,32),"Edit all properties…",self.manager)
+        button=gui.elements.UIButton(pg.Rect(x,h-63,width,32),"Properties are edited above",self.manager);button.disable()
         self.inspector_widgets.append(button);self.full_properties=button
         if editor.nodes_visible:
             world,area=editor.regions();node_width=world.right-area.right
@@ -256,18 +262,19 @@ class Widgets:
             self.inspector_widgets.append(title)
             fields=gui.elements.UIScrollingContainer(pg.Rect(area.right+5,area.y+35,node_width-10,max(35,area.h-40)),self.manager)
             self.inspector_widgets.append(fields);top=0
-            for key,value in node_values.items():
-                label=gui.elements.UILabel(pg.Rect(1,top,node_width-32,21),node.get('socket_labels',{}).get(key,key),self.manager,container=fields)
+            for key,value in inspector_fields(node_values):
+                label=gui.elements.UILabel(pg.Rect(1,top,node_width-32,21),node.get('socket_labels',{}).get(key,field_label(key)),self.manager,container=fields)
                 if key in ('timeline','exit_timeline') and value in ('lab','moss'):
                     entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
                 elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                     entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
                 elif isinstance(value,bool):
-                    entry=gui.elements.UIButton(pg.Rect(1,top+23,node_width-32,28),'On' if value else 'Off',self.manager,container=fields);self.boolean_fields.add(entry)
+                    entry=gui.elements.UIButton(pg.Rect(1,top+23,node_width-32,28),'[x]' if value else '[ ]',self.manager,container=fields);self.boolean_fields.add(entry)
                     if value:entry.select()
                 else:
                     entry=gui.elements.UITextEntryLine(pg.Rect(1,top+23,node_width-32,28),self.manager,container=fields)
-                    entry.set_text(json.dumps(value) if not isinstance(value,str) else value)
+                    entry.set_text("" if value is None else "No items" if isinstance(value,(dict,list,tuple)) else str(value))
+                    if isinstance(value,(dict,list,tuple)):entry.disable()
                 self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,None,node);top+=59
             self.output_type_menu=None
             if node:
@@ -350,20 +357,26 @@ class Widgets:
 
     def apply_field(self,event):
         key,original,record,node=self.field_actions[event.ui_element];text=event.text
-        value=json.loads(text) if isinstance(original,(dict,list,tuple,bool)) or original is None else float(text) if isinstance(original,(int,float)) else text
+        value=(None if not text.strip() else json.loads(text)) if isinstance(original,(dict,list,tuple,bool)) or original is None else float(text) if isinstance(original,(int,float)) else text
         if isinstance(original,int) and not isinstance(original,bool) and isinstance(value,float) and value.is_integer():value=int(value)
         owner=self.editor.world_owner if record is None and node is None and self.level_target else self.editor.project
         owner.checkpoint()
         if record is None and node is None and self.level_target:
             from editor.level_settings import apply
-            apply(self.level_target,{key:value});self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
-        elif record is not None:record[key]=value;self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
+            if isinstance(key,tuple):
+                import copy
+                from editor.level_settings import values
+                settings=copy.deepcopy(values(self.level_target));assign_field(settings,key,value)
+                apply(self.level_target,{key[0]:settings[key[0]]})
+            else:apply(self.level_target,{key:value})
+            self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
+        elif record is not None:assign_field(record,key,value);self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
         elif node["op"]=="literal":node["value"]=value
-        elif self.editor.syntax():node["fields"][key]=value
-        elif key in {'timeline':('name','duration','restart_on_start'),'timeline.event':('name','time'),'timeline.interpolate':('name','clamp','shortest_path')}.get(node['op'],()):node[key]=value
-        else:node.setdefault("inputs",{})[key]=value
+        elif self.editor.syntax():assign_field(node['fields'],key,value)
+        elif key in {'timeline':('name','duration','restart_on_start','autostart'),'timeline.event':('name','time'),'timeline.interpolate':('name','clamp','shortest_path')}.get(node['op'],()):node[key]=value
+        else:assign_field(node.setdefault("inputs",{}),key,value)
         if self.editor.timeline_panel and self.editor.group==self.editor.timeline_panel.path:self.editor.timeline_panel.changed()
-        self.editor.status="Edited "+key
+        self.editor.status="Edited "+field_label(key)
 
     def build_toolbar(self):
         """Project actions above viewport tools, matching the HTML workshop."""
@@ -490,19 +503,22 @@ class Widgets:
             apply_editor_checkpoint(editor.game,level['id'],editor.preview_timeline,spawn)
         editor.playing=True
     def values(self):
-        if self.editor.selected:self.editor.properties(self.editor.selected)
-        else:self.editor.edit_object()
+        self.refresh_inspector()
     def groups(self):
         if self.editor.syntax() or self.editor.program():self.palette("groups")
         else:
             choices=["graph"] if self.editor.project.level else list(self.editor.project.data.get("graphs",{}))
+            if self.editor.group.startswith('class:'):
+                choices=list(self.editor.project.data['classes'][self.editor.group.split(':')[1]]['graphs'])
+            elif self.editor.group.startswith('module:'):
+                choices=list(self.editor.project.data['functions'])
             if self.editor.group.startswith('cutscene:'):
                 identifier=self.editor.group.split(':')[1]
                 definition=next(node['implementation'] for node in self.editor.project.data['graph']['nodes'] if node['id']==identifier)
                 if definition.get('blueprint'):choices=list(definition['graphs'])
             if self.editor.group.startswith('library:'):
                 library=self.editor.project.data['libraries'][self.editor.group.split(':')[1]]
-                choices=list(library.get('functions',{}))
+                choices=[*library.get('functions',{}),*(name+'.'+method for name,definition in library.get('classes',{}).items() for method in definition['graphs'])]
             self.prompt("Open graph: "+', '.join(choices),choices[0] if choices else 'graph',lambda text:self.choose_group(text),False)
 
     def entity_helpers(self):
@@ -513,12 +529,22 @@ class Widgets:
             self.editor.group='library:'+name;self.editor.syntax_root=None;self.editor.pan=[20,20];self.editor.nodes_visible=True;self.refresh_panels(force=True)
         self.prompt('Open entity helper graph: '+', '.join(libraries),next(iter(libraries)),choose)
     def choose_group(self,name):
-        if not name.isidentifier():raise ValueError("Use an identifier for the event")
+        if not name.isidentifier() and not (self.editor.group.startswith('library:') and len(name.split('.'))==2 and all(part.isidentifier() for part in name.split('.'))):raise ValueError("Use an identifier for the event")
         editor=self.editor
-        if editor.group.startswith('library:'):
+        if editor.group.startswith('class:'):
+            component=editor.group.split(':')[1]
+            choices=editor.project.data['classes'][component]['graphs']
+            if name not in choices:raise ValueError('Choose one of: '+', '.join(choices))
+            editor.group='class:'+component+':'+name
+        elif editor.group.startswith('module:'):
+            if name not in editor.project.data['functions']:raise ValueError('Choose an existing level function')
+            editor.group='module:'+name
+        elif editor.group.startswith('library:'):
             library=editor.group.split(':')[1]
             functions=editor.project.data['libraries'][library].get('functions',{})
-            if name not in functions:raise ValueError('Choose one of: '+', '.join(functions))
+            classes=editor.project.data['libraries'][library].get('classes',{})
+            choices=[*functions,*(component+'.'+method for component,definition in classes.items() for method in definition['graphs'])]
+            if name not in choices:raise ValueError('Choose one of: '+', '.join(choices))
             editor.group='library:'+library+':'+name
         elif editor.group.startswith('cutscene:'):
             identifier=editor.group.split(':')[1]

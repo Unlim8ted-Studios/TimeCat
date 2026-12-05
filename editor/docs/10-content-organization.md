@@ -7,8 +7,9 @@ the canvas.
 
 ## Story and cutscenes
 
-Double-click a cutscene card to open its implementation. Open a class, then a
-named function or phase to work on its animation, camera, dialogue, or transitions.
+Converted cutscene cards open their timeline directly. Select a phase marker or
+animation track to edit its timing, then follow its connected nodes for camera,
+dialogue, movement and transitions. Graph groups contain supporting setup and drawing.
 The implementation is authoritative: edits are compiled into the game's existing
 classes, rather than stored as a disconnected diagram.
 
@@ -38,6 +39,9 @@ Artwork and entity-specific helper graphs are embedded in the owning entity file
 renderers and vector drawing; `UI/` contains input and game interface modules.
 `engine/softlock.py` handles conservative trap detection, while `engine/mechanics.py` owns the
 recovery sequence. `tools/tests/` contains verification only.
+`engine/entities.py` loads entity definitions from assets, and `engine/scenes.py`
+coordinates campaign scenes. The old root entity shim and empty level package
+are no longer needed; editable levels live in `assets/levels/`.
 
 Saves format JSON automatically. The softlock detector waits for repeated proof
 of a physical trap, considers both dates and reachable pressure plates, and

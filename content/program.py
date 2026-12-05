@@ -15,7 +15,7 @@ from content.ids import new_id
 BINARY={ast.Add:'add',ast.Sub:'subtract',ast.Mult:'multiply',ast.Div:'divide',ast.FloorDiv:'floor_divide',ast.Mod:'modulo',ast.Pow:'power',ast.BitOr:'bit_or'}
 COMPARE={ast.Eq:'equal',ast.NotEq:'not_equal',ast.Lt:'less',ast.LtE:'less_equal',ast.Gt:'greater',ast.GtE:'greater_equal',ast.Is:'is',ast.IsNot:'is_not',ast.In:'contains_item',ast.NotIn:'excludes_item'}
 UNARY={ast.USub:'negate',ast.UAdd:'positive',ast.Not:'not',ast.Invert:'invert'}
-CAPABILITIES={'engine','engine.collisions','engine.effects','engine.helpers','engine.mechanics','engine.particles','engine.rig','engine.scene_audio','engine.softlock','math','random','copy','types','entities','render','render.vector','helpers','vector','effects','rig','particles','collisions',
+CAPABILITIES={'engine.entities','engine.scenes','engine','engine.collisions','engine.effects','engine.helpers','engine.mechanics','engine.particles','engine.rig','engine.scene_audio','engine.softlock','math','random','copy','types','entities','render','render.vector','helpers','vector','effects','rig','particles','collisions',
     'scene_audio','mechanics','editor.entity_catalog','editor.level_data','levels','story_chase','story_distrust',
     'story_finale','story_art','timelapse','vents','rat_poses'}
 RESTRICTED_SYMBOLS={'exec','eval','compile','__import__','open','globals','locals','vars','input','breakpoint'}

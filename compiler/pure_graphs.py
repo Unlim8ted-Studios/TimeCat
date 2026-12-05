@@ -14,7 +14,7 @@ def share_expressions(body):
     def eligible(node):
         if isinstance(node,(ast.BinOp,ast.UnaryOp,ast.Compare,ast.IfExp)):return True
         if isinstance(node,ast.Call):
-            if isinstance(node.func,ast.Name) and node.func.id=='static_operation' and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value in ('collection.copy','collection.sorted','geometry.transform'):return False
+            if isinstance(node.func,ast.Name) and node.func.id=='static_operation' and node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value in ('collection.copy','collection.sorted','collection.updated','geometry.transform'):return False
             return True
         return False
     def expression(root):
@@ -62,12 +62,12 @@ def static_operation(operation,arguments):
 
 def fast_body(function,graph):
     from content.operations import PURE
-    allowed={'event.function','function.parameter','function.return','control.if','entity.self','entity.get',
+    allowed={'event.function','function.parameter','function.return','function.evaluate','control.if','entity.self','entity.get',
              'collection.pack','array.make','array.get','dictionary.make','dictionary.get','draw.gradient','era.current'}
     excluded={'math.random','logic.changed','time.elapsed','time.delta','draw.pixel_size','draw.snap_to_pixel'}
     for node in graph.get('nodes',[]):
         op=node['op']
-        if op in excluded or not (op in allowed or op.startswith(('math.','logic.','value.')) or op in PURE and op.startswith(('geometry.','collection.','context.','color.'))):
+        if op in excluded or not (op in allowed or op.startswith(('math.','logic.','value.')) or op in PURE and op.startswith(('geometry.','collection.','context.','color.','string.'))):
             raise ValueError('This operation cannot run in a pure graph: '+op)
         if op=='entity.get' and isinstance(node.get('inputs',{}).get('property'),str) and node['inputs']['property'].startswith('_'):
             raise ValueError('Private engine properties are not exposed')

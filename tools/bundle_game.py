@@ -17,10 +17,10 @@ if __package__ in (None, ""):
 
 # Dependency order for definitions needed when classes and defaults are evaluated.
 FILES = (
-    "engine/helpers.py", "render/vector.py", "engine/collisions.py", "render.py", "engine/rig.py", "entities.py",
+    "engine/helpers.py", "render/vector.py", "engine/collisions.py", "render.py", "engine/rig.py", "engine/entities.py",
     "engine/particles.py", "engine/effects.py", "UI/keyboard.py", "UI/GUI.py", "UI/title_screen.py",
     "tools/__init__.py", "editor/__init__.py", "editor/art_library.py", "editor/entity_catalog.py",
-    "editor/level_data.py", "timelapse.py", "engine/softlock.py", "engine/mechanics.py", "levels/__init__.py",
+    "editor/level_data.py", "timelapse.py", "engine/softlock.py", "engine/mechanics.py", "engine/scenes.py",
     'assets/levels/level1.py', 'assets/levels/level2.py', 'assets/levels/level3.py', 'assets/levels/level4.py',
     'assets/levels/level5.py', 'assets/levels/level6.py', 'assets/levels/level7.py', 'assets/levels/level8.py',
     "engine/scene_audio.py", "rat_poses.py", "story_chase.py", "vents.py", "story_distrust.py", "story_art.py", "story_finale.py", 'assets/levels/level9.py', 'assets/levels/level10.py', 'assets/levels/level11.py',

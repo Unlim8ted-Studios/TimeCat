@@ -7,6 +7,17 @@ def new_id(prefix='node'):
     return prefix+'_'+uuid.uuid4().hex
 
 
+def ensure_object_ids(level):
+    """Give incomplete editor placements a stable identity without dropping them."""
+    used={record.get('id') for record in level.get('objects',[]) if isinstance(record,dict) and record.get('id')}
+    for record in level.get('objects',[]):
+        if not isinstance(record,dict):continue
+        if not record.get('id'):
+            identifier=new_id(str(record.get('type','object')))
+            while identifier in used:identifier=new_id('object')
+            record['id']=identifier;used.add(identifier)
+
+
 def duplicate_graph(graph):
     """Remap internal node/keyframe links, preserving external entity references."""
     result=copy.deepcopy(graph)

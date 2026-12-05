@@ -189,6 +189,14 @@ class LocalCanvas(VectorCommands):
     def __init__(self, canvas, x, y, width, height):
         self.canvas, self.x, self.y = canvas, x, y
         self.width, self.height = width, height
+        unit=getattr(canvas,'world_units_per_pixel',.1)
+        self.world_units_per_pixel=unit/width if width else unit
+
+    def screen_position(self,x,y):
+        return self.canvas.screen_position(*self.point(x,y))
+
+    def screen_pixel(self,*args):
+        self.canvas.screen_pixel(*args)
 
     def circle(self,x,y,radius,color,alpha=1):
         self.ellipse(x,y,radius,radius,color,alpha)

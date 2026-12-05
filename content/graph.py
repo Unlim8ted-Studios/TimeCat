@@ -78,6 +78,7 @@ NODES = {
     "function.parameter": spec("Functions", {"name": "string"}),
     "function.call": spec("Functions", {"exec": "execution", "name": "string", "arguments": "dictionary", "receiver":"entity"}, {"exec": "execution", "value": "any"}),
     "function.return": spec("Functions", {"exec": "execution", "value": "any"}, {}),
+    "function.output": spec("Functions", {"value":"any"}, {}),
     "event.emit": spec("Events", {"exec": "execution", "name": "string", "payload": "dictionary"}, {"exec": "execution"}),
 }
 for operation in ("add", "subtract", "multiply", "divide", "modulo", "power", "min", "max"):
@@ -129,6 +130,8 @@ NODES['timeline'] = spec('Animation', {**{name:'execution' for name in ('start',
     {**{name:'execution' for name in ('started','stopped','finished','paused','resumed','looped','update')},
      'playing':'boolean','current_time':'number','duration':'number','progress':'number'})
 NODES['timeline']['defaults']={'time':0,'playback_speed':1,'reverse':False,'loop':False}
+NODES['timeline']['inputs'].update(duration_override='number',marker_times='dictionary')
+NODES['timeline']['defaults'].update(duration_override=None,marker_times={})
 NODES['timeline.event'] = spec('Animation', outputs={'exec':'execution'})
 NODES['timeline.update'] = spec('Animation', outputs={'exec':'execution','dt':'number'})
 NODES['timeline.interpolate'] = spec('Animation', outputs={'value':'any'})
@@ -147,6 +150,10 @@ ENTITY_PORTS = {"entity": "entity", "position": "vector", "velocity": "vector", 
                 **{key: "boolean" for key in ("pressed", "powered", "signal", "enabled", "dead", "grounded", "eaten")}}
 
 
+def argument_socket(name):
+    return 'argument_'+name if name in ('exec','name','receiver','arguments') else name
+
+
 def ports(node, output=False):
     if node.get('interface'):
         return node['interface'].get('outputs' if output else 'inputs',{})
@@ -161,7 +168,7 @@ def ports(node, output=False):
         if not isinstance(count,int) or isinstance(count,bool) or not 0<=count<=256:raise ValueError('Pack node arity must be between zero and 256')
         result={str(i):'any' for i in range(count)}
     if node.get('op')=='function.call' and not output and node.get('parameters'):
-        result={'exec':'execution','name':'string','receiver':'entity',**node['parameters']}
+        result={'exec':'execution','name':'string','receiver':'entity',**{argument_socket(key):kind for key,kind in node['parameters'].items()}}
     if node.get('op')=='dictionary.make' and not output and node.get('keys'):
         if any(not isinstance(key,str) for key in node['keys']) or len(set(node['keys']))!=len(node['keys']):raise ValueError('Dictionary keys must be unique strings')
         result={key:'any' for key in node['keys']}
@@ -238,13 +245,14 @@ def compile_function(graph, name, event="update"):
     roots = [node for node in nodes.values() if node["op"] == "event." + event or (node["op"] == "event.custom" and node.get("inputs",{}).get("name") == event)
              or (node['op']=='timeline.event' and event=='marker:'+node['id']) or (node['op']=='timeline.update' and event=='timeline_update')]
     implicit = [link for link in links if nodes[link["to"][0]]["op"] == "entity.instance" and link["to"][1] not in ("entity", "exec")] if event == "update" else []
-    if not roots and not implicit and not (updating and any(node["op"]!="entity.instance" for node in nodes.values())):
+    if not roots and not implicit and not (updating and any(node["op"]!="entity.instance" for node in nodes.values())) and not (event=='register' and any(node['op']=='timeline' for node in nodes.values())):
         return ast.parse("\n".join(lines + ["    return None"])).body[0]
     lines.extend(["    from content.graph import get_context, lerp, unobserved", "    import math",
                   f"    ctx = get_context(scene, game, dt, owner, canvas, payload, {name!r}, {graph.get('variables', {})!r}, {graph.get('globals', [])!r})"])
     lines.append("    _debug = bool(getattr(game, '_timecat_debug_enabled', False))")
     lines.append("    _observe = ctx.observe if _debug else unobserved")
     if event == "update": lines.append("    if not ctx.nested_call: ctx.advance(dt)")
+    registrations=[]
     for node in nodes.values():
         if node['op']!='timeline':continue
         callbacks={}
@@ -264,6 +272,7 @@ def compile_function(graph, name, event="update"):
         nested=compile_function(node.get('graph',{}),nested_name,'timeline_monitor')
         lines.extend('    '+line for line in ast.unparse(nested).splitlines());callbacks['monitor']=nested_name
         definition={key:value for key,value in node.items() if key not in ('editor',)}
+        registrations.append((len(lines),node))
         lines.append(f"    ctx.register_timeline({node['id']!r}, {definition!r}, {{"+', '.join(repr(key)+': '+value for key,value in callbacks.items())+'})')
     for function_name, definition in graph.get("functions", {}).items():
         nested = compile_function(definition.get("graph", definition), "_custom_" + function_name, "function")
@@ -350,7 +359,7 @@ def compile_function(graph, name, event="update"):
         node = nodes[identifier]; op = node["op"]; pad = "    " * indent
         lines.append(pad + "ctx.guard()")
         lines.append(pad+f"if _debug: ctx.trace_node({identifier!r}, {op!r}, {bool(node.get('breakpoint',False))!r})")
-        if not op.startswith(('draw.','control.','event.','local.')) and op not in ('function.call','function.return','timeline.event','timeline.update'):
+        if not op.startswith(('draw.','control.','event.','local.')) and op not in ('random.sample','animation.pose','function.call','function.return','timeline.event','timeline.update'):
             lines.append(pad+'ctx.writable()')
         def emit(text): lines.append(pad + text)
         def branch(socket, level=indent):
@@ -436,7 +445,7 @@ def compile_function(graph, name, event="update"):
         elif op == "animation.play": emit(f"ctx.play_animation({inp(node,'name','')}, {inp(node,'duration',0)})")
         elif op == "event.emit": emit(f"ctx.emit({inp(node,'name','')}, {inp(node,'payload',{})})")
         elif op == "function.call":
-            arguments=('{'+', '.join(repr(key)+': '+inp(node,key) for key in node['parameters'])+'}') if node.get('parameters') else inp(node,'arguments',{})
+            arguments=('{'+', '.join(repr(key)+': '+inp(node,argument_socket(key)) for key in node['parameters'])+'}') if node.get('parameters') else inp(node,'arguments',{})
             emit(f"ctx.results[{identifier!r}] = ctx.call({inp(node,'name','')}, {arguments}, {inp(node,'receiver')})")
         elif op == "function.return": emit("return " + inp(node,"value")); return
         elif op not in ("control.sequence", "control.else"): raise ValueError("Not an execution node: " + op)
@@ -466,6 +475,11 @@ def compile_function(graph, name, event="update"):
         lines.append(f"    ctx.set_property(ctx.ref({target.get('entity',target['id'])!r}), {link['to'][1]!r}, {expression(*link['from'])})")
     previous={node["id"]:inp(node,'value') for node in nodes.values() if node["op"]=="time.previous"} if updating else {}
     if previous:lines.append("    ctx.previous.update({"+", ".join(repr(key)+": "+value for key,value in previous.items())+"})")
+    outputs=[node for node in nodes.values() if node['op']=='function.output']
+    if len(outputs)>1:raise ValueError('A graph can have only one function output')
+    if outputs:lines.append('    return '+inp(outputs[0],'value'))
+    for index,node in registrations:
+        lines[index]=lines[index][:-1]+', duration_override='+inp(node,'duration_override')+', marker_times='+inp(node,'marker_times',{})+')'
     function=ast.parse("\n".join(lines) + "\n").body[0]
     # One shared budget and Draw restriction spans nested calls and custom events.
     function.body[3:]=[ast.With(items=[ast.withitem(context_expr=ast.Call(func=ast.Attribute(value=ast.Name(id='ctx',ctx=ast.Load()),attr='execution',ctx=ast.Load()),args=[ast.Constant(value=event)],keywords=[]),optional_vars=None)],body=function.body[3:] or [ast.Pass()],type_comment=None)]
@@ -483,6 +497,16 @@ def unobserved(identifier,port,value):return value
 def lerp(a, b, factor):
     if isinstance(a, (tuple, list)): return type(a)(lerp(x,y,factor) for x,y in zip(a,b))
     return a + (b-a) * factor
+
+
+def evaluate_pure(receiver,name,arguments,game=None):
+    """Evaluate a validated read-only group without exposing arbitrary callbacks."""
+    if name not in getattr(receiver,'_graph_pure_methods',()):
+        raise ValueError('Choose a pure authored function')
+    game=game if game is not None else getattr(receiver,'game',None)
+    scene=getattr(receiver,'scene',getattr(game,'dungeon',None))
+    values={**getattr(receiver,'_graph_defaults',{}).get(name,{}),**arguments}
+    return getattr(receiver,'_graph_'+name)(scene,game,0,owner=receiver,payload=values)
 
 
 class Context:
@@ -516,7 +540,7 @@ class Context:
         scope=_EXECUTION.get()
         if scope is not None:
             scope['steps']+=1
-            if scope['steps']>100000:raise RuntimeError('Node execution budget exceeded')
+            if scope['steps']>scope.get('limit',100000):raise RuntimeError('Node execution budget exceeded')
         else:
             self.steps += 1
             if self.steps > 100000: raise RuntimeError("Node execution budget exceeded")
@@ -527,7 +551,11 @@ class Context:
         self.locals={}
         scope=_EXECUTION.get();token=None
         if scope is None:
-            scope={'steps':0,'depth':0,'draw':False};token=_EXECUTION.set(scope)
+            # A long simulation tick can legitimately replay many fixed steps.
+            # Nested calls share this budget and cannot replenish it. Community
+            # graphs use their separate interpreter and fixed instruction limit.
+            ticks=max(1,min(600,math.ceil(self.dt*60))) if isinstance(self.dt,(int,float)) and math.isfinite(self.dt) else 1
+            scope={'steps':0,'limit':1000000*ticks,'depth':0,'draw':False};token=_EXECUTION.set(scope)
         previous=scope['draw'];scope['depth']+=1;scope['draw']=previous or event=='draw'
         self._active_count=getattr(self,'_active_count',0)+1
         try:
@@ -541,6 +569,20 @@ class Context:
 
     def writable(self):
         if _EXECUTION.get() and _EXECUTION.get()['draw']:raise RuntimeError('Draw graphs cannot modify gameplay state')
+
+    def new_random(self,seed):
+        import random
+        generator=random.Random(seed)
+        _EXECUTION.get().setdefault('randoms',set()).add(generator)
+        return generator
+
+    def sample_random(self,generator,distribution,minimum,maximum,choices):
+        if generator not in _EXECUTION.get().get('randoms',set()):raise ValueError('Use a random generator created during this graph invocation')
+        if distribution=='uniform':return generator.uniform(minimum,maximum)
+        if distribution=='integer':return generator.randint(int(minimum),int(maximum))
+        if distribution=='range':return generator.randrange(int(minimum),int(maximum))
+        if distribution=='choice':return generator.choice(choices)
+        raise ValueError('Unknown random distribution: '+str(distribution))
 
     def observe(self,key,port,value):
         if getattr(self.game,'_timecat_debug_enabled',False):
@@ -577,10 +619,32 @@ class Context:
         self.writable();state=self.conditions.get(key)
         if state is not None:state['first']=False;state['tick']=None
 
-    def register_timeline(self,key,definition,callbacks):
-        from content.timeline import Playback
-        if key not in self.timelines:self.timelines[key]=Playback(definition)
+    def register_timeline(self,key,definition,callbacks,duration_override=None,marker_times=None):
+        from content.timeline import Playback,validate_timeline
+        fresh=key not in self.timelines
+        preview=getattr(self.game,'_timecat_preview_seeking',False)
+        if fresh or preview:
+            if duration_override is not None or marker_times:
+                definition=copy.deepcopy(definition)
+                if duration_override is not None:definition['duration']=duration_override
+                for marker in definition.get('graph',{}).get('nodes',[]):
+                    if marker['op']=='timeline.event' and marker['id'] in (marker_times or {}):marker['time']=marker_times[marker['id']]
+                validate_timeline(definition)
+            if fresh:
+                self.timelines[key]=Playback(definition)
+                if definition.get('autostart',False):self.timeline_pending.setdefault(key,[]).extend(self.timelines[key].command('start'))
+            elif self.timelines[key].definition!=definition:
+                validate_timeline(definition)
+                self.timelines[key].definition=definition
+                self.timelines[key].time=min(self.timelines[key].time,self.timelines[key].duration)
         self.timeline_callbacks[key]=callbacks
+
+    def ensure_timeline(self,key):
+        if key not in self.timelines:
+            initializer=getattr(self.owner,'_graph_timeline_initializers',{}).get(key)
+            if initializer is None:raise ValueError('Unknown timeline: '+str(key))
+            initializer(self.scene,self.game,0,owner=self.owner,canvas=self.canvas,payload=self.payload)
+        return self.timelines[key]
 
     def timeline_command(self,key,command,time=0,speed=1,reverse=False,loop=False):
         self.writable();playback=self.timelines[key]
@@ -725,6 +789,7 @@ class Context:
             if len(color)>3:alpha*=color[3]/255
             options["color"]=tuple(max(0,min(255,round(channel))) for channel in color[:3])
         if operation=="pixel":self.canvas.pixel(*options['position'],options['color'],alpha)
+        elif operation=='screen_pixel':self.canvas.screen_pixel(*options['position'],options['color'],alpha)
         elif operation=="circle":self.canvas.circle(*options["position"],options["radius"],options["color"],alpha)
         elif operation=="ellipse":self.canvas.ellipse(*options['position'],*options['radius'],options['color'],alpha,fill=options.get('fill',True),stroke_width=options.get('stroke_width',1))
         elif operation=="polygon":self.canvas.polygon(options["points"],options["color"],alpha)
@@ -759,16 +824,19 @@ class Context:
                 import importlib
                 from content.modules import LIBRARIES
                 module,member=name.rsplit('.',1)
-                if module not in LIBRARIES:raise ValueError('Unknown authored function library: '+module)
+                level_module=module.startswith('levels.level') and module.rsplit('.',1)[1][5:].isdigit()
+                if module not in LIBRARIES and not level_module:raise ValueError('Unknown authored function library: '+module)
                 library=importlib.import_module(module)
                 callback=getattr(library,'__timecat_graph_functions__',{}).get(member)
                 if callback is None:raise ValueError('Unknown authored library function: '+name)
-                return callback(self.scene,self.game,0,owner=library._timecat_function_scope,canvas=self.canvas,payload=arguments)
+                values={**getattr(library,'__timecat_graph_defaults__',{}).get(member,{}),**arguments}
+                return callback(self.scene,self.game,0,owner=library._timecat_function_scope,canvas=self.canvas,payload=values)
             target=self.owner if receiver is None else receiver
             if target is self.owner and name in self.functions:return self.functions[name]()
             callback=getattr(target,'_graph_'+name,None)
             if callback is None:raise ValueError('Unknown entity function: '+name)
-            return callback(self.scene,self.game,0,owner=target,canvas=self.canvas,payload=arguments)
+            values={**getattr(target,'_graph_defaults',{}).get(name,{}),**arguments}
+            return callback(self.scene,self.game,0,owner=target,canvas=self.canvas,payload=values)
         finally:self.payload=old
     def emit(self,name,payload):
         self.writable();emit_event(self.scene,self.game,name,self.dt,payload)

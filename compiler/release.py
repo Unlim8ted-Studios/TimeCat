@@ -81,7 +81,7 @@ def stage(destination,root=ROOT):
         target.write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
     engine_files=["main.py","game.py"]
     engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render","UI","engine") for path in (Path(root)/package).glob("*.py")]
-    engine_files += ['entities.py',"levels/__init__.py","tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"]
+    #engine_files += ["tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"] Is this line needed?
     for filename in engine_files:
         path=source/filename;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
@@ -133,6 +133,9 @@ def sign(source,manifest,audio_key):
 
 def environment():
     env=dict(os.environ)
+    temporary=(ROOT/".cache/build-temp").resolve()
+    temporary.mkdir(parents=True,exist_ok=True)
+    env.update(TEMP=str(temporary),TMP=str(temporary),TMPDIR=str(temporary))
     # Short cache paths avoid Windows MAX_PATH failures in GCC include traversal.
     cache=ROOT/"dist/nuitka-downloads"
     if cache.is_dir():env.setdefault("NUITKA_CACHE_DIR_DOWNLOADS",str(cache))
@@ -267,7 +270,7 @@ int wmain(void){
     CloseHandle(process.hThread);CloseHandle(process.hProcess);return (int)result;
 }
 ''',encoding="utf-8")
-    subprocess.run([str(candidates[0]),"-municode","-Os","-static",str(source),"-o",str(destination/"TimeCat.exe")],check=True)
+    subprocess.run([str(candidates[0]),"-municode","-Os","-static",str(source),"-o",str(destination/"TimeCat.exe")],check=True,env=environment())
 
 
 def build(destination,generate_only=False,workers=2):

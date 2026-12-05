@@ -1,6 +1,7 @@
 """Generate ordinary engine-compatible Python from .timecat content."""
 import ast
 import copy
+import keyword
 from pathlib import Path
 
 from content.files import ROOT, read
@@ -55,10 +56,32 @@ def implementation_tree(data):
 
 def module_tree(data, release=False):
     from content.levels import apply_circuits
-    body=implementation_tree(data).body
+    body=import_bindings(data.get('imports',[]))
+    for name,value in data.get('constants',{}).items():
+        if not name.isidentifier() or name.startswith('_') or keyword.iskeyword(name):
+            raise ValueError('Invalid content constant name')
+        body.extend(ast.parse(name+' = '+repr(value)).body)
+    body.extend(implementation_tree(data).body)
+    for name,definition in data.get('classes',{}).items():
+        if definition.get('id')!=name:raise ValueError('Component name must match its definition ID')
+        from compiler.blueprints import entity_tree
+        body.extend(entity_tree(definition))
     if data.get('functions'):
         from compiler.library_graphs import function_tree
         body.extend(function_tree(data['functions']))
+    for name,reference in data.get('constant_exports',{}).items():
+        if not name.isidentifier() or name.startswith('_') or keyword.iskeyword(name):raise ValueError('Invalid constant export')
+        graph=data['functions'][reference['function']]['graph']
+        node=next(node for node in graph['nodes'] if node['id']==reference['node'])
+        socket=reference.get('input','items')
+        if any(link['to']==[node['id'],socket] for link in graph.get('links',[])):raise ValueError('A constant export needs a literal input')
+        value=copy.deepcopy(node['inputs'][socket])
+        def tuples(value,depth):
+            if depth==0:return tuple(value)
+            if isinstance(value,dict):return {key:tuples(item,depth-1) for key,item in value.items()}
+            return [tuples(item,depth-1) for item in value]
+        if 'tuple_depth' in reference:value=tuples(value,reference['tuple_depth'])
+        body.extend(ast.parse(name+' = '+repr(value)).body)
     if data["kind"] == "level":
         if data.get("official_module") and not data.get("logic"):
             module=data["official_module"]
