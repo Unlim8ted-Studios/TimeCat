@@ -24,6 +24,15 @@ class Thumbnails:
             project=SimpleNamespace(level={'objects':[record],'left':-10000,'right':10000}),world_screen=world_screen,
             label=lambda text,pos,color,small=False:None)
         draw_scene(preview,area)
+        if entry.get('entity_class')=='Fan':
+            from engine.entities import Fan
+            from render.render_full import NativeCanvas,ArtworkCache
+            world=SimpleNamespace(game=game,timeline='moss')
+            defaults={k:v for k,v in entry.get('defaults',{}).items() if k not in ('x','y','world')}
+            actor=Fan(world,0,0,**defaults)
+            if not hasattr(self,'artwork'):self.artwork=ArtworkCache(pg)
+            surface.fill('#101f1c')
+            actor.draw(game,NativeCanvas(pg,surface,camera,self.artwork))
         if entry.get('asset'):
             import engine.entities as entities
             from render.render_full import NativeCanvas,ArtworkCache

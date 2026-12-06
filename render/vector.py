@@ -184,6 +184,32 @@ def gradient_polygons(contours, stops, axis, radial):
     return tuple(out)
 
 
+class TranslatedCanvas(VectorCommands):
+    """Offset world artwork while retaining the viewport's size and scale."""
+    def __init__(self,canvas,dx,dy):
+        self.canvas=canvas;self.dx=dx;self.dy=dy
+        self.adapter=canvas.local(dx,dy,1,1)
+        self.x=canvas.x-dx;self.y=canvas.y-dy
+
+    def __getattr__(self,name):
+        if name in ('pixel','line','rectangle','polygon','path','ellipse','circle','screen_position','screen_pixel'):
+            return getattr(self.adapter,name)
+        return getattr(self.canvas,name)
+
+    def world_position(self,x,y):
+        px,py=self.canvas.world_position(x,y)
+        return px-self.dx,py-self.dy
+
+    def pixel(self,*args,**kwargs):return self.adapter.pixel(*args,**kwargs)
+    def line(self,*args,**kwargs):return self.adapter.line(*args,**kwargs)
+    def rectangle(self,*args,**kwargs):return self.adapter.rectangle(*args,**kwargs)
+    def polygon(self,*args,**kwargs):return self.adapter.polygon(*args,**kwargs)
+    def path(self,*args,**kwargs):return self.adapter.path(*args,**kwargs)
+    def ellipse(self,*args,**kwargs):return self.adapter.ellipse(*args,**kwargs)
+    def circle(self,*args,**kwargs):return self.adapter.circle(*args,**kwargs)
+    def screen_position(self,*args):return self.adapter.screen_position(*args)
+
+
 class LocalCanvas(VectorCommands):
     """Affine adapter for compact, editable per-entity drawing commands."""
     def __init__(self, canvas, x, y, width, height):

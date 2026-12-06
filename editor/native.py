@@ -13,6 +13,7 @@ from content.graph import NODES, ports
 from content.ir import unpack_literal
 from editor.project import Project, definition_path, create_entity
 from content.ids import new_id
+from engine.timing import STEP
 
 COLORS={"execution":(230,237,232),"number":(164,212,129),"boolean":(236,129,148),"string":(204,155,229),
         "color":(142,185,245),"vector":(230,203,123),"entity":(122,209,215),"geometry":(233,169,113),
@@ -23,8 +24,6 @@ class Editor:
     def __init__(self, pygame, path, size=(1600,1000), screen=None):
         self.pg=pygame;pygame.display.init();pygame.font.init()
         self.screen=screen if screen is not None else set_mode(pygame,size,pygame.RESIZABLE)
-        if screen is not None and (screen.get_width()<1100 or screen.get_height()<720):
-            self.screen=set_mode(pygame,(max(1100,screen.get_width()),max(720,screen.get_height())),pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat | World + Nodes")
         from content.assets import set_window_icon
         set_window_icon(pygame)
@@ -110,7 +109,10 @@ class Editor:
                 Game=sys.modules["game"].Game
         self._entity_stamp=stamp
         for name,module in list(sys.modules.items()):
-            if getattr(module,"__timecat__",None):importlib.reload(module)
+            source=getattr(module,"__timecat__",None)
+            if source:
+                stat=Path(source).stat()
+                if getattr(module,'__timecat_revision__',None)!=(stat.st_mtime_ns,stat.st_size):importlib.reload(module)
         document=read_document(current_root/'assets/levels')
         for project in self.projects.values():
             if project.level and project.path.parent.resolve()==(current_root/'assets/levels').resolve():
@@ -125,7 +127,7 @@ class Editor:
                 from editor.entity_catalog import CATALOG
                 level=next((level for level in document["levels"] if any(record.get("entity_class",CATALOG.get(record["type"],{}).get("class"))==definition for record in level["objects"])),document["levels"][0])
         custom=document.get('campaign')=='custom'
-        self.game=Game(self.keyboard,100,54,level_builder=(lambda game:None) if custom else None)
+        self.game=Game(self.keyboard,100,54,level_builder=lambda game:None)
         if custom:
             from content.campaign import CampaignSession
             self.game.dungeon=CampaignSession(self.game,document);self.game.enter_stage('dungeon')
@@ -153,12 +155,14 @@ class Editor:
                 actor.editor_id="entity_preview";actor.level_id=level["id"];scene.puzzles.level_objects[actor.editor_id]=actor
         self.game.cutscene=None
         if level.get('scene')=='origin':self.game.player.sleep_amount=0;self.game.enter_stage('hike')
-        self.game._timecat_debug_enabled=True
+        from editor.debugging import has_breakpoints
+        self._armed_breakpoints=any(has_breakpoints(project.data) for project in self.projects.values())
+        self.game._timecat_debug_enabled=self.nodes_visible or self._armed_breakpoints
         self.game.camera.x=level["checkpoint"][0]-30;self.game.camera.y=level["checkpoint"][1]-10
         if self.camera:self.game.camera.x,self.game.camera.y,self.game.camera.zoom=self.camera
         self.status="Engine preview rebuilt"
         if self.selected:self.selected=next((node for node in self.graph().get('nodes',[]) if node['id']==self.selected['id']),None)
-        if self.ui:self.ui.refresh_panels(force=True)
+        if self.ui:self.ui.inspector_stamp=None;self.ui.refresh_panels()
 
     def follow_game(self,game):
         """Keep the workshop on the room currently being played without dropping drafts."""
@@ -817,7 +821,7 @@ class Editor:
                 if not self.playing:self.game.elapsed_time=now/1000
                 try:
                     self.apply_preview_timeline(timeline)
-                    canvas,hint=self.game.render_frame();image=self.renderer.pixel_surface(canvas)
+                    canvas,hint=self.renderer.frame(self.game,size=world.size);image=self.renderer.pixel_surface(canvas)
                 finally:
                     if not self.playing:self.game.elapsed_time=elapsed
                 cache[timeline]=(key,now,image);self._game_images=cache
@@ -985,13 +989,14 @@ class Editor:
                 try:self.timeline_panel.tick(elapsed)
                 except Exception as error:self.timeline_panel.playing=False;self.status='Timeline: '+str(error)
         self.keyboard.update(events if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None) else [])
+        self.game._timecat_debug_enabled=self.nodes_visible or getattr(self,'_armed_breakpoints',False)
         if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None):
             self.accumulator+=elapsed
-            while self.accumulator>=1/120:
-                try:self.game.update(1/120,self.keyboard.pressed_keys)
+            while self.accumulator>=STEP:
+                try:self.game.update(STEP,self.keyboard.pressed_keys)
                 except Exception as error:
                     self.playing=False;self.status='Graph paused: '+str(error);self.accumulator=0;break
-                self.keyboard.pressed_keys.clear();self.accumulator-=1/120
+                self.keyboard.pressed_keys.clear();self.accumulator-=STEP
         else:self.accumulator=0
         if self.ui:self.ui.refresh_panels()
         if self.playing and self.regions()[0].collidepoint(self.pg.mouse.get_pos()):self.keyboard.mouse_world=self.pick_world(self.pg.mouse.get_pos())

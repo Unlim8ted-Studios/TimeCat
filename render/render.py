@@ -65,6 +65,25 @@ class Canvas(VectorCommands):
     def pixel(self, x, y, color, alpha=1):
         self.screen_pixel(*self.screen_position(x, y), color, alpha)
 
+    def terrain(self,terrain):
+        """Rasterize a height field with its authored spans and shade methods.
+
+        The node graph retains all material rules; the engine runs the pixel
+        traversal directly rather than evaluating a graph for each coordinate.
+        """
+        scale=self.world_units_per_pixel
+        first=max(0,math.ceil((terrain.bottom-self.y)/scale))
+        last=min(self.height,math.ceil((max(y for x,y in terrain.points)-self.y)/scale))
+        world_x=[self.x+x*scale for x in range(self.width)]
+        surfaces=[terrain.surface(x) for x in world_x]
+        for row in range(first,last):
+            world_y=self.y+row*scale
+            for left,right in terrain.spans(world_y):
+                begin=max(0,math.ceil((left-self.x)/scale))
+                end=min(self.width,math.ceil((right-self.x)/scale))
+                for column in range(begin,end):
+                    self.screen_pixel(column,row,terrain.shade(world_x[column],world_y,surfaces[column]))
+
     def _screen_rectangle(self, x, y, width, height, color, alpha):
         left, bottom = max(0, math.floor(x)), max(0, math.floor(y))
         right = min(self.width, max(math.floor(x) + (width > 0), math.floor(x + width)))
@@ -764,6 +783,8 @@ class ScaledCanvas(VectorCommands):
 
 def draw_entity(game, entity, canvas):
     """Apply authored transforms without changing collision dimensions during play."""
+    if type(entity).__name__ in getattr(canvas,'visual_replacements',()):return
+    if id(entity) in getattr(canvas,'painterly_hidden_entities',()):return
     sx,sy=getattr(entity,"scale_x",1),getattr(entity,"scale_y",1)
     width,height=entity.width,entity.height
     try:

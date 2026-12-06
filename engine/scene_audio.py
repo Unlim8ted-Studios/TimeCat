@@ -21,7 +21,7 @@ def scene_sound_wav(name):
                 "box_smash": .45, "rat_gag": .7, "rat_land": .2,
                 "electronics": .2, "dial_click": .12, "chase_pulse": 1.1,
                 "vent_break": .5, "explosion": 1.4, "alarm": 1.2,
-                "distant_fighting": 2, "ending_theme": 12, "opening_theme": 6, "muffled_heartbeat": 1.6, "component_extract": .6}.get(name, .2)
+                "distant_fighting": 2, "muffled_heartbeat": 1.6, "component_extract": .6}.get(name, .2)
     samples = array.array("h")
     rng = random.Random(name)
     phase = 0
@@ -34,11 +34,6 @@ def scene_sound_wav(name):
             value = math.sin(math.tau * 58 * t) * .65
         elif name == "component_extract":
             value = (rng.uniform(-.45, .45) + math.sin(t * 420) * .3) * math.exp(-t * 6)
-        elif name in ("ending_theme", "opening_theme"):
-            notes = (220, 261.63, 293.66, 329.63, 293.66, 261.63, 196, 220)
-            beat = 1.5 if name == "ending_theme" else .75
-            note = notes[int(t / beat) % len(notes)]
-            value = (.32 * math.sin(math.tau * note * t) + .1 * math.sin(math.tau * note * 1.5 * t)) * math.exp(-(t % beat) * 1.2)
         elif name == "distant_fighting":
             value = (rng.uniform(-.12, .12) + .13 * math.sin(t * 83)) * (.3 + .7 * max(0, math.sin(t * 11)))
         elif name == "alarm":
@@ -71,6 +66,29 @@ def scene_sound_wav(name):
 
 class SceneAudio:
     _music_channel = None
+    _prewarmed = {}
+    _warming = set()
+
+    @classmethod
+    def prewarm(cls,pygame):
+        """Decode large environmental clips while the title screen is open."""
+        if pygame.display.get_driver() in ('dummy','offscreen'):return
+        try:
+            if not pygame.mixer.get_init():pygame.mixer.init()
+        except pygame.error:return
+        from content.files import ROOT
+        root=str(ROOT)
+        if root in cls._warming:return
+        cls._warming.add(root)
+        from content.assets import audio_path
+        paths=[(name,audio_path(name)) for name in ('raining.mp3','storm-thunder.mp3','thunder.mp3','earth-crumble.wav','rocks-falling.mp3')]
+        def load():
+            for name,path in paths:
+                try:
+                    if path.is_file() and pygame.mixer.get_init():cls._prewarmed[(root,name)]=pygame.mixer.Sound(str(path))
+                except (pygame.error,OSError):pass
+        import threading
+        threading.Thread(target=load,name='timecat-audio-prewarm',daemon=True).start()
 
     @staticmethod
     @contextmanager
@@ -86,6 +104,7 @@ class SceneAudio:
         self.cache = {}
 
     def play(self, name, loops=0, volume=1, pitch=1):
+        if name in ('opening_theme','ending_theme','chase_pulse'):return
         if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
         callback = getattr(self.game, "on_sound", None)
         if callback is not None:
@@ -99,6 +118,10 @@ class SceneAudio:
                 pygame.mixer.init()
             pitch=round(max(.1,min(4,pitch)),3)
             key=name if pitch==1 else (name,pitch)
+            if pitch==1 and key not in self.cache:
+                from content.files import ROOT
+                warmed=self._prewarmed.get((str(ROOT),name))
+                if warmed is not None:self.cache[key]=warmed
             if key not in self.cache:
                 from compiler.audio import official_audio
                 data=official_audio(name)
@@ -150,12 +173,8 @@ class SceneAudio:
                     self._music_bytes=io.BytesIO(data)
                     pygame.mixer.music.load(self._music_bytes,"ogg")
                 else:pygame.mixer.music.load(str(path))
-                pygame.mixer.music.set_volume(volume)
+                pygame.mixer.music.set_volume(volume*getattr(self.game,'preferences',{}).get('music_volume',1.))
                 pygame.mixer.music.play(-1, fade_ms=900)
-            else:
-                fallback = ("ending_theme" if "sad" in filename else "opening_theme") if "BeachDance" in filename else "chase_pulse"
-                self.play(fallback, loops=-1)
-                SceneAudio._music_channel = self.channel
         except pygame.error:
             pass
 

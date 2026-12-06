@@ -92,7 +92,6 @@ class ProjectPicker:
 
 
 def select_project(pg,screen):
-    if screen.get_width()<900 or screen.get_height()<600:screen=set_mode(pg,(max(1100,screen.get_width()),max(720,screen.get_height())),pg.RESIZABLE)
     app=ProjectPicker(pg,screen);clock=pg.time.Clock()
     while app.running:app.tick(elapsed=min(.1,clock.tick(60)/1000))
     return False if app.quit_requested else app.result

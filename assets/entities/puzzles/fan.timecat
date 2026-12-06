@@ -1,0 +1,1861 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Fan",
+  "official": true,
+  "public": {
+    "name": "Fan",
+    "properties": {
+      "initially_on": {
+        "type": "boolean",
+        "default": true
+      },
+      "wind_power": {
+        "type": "number",
+        "default": 120
+      },
+      "wind_distance": {
+        "type": "number",
+        "default": 40
+      },
+      "wind_width": {
+        "type": "number",
+        "default": 10
+      },
+      "direction": {
+        "type": "number",
+        "default": 90
+      },
+      "timelines": {
+        "type": "array",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      },
+      "signal": {
+        "type": "boolean",
+        "default": false
+      },
+      "active": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "properties": {
+    "initially_on": {
+      "type": "boolean",
+      "default": true
+    },
+    "wind_power": {
+      "type": "number",
+      "default": 120
+    },
+    "wind_distance": {
+      "type": "number",
+      "default": 40
+    },
+    "wind_width": {
+      "type": "number",
+      "default": 10
+    },
+    "direction": {
+      "type": "number",
+      "default": 90
+    },
+    "timelines": {
+      "type": "array",
+      "default": [
+        "lab",
+        "moss"
+      ]
+    },
+    "signal": {
+      "type": "boolean",
+      "default": false
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "TimelineBlock",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "initially_on",
+        "default": true
+      },
+      {
+        "name": "wind_power",
+        "default": 120
+      },
+      {
+        "name": "wind_distance",
+        "default": 40
+      },
+      {
+        "name": "wind_width",
+        "default": 10
+      },
+      {
+        "name": "direction",
+        "default": 90
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "world"
+      },
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      10,
+      3,
+      {
+        "parameter": "timelines"
+      }
+    ],
+    "initial_state": {
+      "initially_on": {
+        "parameter": "initially_on"
+      },
+      "wind_power": {
+        "parameter": "wind_power"
+      },
+      "wind_distance": {
+        "parameter": "wind_distance"
+      },
+      "wind_width": {
+        "parameter": "wind_width"
+      },
+      "direction": {
+        "parameter": "direction"
+      },
+      "signal": false,
+      "active": {
+        "parameter": "initially_on"
+      },
+      "phase": 0,
+      "art_height": 6,
+      "art_width": 10
+    },
+    "flags": {}
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "tick",
+          "op": "event.update",
+          "name": "Tick",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Self",
+          "inputs": {},
+          "editor": {
+            "x": 280,
+            "y": 0
+          }
+        },
+        {
+          "id": "initially_on",
+          "op": "entity.get",
+          "name": "Initially On",
+          "inputs": {
+            "property": "initially_on"
+          },
+          "editor": {
+            "x": 560,
+            "y": 0
+          }
+        },
+        {
+          "id": "signal",
+          "op": "entity.get",
+          "name": "Signal",
+          "inputs": {
+            "property": "signal"
+          },
+          "editor": {
+            "x": 840,
+            "y": 0
+          }
+        },
+        {
+          "id": "direction",
+          "op": "entity.get",
+          "name": "Direction",
+          "inputs": {
+            "property": "direction"
+          },
+          "editor": {
+            "x": 1120,
+            "y": 0
+          }
+        },
+        {
+          "id": "wind_power",
+          "op": "entity.get",
+          "name": "Wind Power",
+          "inputs": {
+            "property": "wind_power"
+          },
+          "editor": {
+            "x": 0,
+            "y": 180
+          }
+        },
+        {
+          "id": "wind_distance",
+          "op": "entity.get",
+          "name": "Wind Distance",
+          "inputs": {
+            "property": "wind_distance"
+          },
+          "editor": {
+            "x": 280,
+            "y": 180
+          }
+        },
+        {
+          "id": "wind_width",
+          "op": "entity.get",
+          "name": "Wind Width",
+          "inputs": {
+            "property": "wind_width"
+          },
+          "editor": {
+            "x": 560,
+            "y": 180
+          }
+        },
+        {
+          "id": "phase",
+          "op": "entity.get",
+          "name": "Phase",
+          "inputs": {
+            "property": "phase"
+          },
+          "editor": {
+            "x": 840,
+            "y": 180
+          }
+        },
+        {
+          "id": "same",
+          "op": "logic.equal",
+          "name": "Same",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 180
+          }
+        },
+        {
+          "id": "running",
+          "op": "logic.not",
+          "name": "Running",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 360
+          }
+        },
+        {
+          "id": "remember",
+          "op": "entity.set",
+          "name": "Remember",
+          "inputs": {
+            "property": "active"
+          },
+          "editor": {
+            "x": 280,
+            "y": 360
+          }
+        },
+        {
+          "id": "on",
+          "op": "control.if",
+          "name": "On",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 360
+          }
+        },
+        {
+          "id": "wind",
+          "op": "physics.wind",
+          "name": "Push air in the facing direction",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 360
+          }
+        },
+        {
+          "id": "spin_step",
+          "op": "math.multiply",
+          "name": "Spin Step",
+          "inputs": {
+            "b": 20
+          },
+          "editor": {
+            "x": 1120,
+            "y": 360
+          }
+        },
+        {
+          "id": "next_phase",
+          "op": "math.add",
+          "name": "Next Phase",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 540
+          }
+        },
+        {
+          "id": "spin",
+          "op": "entity.set",
+          "name": "Spin",
+          "inputs": {
+            "property": "phase"
+          },
+          "editor": {
+            "x": 280,
+            "y": 540
+          }
+        },
+        {
+          "id": "x",
+          "op": "entity.get",
+          "name": "X",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 1960,
+            "y": 540
+          }
+        },
+        {
+          "id": "y",
+          "op": "entity.get",
+          "name": "Y",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 2240,
+            "y": 540
+          }
+        },
+        {
+          "id": "airflow_interval",
+          "op": "time.cooldown",
+          "name": "Airflow Interval",
+          "inputs": {
+            "seconds": 0.1
+          },
+          "editor": {
+            "x": 2520,
+            "y": 540
+          }
+        },
+        {
+          "id": "emit_due",
+          "op": "control.if",
+          "name": "Emit Due",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 720
+          }
+        },
+        {
+          "id": "angle_radians",
+          "op": "math.radians",
+          "name": "Angle Radians",
+          "inputs": {},
+          "editor": {
+            "x": 1680,
+            "y": 720
+          }
+        },
+        {
+          "id": "air_x",
+          "op": "math.cos",
+          "name": "Air X",
+          "inputs": {},
+          "editor": {
+            "x": 1960,
+            "y": 720
+          }
+        },
+        {
+          "id": "air_y",
+          "op": "math.sin",
+          "name": "Air Y",
+          "inputs": {},
+          "editor": {
+            "x": 2240,
+            "y": 720
+          }
+        },
+        {
+          "id": "air_speed",
+          "op": "math.multiply",
+          "name": "Air Speed",
+          "inputs": {
+            "b": 0.25
+          },
+          "editor": {
+            "x": 2520,
+            "y": 720
+          }
+        },
+        {
+          "id": "minimum_speed",
+          "op": "math.max",
+          "name": "Minimum Speed",
+          "inputs": {
+            "b": 10
+          },
+          "editor": {
+            "x": 1400,
+            "y": 900
+          }
+        },
+        {
+          "id": "particle_life",
+          "op": "math.divide",
+          "name": "Particle Life",
+          "inputs": {},
+          "editor": {
+            "x": 1680,
+            "y": 900
+          }
+        },
+        {
+          "id": "safe_life",
+          "op": "math.clamp",
+          "name": "Safe Life",
+          "inputs": {
+            "min": 0.06,
+            "max": 2
+          },
+          "editor": {
+            "x": 1960,
+            "y": 900
+          }
+        },
+        {
+          "id": "spread",
+          "op": "math.random",
+          "name": "Spread",
+          "inputs": {
+            "min": -2,
+            "max": 2,
+            "seed": 317
+          },
+          "editor": {
+            "x": 2240,
+            "y": 900
+          }
+        },
+        {
+          "id": "across_x",
+          "op": "math.multiply",
+          "name": "Across X",
+          "inputs": {},
+          "editor": {
+            "x": 2520,
+            "y": 900
+          }
+        },
+        {
+          "id": "across_y",
+          "op": "math.multiply",
+          "name": "Across Y",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 1080
+          }
+        },
+        {
+          "id": "origin_x",
+          "op": "math.add",
+          "name": "Origin X",
+          "inputs": {
+            "b": 5
+          },
+          "editor": {
+            "x": 1680,
+            "y": 1080
+          }
+        },
+        {
+          "id": "origin_y",
+          "op": "math.add",
+          "name": "Origin Y",
+          "inputs": {
+            "b": 3
+          },
+          "editor": {
+            "x": 1960,
+            "y": 1080
+          }
+        },
+        {
+          "id": "spawn_x",
+          "op": "math.subtract",
+          "name": "Spawn X",
+          "inputs": {},
+          "editor": {
+            "x": 2240,
+            "y": 1080
+          }
+        },
+        {
+          "id": "spawn_y",
+          "op": "math.add",
+          "name": "Spawn Y",
+          "inputs": {},
+          "editor": {
+            "x": 2520,
+            "y": 1080
+          }
+        },
+        {
+          "id": "air_origin",
+          "op": "value.vector",
+          "name": "Air Origin",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 1260
+          }
+        },
+        {
+          "id": "velocity_x",
+          "op": "math.multiply",
+          "name": "Velocity X",
+          "inputs": {},
+          "editor": {
+            "x": 1680,
+            "y": 1260
+          }
+        },
+        {
+          "id": "velocity_y",
+          "op": "math.multiply",
+          "name": "Velocity Y",
+          "inputs": {},
+          "editor": {
+            "x": 1960,
+            "y": 1260
+          }
+        },
+        {
+          "id": "air_settings",
+          "op": "dictionary.make",
+          "name": "Air Settings",
+          "inputs": {
+            "color": [
+              162,
+              198,
+              193
+            ],
+            "opacity": 0.48,
+            "gravity": 0,
+            "layer": 5,
+            "fade": true,
+            "collides": false,
+            "shape": "streak",
+            "trail_duration": 0.06
+          },
+          "editor": {
+            "x": 2240,
+            "y": 1260
+          },
+          "keys": [
+            "color",
+            "opacity",
+            "gravity",
+            "layer",
+            "fade",
+            "collides",
+            "shape",
+            "trail_duration",
+            "lifetime",
+            "velocity_x",
+            "velocity_y"
+          ]
+        },
+        {
+          "id": "air_particle",
+          "op": "entity.spawn",
+          "name": "Emit a short airflow streak",
+          "inputs": {
+            "definition": "Particle"
+          },
+          "editor": {
+            "x": 2520,
+            "y": 1260
+          }
+        },
+        {
+          "id": "indicator_only",
+          "op": "entity.set",
+          "name": "Keep indicator speed constant",
+          "inputs": {
+            "property": "wind_affected",
+            "value": false
+          },
+          "editor": {
+            "x": 1400,
+            "y": 1440
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "initially_on",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "signal",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "direction",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wind_power",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wind_distance",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wind_width",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "phase",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "initially_on",
+            "value"
+          ],
+          "to": [
+            "same",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "signal",
+            "value"
+          ],
+          "to": [
+            "same",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "same",
+            "value"
+          ],
+          "to": [
+            "running",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "remember",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "running",
+            "value"
+          ],
+          "to": [
+            "remember",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "tick",
+            "exec"
+          ],
+          "to": [
+            "remember",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "running",
+            "value"
+          ],
+          "to": [
+            "on",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "remember",
+            "exec"
+          ],
+          "to": [
+            "on",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wind",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "direction",
+            "value"
+          ],
+          "to": [
+            "wind",
+            "direction"
+          ]
+        },
+        {
+          "from": [
+            "wind_power",
+            "value"
+          ],
+          "to": [
+            "wind",
+            "power"
+          ]
+        },
+        {
+          "from": [
+            "wind_distance",
+            "value"
+          ],
+          "to": [
+            "wind",
+            "distance"
+          ]
+        },
+        {
+          "from": [
+            "wind_width",
+            "value"
+          ],
+          "to": [
+            "wind",
+            "width"
+          ]
+        },
+        {
+          "from": [
+            "tick",
+            "dt"
+          ],
+          "to": [
+            "wind",
+            "dt"
+          ]
+        },
+        {
+          "from": [
+            "on",
+            "then"
+          ],
+          "to": [
+            "wind",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "tick",
+            "dt"
+          ],
+          "to": [
+            "spin_step",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "phase",
+            "value"
+          ],
+          "to": [
+            "next_phase",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "spin_step",
+            "value"
+          ],
+          "to": [
+            "next_phase",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "spin",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "next_phase",
+            "value"
+          ],
+          "to": [
+            "spin",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "wind",
+            "exec"
+          ],
+          "to": [
+            "spin",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "airflow_interval",
+            "value"
+          ],
+          "to": [
+            "emit_due",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "spin",
+            "exec"
+          ],
+          "to": [
+            "emit_due",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "direction",
+            "value"
+          ],
+          "to": [
+            "angle_radians",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "angle_radians",
+            "value"
+          ],
+          "to": [
+            "air_x",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "angle_radians",
+            "value"
+          ],
+          "to": [
+            "air_y",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "wind_power",
+            "value"
+          ],
+          "to": [
+            "air_speed",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "air_speed",
+            "value"
+          ],
+          "to": [
+            "minimum_speed",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "wind_distance",
+            "value"
+          ],
+          "to": [
+            "particle_life",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "minimum_speed",
+            "value"
+          ],
+          "to": [
+            "particle_life",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "particle_life",
+            "value"
+          ],
+          "to": [
+            "safe_life",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "air_y",
+            "value"
+          ],
+          "to": [
+            "across_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "spread",
+            "value"
+          ],
+          "to": [
+            "across_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "air_x",
+            "value"
+          ],
+          "to": [
+            "across_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "spread",
+            "value"
+          ],
+          "to": [
+            "across_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "origin_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "origin_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "origin_x",
+            "value"
+          ],
+          "to": [
+            "spawn_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "across_x",
+            "value"
+          ],
+          "to": [
+            "spawn_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "origin_y",
+            "value"
+          ],
+          "to": [
+            "spawn_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "across_y",
+            "value"
+          ],
+          "to": [
+            "spawn_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "spawn_x",
+            "value"
+          ],
+          "to": [
+            "air_origin",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "spawn_y",
+            "value"
+          ],
+          "to": [
+            "air_origin",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "air_x",
+            "value"
+          ],
+          "to": [
+            "velocity_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "minimum_speed",
+            "value"
+          ],
+          "to": [
+            "velocity_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "air_y",
+            "value"
+          ],
+          "to": [
+            "velocity_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "minimum_speed",
+            "value"
+          ],
+          "to": [
+            "velocity_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "safe_life",
+            "value"
+          ],
+          "to": [
+            "air_settings",
+            "lifetime"
+          ]
+        },
+        {
+          "from": [
+            "velocity_x",
+            "value"
+          ],
+          "to": [
+            "air_settings",
+            "velocity_x"
+          ]
+        },
+        {
+          "from": [
+            "velocity_y",
+            "value"
+          ],
+          "to": [
+            "air_settings",
+            "velocity_y"
+          ]
+        },
+        {
+          "from": [
+            "air_settings",
+            "value"
+          ],
+          "to": [
+            "air_particle",
+            "properties"
+          ]
+        },
+        {
+          "from": [
+            "air_origin",
+            "value"
+          ],
+          "to": [
+            "air_particle",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "emit_due",
+            "then"
+          ],
+          "to": [
+            "air_particle",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "air_particle",
+            "entity"
+          ],
+          "to": [
+            "indicator_only",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "air_particle",
+            "exec"
+          ],
+          "to": [
+            "indicator_only",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
+    },
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "name": "Draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Self",
+          "inputs": {},
+          "editor": {
+            "x": 280,
+            "y": 0
+          }
+        },
+        {
+          "id": "x",
+          "op": "entity.get",
+          "name": "X",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 560,
+            "y": 0
+          }
+        },
+        {
+          "id": "y",
+          "op": "entity.get",
+          "name": "Y",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 840,
+            "y": 0
+          }
+        },
+        {
+          "id": "phase",
+          "op": "entity.get",
+          "name": "Phase",
+          "inputs": {
+            "property": "phase"
+          },
+          "editor": {
+            "x": 1120,
+            "y": 0
+          }
+        },
+        {
+          "id": "position",
+          "op": "value.vector",
+          "name": "Position",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 180
+          }
+        },
+        {
+          "id": "local",
+          "op": "draw.local",
+          "name": "Local",
+          "inputs": {
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "editor": {
+            "x": 840,
+            "y": 180
+          }
+        },
+        {
+          "id": "body",
+          "op": "draw.rectangle",
+          "name": "Body",
+          "inputs": {
+            "position": [
+              0,
+              0
+            ],
+            "size": [
+              10,
+              3
+            ],
+            "color": [
+              66,
+              88,
+              89
+            ]
+          },
+          "editor": {
+            "x": 1120,
+            "y": 180
+          }
+        },
+        {
+          "id": "rim",
+          "op": "draw.rectangle",
+          "name": "Rim",
+          "inputs": {
+            "position": [
+              0.3,
+              2.5
+            ],
+            "size": [
+              9.4,
+              0.5
+            ],
+            "color": [
+              142,
+              169,
+              163
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 360
+          }
+        },
+        {
+          "id": "housing",
+          "op": "draw.circle",
+          "name": "Housing",
+          "inputs": {
+            "position": [
+              5,
+              3
+            ],
+            "radius": 2.4,
+            "color": [
+              37,
+              54,
+              59
+            ]
+          },
+          "editor": {
+            "x": 280,
+            "y": 360
+          }
+        },
+        {
+          "id": "hub",
+          "op": "draw.circle",
+          "name": "Hub",
+          "inputs": {
+            "position": [
+              5,
+              3
+            ],
+            "radius": 0.5,
+            "color": [
+              167,
+              184,
+              163
+            ]
+          },
+          "editor": {
+            "x": 560,
+            "y": 360
+          }
+        },
+        {
+          "id": "blades",
+          "op": "control.for",
+          "name": "Blades",
+          "inputs": {
+            "count": 4
+          },
+          "editor": {
+            "x": 840,
+            "y": 360
+          }
+        },
+        {
+          "id": "quarter",
+          "op": "math.multiply",
+          "name": "Quarter",
+          "inputs": {
+            "b": 1.5707963267948966
+          },
+          "editor": {
+            "x": 1120,
+            "y": 360
+          }
+        },
+        {
+          "id": "angle",
+          "op": "math.add",
+          "name": "Angle",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 540
+          }
+        },
+        {
+          "id": "cosine",
+          "op": "math.cos",
+          "name": "Cosine",
+          "inputs": {},
+          "editor": {
+            "x": 280,
+            "y": 540
+          }
+        },
+        {
+          "id": "sine",
+          "op": "math.sin",
+          "name": "Sine",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 540
+          }
+        },
+        {
+          "id": "tip_x",
+          "op": "math.multiply",
+          "name": "Tip X",
+          "inputs": {
+            "b": 2.1
+          },
+          "editor": {
+            "x": 840,
+            "y": 540
+          }
+        },
+        {
+          "id": "tip_y",
+          "op": "math.multiply",
+          "name": "Tip Y",
+          "inputs": {
+            "b": 2.1
+          },
+          "editor": {
+            "x": 1120,
+            "y": 540
+          }
+        },
+        {
+          "id": "end_x",
+          "op": "math.add",
+          "name": "End X",
+          "inputs": {
+            "b": 5
+          },
+          "editor": {
+            "x": 0,
+            "y": 720
+          }
+        },
+        {
+          "id": "end_y",
+          "op": "math.add",
+          "name": "End Y",
+          "inputs": {
+            "b": 3
+          },
+          "editor": {
+            "x": 280,
+            "y": 720
+          }
+        },
+        {
+          "id": "tip",
+          "op": "value.vector",
+          "name": "Tip",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 720
+          }
+        },
+        {
+          "id": "blade",
+          "op": "draw.line",
+          "name": "Blade",
+          "inputs": {
+            "start": [
+              5,
+              3
+            ],
+            "color": [
+              129,
+              169,
+              164
+            ]
+          },
+          "editor": {
+            "x": 840,
+            "y": 720
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "phase",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "position",
+            "value"
+          ],
+          "to": [
+            "local",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "local",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "local",
+            "body"
+          ],
+          "to": [
+            "body",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "body",
+            "exec"
+          ],
+          "to": [
+            "rim",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "rim",
+            "exec"
+          ],
+          "to": [
+            "housing",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "housing",
+            "exec"
+          ],
+          "to": [
+            "hub",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "hub",
+            "exec"
+          ],
+          "to": [
+            "blades",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "blades",
+            "index"
+          ],
+          "to": [
+            "quarter",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "phase",
+            "value"
+          ],
+          "to": [
+            "angle",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "quarter",
+            "value"
+          ],
+          "to": [
+            "angle",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "angle",
+            "value"
+          ],
+          "to": [
+            "cosine",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "angle",
+            "value"
+          ],
+          "to": [
+            "sine",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "cosine",
+            "value"
+          ],
+          "to": [
+            "tip_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "sine",
+            "value"
+          ],
+          "to": [
+            "tip_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "tip_x",
+            "value"
+          ],
+          "to": [
+            "end_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "tip_y",
+            "value"
+          ],
+          "to": [
+            "end_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "end_x",
+            "value"
+          ],
+          "to": [
+            "tip",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "end_y",
+            "value"
+          ],
+          "to": [
+            "tip",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "tip",
+            "value"
+          ],
+          "to": [
+            "blade",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "blades",
+            "body"
+          ],
+          "to": [
+            "blade",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

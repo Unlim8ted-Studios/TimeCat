@@ -35,6 +35,8 @@ class NodeModuleLoader(importlib.abc.Loader):
             return module_tree(library_document(data,self.name))
         code = compiled([self.path],tree, str(self.path)+'#'+self.name)
         exec(code, module.__dict__)
+        stamp=self.path.stat()
+        module.__timecat_revision__=(stamp.st_mtime_ns,stamp.st_size)
 
 
 class LevelPackageLoader(importlib.abc.Loader):

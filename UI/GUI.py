@@ -113,8 +113,8 @@ class UI:
             self.dungeon.draw_overlay(self, canvas)
         else:
             from levels.level1 import OriginIntro
-            OriginIntro.draw_landscape(self, canvas, include_particles=True)
-        if self.storm_intensity > 0.001:
+            OriginIntro.draw_landscape(self, canvas, include_particles=True,include_backdrop=not getattr(canvas,'has_procedural_background',False))
+        if self.storm_intensity > 0.001 and not getattr(canvas,'has_procedural_background',False):
             canvas.tint((5, 9, 17), 0.68 * self.storm_intensity)
         if self.flash_time and self.cutscene is None:
             canvas.rectangle(

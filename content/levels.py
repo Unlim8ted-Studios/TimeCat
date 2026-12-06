@@ -13,7 +13,10 @@ def level_files(path):
 
 def read_document(path):
     paths = level_files(path)
-    levels = [apply_circuits(read(file)) for file in paths]
+    levels=[]
+    for file in paths:
+        stat=file.stat()
+        levels.append(copy.deepcopy(_cached_level(str(file),stat.st_mtime_ns,stat.st_size)))
     if not paths:
         from content.native import release_manifest
         manifest = release_manifest()
@@ -26,6 +29,12 @@ def read_document(path):
     project=(project_root(path) or Path(path).parent)/'project.timecat'
     if project.exists() and not read(project).get('official',False):document['campaign']='custom'
     return document
+
+
+@lru_cache(maxsize=128)
+def _cached_level(path,stamp,size):
+    """Cache geometry, not runtime state or editor-owned mutable records."""
+    return apply_circuits(read(path))
 
 
 def save_document(path, document):
@@ -64,9 +73,17 @@ def placement_graph(level, previous=None):
             for signal in record.get("inputs", [record.get("source")]):
                 if signal in names:
                     links.append({"from": [names[signal], "pressed"], "to": [record["id"], "open" if record["type"]=="door" else "signal"], "binding": "circuit"})
+        if record.get('entity_class')=='Fan':
+            overridden=any(link['to']==[record['id'],'signal'] and link.get('binding') not in ('entity_signal','circuit') for link in previous.get('links',[]))
+            if not overridden:
+                for signal in record.get('inputs',[]):
+                    if signal in names:links.append({'from':[names[signal],'pressed'],'to':[record['id'],'signal'],'binding':'entity_signal'})
     nodes.extend(node for node in previous.get("nodes", []) if node.get("op") != "entity.instance")
-    links.extend(link for link in previous.get("links", []) if link.get("binding") != "circuit")
-    return {**copy.deepcopy(previous), "circuit_version":2, "version": 1, "nodes": nodes, "links": links,
+    links.extend(link for link in previous.get("links", []) if link.get("binding") not in ("circuit","entity_signal"))
+    # Placement rebuilds replace nodes/links, not the shared story definitions.
+    # The editor transaction already owns its undo snapshot; copying every
+    # embedded cutscene here only stalls adding and connecting simple objects.
+    return {**previous, "circuit_version":2, "version": 1, "nodes": nodes, "links": links,
             "variables": previous.get("variables", {}), "functions": previous.get("functions", {})}
 
 

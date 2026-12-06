@@ -12,6 +12,11 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 
 REGISTRY={}
+REGISTRY['physics.integrate']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number','acceleration':'vector','angular_velocity':'number'},{'exec':'execution'},{'acceleration':[0,0],'angular_velocity':0})
+REGISTRY['animation.spring']=spec('Animation',{'exec':'execution','entity':'entity','value_property':'string','speed_property':'string','target':'number','stiffness':'number','damping':'number','dt':'number'},{'exec':'execution'},{'value_property':'value','speed_property':'speed','stiffness':35,'damping':7})
+REGISTRY['physics.wind']=spec('Physics',{'exec':'execution','entity':'entity','direction':'number','power':'number','distance':'number','width':'number','dt':'number'},{'exec':'execution','value':'number'},{'direction':90,'power':120,'distance':40,'width':10})
+REGISTRY['draw.procedural_forest']=spec('Drawing',{'exec':'execution','seed':'number','camera_scale':'number','wind_speed':'number','storm':'number','collapse':'number','impact':'vector'},{'exec':'execution'},{'seed':612,'camera_scale':.01,'wind_speed':1,'storm':0,'collapse':0,'impact':[0,0]})
+REGISTRY['draw.painterly_house']=spec('Drawing',{'exec':'execution','entity':'entity','seed':'number','wall_color':'color','roof_color':'color'},{'exec':'execution','value':'boolean'},{'seed':53,'wall_color':[139,111,63],'roof_color':[43,66,55]})
 REGISTRY['entity.is_type']=spec('Entities',{'entity':'any','type':'any'},{'value':'boolean'})
 REGISTRY['string.format']=spec('Strings',{'template':'string','values':'dictionary'},{'value':'string'})
 REGISTRY['string.character']=spec('Strings',{'text':'string','index':'number'},{'value':'string'})
@@ -127,8 +132,38 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 
 
 def execute(ctx,key,op,args):
-    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.actor','draw.world','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
     get=lambda name,default=None:args.get(name,default)
+    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
+    if op=='physics.integrate':
+        entity=get('entity');dt=max(0,get('dt',0));ax,ay=get('acceleration',[0,0])
+        vx,vy=entity.velocity_x,entity.velocity_y;squared=dt*dt
+        ctx.set_property(entity,'x',entity.x+vx*dt+.5*ax*squared)
+        ctx.set_property(entity,'y',entity.y+vy*dt+.5*ay*squared)
+        ctx.set_property(entity,'velocity_x',vx+ax*dt)
+        ctx.set_property(entity,'velocity_y',vy+ay*dt)
+        ctx.set_property(entity,'angle',getattr(entity,'angle',0)+get('angular_velocity',0)*dt)
+        return
+    if op=='animation.spring':
+        entity=get('entity');dt=max(0,get('dt',0));field=get('value_property');speed_field=get('speed_property')
+        if field.startswith('_') or speed_field.startswith('_'):raise ValueError('Private engine properties are not exposed')
+        value=ctx.get_property(entity,field);speed=ctx.get_property(entity,speed_field)
+        speed=(speed+(get('target')-value)*get('stiffness')*dt)*math.exp(-get('damping')*dt)
+        ctx.set_property(entity,speed_field,speed);ctx.set_property(entity,field,value+speed*dt)
+        return
+    if op=='physics.wind':
+        from engine.wind import apply_wind
+        return apply_wind(ctx.game,get('entity'),get('direction'),get('power'),get('distance'),get('width'),get('dt'))
+    if op=='draw.procedural_forest':
+        try:
+            from art_studies.forest.adapter import draw
+            draw(ctx.canvas,ctx.game,ctx.owner,seed=get('seed'),camera_scale=get('camera_scale'),wind_speed=get('wind_speed'),storm=get('storm'),collapse=get('collapse'),impact=get('impact'))
+        except ImportError:return
+        return
+    if op=='draw.painterly_house':
+        try:
+            from art_studies.forest.adapter import draw_house
+            return draw_house(ctx.canvas,ctx.game,get('entity'),seed=get('seed'),wall_color=get('wall_color'),roof_color=get('roof_color'))
+        except ImportError:return False
     if op=='entity.is_type':return isinstance(get('entity'),get('type'))
     if op=='string.format':
         import string

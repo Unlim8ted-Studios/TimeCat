@@ -11,6 +11,11 @@ def audio_path(name):
         for folder in ('audio','music','SFX'):
             path=root/'assets'/folder/name
             if path.is_file():return path
+            # Music is organized into album/scene folders in authoring projects.
+            directory=root/'assets'/folder
+            if directory.is_dir():
+                matches=sorted(directory.rglob(name))
+                if matches:return matches[0]
     return ROOT/'assets/audio'/name
 
 

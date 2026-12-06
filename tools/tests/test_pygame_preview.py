@@ -75,18 +75,13 @@ class PygamePreviewTests(unittest.TestCase):
         self.assertEqual(tuple(surface.get_at((0, 0)))[:3], (0, 0, 255))
         self.assertEqual(tuple(surface.get_at((1, 1)))[:3], (0, 255, 0))
 
-    def test_window_resizing_preserves_pixel_aspect(self):
-        for window in ((800, 500), (1270, 720), (320, 200)):
-            x, y, width, height = PygameRenderer.fit_viewport(window, (100, 42))
-            self.assertGreaterEqual(x, 0)
-            self.assertGreaterEqual(y, PygameRenderer.HEADER_HEIGHT)
-            self.assertLessEqual(x + width, window[0])
-            self.assertLessEqual(y + height, window[1] - PygameRenderer.FOOTER_HEIGHT)
-            self.assertAlmostEqual(width / height, 100 / 42, delta=0.04)
+    def test_window_resizing_fills_the_window(self):
+        for window in ((800,500),(1270,720),(320,200)):
+            self.assertEqual(PygameRenderer.fit_viewport(window,(100,42)),(0,0,*window))
 
     def test_every_scene_and_native_popup_render_without_ansi_conversion(self):
         renderer = PygameRenderer(pygame, self.screen)
-        for scene in ("forest", "eruption", "dungeon"):
+        for scene in ("forest", "collapse", "dungeon"):
             with self.subTest(scene=scene):
                 game = create_game(self.keyboard, 80, 36, scene)
                 canvas, hint = game.render_frame()
@@ -110,15 +105,15 @@ class PygamePreviewTests(unittest.TestCase):
             render_frame=Mock(return_value=(canvas, "")),
         )
         frames = [
-            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_p)],
-            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_PERIOD)],
-            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F3)],
+            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKQUOTE)],
+            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE)],
+            [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)],
             [pygame.event.Event(pygame.QUIT)],
         ]
         clock = Mock()
         clock.tick.return_value = 16
         clock.get_fps.return_value = 60
-        with patch(
+        with patch("UI.debug_panel.DebugPanel") as debug, patch(
             "render.render_pygame.create_game", side_effect=[first, second]
         ) as create, patch.object(PygameRenderer, "draw"), patch.object(
             pygame.event, "get", side_effect=frames
@@ -129,8 +124,9 @@ class PygamePreviewTests(unittest.TestCase):
         ), patch.object(
             pygame.key, "get_pressed", return_value=defaultdict(bool)
         ):
+            debug.return_value.process.side_effect=[("step",None),("level","dungeon")]
             run_preview()
-        first.update.assert_called_once_with(1 / 120, set())
+        first.update.assert_called_once_with(1 / 60, set())
         second.update.assert_not_called()
         self.assertEqual(create.call_args_list[1].args[-1], "dungeon")
         self.assertFalse(pygame.display.get_init())

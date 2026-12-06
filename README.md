@@ -36,6 +36,8 @@ The current version uses a custom Python engine, a pixel-grid Pygame renderer, a
 
 Use `python main.py --terminal` for terminal rendering. Open **Level editor** from the title screen or run `python -m editor`. On Windows, the launchers in `tools/` use `.venv-preview` when it is available.
 
+Gameplay fills the window while retaining grid pixels. **Escape** opens the pause menu. **~** opens the searchable debug level selector, single-step control and editor shortcut.
+
 ### Build the game
 
 The release compiler generates Python from official `.timecat` content, builds native modules with Nuitka, and packages the audio. Release builds additionally require Nuitka, cryptography, ffmpeg, and a native compiler toolchain.
@@ -57,7 +59,7 @@ python -m editor
 
 Select an object to edit its properties, open its definition, or use the artwork tools. SVG artwork can be imported through the editor. Press **F1** for the built-in documentation, including the world, node, artwork, and timeline guides.
 
-**Game View** toggles the engine preview. Press **F4** during Pygame play to switch between the game and editor. Editor previews start muted, and **Main menu** returns from editing with an unsaved-changes check.
+**Game View** toggles the engine preview. During play, press **~** and choose **Editor**. Editor previews start muted, and **Main menu** returns from editing with an unsaved-changes check.
 
 The application icon's editable source is [`assets/icons/timecat.svg`](assets/icons/timecat.svg). Rebuild its PNG and Windows ICO exports with `python -m tools.build_icon`.
 
@@ -71,7 +73,7 @@ The application icon's editable source is [`assets/icons/timecat.svg`](assets/ic
 | [`engine`](engine) | World mechanics, physics, animation, effects, audio, and recovery |
 | [`render`](render) | Shared grid drawing, Pygame presentation, and terminal output |
 | [`UI`](UI) | Title screens, game interface, and keyboard input |
-| [`levels`](levels) | Individual `.timecat` levels and shared story definitions |
+| [`assets/levels`](assets/levels) | Individual `.timecat` levels and shared story definitions |
 | [`assets/entities`](assets/entities) | Actors, puzzle objects, geometry, scenery, effects, and their embedded artwork |
 | [`content`](content) | Content loading, graph execution, project data, and asset lookup |
 | [`editor`](editor) | Native world, node, artwork, and timeline editor |

@@ -1,7 +1,7 @@
 """Grid-based Pygame renderer. The terminal game does not import Pygame.
 
-Run: python main.py --pygame --scene eruption
-F4: toggle the integrated editor. F1/F2/F3: switch scenes. P: pause. Period: advance one simulation step.
+Run: python main.py --pygame --scene forest
+~ opens debug tools and the level selector. Escape opens the pause menu.
 """
 
 from render.display import set_mode
@@ -9,6 +9,7 @@ from render.display import set_mode
 import os
 
 from game import Game
+from engine.timing import STEP
 
 
 class PygameInput:
@@ -20,6 +21,7 @@ class PygameInput:
         self.pressed_keys = set()
         self.shift_held = False
         self.mouse_world = None
+        self.suppressed_keys=set()
         self.bindings = {
             "a": (pygame.K_a, pygame.K_LEFT),
             "d": (pygame.K_d, pygame.K_RIGHT),
@@ -42,6 +44,14 @@ class PygameInput:
         self.pressed_keys.clear()
         self.shift_held = False
 
+    def suppress(self,events=()):
+        physical=self.pygame.key.get_pressed()
+        self.suppressed_keys.update(name for name,keys in self.bindings.items() if any(physical[key] for key in keys))
+        for event in events:
+            if event.type==self.pygame.KEYDOWN:
+                self.suppressed_keys.update(name for name,keys in self.bindings.items() if event.key in keys)
+        self.clear()
+
     def update(self, events):
         pygame = self.pygame
         if not pygame.key.get_focused():
@@ -53,6 +63,8 @@ class PygameInput:
             for name, keys in self.bindings.items()
             if any(physical[key] for key in keys)
         }
+        self.suppressed_keys.intersection_update(held)
+        held.difference_update(self.suppressed_keys)
         pressed = held - self.held_keys
         for event in events:
             if event.type == pygame.KEYDOWN and not getattr(event, "repeat", False):
@@ -61,7 +73,7 @@ class PygameInput:
                     for name, keys in self.bindings.items()
                     if event.key in keys and name not in self.held_keys
                 )
-        self.pressed_keys = pressed
+        self.pressed_keys = pressed-self.suppressed_keys
         self.held_keys = held
         self.shift_held = bool(physical[pygame.K_LSHIFT] or physical[pygame.K_RSHIFT])
 
@@ -96,6 +108,7 @@ class PygameRenderer:
         self.viewport = pygame.Rect(0, 0, 1, 1)
 
     def pixel_surface(self, canvas):
+        if hasattr(canvas,'surface'):return canvas.surface
         # Canvas has Y up; window images have Y down.
         from render.pixel_buffer import rgb_bytes
         self.pixel_bytes = rgb_bytes(canvas)
@@ -103,27 +116,44 @@ class PygameRenderer:
             self.pixel_bytes, (canvas.width, canvas.height), "RGB"
         )
 
+    def frame(self,game,size=None):
+        """Use native resolution when an authored visual explicitly requests it."""
+        if size is None and hasattr(getattr(game,'camera',None),'viewport_height'):
+            window_width,window_height=self.screen.get_size()
+            game.camera.viewport_width=max(1,round(game.camera.viewport_height*window_width/max(1,window_height)))
+        if not any(getattr(e,'native_visuals',False) and not e.dead and getattr(e,'enabled',True) for e in getattr(game,'entities',())):
+            game._forest_gpu_visuals=False
+            return game.render_frame()
+        from render.render_full import NativeCanvas,ArtworkCache
+        try:import numpy,cv2
+        except ImportError:return game.render_frame()
+        if size is None:
+            available=self.screen.get_size()
+            aspect=game.camera.visible_width/game.camera.visible_height
+            width=min(available[0],round(available[1]*aspect));size=(width,max(1,round(width/aspect)))
+        size=tuple(map(int,size))
+        if getattr(self,'_native_size',None)!=size:
+            self._native_surface=self.pygame.Surface(size);self._native_size=size
+        if not hasattr(self,'_native_artwork'):self._native_artwork=ArtworkCache(self.pygame)
+        forest=any(getattr(e,'screen_space',False) and getattr(e,'native_visuals',False) and not e.dead for e in game.entities)
+        camera=game.camera
+        if forest:
+            from types import SimpleNamespace
+            # Apply one screen-space shake after composition. World-space camera
+            # jitter would move the cat much farther than the distant forest.
+            camera=SimpleNamespace(x=camera.x,y=camera.y,visible_width=camera.visible_width,visible_height=camera.visible_height,shake_time=0)
+        canvas=NativeCanvas(self.pygame,self._native_surface,camera,self._native_artwork)
+        canvas.visual_replacements={name for e in game.entities if getattr(e,'native_visuals',False) and not e.dead for name in getattr(e,'replaces_visuals',[])}
+        canvas.has_procedural_background=any(getattr(e,'screen_space',False) and getattr(e,'native_visuals',False) and not e.dead for e in game.entities)
+        result=game.render_frame(canvas)
+        if forest:
+            from art_studies.forest.presentation import apply_shake
+            apply_shake(self.pygame,canvas.surface,game)
+        return result
+
     @staticmethod
     def fit_viewport(window_size, pixel_size):
-        available_width = max(1, window_size[0])
-        available_height = max(
-            1,
-            window_size[1]
-            - PygameRenderer.HEADER_HEIGHT
-            - PygameRenderer.FOOTER_HEIGHT,
-        )
-        scale = min(available_width / pixel_size[0], available_height / pixel_size[1])
-        if scale >= 1:
-            scale = max(1, int(scale))
-        width, height = max(1, int(pixel_size[0] * scale)), max(
-            1, int(pixel_size[1] * scale)
-        )
-        return (
-            (available_width - width) // 2,
-            PygameRenderer.HEADER_HEIGHT + (available_height - height) // 2,
-            width,
-            height,
-        )
+        return (0,0,max(1,window_size[0]),max(1,window_size[1]))
 
     def _wrapped_lines(self, text, maximum_width, font=None):
         font = font or self.popup_font
@@ -221,7 +251,7 @@ class PygameRenderer:
                 (panel.x + text_padding, panel.y + 16 + index * line_height),
             )
 
-    def draw(self, game, canvas, hint, paused=False, fps=0):
+    def draw(self, game, canvas, hint, paused=False, fps=0, *, present=True):
         pygame = self.pygame
         self.screen.fill((10, 16, 17))
         image = self.pixel_surface(canvas)
@@ -231,37 +261,26 @@ class PygameRenderer:
         self.screen.blit(
             pygame.transform.scale(image, self.viewport.size), self.viewport
         )
-        title = f"TimeCat | GRID | {game.stage.upper()} | {fps:.0f} FPS"
-        self.screen.blit(self.font.render(title, True, (198, 248, 132)), (12, 7))
-        controls = (
-            "F1 house   F2 collapse   F3 dungeon   P pause   . step   Esc/X exit"
-        )
-        self.screen.blit(
-            self.small_font.render(controls, True, (167, 187, 181)), (12, 31)
-        )
-        self.screen.blit(
-            self.small_font.render(hint, True, (216, 225, 204)),
-            (12, self.screen.get_height() - 27),
-        )
+        if hint:
+            text=self.small_font.render(hint,True,(216,225,204))
+            rect=text.get_rect(bottomleft=(12,self.screen.get_height()-10))
+            shade=pygame.Surface(rect.inflate(12,8).size,pygame.SRCALPHA);shade.fill((10,16,17,175))
+            self.screen.blit(shade,rect.inflate(12,8));self.screen.blit(text,rect)
         self._popup(game)
-        if paused:
-            label = self.font.render(
-                "PAUSED - P to resume, . to step", True, (246, 226, 169)
-            )
-            box = label.get_rect(
-                center=(self.screen.get_width() // 2, self.HEADER_HEIGHT + 16)
-            )
-            pygame.draw.rect(self.screen, (10, 16, 17), box.inflate(16, 10))
-            self.screen.blit(label, box)
-        pygame.display.flip()
+        if present:pygame.display.flip()
 
 
-def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False):
-    while _run_preview_session(scene,width,height,scale,show_title)=='main_menu':
-        show_title=True
+def run_preview(scene="forest", width=100, height=42, scale=8, show_title=False, *, window_size=None,max_frames=None):
+    try:
+        while _run_preview_session(scene,width,height,scale,show_title,keep_window=True,window_size=window_size,max_frames=max_frames)=='main_menu':
+            show_title=True
+    finally:
+        import sys
+        pygame=sys.modules.get('pygame')
+        if pygame is not None:pygame.quit()
 
 
-def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_title=False):
+def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_title=False, *, keep_window=False,window_size=None,max_frames=None):
     try:
         import pygame
     except ImportError as error:
@@ -278,8 +297,9 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
     set_window_icon(pygame)
 
     try:
-        screen = set_mode(pygame,
-            (
+        screen=pygame.display.get_surface() if keep_window else None
+        if screen is None:screen = set_mode(pygame,
+            window_size or (
                 width * scale,
                 height * scale
                 + PygameRenderer.HEADER_HEIGHT
@@ -288,6 +308,8 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
             pygame.RESIZABLE,
         )
         pygame.display.set_caption("TimeCat")
+        from engine.scene_audio import SceneAudio
+        SceneAudio.prewarm(pygame)
         renderer = PygameRenderer(pygame, screen)
         keyboard = PygameInput(pygame)
         from UI.title_screen import pygame_title,configure_game
@@ -306,16 +328,21 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
         accumulator = 0
         pending_presses = set()
         paused = False
+        pause_menu = None
+        debug_panel = None
+        editor_requested = False
         running = True
         cached_frame = None
         workspace = None
         editing = False
-        timestep = 1 / 120
+        timestep = STEP
+        frame_count=0
         while running:
             elapsed = min(0.15, clock.tick(getattr(game,"preferences",{}).get("fps",60)) / 1000)
             events = pygame.event.get()
-            toggle = any(event.type == pygame.KEYDOWN and event.key == pygame.K_F4
-                         and not getattr(event, "repeat", False) for event in events)
+            toggle = editor_requested or (editing and any(event.type == pygame.KEYDOWN and event.key == pygame.K_F4
+                         and not getattr(event, "repeat", False) for event in events))
+            editor_requested=False
             if toggle:
                 events = [event for event in events if not (event.type in (pygame.KEYDOWN, pygame.KEYUP) and event.key == pygame.K_F4)]
                 if workspace is None:
@@ -323,7 +350,7 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                     from content.files import ROOT, read
                     scene_data = getattr(getattr(game, "dungeon", None), "active_data", {})
                     path = next((path for path in sorted((ROOT / 'assets/levels').glob("*.timecat"))
-                                 if read(path).get("level", {}).get("id") == scene_data.get("id")), ROOT / 'assets/levels/level2.timecat')
+                                 if read(path).get("level", {}).get("id") == scene_data.get("id","origin")), ROOT / 'assets/levels/level1.timecat')
                     workspace = Editor(pygame, path, screen=screen)
                 editing = not editing
                 if editing:workspace.follow_game(game)
@@ -335,7 +362,7 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                 cached_frame = None
             if (not editing and workspace is not None
                     and any(event.type == pygame.QUIT or event.type == pygame.KEYDOWN
-                            and event.key in (pygame.K_ESCAPE, pygame.K_x) for event in events)
+                            and event.key == pygame.K_x for event in events)
                     and any(project.dirty for project in workspace.projects.values())):
                 # Let the editor's Save/Discard/Cancel dialog guard retained drafts.
                 editing = True
@@ -350,6 +377,7 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                 continue
             step = False
             switched_scene = False
+            input_consumed=False
             for event in events:
                 if event.type == pygame.QUIT:
                     running = False
@@ -360,33 +388,61 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                     renderer.screen = screen
                 elif event.type == pygame.WINDOWFOCUSLOST:
                     paused = True
+                    if pause_menu is None and debug_panel is None:
+                        from UI.pause_menu import PauseMenu
+                        pause_menu=PauseMenu(pygame,game)
                     pending_presses.clear()
                     keyboard.clear()
+                elif event.type==pygame.KEYDOWN and (event.key==pygame.K_BACKQUOTE or getattr(event,'unicode','')=='~'):
+                    input_consumed=True
+                    if debug_panel is None:
+                        if pause_menu is not None:pause_menu.close();pause_menu=None
+                        from UI.debug_panel import DebugPanel
+                        debug_panel=DebugPanel(pygame,game);paused=True
+                    else:debug_panel.close();debug_panel=None;paused=False
+                    keyboard.clear();pending_presses.clear();accumulator=0
+                elif debug_panel is not None:
+                    command=debug_panel.process(event)
+                    if command:
+                        input_consumed=True
+                        action,value=command
+                        keyboard.clear();pending_presses.clear();accumulator=0
+                        if action=='step':step=True
+                        elif action=='level':
+                            preferences=dict(getattr(game,'preferences',{}))
+                            game=create_game(keyboard,width,height,value);game.preferences=preferences
+                            debug_panel.close();debug_panel=None;paused=False;switched_scene=True;cached_frame=None
+                        elif action=='editor':
+                            debug_panel.close();debug_panel=None;paused=False;editor_requested=True
+                        elif action=='resume':debug_panel.close();debug_panel=None;paused=False
+                elif pause_menu is not None:
+                    action=pause_menu.process(event)
+                    if action:
+                        input_consumed=True
+                        pause_menu.close();pause_menu=None;paused=False
+                        keyboard.clear();pending_presses.clear();accumulator=0
+                        if action=='main_menu':
+                            from engine.scene_audio import SceneAudio
+                            SceneAudio.release_world();return 'main_menu'
+                        if action=='quit':running=False
+                        if action=='restart':
+                            if game.dungeon:game.dungeon.reset_current_level(game)
+                            else:game.reset()
+                            cached_frame=None
                 elif event.type == pygame.KEYDOWN and not getattr(
                     event, "repeat", False
                 ):
-                    if event.key in (pygame.K_ESCAPE, pygame.K_x):
+                    if event.key==pygame.K_ESCAPE:
+                        from UI.pause_menu import PauseMenu
+                        pause_menu=PauseMenu(pygame,game);paused=True
+                        pending_presses.clear();keyboard.clear();accumulator=0
+                    elif event.key==pygame.K_x:
                         running = False
-                    elif event.key == pygame.K_p:
-                        paused = not paused
-                        pending_presses.clear()
-                    elif event.key == pygame.K_PERIOD:
-                        paused = True
-                        step = True
-                    elif event.key in (pygame.K_F1, pygame.K_F2, pygame.K_F3):
-                        next_scene = {
-                            pygame.K_F1: "forest",
-                            pygame.K_F2: "collapse",
-                            pygame.K_F3: "dungeon",
-                        }[event.key]
-                        game = create_game(keyboard, width, height, next_scene)
-                        pending_presses.clear()
-                        accumulator = 0
-                        paused = False
-                        switched_scene = True
             if not running:
                 break
-            keyboard.update(events)
+            if input_consumed:keyboard.suppress(events)
+            elif pause_menu is not None or debug_panel is not None:keyboard.clear()
+            else:keyboard.update(events)
             mouse_x, mouse_y = pygame.mouse.get_pos()
             view = renderer.viewport
             if (
@@ -394,11 +450,9 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                 and view.width > 1
                 and view.collidepoint(mouse_x, mouse_y)
             ):
-                screen_x = (mouse_x - view.x) * width / view.width
-                screen_y = (view.bottom - mouse_y) * height / view.height
                 keyboard.mouse_world = (
-                    game.camera.x + screen_x * game.camera.zoom,
-                    game.camera.y + screen_y * game.camera.zoom,
+                    game.camera.x + (mouse_x-view.x)/view.width*game.camera.visible_width,
+                    game.camera.y + (view.bottom-mouse_y)/view.height*game.camera.visible_height,
                 )
             else:
                 keyboard.mouse_world = None
@@ -416,8 +470,14 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                     pending_presses.clear()
                     accumulator -= timestep
             if cached_frame is None or not paused or step or switched_scene:
-                cached_frame = game.render_frame()
+                cached_frame = renderer.frame(game)
             canvas, hint = cached_frame
-            renderer.draw(game, canvas, hint, paused, clock.get_fps())
+            renderer.draw(game, canvas, hint, paused, clock.get_fps(),present=pause_menu is None and debug_panel is None)
+            if pause_menu is not None:
+                pause_menu.draw(screen);pygame.display.flip()
+            elif debug_panel is not None:
+                debug_panel.draw(screen,game,clock.get_fps());pygame.display.flip()
+            frame_count+=1
+            if max_frames is not None and frame_count>=max_frames:break
     finally:
-        pygame.quit()
+        if not keep_window:pygame.quit()

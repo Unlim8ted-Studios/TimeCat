@@ -136,15 +136,12 @@ class ParticleSystem:
             self.stop()
 
     def visible_particles(self, canvas):
-        padding = 40
-        return (
-            particle
-            for particle in self.particles
-            if not particle.dead
-            and canvas.x - padding
-            <= particle.x
-            <= canvas.x + canvas.world_width + padding
-            and canvas.y - padding
-            <= particle.y
-            <= canvas.y + canvas.world_height + padding
-        )
+        for particle in self.particles:
+            if particle.dead:continue
+            padding=max(4,particle.width,particle.height)
+            if getattr(particle,'shape',None)=='streak':
+                duration=getattr(particle,'trail_duration',.13)
+                padding=max(padding,abs(particle.velocity_x)*duration,abs(particle.velocity_y)*duration)
+            if (canvas.x-padding<=particle.x<=canvas.x+canvas.world_width+padding
+                    and canvas.y-padding<=particle.y<=canvas.y+canvas.world_height+padding):
+                yield particle

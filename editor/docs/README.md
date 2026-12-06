@@ -1,6 +1,6 @@
 # TimeCat Editor
 
-Open the native workshop from **Level editor** on the title screen, press **F4** during Pygame play, or run `python -m editor`. The editor opens a **Projects** selector. Create a blank campaign or open an existing project folder. The official TimeCat entry is editable in development and disabled in release builds. The HTML editor has been removed.
+Open the native workshop from **Level editor** on the title screen, press **~** during play and choose **Editor**, or run `python -m editor`. The editor opens a **Projects** selector. Create a blank campaign or open an existing project folder. The official TimeCat entry is editable in development and disabled in release builds. The HTML editor has been removed.
 
 Create worlds, puzzles, characters, animations and cutscenes using a single visual programming environment. Levels and custom entities are editable `.timecat` projects;
 

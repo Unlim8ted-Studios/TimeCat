@@ -91,9 +91,25 @@ def overlap_depth(game, x, y, width, height, foot_clearance=0.6):
         steps = max(1, math.ceil((top - bottom) / 0.4))
         for index in range(steps + 1):
             sample_y = bottom + (top - bottom) * index / steps
-            for left, right in terrain.spans(sample_y):
+            for left, right in terrain_spans(game,terrain,sample_y):
                 depth = max(depth, min(x + width, right) - max(x, left))
     return max(0, depth)
+
+
+def terrain_spans(game,terrain,y):
+    """Share identical slice queries across swept probes in one simulation tick.
+
+    A clipped actor's binary collision search otherwise reevaluates the same
+    authored terrain graph hundreds of times. Geometry edits invalidate this
+    cache immediately, including edits made without advancing the game clock.
+    """
+    if getattr(game,'_timecat_debug_enabled',False):return tuple(terrain.spans(y))
+    stamp=(getattr(game,'elapsed_time',None),tuple(tuple(p) for p in terrain.points),terrain.bottom,getattr(terrain,'roughness',None))
+    cached=getattr(terrain,'_collision_spans_cache',None)
+    if cached is None or cached[0]!=stamp:
+        cached=(stamp,{});terrain._collision_spans_cache=cached
+    if y not in cached[1]:cached[1][y]=tuple(terrain.spans(y))
+    return cached[1][y]
 
 
 def horizontal_limit(game, entity, delta_x):

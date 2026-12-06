@@ -296,6 +296,15 @@ def compile_function(graph, name, event="update"):
             if op == "entity.instance":
                 ref = f"ctx.ref({node.get('entity', identifier)!r})"
                 result = ref if port == "entity" else f"ctx.get_property({ref}, {port!r})"
+            elif op=='context.game':result='game'
+            elif op=='context.scene':result='scene'
+            elif op=='entity.player':result='game.player'
+            elif op=='physics.surface':result=f"game.surface({inp(node,'x',0)})"
+            elif op=='math.clamp':result=f"max({inp(node,'min',0)}, min({inp(node,'max',1)}, {inp(node,'value',0)}))"
+            elif op in ('math.vector_x','math.vector_y'):result=f"({inp(node,'vector',[0,0])})[{0 if op.endswith('_x') else 1}]"
+            elif op=='collection.length':result=f"len({inp(node,'collection')})"
+            elif op=='logic.valid':result=f"({inp(node,'value')} is not None)"
+            elif op=='logic.is_null':result=f"({inp(node,'value')} is None)"
             elif op in EXTRA_PURE:
                 args='{'+', '.join(repr(key)+': '+inp(node,key) for key in ports(node))+'}'
                 result=f"ctx.operation({identifier!r}, {op!r}, {args})"
@@ -712,7 +721,9 @@ class Context:
         if name == 'signal_override':return getattr(entity,'_graph_signal',None)
         if name == "velocity": return (entity.velocity_x, entity.velocity_y)
         if name == "open": return getattr(entity,"_graph_open",getattr(entity,"powered",False))
-        if name == "signal":return getattr(entity,"_graph_signal",getattr(entity,"powered",False))
+        if name == "signal":
+            value=getattr(entity,'signal',None)
+            return getattr(entity,"_graph_signal",value if isinstance(value,bool) else getattr(entity,"powered",False))
         if name.startswith("_"): raise ValueError("Private engine properties are not exposed")
         return getattr(entity, name, None)
     def overlap(self,a,b):

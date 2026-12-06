@@ -45,6 +45,7 @@ class Game(UI):
         self.dungeon = None
         self.elapsed_time = self.stage_time = self.flash_time = self.storm_intensity = 0
         self.storm = False
+        self._forest_gpu_visuals = False
         self.storm_factor = 0
         self.water_level = -100
         self.pressed_keys = set()
@@ -85,10 +86,19 @@ class Game(UI):
         self.terrain.append(self.add(Terrain(points, depth, roughness)))
 
     def surface(self, x):
-        return max(
+        # Particles and swept contacts often query the same surface repeatedly.
+        # Include actual vertices so in-place node/editor edits cannot go stale.
+        stamp=(self.elapsed_time,tuple((id(t),t.x,t.width,t.bottom,getattr(t,'roughness',None),tuple(tuple(p) for p in t.points)) for t in self.terrain))
+        cache=getattr(self,'_surface_query_cache',None)
+        if cache is None or cache[0]!=stamp:
+            cache=(stamp,{});self._surface_query_cache=cache
+        if x in cache[1] and not getattr(self,'_timecat_debug_enabled',False):return cache[1][x]
+        result=max(
             (y for terrain in self.terrain if (y := terrain.surface(x)) is not None),
             default=None,
         )
+        cache[1][x]=result
+        return result
 
     def key_pressed(self, key):
         return key in self.pressed_keys
@@ -136,6 +146,10 @@ class Game(UI):
 
     def set_effect_group(self, name, enabled, create_systems):
         """Create emitters once on activation; let their particles drain on stop."""
+        if self._forest_gpu_visuals and name in ('storm','sunlit_dust'):
+            for system in self._effect_groups.pop(name,[]):
+                system.clear()
+            return
         if enabled and name not in self._effect_groups:
             systems = list(create_systems())
             self._effect_groups[name] = systems
@@ -172,6 +186,8 @@ class Game(UI):
             return
         for entity in self.entities[:]:
             if not entity.dead and self.cutscene is None:
+                if self._forest_gpu_visuals and type(entity).__name__ in ('Grass','Tree','Rock','LightBeam','Branch'):
+                    continue
                 if getattr(entity,"_node_spawn_pending",False):
                     entity._node_spawn_pending=False
                     entity.timecat_event("spawn",self,delta_time,{"entity":entity})
@@ -220,7 +236,6 @@ class Game(UI):
                 for system in self.particle_systems
                 for particle in system.visible_particles(canvas)
             )
-        camera_left, camera_right = canvas.x - 40, canvas.x + canvas.world_width + 40
         for entity in sorted(drawables, key=lambda entity: entity.layer):
             if (
                 entity.dead
@@ -236,6 +251,7 @@ class Game(UI):
                 or (isinstance(entity, Earth) and self.dungeon is None)
             ):
                 continue
-            if entity.x + entity.width >= camera_left and entity.x <= camera_right:
+            margin=getattr(entity,'draw_margin',40)
+            if getattr(entity,'screen_space',False) or entity.x + max(entity.width,getattr(entity,'art_width',entity.width)) >= canvas.x-margin and entity.x <= canvas.x+canvas.world_width+margin:
                 from render import draw_entity
                 draw_entity(self, entity, canvas)

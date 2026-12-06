@@ -1,0 +1,332 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "PainterlyHouse",
+  "official": true,
+  "base_definition": "WarmHouse",
+  "public": {
+    "name": "Painterly house",
+    "properties": {
+      "seed": {
+        "type": "number",
+        "default": 53
+      },
+      "wall_color": {
+        "type": "color",
+        "default": [
+          139,
+          111,
+          63
+        ]
+      },
+      "roof_color": {
+        "type": "color",
+        "default": [
+          43,
+          66,
+          55
+        ]
+      }
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "WarmHouse",
+    "parameters": [
+      {
+        "name": "x",
+        "default": -132
+      },
+      {
+        "name": "y",
+        "default": -8
+      },
+      {
+        "name": "seed",
+        "default": 53
+      },
+      {
+        "name": "wall_color",
+        "default": [
+          139,
+          111,
+          63
+        ]
+      },
+      {
+        "name": "roof_color",
+        "default": [
+          43,
+          66,
+          55
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      }
+    ],
+    "initial_state": {
+      "seed": {
+        "parameter": "seed"
+      },
+      "wall_color": {
+        "parameter": "wall_color"
+      },
+      "roof_color": {
+        "parameter": "roof_color"
+      }
+    },
+    "flags": {
+      "native_visuals": true
+    },
+    "method_interfaces": {}
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.draw",
+          "name": "Draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "This entity",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 132,
+            "web_y": 132,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "seed",
+          "op": "entity.get",
+          "name": "Seed",
+          "inputs": {
+            "property": "seed"
+          },
+          "editor": {
+            "x": 300,
+            "y": 142,
+            "web_y": 142,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "wall_color",
+          "op": "entity.get",
+          "name": "Wall color",
+          "inputs": {
+            "property": "wall_color"
+          },
+          "editor": {
+            "x": 300,
+            "y": 284,
+            "web_y": 284,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "roof_color",
+          "op": "entity.get",
+          "name": "Roof color",
+          "inputs": {
+            "property": "roof_color"
+          },
+          "editor": {
+            "x": 300,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "house",
+          "op": "draw.painterly_house",
+          "name": "House",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "rendered",
+          "op": "control.if",
+          "name": "Rendered",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        },
+        {
+          "id": "fallback",
+          "op": "draw.vector_asset",
+          "name": "Fallback",
+          "inputs": {
+            "asset": "edited",
+            "frame": 0
+          },
+          "editor": {
+            "x": 1200,
+            "y": 0,
+            "web_y": 0,
+            "native_layout": true,
+            "web_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "seed",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wall_color",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "roof_color",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "house",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "seed",
+            "value"
+          ],
+          "to": [
+            "house",
+            "seed"
+          ]
+        },
+        {
+          "from": [
+            "wall_color",
+            "value"
+          ],
+          "to": [
+            "house",
+            "wall_color"
+          ]
+        },
+        {
+          "from": [
+            "roof_color",
+            "value"
+          ],
+          "to": [
+            "house",
+            "roof_color"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "house",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "house",
+            "value"
+          ],
+          "to": [
+            "rendered",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "house",
+            "exec"
+          ],
+          "to": [
+            "rendered",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "fallback",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "rendered",
+            "else"
+          ],
+          "to": [
+            "fallback",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

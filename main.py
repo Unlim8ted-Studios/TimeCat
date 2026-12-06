@@ -10,6 +10,7 @@ import argparse
 from game import Game
 from UI.keyboard import KeyboardInput
 from render import choose_viewport_size
+from engine.timing import STEP
 
 
 def main(arguments=None):
@@ -151,10 +152,10 @@ def main(arguments=None):
             now = time.monotonic()
             accumulator += min(0.15, now - previous_time)
             previous_time = now
-            while accumulator >= 1 / 120:
-                game.update(1 / 120, pending_presses)
+            while accumulator >= STEP:
+                game.update(STEP, pending_presses)
                 pending_presses.clear()
-                accumulator -= 1 / 120
+                accumulator -= STEP
             if now >= next_frame_time:
                 from render import viewport_limits
 

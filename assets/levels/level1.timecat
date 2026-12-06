@@ -92280,6 +92280,20 @@
                 "native_layout": true,
                 "web_layout": true
               }
+            },
+            {
+              "id": "rain_audio",
+              "op": "audio.play",
+              "name": "Rain begins in the canopy",
+              "inputs": {
+                "name": "raining.mp3",
+                "volume": 0.45,
+                "pitch": 1
+              },
+              "editor": {
+                "x": 5400,
+                "y": 500
+              }
             }
           ],
           "links": [
@@ -93445,7 +93459,7 @@
             },
             {
               "from": [
-                "set_storm",
+                "rain_audio",
                 "exec"
               ],
               "to": [
@@ -94162,6 +94176,16 @@
                 "start_collapse",
                 "exec"
               ]
+            },
+            {
+              "from": [
+                "set_storm",
+                "exec"
+              ],
+              "to": [
+                "rain_audio",
+                "exec"
+              ]
             }
           ],
           "variables": {}
@@ -94373,7 +94397,7 @@
               "op": "math.clamp",
               "name": "Storm target",
               "inputs": {
-                "min": 0,
+                "min": 0.35,
                 "max": 1
               },
               "editor": {
@@ -94590,7 +94614,7 @@
               "op": "math.multiply",
               "name": "Lightning rate",
               "inputs": {
-                "a": -0.18
+                "a": -0.38
               },
               "editor": {
                 "x": 600,
@@ -94660,7 +94684,7 @@
               "name": "Set flash time",
               "inputs": {
                 "property": "flash_time",
-                "value": 0.18
+                "value": 0.36
               },
               "editor": {
                 "x": 5400,
@@ -95025,6 +95049,112 @@
                 "native_layout": true,
                 "web_layout": true
               }
+            },
+            {
+              "id": "sustained_storm",
+              "op": "math.max",
+              "name": "Storm never recedes",
+              "inputs": {},
+              "editor": {
+                "x": 2500,
+                "y": 350
+              }
+            },
+            {
+              "id": "thunder",
+              "op": "audio.play",
+              "name": "Thunder rolls across the forest",
+              "inputs": {
+                "name": "storm-thunder.mp3",
+                "volume": 0.85,
+                "pitch": 1
+              },
+              "editor": {
+                "x": 5700,
+                "y": 320
+              }
+            },
+            {
+              "id": "storm_camera",
+              "op": "entity.get",
+              "name": "Storm camera",
+              "inputs": {
+                "property": "camera"
+              },
+              "editor": {
+                "x": 3900,
+                "y": 400
+              }
+            },
+            {
+              "id": "storm_shake_strength",
+              "op": "math.multiply",
+              "name": "Violent storm camera shake",
+              "inputs": {
+                "b": 1.1
+              },
+              "editor": {
+                "x": 4200,
+                "y": 400
+              }
+            },
+            {
+              "id": "storm_shake",
+              "op": "entity.set",
+              "name": "Keep storm shaking",
+              "inputs": {
+                "property": "shake_time"
+              },
+              "editor": {
+                "x": 4500,
+                "y": 400
+              }
+            },
+            {
+              "id": "storm_progress",
+              "op": "entity.get",
+              "name": "Storm keeps building",
+              "inputs": {
+                "property": "storm_factor"
+              },
+              "editor": {
+                "x": 1800,
+                "y": 550
+              }
+            },
+            {
+              "id": "storm_growth",
+              "op": "math.multiply",
+              "name": "Gathering wind",
+              "inputs": {
+                "b": 0.65
+              },
+              "editor": {
+                "x": 2100,
+                "y": 550
+              }
+            },
+            {
+              "id": "storm_floor",
+              "op": "math.add",
+              "name": "Persistent storm strength",
+              "inputs": {
+                "b": 0.35
+              },
+              "editor": {
+                "x": 2400,
+                "y": 550
+              }
+            },
+            {
+              "id": "stronger_storm",
+              "op": "math.max",
+              "name": "Distance or gathering storm",
+              "inputs": {},
+              "editor": {
+                "x": 2700,
+                "y": 550
+              }
             }
           ],
           "links": [
@@ -95170,7 +95300,7 @@
             },
             {
               "from": [
-                "storm_target",
+                "sustained_storm",
                 "value"
               ],
               "to": [
@@ -95350,8 +95480,8 @@
             },
             {
               "from": [
-                "storm",
-                "then"
+                "storm_shake",
+                "exec"
               ],
               "to": [
                 "lightning_roll",
@@ -95520,7 +95650,7 @@
             },
             {
               "from": [
-                "set_flash_time",
+                "thunder",
                 "exec"
               ],
               "to": [
@@ -95806,6 +95936,136 @@
               "to": [
                 "eruption_effects",
                 "exec"
+              ]
+            },
+            {
+              "from": [
+                "stronger_storm",
+                "value"
+              ],
+              "to": [
+                "sustained_storm",
+                "a"
+              ]
+            },
+            {
+              "from": [
+                "intensity",
+                "value"
+              ],
+              "to": [
+                "sustained_storm",
+                "b"
+              ]
+            },
+            {
+              "from": [
+                "set_flash_time",
+                "exec"
+              ],
+              "to": [
+                "thunder",
+                "exec"
+              ]
+            },
+            {
+              "from": [
+                "game",
+                "value"
+              ],
+              "to": [
+                "storm_camera",
+                "entity"
+              ]
+            },
+            {
+              "from": [
+                "intensity",
+                "value"
+              ],
+              "to": [
+                "storm_shake_strength",
+                "a"
+              ]
+            },
+            {
+              "from": [
+                "storm_camera",
+                "value"
+              ],
+              "to": [
+                "storm_shake",
+                "entity"
+              ]
+            },
+            {
+              "from": [
+                "storm_shake_strength",
+                "value"
+              ],
+              "to": [
+                "storm_shake",
+                "value"
+              ]
+            },
+            {
+              "from": [
+                "storm",
+                "then"
+              ],
+              "to": [
+                "storm_shake",
+                "exec"
+              ]
+            },
+            {
+              "from": [
+                "game",
+                "value"
+              ],
+              "to": [
+                "storm_progress",
+                "entity"
+              ]
+            },
+            {
+              "from": [
+                "storm_progress",
+                "value"
+              ],
+              "to": [
+                "storm_growth",
+                "a"
+              ]
+            },
+            {
+              "from": [
+                "storm_growth",
+                "value"
+              ],
+              "to": [
+                "storm_floor",
+                "a"
+              ]
+            },
+            {
+              "from": [
+                "storm_floor",
+                "value"
+              ],
+              "to": [
+                "stronger_storm",
+                "a"
+              ]
+            },
+            {
+              "from": [
+                "storm_target",
+                "value"
+              ],
+              "to": [
+                "stronger_storm",
+                "b"
               ]
             }
           ],
@@ -97094,7 +97354,7 @@
                 "else"
               ],
               "to": [
-                "parallax_layers",
+                "world",
                 "exec"
               ]
             },
@@ -104438,7 +104698,9 @@
             "id": "follow_options",
             "op": "dictionary.make",
             "name": "Follow options",
-            "inputs": {},
+            "inputs": {
+              "height": 0.14
+            },
             "editor": {
               "x": 2100,
               "y": 0,
@@ -104447,7 +104709,8 @@
               "web_layout": true
             },
             "keys": [
-              "zoom"
+              "zoom",
+              "height"
             ]
           },
           {

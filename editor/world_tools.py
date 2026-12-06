@@ -20,6 +20,11 @@ def base_bounds(record):
         travel=record.get('travel',16 if record.get('axis')=='horizontal' else 15) if record.get('starts_extended') else 0
         return record['x']+7-w/2+math.cos(direction)*travel,record.get('floor',record['y']+2)-h/2+math.sin(direction)*travel,w,h
     defaults={'plate':(9,2),'door':(5,7),'box':(5,5),'swing':(14,5),'rat':(13,17),'fixture':(20,5),'decoration':(20,17),'particles':(5,5),'actor':(12,12)}
+    if kind=='decoration' and record.get('kind') in ('plant','fern','grass'):
+        defaults['decoration']=(5,5)
+    if kind=='actor':
+        sizes={'Grass':(5,5),'HouseProp':(2.4,2.8),'Fan':(10,6)}
+        if record.get('entity_class') in sizes:defaults['actor']=sizes[record['entity_class']]
     w,h=defaults.get(kind,(8,8));settings=record.get('settings',{})
     return record.get('x',0),record.get('y',0),record.get('width',settings.get('width',w)),record.get('height',settings.get('height',h))
 
@@ -342,8 +347,8 @@ class SpatialTools:
                 if math.dist(editor.world_screen(*checkpoint),event.pos)<12:
                     editor.project.checkpoint();self.drag=('checkpoint',);editor.object_id=None;editor.selected=None;return True
                 if self.mode=="wire":
-                    hit=next((record for record in reversed(editor.project.level["objects"]) if record["type"] in ("plate","door","piston","particles") and editor.preview_timeline in record.get('timelines',['lab','moss']) and bounds(record)[0]-1<=wx<=bounds(record)[0]+bounds(record)[2]+1 and bounds(record)[1]-1<=wy<=bounds(record)[1]+bounds(record)[3]+1),None)
-                    if hit and hit["type"]=="plate":self.wire_start=hit;editor.status="Select the destination door or piston"
+                    hit=next((record for record in reversed(editor.project.level["objects"]) if (record["type"] in ("plate","door","piston","particles") or record.get('entity_class')=='Fan') and editor.preview_timeline in record.get('timelines',['lab','moss']) and bounds(record)[0]-1<=wx<=bounds(record)[0]+bounds(record)[2]+1 and bounds(record)[1]-1<=wy<=bounds(record)[1]+bounds(record)[3]+1),None)
+                    if hit and hit["type"]=="plate":self.wire_start=hit;editor.status="Select the destination door, piston or fan"
                     elif hit and self.wire_start:self.connect(self.wire_start,hit);self.wire_start=None
                     return True
                 record=editor.selected_object();vertices=points(record) if record else None

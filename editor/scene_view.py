@@ -97,39 +97,51 @@ def draw_artwork(editor,area,record):
     entity=getattr(getattr(scene,'puzzles',None),'level_objects',{}).get(record['id'])
     if entity is None:entity=next((e for e in editor.game.entities if getattr(e,'editor_id',None)==record['id']),None)
     if entity is None:return False
-    from render import Canvas,draw_entity
+    if getattr(entity,'screen_space',False):return False
+    from render import draw_entity
     dx=dy=0
     drag=editor.spatial.drag
     if drag and drag[0]=='objects':
         original=drag[1].get(record['id'])
         if original:dx=record.get('x',0)-original.get('x',0);dy=record.get('y',0)-original.get('y',0)
-    # Rasterize only this object's visible bounds. Enlarging the editor must not
-    # increase character detail or allocate a full-window buffer per object.
+    # Author artwork once on its world grid. Camera changes only crop/scale that
+    # transparent image; they never redraw the background or rerun the graph.
+    from collections import OrderedDict
+    if getattr(editor,'_artwork_game',None) is not editor.game:
+        editor._artwork_game=editor.game;editor._artwork_images=OrderedDict()
     width=max(entity.width,getattr(entity,'art_width',entity.width))
     height=max(entity.height,getattr(entity,'art_height',entity.height))
     radius=math.hypot(width,height)/2+8
-    left=math.floor(entity.x+dx+entity.width/2-radius)
-    bottom=math.floor(entity.y+dy+entity.height/2-radius)
-    right=math.ceil(entity.x+dx+entity.width/2+radius)
-    top=math.ceil(entity.y+dy+entity.height/2+radius)
+    left=math.floor(entity.x+entity.width/2-radius)
+    bottom=math.floor(entity.y+entity.height/2-radius)
+    right=math.ceil(entity.x+entity.width/2+radius)
+    top=math.ceil(entity.y+entity.height/2+radius)
     camera=editor.game.camera
-    left=max(left,math.floor(camera.x));bottom=max(bottom,math.floor(camera.y))
-    right=min(right,math.ceil(camera.x+camera.visible_width))
-    top=min(top,math.ceil(camera.y+camera.visible_height))
+    # Huge custom art remains bounded to the visible region.
+    if (right-left)*(top-bottom)>262144:
+        left=max(left,math.floor(camera.x-dx));bottom=max(bottom,math.floor(camera.y-dy))
+        right=min(right,math.ceil(camera.x+camera.visible_width-dx))
+        top=min(top,math.ceil(camera.y+camera.visible_height-dy))
     if right<=left or top<=bottom:return True
-    start=editor.world_screen(left,top);end=editor.world_screen(right,bottom)
+    key=(id(entity),editor.preview_timeline if hasattr(editor,'preview_timeline') else getattr(scene,'timeline','moss'),left,bottom,right,top)
+    cache=editor._artwork_images
+    image=cache.get(key)
+    if image is None:
+        from render.canvas_layers import AlphaCanvas
+        canvas=AlphaCanvas(right-left,top-bottom,left,bottom)
+        draw_entity(editor.game,entity,canvas)
+        image=editor.pg.image.fromstring(canvas.rgba_bytes(),(canvas.width,canvas.height),'RGBA')
+        cache[key]=image
+        if len(cache)>128:cache.popitem(last=False)
+    else:cache.move_to_end(key)
+    crop_left=max(0,math.floor(camera.x-left-dx))
+    crop_right=min(image.get_width(),math.ceil(camera.x+camera.visible_width-left-dx))
+    crop_top=max(0,math.floor(top+dy-camera.y-camera.visible_height))
+    crop_bottom=min(image.get_height(),math.ceil(top+dy-camera.y))
+    if crop_right<=crop_left or crop_bottom<=crop_top:return True
+    cropped=image.subsurface((crop_left,crop_top,crop_right-crop_left,crop_bottom-crop_top))
+    start=editor.world_screen(left+crop_left+dx,top-crop_top+dy)
+    end=editor.world_screen(left+crop_right+dx,top-crop_bottom+dy)
     target=(max(1,round(end[0]-start[0])),max(1,round(end[1]-start[1])))
-    canvas=Canvas(right-left,top-bottom,left,bottom,(16,31,28))
-    # Blend translucent artwork against the actual schematic beneath it rather
-    # than a chroma key, which would leave pink edges on glass and silk.
-    source=editor.pg.Rect(round(start[0]),round(start[1]),*target).clip(area)
-    if source.w and source.h:
-        backdrop=editor.pg.transform.scale(editor.screen.subsurface(source),(canvas.width,canvas.height))
-        raw=editor.pg.image.tostring(backdrop,'RGB',True)
-        canvas.pixels=[[tuple(raw[(y*canvas.width+x)*3:(y*canvas.width+x)*3+3]) for x in range(canvas.width)] for y in range(canvas.height)]
-    draw_entity(editor.game,entity,canvas.local(dx,dy) if dx or dy else canvas)
-    from render.pixel_buffer import rgb_bytes
-    pixels=rgb_bytes(canvas)
-    image=editor.pg.image.fromstring(pixels,(canvas.width,canvas.height),'RGB')
-    editor.screen.blit(editor.pg.transform.scale(image,target),start)
+    editor.screen.blit(editor.pg.transform.scale(cropped,target),start)
     return True

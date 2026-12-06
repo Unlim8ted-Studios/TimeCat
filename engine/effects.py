@@ -52,14 +52,15 @@ def rain_system():
         rate=lambda game: 36 + 195 * game.storm_intensity,
         position=lambda game: (
             random.uniform(
-                game.camera.x - 8, game.camera.x + game.camera.visible_width + 4
+                game.camera.x - 8,
+                game.camera.x + game.camera.visible_width + game.camera.visible_height * 2.5,
             ),
             game.camera.y + game.camera.visible_height + 3,
         ),
         on_impact=rain_impact,
         particle_settings={
-            "velocity_x": (24, 43),
-            "velocity_y": (-48, -30),
+            "velocity_x": (-110, -75),
+            "velocity_y": (-60, -42),
             "color": (150, 184, 199),
             "opacity": 0.34,
             "lifetime": (0.8, 2.5),
@@ -76,11 +77,11 @@ def wind_system(particle_type, *, name, rate, color):
         rate=rate,
         particle_type=particle_type,
         position=lambda game: (
-            game.camera.x - 5,
+            game.camera.x + game.camera.visible_width + 5,
             random.uniform(game.camera.y, game.camera.y + game.camera.visible_height),
         ),
         particle_settings={
-            "velocity_x": (24, 43),
+            "velocity_x": (-100, -65),
             "velocity_y": (-8, 5),
             "lifetime": (0.8, 2.5),
             "color": color,

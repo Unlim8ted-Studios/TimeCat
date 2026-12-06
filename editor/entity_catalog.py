@@ -128,6 +128,9 @@ def create_actor(world, data):
     if issubclass(cls,entities.PressurePlate) and not arguments.get("name"):arguments["name"]=data.get("id","plate_"+str(id(data)))
     if "world" in signature.parameters:
         arguments["world"] = world
+    if 'timelines' in signature.parameters:
+        if 'timelines' in data:arguments['timelines']=list(data['timelines'])
+        else:arguments.setdefault('timelines',['lab','moss'])
     if "game" in signature.parameters:
         arguments["game"] = world.game
     if "player" in signature.parameters:

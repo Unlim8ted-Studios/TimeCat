@@ -56,6 +56,7 @@ class Widgets:
             from editor.entity_catalog import catalog
             catalog_key=(editor.project.path.parent.parent,getattr(editor,'_entity_stamp',None))
             if getattr(self,'_catalog_key',None)!=catalog_key:
+                self.thumbnails.cache.clear()
                 self.entity_catalog=catalog();self._catalog_key=catalog_key
             palette_height=min(180,max(80,(h-panel_y)*.25))
             self.palette_rect=pg.Rect(8,panel_y+95,editor.sidebar_width-16,palette_height)
@@ -662,6 +663,33 @@ class Widgets:
 
     def process(self,event):
         gui=self.gui
+        if event.type==self.pg.MOUSEWHEEL:
+            position=getattr(event,'pos',self.pg.mouse.get_pos())
+            lists=([getattr(self,'palette_list',None)] if self.modal is not None else
+                   [getattr(self,'entity_list',None),getattr(self,'objects',None)])
+            for listing in lists:
+                if listing is None or not listing.rect.collidepoint(position):continue
+                bar=listing.scroll_bar
+                if bar is not None:
+                    offset=bar.start_percentage*listing.total_height_of_list
+                    offset=max(0,min(listing.lowest_list_pos,offset-event.y*listing.list_item_height*2))
+                    bar.set_scroll_from_start_percentage(offset/max(1,listing.total_height_of_list))
+                return True
+        # Route wheel input by the actual viewport, including when the pointer
+        # is over a thumbnail's image/label rather than its underlying button.
+        if event.type==self.pg.MOUSEWHEEL and self.modal is None and getattr(self,'palette_scroll',None):
+            position=getattr(event,'pos',self.pg.mouse.get_pos())
+            if self.palette_rect.collidepoint(position):
+                scroll=self.palette_scroll;bar=scroll.vert_scroll_bar
+                if bar is not None:
+                    height=scroll.scrollable_container.rect.height
+                    offset=max(0,-scroll.scrollable_container.relative_rect.y)
+                    maximum=max(0,height-scroll._view_container.rect.height)
+                    offset=max(0,min(maximum,offset-event.y*46))
+                    bar.set_scroll_from_start_percentage(offset/max(1,height))
+                    scroll.scrollable_container.set_relative_position((0,-round(offset)))
+                    self.update_palette_rows()
+                return True
         if event.type==self.pg.VIDEORESIZE:
             size=(max(900,event.w),max(600,event.h))
             self.editor.screen=set_mode(self.pg,size,self.pg.RESIZABLE)

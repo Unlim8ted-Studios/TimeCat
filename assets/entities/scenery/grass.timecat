@@ -73,7 +73,8 @@
           0,
           0
         ]
-      }
+      },
+      "draw_margin": 8
     },
     "method_interfaces": {
       "initialize": {
@@ -661,36 +662,6 @@
           }
         },
         {
-          "id": "bend",
-          "op": "entity.get",
-          "name": "Bend",
-          "inputs": {
-            "property": "bend"
-          },
-          "editor": {
-            "x": 300,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "speed",
-          "op": "entity.get",
-          "name": "Speed",
-          "inputs": {
-            "property": "speed"
-          },
-          "editor": {
-            "x": 300,
-            "y": 710,
-            "web_y": 710,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
           "id": "root_center",
           "op": "math.add",
           "name": "Root center",
@@ -951,169 +922,18 @@
           }
         },
         {
-          "id": "deflection",
-          "op": "math.subtract",
-          "name": "Deflection",
-          "inputs": {},
-          "editor": {
-            "x": 3000,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "spring_force",
-          "op": "math.multiply",
-          "name": "Spring force",
+          "id": "bend_spring",
+          "op": "animation.spring",
+          "name": "Spring toward contact and wind",
           "inputs": {
-            "b": 35
+            "value_property": "bend",
+            "speed_property": "speed",
+            "stiffness": 35,
+            "damping": 7
           },
           "editor": {
-            "x": 3300,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "acceleration_step",
-          "op": "math.multiply",
-          "name": "Acceleration step",
-          "inputs": {},
-          "editor": {
-            "x": 3600,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "accelerated_speed",
-          "op": "math.add",
-          "name": "Accelerated speed",
-          "inputs": {},
-          "editor": {
-            "x": 3900,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "accelerate",
-          "op": "entity.set",
-          "name": "Accelerate",
-          "inputs": {
-            "property": "speed"
-          },
-          "editor": {
-            "x": 4200,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "damping_exponent",
-          "op": "math.multiply",
-          "name": "Damping exponent",
-          "inputs": {
-            "b": -7
-          },
-          "editor": {
-            "x": 300,
-            "y": 142,
-            "web_y": 142,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "damping",
-          "op": "math.exp",
-          "name": "Damping",
-          "inputs": {},
-          "editor": {
-            "x": 600,
-            "y": 142,
-            "web_y": 142,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "damped_speed",
-          "op": "math.multiply",
-          "name": "Damped speed",
-          "inputs": {},
-          "editor": {
-            "x": 900,
-            "y": 164,
-            "web_y": 164,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "damp",
-          "op": "entity.set",
-          "name": "Damp",
-          "inputs": {
-            "property": "speed"
-          },
-          "editor": {
-            "x": 4500,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "bend_step",
-          "op": "math.multiply",
-          "name": "Bend step",
-          "inputs": {},
-          "editor": {
-            "x": 600,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "next_bend",
-          "op": "math.add",
-          "name": "Next bend",
-          "inputs": {},
-          "editor": {
-            "x": 900,
-            "y": 438,
-            "web_y": 438,
-            "native_layout": true,
-            "web_layout": true
-          }
-        },
-        {
-          "id": "bend_blades",
-          "op": "entity.set",
-          "name": "Bend blades",
-          "inputs": {
-            "property": "bend"
-          },
-          "editor": {
-            "x": 4800,
-            "y": 0,
-            "web_y": 0,
-            "native_layout": true,
-            "web_layout": true
+            "x": 2100,
+            "y": 300
           }
         }
       ],
@@ -1135,26 +955,6 @@
           ],
           "to": [
             "y",
-            "entity"
-          ]
-        },
-        {
-          "from": [
-            "self",
-            "value"
-          ],
-          "to": [
-            "bend",
-            "entity"
-          ]
-        },
-        {
-          "from": [
-            "self",
-            "value"
-          ],
-          "to": [
-            "speed",
             "entity"
           ]
         },
@@ -1390,242 +1190,42 @@
         },
         {
           "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "bend_spring",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "dt"
+          ],
+          "to": [
+            "bend_spring",
+            "dt"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "bend_spring",
+            "entity"
+          ]
+        },
+        {
+          "from": [
             "target",
             "value"
           ],
           "to": [
-            "deflection",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "bend",
-            "value"
-          ],
-          "to": [
-            "deflection",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "deflection",
-            "value"
-          ],
-          "to": [
-            "spring_force",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "spring_force",
-            "value"
-          ],
-          "to": [
-            "acceleration_step",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "dt"
-          ],
-          "to": [
-            "acceleration_step",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "speed",
-            "value"
-          ],
-          "to": [
-            "accelerated_speed",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "acceleration_step",
-            "value"
-          ],
-          "to": [
-            "accelerated_speed",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "self",
-            "value"
-          ],
-          "to": [
-            "accelerate",
-            "entity"
-          ]
-        },
-        {
-          "from": [
-            "accelerated_speed",
-            "value"
-          ],
-          "to": [
-            "accelerate",
-            "value"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "exec"
-          ],
-          "to": [
-            "accelerate",
-            "exec"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "dt"
-          ],
-          "to": [
-            "damping_exponent",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "damping_exponent",
-            "value"
-          ],
-          "to": [
-            "damping",
-            "value"
-          ]
-        },
-        {
-          "from": [
-            "speed",
-            "value"
-          ],
-          "to": [
-            "damped_speed",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "damping",
-            "value"
-          ],
-          "to": [
-            "damped_speed",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "self",
-            "value"
-          ],
-          "to": [
-            "damp",
-            "entity"
-          ]
-        },
-        {
-          "from": [
-            "damped_speed",
-            "value"
-          ],
-          "to": [
-            "damp",
-            "value"
-          ]
-        },
-        {
-          "from": [
-            "accelerate",
-            "exec"
-          ],
-          "to": [
-            "damp",
-            "exec"
-          ]
-        },
-        {
-          "from": [
-            "speed",
-            "value"
-          ],
-          "to": [
-            "bend_step",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "dt"
-          ],
-          "to": [
-            "bend_step",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "bend",
-            "value"
-          ],
-          "to": [
-            "next_bend",
-            "a"
-          ]
-        },
-        {
-          "from": [
-            "bend_step",
-            "value"
-          ],
-          "to": [
-            "next_bend",
-            "b"
-          ]
-        },
-        {
-          "from": [
-            "self",
-            "value"
-          ],
-          "to": [
-            "bend_blades",
-            "entity"
-          ]
-        },
-        {
-          "from": [
-            "next_bend",
-            "value"
-          ],
-          "to": [
-            "bend_blades",
-            "value"
-          ]
-        },
-        {
-          "from": [
-            "damp",
-            "exec"
-          ],
-          "to": [
-            "bend_blades",
-            "exec"
+            "bend_spring",
+            "target"
           ]
         }
       ],
