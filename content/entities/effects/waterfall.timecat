@@ -1,0 +1,288 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Waterfall",
+  "official": true,
+  "public": {
+    "name": "Waterfall",
+    "properties": {
+      "width": {
+        "default": 6,
+        "type": "number"
+      },
+      "height": {
+        "default": 25,
+        "type": "number"
+      },
+      "current_x": {
+        "default": 0,
+        "type": "number"
+      },
+      "current_y": {
+        "default": -22,
+        "type": "number"
+      },
+      "drag": {
+        "default": 2,
+        "type": "number"
+      },
+      "swimmable": {
+        "default": false,
+        "type": "boolean"
+      },
+      "particle_rate": {
+        "default": 12,
+        "type": "number"
+      },
+      "color": {
+        "default": [
+          65,
+          143,
+          173
+        ],
+        "type": "any"
+      },
+      "timelines": {
+        "default": [
+          "lab",
+          "moss"
+        ],
+        "type": "any"
+      }
+    }
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 6
+      },
+      {
+        "name": "height",
+        "default": 25
+      },
+      {
+        "name": "current_x",
+        "default": 0
+      },
+      {
+        "name": "current_y",
+        "default": -22
+      },
+      {
+        "name": "drag",
+        "default": 2
+      },
+      {
+        "name": "swimmable",
+        "default": false
+      },
+      {
+        "name": "particle_rate",
+        "default": 12
+      },
+      {
+        "name": "color",
+        "default": [
+          65,
+          143,
+          173
+        ]
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      4
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "current_x": {
+        "parameter": "current_x"
+      },
+      "current_y": {
+        "parameter": "current_y"
+      },
+      "drag": {
+        "parameter": "drag"
+      },
+      "swimmable": {
+        "parameter": "swimmable"
+      },
+      "particle_rate": {
+        "parameter": "particle_rate"
+      },
+      "color": {
+        "parameter": "color"
+      },
+      "timelines": {
+        "parameter": "timelines"
+      },
+      "water_volume": true,
+      "flow_kind": "waterfall",
+      "enabled": true
+    },
+    "flags": {
+      "solid": false
+    }
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.update",
+          "name": "Update",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Waterfall region",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150
+          }
+        },
+        {
+          "id": "water",
+          "op": "physics.water_region",
+          "name": "Apply drag, current and spray",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "water",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "water",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "dt"
+          ],
+          "to": [
+            "water",
+            "dt"
+          ]
+        }
+      ]
+    },
+    "draw": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.draw",
+          "name": "Draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Waterfall region",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150
+          }
+        },
+        {
+          "id": "water",
+          "op": "draw.water_region",
+          "name": "Draw water surface and flow",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "water",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "water",
+            "entity"
+          ]
+        }
+      ]
+    }
+  }
+}

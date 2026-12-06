@@ -1,0 +1,312 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "DynamicRain",
+  "official": true,
+  "public": {
+    "name": "Dynamic rain / flowing water",
+    "properties": {
+      "width": {
+        "default": 20,
+        "type": "number"
+      },
+      "height": {
+        "default": 1,
+        "type": "number"
+      },
+      "rain_rate": {
+        "default": 2,
+        "type": "number"
+      },
+      "layers": {
+        "default": 3,
+        "type": "number"
+      },
+      "lifetime": {
+        "default": 90,
+        "type": "number"
+      },
+      "max_cells": {
+        "default": 1200,
+        "type": "number"
+      },
+      "drag": {
+        "default": 2,
+        "type": "number"
+      },
+      "color": {
+        "default": [
+          82,
+          166,
+          199
+        ],
+        "type": "any"
+      },
+      "timelines": {
+        "default": [
+          "lab",
+          "moss"
+        ],
+        "type": "any"
+      },
+      "room_contained": {
+        "default": true,
+        "type": "boolean"
+      },
+      "spread_speed": {
+        "default": 60,
+        "type": "number"
+      }
+    }
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 20
+      },
+      {
+        "name": "height",
+        "default": 1
+      },
+      {
+        "name": "rain_rate",
+        "default": 2
+      },
+      {
+        "name": "layers",
+        "default": 3
+      },
+      {
+        "name": "lifetime",
+        "default": 90
+      },
+      {
+        "name": "max_cells",
+        "default": 1200
+      },
+      {
+        "name": "drag",
+        "default": 2
+      },
+      {
+        "name": "color",
+        "default": [
+          82,
+          166,
+          199
+        ]
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "name": "room_contained",
+        "default": true
+      },
+      {
+        "name": "spread_speed",
+        "default": 60
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      4
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "rain_rate": {
+        "parameter": "rain_rate"
+      },
+      "layers": {
+        "parameter": "layers"
+      },
+      "lifetime": {
+        "parameter": "lifetime"
+      },
+      "max_cells": {
+        "parameter": "max_cells"
+      },
+      "drag": {
+        "parameter": "drag"
+      },
+      "color": {
+        "parameter": "color"
+      },
+      "timelines": {
+        "parameter": "timelines"
+      },
+      "water_volume": true,
+      "dynamic_fluid": true,
+      "swimmable": true,
+      "enabled": true,
+      "room_contained": {
+        "parameter": "room_contained"
+      },
+      "spread_speed": {
+        "parameter": "spread_speed"
+      }
+    },
+    "flags": {
+      "solid": false,
+      "screen_space": true
+    }
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.update",
+          "name": "Update",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Dynamic rain emitter",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150
+          }
+        },
+        {
+          "id": "water",
+          "op": "physics.dynamic_fluid",
+          "name": "Simulate rain, pooling and drainage",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "water",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "water",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "dt"
+          ],
+          "to": [
+            "water",
+            "dt"
+          ]
+        }
+      ]
+    },
+    "draw": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.draw",
+          "name": "Draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Dynamic rain emitter",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150
+          }
+        },
+        {
+          "id": "water",
+          "op": "draw.dynamic_fluid",
+          "name": "Draw visible water cells",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "water",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "water",
+            "entity"
+          ]
+        }
+      ]
+    }
+  }
+}

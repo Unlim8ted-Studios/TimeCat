@@ -36,6 +36,7 @@ class Game(UI):
         self.entities = []
         self.terrain = []
         self.solids = []
+        self.water_volumes = []
         self.world_left, self.world_right = 0, 865
         for system in self.particle_systems:
             system.clear()
@@ -80,6 +81,7 @@ class Game(UI):
             self.particle_systems.append(ParticleSystem(particles=[entity]))
             return entity
         self.entities.append(entity)
+        if getattr(entity,"water_volume",False):self.water_volumes.append(entity)
         if hasattr(entity,"timecat_event"):entity._node_spawn_pending=True
         if getattr(entity, "solid", False):
             self.solids.append(entity)
@@ -105,6 +107,17 @@ class Game(UI):
 
     def key_pressed(self, key):
         return key in self.pressed_keys
+
+    @property
+    def player_in_water(self):
+        from engine.water import swimming_volume
+        return swimming_volume(self,self.player) is not None
+
+    @property
+    def player_water_surface(self):
+        from engine.water import swimming_volume
+        volume=swimming_volume(self,self.player)
+        return volume.y+volume.height if volume is not None else self.water_level
 
     def blocked(self, entity, delta_x):
         return abs(horizontal_limit(self, entity, delta_x) - delta_x) > 1e-5
@@ -245,6 +258,7 @@ class Game(UI):
                 if entity.dead and hasattr(entity, "timecat_event"):
                     entity.timecat_event("death", self)
         self.entities = [entity for entity in self.entities if not entity.dead]
+        self.water_volumes = [volume for volume in self.water_volumes if not volume.dead]
         self.softlock_watch.update(self, delta_time)
         if not hasattr(self,"soundtrack"):
             from engine.soundtrack import Soundtrack

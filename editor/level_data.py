@@ -188,6 +188,7 @@ def validate_document(document):
                 max_particles=item.get("max_particles", 150),
                 particle_type=getattr(entities, name),
                 particle_settings=item.get("particle_settings", {}),
+                room_contained=item.get("room_contained",False),
             )
         if item["type"] == "piston":
             for key in ("speed", "travel"):
@@ -370,6 +371,11 @@ def load_level(world, document, level_id):
                     max_particles=data.get("max_particles", 150),
                     particle_type=particle_class,
                     particle_settings=data.get("particle_settings", {}),
+                    room_contained=data.get("room_contained",False),
+                    gravity=data.get('gravity',data.get('particle_settings',{}).get('gravity',0)) if data.get('gravity_enabled',True) else 0,
+                    collidable=data.get('collidable',data.get('particle_settings',{}).get('collides',False)),
+                    stretch=data.get('stretch',1),
+                    on_impact=__import__('engine.particles',fromlist=['dripping_impact']).dripping_impact if data.get('preset')=='dripping_water' else None,
                     enabled=lambda game, t=tuple(timelines), source=data.get(
                         "source"
                     ): game.dungeon.timeline
@@ -429,6 +435,9 @@ def load_level(world, document, level_id):
         if kind == "particles":
             item.x, item.y, item.width, item.height = x, y, data.get("width",1), data.get("height",1)
             item.timelines=tuple(timelines)
+            if item.room_contained:
+                from engine.helpers import section_bounds
+                item.room_bounds=section_bounds(level)
         elif "layer" in data:
             item.layer = data["layer"]
         if kind != "particles":

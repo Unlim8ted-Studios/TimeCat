@@ -228,6 +228,9 @@ class Widgets:
         if record:
             from editor.world_tools import object_layer
             values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+            if record.get('type')=='particles':
+                from engine.particles import inspector_values
+                values=inspector_values(values)
         if level_target:
             from editor.level_settings import values as level_values
             values=level_values(level_target)
@@ -249,6 +252,9 @@ class Widgets:
             if record:
                 from editor.world_tools import object_layer
                 values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+                if record.get('type')=='particles':
+                    from engine.particles import inspector_values
+                    values=inspector_values(values)
             elif editor.display_level:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)

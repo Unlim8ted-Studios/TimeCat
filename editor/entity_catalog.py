@@ -95,13 +95,14 @@ def catalog():
             "color": "#e5bc7b",
         }
     )
+    result.append({'kind':'particles','preset':'dripping_water','label':'Dripping water particles','class':'Particle','color':'#77c1da'})
     from editor.art_library import asset_catalog
     result.extend(asset_catalog())
     geometry={'color_block','terrain','collision','block','tunnel'}
     puzzles={'box','plate','door','wire','piston','swing','pedestal','collapse'}
     for entry in result:
         kind=entry['kind']
-        entry['category']='Artwork' if entry.get('asset') else 'Geometry' if kind in geometry else 'Puzzle objects' if kind in puzzles else 'Player' if kind=='spawn' else 'Characters and props' if kind in ('rat','actor') else 'Effects and scenery'
+        entry['category']='Effects and scenery' if entry.get('entity_class') in ('Water','Waterfall','Stream','DynamicRain') else 'Artwork' if entry.get('asset') else 'Geometry' if kind in geometry else 'Puzzle objects' if kind in puzzles else 'Player' if kind=='spawn' else 'Characters and props' if kind in ('rat','actor') else 'Effects and scenery'
     order={name:i for i,name in enumerate(('Player','Geometry','Puzzle objects','Characters and props','Effects and scenery','Artwork'))}
     return sorted(result,key=lambda entry:(order[entry['category']],entry['label'].casefold()))
 

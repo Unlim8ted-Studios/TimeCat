@@ -10066,6 +10066,28 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "local_water",
+          "op": "entity.get",
+          "name": "Inside a water region",
+          "inputs": {
+            "property": "player_in_water"
+          },
+          "editor": {
+            "x": 1200,
+            "y": 300
+          }
+        },
+        {
+          "id": "any_water",
+          "op": "logic.or",
+          "name": "Swimming in ocean or local water",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 250
+          }
         }
       ],
       "links": [
@@ -10171,22 +10193,52 @@
         },
         {
           "from": [
-            "swimming",
-            "value"
-          ],
-          "to": [
-            "return",
-            "value"
-          ]
-        },
-        {
-          "from": [
             "entry",
             "exec"
           ],
           "to": [
             "return",
             "exec"
+          ]
+        },
+        {
+          "from": [
+            "read_game",
+            "value"
+          ],
+          "to": [
+            "local_water",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "local_water",
+            "value"
+          ],
+          "to": [
+            "any_water",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "swimming",
+            "value"
+          ],
+          "to": [
+            "any_water",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "any_water",
+            "value"
+          ],
+          "to": [
+            "return",
+            "value"
           ]
         }
       ],
@@ -14956,7 +15008,7 @@
           "op": "entity.get",
           "name": "Water level",
           "inputs": {
-            "property": "water_level"
+            "property": "player_water_surface"
           },
           "editor": {
             "x": 300,

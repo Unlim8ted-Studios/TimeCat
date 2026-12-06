@@ -37,7 +37,7 @@ def bounds(record):
 
 def object_layer(record):
     defaults={'block':2,'color_block':1,'box':5,'plate':7,'door':2,'rat':6,'decoration':3,'wire':4}
-    actors={'WarmHouse':-3,'HouseFurniture':2,'HouseProp':5,'WoodFloor':2,'HangingLamp':3,'Grass':4,'Terrain':0}
+    actors={'WarmHouse':-3,'HouseFurniture':2,'HouseProp':5,'WoodFloor':2,'HangingLamp':3,'Grass':4,'Terrain':0,'Water':4,'Waterfall':4,'Stream':4}
     return record.get('layer',record.get('settings',{}).get('layer',actors.get(record.get('entity_class'),defaults.get(record['type'],3))))
 
 
@@ -45,7 +45,7 @@ def resize_object(record,width,height):
     x,y,w,h=base_bounds(record)
     if record['type'] in ('block','color_block','collision','tunnel','collapse','particles'):
         record.update(width=width,height=height);record.pop('scale_x',None);record.pop('scale_y',None)
-    elif record.get('entity_class') in ('Effector','CameraTrigger'):
+    elif record.get('entity_class') in ('Effector','CameraTrigger','Water','Waterfall','Stream','DynamicRain'):
         record.setdefault('settings',{}).update(width=width,height=height)
         record.pop('scale_x',None);record.pop('scale_y',None)
     else:record.update(scale_x=width/(w or 1),scale_y=height/(h or 1))

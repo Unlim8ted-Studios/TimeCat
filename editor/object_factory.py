@@ -25,7 +25,9 @@ def make_object(entry,x,y,timeline,level):
     if kind=='rat':record['sleeping']=True
     if kind=='collapse':record.update(width=5,height=8,trigger_x=x+12)
     if kind=='tunnel':record.update(width=40,height=8,roughness=1,seed=17)
-    if kind=='particles':record.update(width=5,height=5,rate=6,burst=0,max_particles=150,particle_class='Particle',particle_settings={'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
+    if kind=='particles':record.update(width=5,height=5,rate=6,burst=0,gravity=0,gravity_enabled=True,collidable=False,stretch=1,room_contained=False,max_particles=150,particle_class='Particle',particle_settings={'gravity':0,'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
+    if kind=='particles' and entry.get('preset')=='dripping_water':
+        record.update(preset='dripping_water',width=5,height=.25,rate=3,gravity=18,collidable=True,stretch=2,room_contained=True,particle_settings={'velocity_x':[-.15,.15],'velocity_y':[-2,-1],'lifetime':[2,4],'color':[119,193,218],'opacity':.8})
     if kind=='actor':record.update(entity_class=entry.get('entity_class',entry.get('class')),settings={k:copy.deepcopy(v) for k,v in entry.get('defaults',{}).items() if v is not None})
     if record.get('entity_class')=='CameraTrigger':
         record['settings'].update(affect_position=True,target_x=x-47.5,target_y=y-17,target_width=120,target_height=54)
