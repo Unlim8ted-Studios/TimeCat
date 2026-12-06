@@ -551,6 +551,12 @@ class RecoverySequence:
                 game.camera.y = game.player.y - 8
                 from engine.camera_triggers import respawn as settle_respawn_camera
                 settle_respawn_camera(game)
+        if not self.softlock:
+            # Recovery moves/rotates the body outside Player.update. Continue
+            # its tail rig so the root follows that pose instead of being left
+            # at the position where the cat died.
+            update_tail=getattr(game.player,'update_tail',None)
+            if update_tail:update_tail(game,delta_time)
         self.finished = self.time >= self.duration
 
     def draw(self, game, canvas):
