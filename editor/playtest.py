@@ -11,7 +11,7 @@ def apply_editor_checkpoint(game,identifier=None,timeline=None,spawn=None):
         import ast, pathlib, engine.entities as entities
         source_path=pathlib.Path(source)
         if source_path.is_dir():
-            from content.modules import load_entities
+            from engine.content.modules import load_entities
             load_entities(vars(entities));text=''
         else:text = source_path.read_text(encoding="utf-8")
         for node in ast.parse(text).body:
@@ -73,9 +73,10 @@ def launch_terminal(project,level,timeline='moss',spawn=None):
     import subprocess
     import sys
     from pathlib import Path
-    from content.files import ENGINE_ROOT
-    root=project.root
-    env=os.environ.copy();env.update(TIMECAT_PROJECT_ROOT=str(root),ASCIICAT_LEVEL_SOURCE=str(root/'assets/levels'),ASCIICAT_ART_SOURCE=str(root/'assets/entities'),ASCIICAT_EDITOR_LEVEL=level['id'],ASCIICAT_EDITOR_TIMELINE=timeline,ASCIICAT_EDITOR_SPAWN=json.dumps(spawn))
+    from engine.content.files import ENGINE_ROOT
+    from engine.content.files import project_root
+    root=getattr(project,'root',None) or project_root(project.path) or project.path.parent
+    env=os.environ.copy();env.update(TIMECAT_PROJECT_ROOT=str(root),ASCIICAT_LEVEL_SOURCE=str(root/'content/levels'),ASCIICAT_ART_SOURCE=str(root/'content/entities'),ASCIICAT_EDITOR_LEVEL=level['id'],ASCIICAT_EDITOR_TIMELINE=timeline,ASCIICAT_EDITOR_SPAWN=json.dumps(spawn))
     source=ENGINE_ROOT/'main.py'
     command=[sys.executable]+([str(source)] if source.exists() else [])+['--terminal','--scene','forest' if level.get('scene')=='origin' else 'dungeon']
     return subprocess.Popen(command,cwd=ENGINE_ROOT,env=env,creationflags=subprocess.CREATE_NEW_CONSOLE if os.name=='nt' else 0)

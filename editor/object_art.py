@@ -3,7 +3,7 @@
 import copy
 import math
 import uuid
-from render.vector import VectorCommands
+from engine.render.vector import VectorCommands
 
 
 class ArtCapture(VectorCommands):
@@ -57,7 +57,7 @@ class ArtCapture(VectorCommands):
 
 def capture_object(renderer, data, pending):
     from editor.level_data import validate_document
-    from render import draw_entity
+    from engine.render import draw_entity
     document=validate_document(data["document"])
     section=next(section for section in document["levels"] if section["id"]==data["level"])
     record=next(item for item in section["objects"] if item["id"]==data["object"])
@@ -78,7 +78,7 @@ def capture_object(renderer, data, pending):
     # An isolated vector drawing cannot show props or background entities that
     # overlap it in play. Include a reference using the actual game renderer.
     import base64
-    from render import Canvas
+    from engine.render import Canvas
     from editor.rendering import png_image
     units=max(.25,(width+24)/360,(height+24)/260)
     reference=Canvas(min(480,math.ceil((width+24)/units)),min(320,math.ceil((height+24)/units)),entity.x-12,entity.y-12,(65,112,125),units)
@@ -91,7 +91,7 @@ def capture_object(renderer, data, pending):
 
 
 def compile_art(data):
-    from tools.convert_svg import function_source
+    from tools.artwork.convert_svg import function_source
     from editor.python_artwork import DrawingPreview
     shapes=copy.deepcopy(data["shapes"])
     if not isinstance(shapes,list) or len(shapes)>5000:
@@ -133,6 +133,6 @@ def compile_art(data):
     exec(compile(code,"<edited artwork>","exec"),namespace)
     preview=DrawingPreview(aspect)
     namespace[name](preview,0,0,aspect,1)
-    from content.vector_artwork import Recorder
+    from engine.content.vector_artwork import Recorder
     vector=Recorder();namespace[name](vector,0,0,1,1)
     return {"vector_calls":vector.calls,"name":name,"aspect":aspect,"code":code,"shapes":preview.shapes,"editable_shapes":shapes,"replace_class":data.get("replace_class"),"timeline":data.get("timeline")}

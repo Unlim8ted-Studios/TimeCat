@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from editor.level_data import DATA_PATH, read_document, validate_document
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 
 

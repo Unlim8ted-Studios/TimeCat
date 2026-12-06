@@ -1,6 +1,6 @@
 """pygame_gui widgets around the engine viewport and node canvas."""
 
-from render.display import set_mode
+from engine.render.display import set_mode
 import json
 import io
 from editor.search import matches,object_matches
@@ -36,7 +36,7 @@ class Widgets:
         owner=editor.project if level else editor.world_owner or next((project for project,_,_ in reversed(editor.stack) if project.level),None)
         if owner:level=owner.level
         if level:
-            from content.ids import ensure_object_ids
+            from engine.content.ids import ensure_object_ids
             ensure_object_ids(level)
         panel_y=editor.toolbar_bottom+7
         stamp=(str(editor.project.path),w,h,tuple((record["id"],record.get("name"),record.get("type")) for record in (level or {}).get("objects",[])))
@@ -74,7 +74,7 @@ class Widgets:
             self.cursor_button=keep(gui.elements.UIButton(pg.Rect(10,h-95,editor.sidebar_width-20,27),('On: ' if editor.play_from_cursor else 'Off: ')+'Start at clicked point',self.manager))
             keep(gui.elements.UILabel(pg.Rect(8,h-62,editor.sidebar_width-16,27),"Double-click: definition",self.manager))
             keep(gui.elements.UILabel(pg.Rect(w-editor.inspector_width+10,panel_y+6,editor.inspector_width-20,25),"INSPECTOR",self.manager))
-            from content.levels import level_files
+            from engine.content.levels import level_files
             self.level_paths={data['name']:path for path,data in editor.spatial.sections()}
             if self.level_paths:
                 current=next((name for name,path in self.level_paths.items() if path==(owner.path if owner else editor.project.path)),next(iter(self.level_paths)))
@@ -230,7 +230,7 @@ class Widgets:
             values=level_values(level_target)
         if node and node["op"]=="literal":values={"value":node["value"]}
         if node and not editor.syntax() and not record:
-            from content.graph import ports,NODES
+            from engine.content.graph import ports,NODES
             fallback={"number":0,"boolean":False,"string":"","vector":[0,0],"color":[255,255,255],"geometry":[],"array":[],"dictionary":{}}
             defaults=NODES.get(node['op'],{}).get('defaults',{})
             values={name:values.get(name,defaults.get(name,fallback.get(kind))) for name,kind in ports(node).items() if kind not in ("execution","entity")}
@@ -335,7 +335,7 @@ class Widgets:
 
     def edit_switch_cases(self,node):
         def apply(text):
-            from content.graph import ports
+            from engine.content.graph import ports
             cases=[part.strip() for part in text.split(',') if part.strip()]
             ports({**node,'cases':cases},True)
             connected={link['from'][1] for link in self.editor.graph().get('links',[]) if link['from'][0]==node['id']}
@@ -630,11 +630,11 @@ class Widgets:
         graph=editor.graph()
         if not graph.get("nodes"):
             editor.project.checkpoint()
-            from content.graph import NODES
+            from engine.content.graph import NODES
             op="event."+name if "event."+name in NODES else "event.custom"
             graph["nodes"]=[{"id":"entry","op":op,"inputs":{"name":name},"editor":{"x":0,"y":0}}]
         elif editor.project.level and editor.group=='graph':
-            from content.ids import new_id
+            from engine.content.ids import new_id
             editor.project.checkpoint()
             node={'id':new_id('event'),'op':'event.custom','inputs':{'name':name},'editor':{'x':30-editor.pan[0],'y':30-editor.pan[1]}}
             graph['nodes'].append(node);editor.selected=node
@@ -658,7 +658,7 @@ class Widgets:
 
     def import_svg(self):
         def load(path):
-            from tools.convert_svg import convert
+            from tools.artwork.convert_svg import convert
             from editor.python_artwork import save_artwork
             name=Path(path).stem.title().replace(" ","").replace("-","")+"Artwork"
             result=convert(Path(path).read_text(encoding="utf-8"),"draw_"+name)
@@ -960,5 +960,5 @@ class Widgets:
 
 
 def read_level_name(path):
-    from content.files import read
+    from engine.content.files import read
     return read(path)["level"]["name"]

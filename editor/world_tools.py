@@ -3,8 +3,8 @@ import copy
 import math
 import uuid
 import time
-from content.files import read
-from content.levels import level_files,placement_graph
+from engine.content.files import read
+from engine.content.levels import level_files,placement_graph
 
 
 def base_bounds(record):
@@ -81,6 +81,10 @@ def translate(record,dx,dy):
         if key in record:record[key]+=value
     for key in ("route","points"):
         if key in record:record[key]=[[x+dx,y+dy] for x,y in record[key]]
+    if record.get('entity_class')=='CameraTrigger':
+        settings=record.get('settings',{})
+        for key,delta in [('target_x',dx),('target_y',dy)]:
+            if settings.get(key) is not None:settings[key]+=delta
     if record.get("checkpoint"):record["checkpoint"]=[record["checkpoint"][0]+dx,record["checkpoint"][1]+dy]
     if record.get("trapped_region"):
         a,b,floor=record["trapped_region"];record["trapped_region"]=[a+dx,b+dx,floor+dy]
@@ -143,6 +147,15 @@ class SpatialTools:
             return True
         record=editor.selected_object()
         if record and not visible(record,timeline,level):record=None
+        if record and record.get('entity_class')=='CameraTrigger':
+            from editor.camera_boxes import target_bounds,handles
+            rect=target_bounds(record)
+            side=next((side for side,x,y in handles(rect) if math.dist(editor.world_screen(x,y),event.pos)<8),None)
+            x,y,w,h=rect;tx,ty,tw,th=bounds(record)
+            if side is None and x<=wx<=x+w and y<=wy<=y+h and not (tx<=wx<=tx+tw and ty<=wy<=ty+th):side='move'
+            if side:
+                editor.project.checkpoint_level();self.drag=('camera_target',record,rect,(wx,wy),side)
+                return True
         if record and record['type']=='wire':
             for index,p in enumerate(record.get('route',[])):
                 if math.dist(editor.world_screen(*p),event.pos)<8:
@@ -185,7 +198,7 @@ class SpatialTools:
 
     def sections(self,force=False):
         """Cache on-disk records; always overlay live projects, including undo."""
-        editor=self.editor;root=editor.project.root/'assets/levels';now=time.monotonic()
+        editor=self.editor;root=editor.project.root/'content/levels';now=time.monotonic()
         if force or getattr(self,'_section_root',None)!=root or now>=getattr(self,'_section_check',0) and not self.drag:
             self._section_root=root;self._section_check=now+1
             cached=getattr(self,'_section_cache',{});updated={}
@@ -387,6 +400,11 @@ class SpatialTools:
                 if self.pointer_down(event,wx,wy):return True
         if event.type==pg.MOUSEMOTION and self.drag:
             mode=self.drag[0]
+            if mode=='camera_target':
+                from editor.camera_boxes import edit
+                record,rect,start,side=self.drag[1:]
+                edit(self.route_record(record),rect,start,tuple(map(self.snap,editor.pick_world(event.pos))),side)
+                return True
             if mode in ('objects','resize','wire_point','bounds','marquee'):
                 wx,wy=map(self.snap,editor.pick_world(event.pos))
                 if mode=='objects':
@@ -406,6 +424,10 @@ class SpatialTools:
                     bottom=min(wy,y+h-.25) if 'bottom' in side else y;top=max(wy,y+.25) if 'top' in side else y+h
                     record.clear();record.update(copy.deepcopy(original));resize_object(record,right-left,top-bottom)
                     rx,ry,_,_=bounds(record);translate(record,left-rx,bottom-ry);self.sync_routes()
+                    if record.get('entity_class')=='CameraTrigger':
+                        from editor.camera_boxes import target_bounds
+                        tx,ty,tw,th=target_bounds(original)
+                        record['settings'].update(target_x=tx,target_y=ty,target_width=tw,target_height=th)
                 elif mode=='wire_point':
                     # Route precision is independent of the object placement grid.
                     x,y=editor.pick_world(event.pos)
@@ -438,7 +460,7 @@ class SpatialTools:
                 record,index=self.drag[1:];x,y=editor.pick_world(event.pos);points(record)[index]=[round(x,2),round(y,2)];sync_terrain(record)
             return True
         if event.type==pg.MOUSEBUTTONUP and self.drag:
-            changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds")
+            changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds","camera_target")
             if self.drag[0]=='objects' and not self.drag[3]:changed=False
             if self.drag[0]=='section' and (len(self.drag)<4 or not self.drag[3]):changed=False
             self.drag=None
@@ -507,6 +529,9 @@ class SpatialTools:
                 if record.get('entity_class')=='Fan':
                     from editor.fan_preview import draw as draw_fan_preview
                     draw_fan_preview(editor,record)
+                if record.get('entity_class')=='CameraTrigger':
+                    from editor.camera_boxes import draw as draw_camera_boxes
+                    draw_camera_boxes(editor,record)
                 x,y,w,h=bounds(record);left,top=editor.world_screen(x,y+h);right,bottom=editor.world_screen(x+w,y)
                 pg.draw.rect(editor.screen,'#e9e3a7',(left,top,max(1,right-left),max(1,bottom-top)),1)
                 if record['type']=='wire':

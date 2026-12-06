@@ -1,17 +1,17 @@
 """Assemble JSON-authored levels through engine-compatible module imports."""
-from content.modules import install
+from engine.content.modules import install
 install()
 
 def level_handlers():
     import importlib
-    from content.levels import level_files
-    from content.files import ROOT
-    paths = level_files(ROOT / 'assets/levels')
+    from engine.content.levels import level_files
+    from engine.content.files import ROOT
+    paths = level_files(ROOT / 'content/levels')
     if paths:
-        from content.files import read
+        from engine.content.files import read
         return {read(path)["level"]["id"]: importlib.import_module("levels."+path.stem)
                 for path in paths if read(path)["level"].get("scene") != "origin"}
-    from content.native import release_manifest
+    from engine.content.native import release_manifest
     manifest=release_manifest()
     return {identifier:importlib.import_module(module) for identifier,module in manifest["levels"].items()}
 
@@ -28,7 +28,7 @@ def create_session(game, document=None):
 def current_level(game):
     scene = game.dungeon
     if scene is not None and getattr(scene,'custom_campaign',False):
-        from content import campaign
+        from engine.content import campaign
         return campaign
     from levels import level1
     return scene.handlers.get(scene.active_data["id"], level1) if scene else level1

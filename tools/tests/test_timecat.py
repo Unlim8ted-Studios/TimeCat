@@ -13,10 +13,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from content.files import ROOT, read, write
-from content.examples import examples, graph, node, link
-from content.graph import compile_entity, compile_function, validate
-from content.ir import encode, decode
+from engine.content.files import ROOT, read, write
+from engine.content.examples import examples, graph, node, link
+from engine.content.graph import compile_entity, compile_function, validate
+from engine.content.ir import encode, decode
 
 
 def callback(data,event="update"):
@@ -43,10 +43,10 @@ def world():
 class ContentTests(unittest.TestCase):
     def test_all_official_content_is_json_authoritative(self):
         self.assertNotIn('class ',(ROOT/'engine/entities.py').read_text())
-        self.assertGreaterEqual(len(list((ROOT/'assets/levels').glob("level*.timecat"))),38)
-        definitions=read(ROOT/'assets/entities/_index.timecat')["definitions"]
+        self.assertGreaterEqual(len(list((ROOT/'content/levels').glob("level*.timecat"))),38)
+        definitions=read(ROOT/'content/entities/_index.timecat')["definitions"]
         self.assertTrue(definitions)
-        self.assertTrue(all((ROOT/'assets/entities'/relative).is_file() for relative in definitions))
+        self.assertTrue(all((ROOT/'content/entities'/relative).is_file() for relative in definitions))
         import engine.entities as entities,levels.level2,story_finale
         self.assertTrue(entities.Player.__module__=="engine.entities")
         self.assertTrue(levels.level2.__file__.endswith(".timecat"))
@@ -104,7 +104,7 @@ class ContentTests(unittest.TestCase):
         first.draw(game,canvas);self.assertEqual(calls[0][:4],(9,0,9,2))
 
     def test_health_drives_artwork_color_without_float_pixel_errors(self):
-        from render import Canvas
+        from engine.render import Canvas
         game,scene,puzzle=world()
         data=graph([node("draw","event.draw"),node("health","variable.get",{"name":"health"}),
                     node("color","math.lerp",{"a":[0,0,0],"b":[255,0,0]}),node("circle","draw.circle",{"position":[3,3],"radius":2})],
@@ -164,7 +164,7 @@ class ContentTests(unittest.TestCase):
         from editor.project import clone_definition
         from editor.entity_catalog import create_actor
         from engine.mechanics import PuzzleWorld
-        data=clone_definition(read(ROOT/'assets/entities/puzzles/box.timecat'),"TestBoxCopy")
+        data=clone_definition(read(ROOT/'content/entities/puzzles/box.timecat'),"TestBoxCopy")
         namespace=dict(vars(entities))
         from compiler.blueprints import entity_tree
         exec(compile(ast.fix_missing_locations(ast.Module(body=entity_tree(data),type_ignores=[])),"<unique-box>","exec"),namespace)
@@ -208,11 +208,11 @@ class ContentTests(unittest.TestCase):
 
     def test_default_grid_renderer_and_terminal_prompt_order(self):
         import main
-        with patch("render.render_pygame.run_preview") as run,patch("main.KeyboardInput") as keyboard:
+        with patch("engine.render.render_pygame.run_preview") as run,patch("main.KeyboardInput") as keyboard:
             main.main([]);run.assert_called_once_with("forest",100,42,8,show_title=True);keyboard.assert_not_called()
         order=[]
         keyboard=SimpleNamespace(close=lambda:None)
-        with patch("main.KeyboardInput",return_value=keyboard),patch("main.choose_viewport_size",side_effect=lambda key:order.append("size") or (80,36)),patch("UI.title_screen.terminal_title",side_effect=lambda key:order.append("title")),patch("main.sys.stdout"):
+        with patch("main.KeyboardInput",return_value=keyboard),patch("main.choose_viewport_size",side_effect=lambda key:order.append("size") or (80,36)),patch("engine.ui.title_screen.terminal_title",side_effect=lambda key:order.append("title")),patch("main.sys.stdout"):
             main.main(["--terminal"])
         self.assertEqual(order,["size","title"])
 

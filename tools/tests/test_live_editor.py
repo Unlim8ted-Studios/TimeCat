@@ -6,7 +6,7 @@ import struct
 import unittest
 from types import SimpleNamespace
 
-from game import Game
+from engine.game import Game
 from engine.mechanics import PuzzleWorld
 from editor.rendering import EditorRenderer
 from editor.level_data import load_level, read_document, validate_document

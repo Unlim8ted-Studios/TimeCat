@@ -6,13 +6,13 @@ import tempfile
 import unittest
 
 import engine.entities as entities
-from render import Canvas, RotatedCanvas
+from engine.render import Canvas, RotatedCanvas
 from editor.art_library import entries, load_class, preview, promote
-from tools.convert_svg import convert
-from tools.import_art_library import SOURCE, frames
+from tools.artwork.convert_svg import convert
+from tools.artwork.import_art_library import SOURCE, frames
 from editor.python_artwork import DrawingPreview
-from tools.svg_paths import path_commands
-from render.vector import flatten_path
+from tools.artwork.svg_paths import path_commands
+from engine.render.vector import flatten_path
 
 
 class VectorTests(unittest.TestCase):

@@ -32,7 +32,7 @@ class EditorRenderer:
         self.lock = threading.Lock()
 
     def prepare(self, document, identifier, timeline):
-        from game import Game
+        from engine.game import Game
         from levels.level1 import initialize
         from levels.level2 import enter
 
@@ -68,7 +68,7 @@ class EditorRenderer:
         return game
 
     def render(self, data, pending_art=None):
-        from render import Canvas
+        from engine.render import Canvas
         from editor.level_data import validate_document
 
         document = validate_document(data["document"])

@@ -1,6 +1,6 @@
 import unittest
 
-from content.ids import ensure_object_ids
+from engine.content.ids import ensure_object_ids
 from editor.inspector_fields import fields,assign
 
 

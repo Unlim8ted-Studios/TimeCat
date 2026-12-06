@@ -1,4 +1,4 @@
-"""Arrival, portraits, flashlight controls and stable dialogue UI."""
+"""Arrival, portraits, flashlight controls and stable dialogue engine.ui."""
 
 import ast
 import os
@@ -6,10 +6,10 @@ import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 from editor.level_data import read_document
-from render import Canvas
+from engine.render import Canvas
 from engine.collisions import overlap_depth
 from engine.helpers import PAST, PRESENT
 
@@ -124,7 +124,7 @@ class LatestTests(unittest.TestCase):
         self.assertIn("Cat", frame)
         self.assertIn(chr(0x2580), frame)
         self.assertEqual(len(re.findall(r"\x1b\[[0-9;]*H", frame)), 1)
-        from render import terminal_cells
+        from engine.render import terminal_cells
 
         canvas, _ = self.game.render_frame()
         first = terminal_cells(canvas)

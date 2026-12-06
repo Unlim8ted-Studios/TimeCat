@@ -2,14 +2,14 @@
 import ast
 import keyword
 
-from content.graph import compile_function
+from engine.content.graph import compile_function
 
 
 def artwork_fields(data,root=None):
     artwork=data.get('artwork',{});resources=dict(artwork.get('resources',{}))
     if artwork.get('resource'):
         from pathlib import Path
-        from content.files import ROOT,read
+        from engine.content.files import ROOT,read
         directory=Path(root or ROOT).resolve();relative=artwork['resource'];path=(directory/relative).resolve()
         if not path.is_relative_to(directory):raise ValueError('Artwork must stay inside the project')
         resources[relative]=read(path)
@@ -63,7 +63,7 @@ def entity_tree(data,root=None):
         lines.append('    '+field+'='+repr(value))
     for field,value in artwork_fields(data,root).items():lines.append('    '+field+'='+repr(value))
     if any(g.get('nodes') for g in data['graphs'].values()):lines.extend(['    def timecat_event(self,event,game,dt=0,payload=None,canvas=None):',
-        '        from content.graph import dispatch_entity',
+        '        from engine.content.graph import dispatch_entity',
         '        return dispatch_entity(self,event,game,dt,payload,canvas)'])
     callbacks=[];timeline_initializers={}
     for method,graph in data['graphs'].items():

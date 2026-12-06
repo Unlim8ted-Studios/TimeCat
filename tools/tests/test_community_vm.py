@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from content.examples import graph,node,link
-from content.workshop import EntityAccess,EntityHandle,GraphVM,load_document,safe_value,validate_community_graph
+from engine.content.examples import graph,node,link
+from engine.content.workshop import EntityAccess,EntityHandle,GraphVM,load_document,safe_value,validate_community_graph
 
 
 class WorkshopTests(unittest.TestCase):
@@ -45,7 +45,7 @@ class WorkshopTests(unittest.TestCase):
 
     def test_documents_reject_legacy_native_impersonation_and_json_ambiguity(self):
         with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/'project.timecat'
+            path=Path(directory)/'content/project.timecat'
             base={'format':'timecat','version':1,'kind':'level','id':'custom','graph':graph([],[])}
             for extra in ({'logic':{}},{'official_module':'levels.level1'},{'official':True},{'nested':{'format':'timecat.syntax'}}):
                 path.write_text(json.dumps({**base,**extra}),encoding='utf-8')

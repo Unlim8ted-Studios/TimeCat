@@ -3,8 +3,8 @@ import ast
 from types import SimpleNamespace
 import unittest
 
-from content.graph import compile_function
-from tools.author_graphs import Graph
+from engine.content.graph import compile_function
+from tools.migration.author_graphs import Graph
 
 
 def callback(graph, event='function'):
@@ -16,12 +16,12 @@ def callback(graph, event='function'):
 
 class AuthoredGraphRuntimeTests(unittest.TestCase):
     def test_ground_collapse_preview_uses_its_scene_and_seeks_deterministically(self):
-        from content.files import ROOT
+        from engine.content.files import ROOT
         from editor.project import Project
         from editor.timeline_panel import TimelinePanel
-        from game import Game
+        from engine.game import Game
         from tools.tests.test_story import Keyboard
-        editor=SimpleNamespace(project=Project(ROOT/'assets/levels/level1.timecat'))
+        editor=SimpleNamespace(project=Project(ROOT/'content/levels/level1.timecat'))
         def rebuild():editor.game=Game(Keyboard(),100,54)
         editor.rebuild=rebuild
         panel=TimelinePanel(editor,'timeline:cutscene:cutscene_ground_collapse:update:fall')
@@ -35,10 +35,10 @@ class AuthoredGraphRuntimeTests(unittest.TestCase):
             if panel.preview:panel.preview.close()
 
     def test_library_constants_and_preview_graphs_are_editable(self):
-        from content.files import ROOT
+        from engine.content.files import ROOT
         from editor.project import Project
         from compiler.generate import module_tree
-        project=Project(ROOT/'assets/levels/level24.timecat')
+        project=Project(ROOT/'content/levels/level24.timecat')
         library=project.data['libraries']['story_distrust']
         self.assertNotIn('logic',library)
         self.assertEqual(set(library['functions']),{'preview_iteration','preview_warning','preview_branch','encounter_lines'})
@@ -61,10 +61,10 @@ class AuthoredGraphRuntimeTests(unittest.TestCase):
         self.assertEqual(random.getstate(),before)
 
     def test_waking_cutscene_is_an_editable_level_graph_and_releases_control(self):
-        from content.files import ROOT,read
+        from engine.content.files import ROOT,read
         from compiler.blueprints import entity_tree
         from editor.project import Project
-        path=ROOT/'assets/levels/level1.timecat'
+        path=ROOT/'content/levels/level1.timecat'
         project=Project(path)
         self.assertTrue(project.graph('cutscene:cutscene_HouseWake:update')['nodes'])
         definition=next(node['implementation'] for node in read(path)['graph']['nodes'] if node['id']=='cutscene_HouseWake')
@@ -83,7 +83,7 @@ class AuthoredGraphRuntimeTests(unittest.TestCase):
         self.assertEqual((game.player.sleep_amount,game.player.tilt),(0,0))
 
     def test_switch_selects_one_named_branch_in_both_runtimes(self):
-        from content.workshop import GraphVM
+        from engine.content.workshop import GraphVM
         for selected,expected in [('idle',1),('run',2),('unknown',3)]:
             graph=Graph('update')
             value=graph.add('state','value.string',{'value':selected})
@@ -99,7 +99,7 @@ class AuthoredGraphRuntimeTests(unittest.TestCase):
 
     def test_piston_keeps_external_signal_when_its_own_graph_updates_power(self):
         from engine.entities import Piston
-        from content.graph import Context
+        from engine.content.graph import Context
         game=SimpleNamespace(dungeon=None,player=SimpleNamespace(x=-100,y=0,width=4,grounded=False))
         world=SimpleNamespace(game=game,scene=None,timeline='lab',signal=lambda name:False)
         piston=Piston(world,0,0,'plate')
@@ -128,9 +128,9 @@ class AuthoredGraphRuntimeTests(unittest.TestCase):
         self.assertEqual(namespace['double'](amount=8),16)
 
     def test_readable_helper_graphs_are_available_in_the_entity_editor(self):
-        from content.files import ROOT
+        from engine.content.files import ROOT
         from editor.project import Project
-        project=Project(ROOT/'assets/entities/scenery/vent.timecat')
+        project=Project(ROOT/'content/entities/scenery/vent.timecat')
         self.assertTrue(project.graph('library:vents:draw_cover')['nodes'])
         self.assertTrue(project.graph('library:vents:climb_pose')['nodes'])
         self.assertNotIn('logic',project.data['libraries']['vents'])

@@ -98,7 +98,7 @@ def draw_artwork(editor,area,record):
     if entity is None:entity=next((e for e in editor.game.entities if getattr(e,'editor_id',None)==record['id']),None)
     if entity is None:return False
     if getattr(entity,'screen_space',False):return False
-    from render import draw_entity
+    from engine.render import draw_entity
     dx=dy=0
     drag=editor.spatial.drag
     if drag and drag[0]=='objects':
@@ -127,7 +127,7 @@ def draw_artwork(editor,area,record):
     cache=editor._artwork_images
     image=cache.get(key)
     if image is None:
-        from render.canvas_layers import AlphaCanvas
+        from engine.render.canvas_layers import AlphaCanvas
         canvas=AlphaCanvas(right-left,top-bottom,left,bottom)
         draw_entity(editor.game,entity,canvas)
         image=editor.pg.image.fromstring(canvas.rgba_bytes(),(canvas.width,canvas.height),'RGBA')

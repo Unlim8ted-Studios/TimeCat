@@ -4,10 +4,10 @@ import math
 import unittest
 import ast
 
-from content.examples import graph,node,link
-from content.graph import Context,validate
-from content.ids import duplicate_graph,new_id
-from content.timeline import Playback,sample,validate_timeline
+from engine.content.examples import graph,node,link
+from engine.content.graph import Context,validate
+from engine.content.ids import duplicate_graph,new_id
+from engine.content.timeline import Playback,sample,validate_timeline
 from tools.tests.test_timecat import callback,world
 
 
@@ -107,7 +107,7 @@ class TimelineTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'depth exceeded'):scene.handlers['test'].timecat_graph_again(scene,game,0)
 
     def test_visual_conversion_equivalence_for_conditional_color_and_geometry(self):
-        from tools.visual_migration import Converter,ConversionError
+        from tools.migration.visual_migration import Converter,ConversionError
         from types import SimpleNamespace
         source='''def draw(self, game, canvas):
     color = (116, 242, 170) if self.powered else (211, 107, 79)
@@ -129,7 +129,7 @@ class TimelineTests(unittest.TestCase):
         with self.assertRaises(ConversionError):Converter().draw_function(ast.parse('def draw(self,game,canvas):\n    arbitrary()').body[0])
 
     def test_preview_replay_is_deterministic_and_preserves_authoring(self):
-        from content.preview import TimelinePreview
+        from engine.content.preview import TimelinePreview
         definition=timeline();inner=definition['graph']
         inner['nodes'].append(node('set','variable.set',{'name':'seen','value':True}));inner['links'].append(link('middle','exec','set','exec'))
         original=copy.deepcopy(definition)
@@ -153,7 +153,7 @@ class TimelineTests(unittest.TestCase):
         callback(data)(scene,game,.1);self.assertEqual(scene._timecat_contexts['test'].variables['last'],1)
 
     def test_camera_dialogue_and_input_controls_reuse_engine(self):
-        from render import Camera
+        from engine.render import Camera
         from types import SimpleNamespace
         game,scene,_=world();game.camera=Camera(100,50)
         game.keyboard=SimpleNamespace(down=lambda key:key=='space');game.key_pressed=lambda key:key=='space'
@@ -174,7 +174,7 @@ class TimelineTests(unittest.TestCase):
         update(scene,game,.1);self.assertNotEqual(previous,ctx.variables['a'])
 
     def test_debug_values_execution_and_breakpoints_are_node_specific(self):
-        from content.graph import GraphBreakpoint
+        from engine.content.graph import GraphBreakpoint
         game,scene,_=world();game._timecat_debug_enabled=True
         data=graph([node('tick','event.update'),node('value','value.number',{'value':7}),node('set','variable.set',{'name':'a'})],
                    [link('tick','exec','set','exec'),link('value','value','set','value')])
@@ -185,15 +185,15 @@ class TimelineTests(unittest.TestCase):
         with self.assertRaisesRegex(GraphBreakpoint,'set'):callback(data)(scene,game,.1)
 
     def test_official_box_and_door_art_convert_with_exact_pixel_equivalence(self):
-        from content.files import ROOT,read
-        from content.ir import decode
-        from tools.visual_migration import Converter
-        from render import Canvas
+        from engine.content.files import ROOT,read
+        from engine.content.ir import decode
+        from tools.migration.visual_migration import Converter
+        from engine.render import Canvas
         from types import SimpleNamespace
         import hashlib,json
         references=json.loads((ROOT/'tools/tests/fixtures/visual_art_reference.json').read_text())['frames']
         for name in ('box','door'):
-            data=read(ROOT/'assets/entities/puzzles'/(name+'.timecat'))
+            data=read(ROOT/'content/entities/puzzles'/(name+'.timecat'))
             self.assertNotIn('logic',data)
             migrated=callback(data['graphs']['draw'],'draw')
             for enabled in (False,True):

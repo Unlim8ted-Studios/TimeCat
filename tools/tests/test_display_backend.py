@@ -3,9 +3,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from render.display import set_mode,status
-from render.pixel_buffer import rgb_bytes
-from UI.title_screen import TitleMenu
+from engine.render.display import set_mode,status
+from engine.render.pixel_buffer import rgb_bytes
+from engine.ui.title_screen import TitleMenu
 
 
 class DisplayBackendTests(unittest.TestCase):

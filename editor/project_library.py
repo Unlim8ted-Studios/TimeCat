@@ -3,17 +3,17 @@ from pathlib import Path
 import ast
 import re
 import uuid
-from content.files import read,write,user_root,ENGINE_ROOT
+from engine.content.files import read,write,user_root,ENGINE_ROOT
 
 
 def official_editing_allowed():
-    from content.native import release_manifest
+    from engine.content.native import release_manifest
     manifest=release_manifest()
     return manifest is None or bool(manifest.get('editor',{}).get('allow_official_project',False))
 
 
 def metadata(root):
-    root=Path(root).resolve();path=root/'project.timecat'
+    root=Path(root).resolve();path=root/'content/project.timecat'
     if path.exists():return read(path)
     return {'format':'timecat','version':1,'kind':'project','id':'timecat' if root==ENGINE_ROOT.resolve() else root.name,
             'name':'TimeCat' if root==ENGINE_ROOT.resolve() else root.name,'official':root==ENGINE_ROOT.resolve(),
@@ -42,7 +42,7 @@ def projects(directory=None):
     seen={ENGINE_ROOT.resolve()}
     for root in candidates:
         root=root.resolve()
-        if root in seen or not root.is_dir() or not (root/'assets/levels').is_dir():continue
+        if root in seen or not root.is_dir() or not (root/'content/levels').is_dir():continue
         seen.add(root);data=metadata(root)
         result.append({'root':root,'metadata':data,'enabled':not data.get('official') or official_editing_allowed()})
     return result
@@ -55,10 +55,10 @@ def ensure_editable(root):
 
 
 def resolve_level(root):
-    from content.levels import level_files
+    from engine.content.levels import level_files
     root=Path(root).resolve()
     ensure_editable(root)
-    files=level_files(root/'assets/levels')
+    files=level_files(root/'content/levels')
     if not files:raise ValueError('This folder does not contain any .timecat levels.')
     return next((path for path in files if read(path)['level'].get('scene')!='origin'),files[0])
 
@@ -69,17 +69,17 @@ def create(name,directory=None):
     slug=re.sub(r'[^a-zA-Z0-9_-]+','-',name).strip('-') or 'project'
     root=Path(directory or user_root()/'projects')/(slug+'-'+uuid.uuid4().hex[:8])
     root.mkdir(parents=True,exist_ok=False)
-    (root/"assets/audio").mkdir(parents=True)
+    (root/"content/audio").mkdir(parents=True)
     project={'format':'timecat','version':1,'kind':'project','id':uuid.uuid4().hex,'name':name,'official':False,
              'publishing':{'title':name,'description':'','visibility':'Private','allow_editing':False,'allow_redistribution':False,'require_attribution':True}}
-    write(root/'project.timecat',project)
+    write(root/'content/project.timecat',project)
     level={'id':'chamber_1','name':'First chamber','left':0,'right':200,'floor':0,'checkpoint':[12,0],
            'objects':[{'id':'floor_1','type':'block','x':0,'y':-8,'width':200,'height':8,'timelines':['lab','moss']}]}
-    write(root/'assets/levels/level1.timecat',{'format':'timecat','version':1,'kind':'level','module':'levels.level1','level':level,'graph':{'nodes':[],'links':[]}})
-    from content.examples import write_examples
-    from content.program import encode
-    write_examples(root/'assets/entities')
-    write(root/'assets/entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':['examplebutton.timecat','exampledoor.timecat'],'logic':encode(ast.parse(''))})
+    write(root/'content/levels/level1.timecat',{'format':'timecat','version':1,'kind':'level','module':'levels.level1','level':level,'graph':{'nodes':[],'links':[]}})
+    from engine.content.examples import write_examples
+    from engine.content.program import encode
+    write_examples(root/'content/entities')
+    write(root/'content/entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':['examplebutton.timecat','exampledoor.timecat'],'logic':encode(ast.parse(''))})
     return root
 
 
@@ -99,5 +99,5 @@ def save_publication(root,settings):
     if publication_id:data['publishing']['publication_id']=publication_id
     data['publishing']['title']=title
     data['publishing']['status']='draft'
-    write(root/'project.timecat',data)
+    write(root/'content/project.timecat',data)
     return data

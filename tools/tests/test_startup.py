@@ -5,8 +5,8 @@ import unittest
 from unittest.mock import patch
 
 import main
-import render
-from UI.keyboard import KeyboardInput
+import engine.render as render
+from engine.ui.keyboard import KeyboardInput
 
 
 class ScriptedKeyboard:
@@ -35,10 +35,10 @@ class StartupTests(unittest.TestCase):
     def choose(self, frames, terminal=(80, 24)):
         keyboard = ScriptedKeyboard(frames)
         with patch(
-            "render.shutil.get_terminal_size", return_value=os.terminal_size(terminal)
+            "engine.render.shutil.get_terminal_size", return_value=os.terminal_size(terminal)
         ):
-            with patch("render.time.sleep"), patch(
-                "render.sys.stdout", new_callable=io.StringIO
+            with patch("engine.render.time.sleep"), patch(
+                "engine.render.sys.stdout", new_callable=io.StringIO
             ) as output:
                 size = render.choose_viewport_size(keyboard)
         return size, output.getvalue()
@@ -75,7 +75,7 @@ class StartupTests(unittest.TestCase):
     def test_pygame_mode_bypasses_terminal_input_and_setup(self):
         with patch("main.KeyboardInput") as keyboard, patch(
             "main.choose_viewport_size"
-        ) as setup, patch("render.render_pygame.run_preview") as preview:
+        ) as setup, patch("engine.render.render_pygame.run_preview") as preview:
             main.main(
                 [
                     "--pygame",
@@ -119,7 +119,7 @@ class StartupTests(unittest.TestCase):
         keyboard._escape_deadline = 0
         chunks = iter(["\x1b[", "C\x1b[A\r"])
         keyboard._read_characters = lambda: iter(next(chunks))
-        with patch("UI.keyboard.time.monotonic", return_value=10):
+        with patch("engine.ui.keyboard.time.monotonic", return_value=10):
             self.assertEqual(list(keyboard._read_keys()), [])
             self.assertEqual(list(keyboard._read_keys()), ["right", "up", "enter"])
 

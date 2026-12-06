@@ -6,8 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from engine.entities import Box
-from game import Game
-from render import Canvas, draw_entity
+from engine.game import Game
+from engine.render import Canvas, draw_entity
 from editor.level_data import read_document, validate_document
 from tools.tests.test_story import Keyboard
 

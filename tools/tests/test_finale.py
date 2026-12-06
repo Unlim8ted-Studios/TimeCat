@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from engine.collisions import support_height
 from editor.level_data import read_document
-from game import Game
+from engine.game import Game
 from engine.helpers import PRESENT
 from tools.tests.test_story import Keyboard
 
@@ -245,7 +245,7 @@ class FinaleTests(unittest.TestCase):
         self.assertGreater(self.game.camera.x + self.game.camera.visible_width, self.game.player.x)
 
     def test_cold_save_resume_keeps_expulsed_button_and_date(self):
-        from UI.title_screen import configure_game
+        from engine.ui.title_screen import configure_game
         game = Game(Keyboard(), 100, 44)
         configure_game(game, {"slot": "1", "settings": {}, "saved": {
             "section": "surveillance", "timeline": PRESENT, "iteration": 2,
@@ -268,7 +268,7 @@ class NativeFinaleTests(unittest.TestCase):
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
         import pygame
-        from tools.pygame_full import ArtworkCache
+        from tools.maintenance.pygame_full import ArtworkCache
         self.pg = pygame
         pygame.display.init()
         pygame.font.init()
@@ -279,7 +279,7 @@ class NativeFinaleTests(unittest.TestCase):
         self.pg.quit()
 
     def render(self, game):
-        from tools.pygame_full import NativeCanvas
+        from tools.maintenance.pygame_full import NativeCanvas
         surface = self.pg.Surface((640, 360))
         game.render_frame(NativeCanvas(self.pg, surface, game.camera, self.artwork))
         self.assertNotEqual(surface.get_at((320, 180))[:3], (0, 0, 0))

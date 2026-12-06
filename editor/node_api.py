@@ -4,10 +4,10 @@ import copy
 import keyword
 from pathlib import Path
 
-from content.files import read, write, revision, read_with_revision
-from content.graph import NODES, ENTITY_PORTS, validate, compile_entity
-from content.ir import decode, encode
-from content.levels import level_files, placement_graph
+from engine.content.files import read, write, revision, read_with_revision
+from engine.content.graph import NODES, ENTITY_PORTS, validate, compile_entity
+from engine.content.ir import decode, encode
+from engine.content.levels import level_files, placement_graph
 
 
 def locate(server,kind,identifier):
@@ -41,10 +41,10 @@ def load(server,kind,identifier):
     path=locate(server,kind,identifier);data,stamp=read_with_revision(path)
     if kind=="level":data["graph"]=placement_graph(data["level"],data.get("graph"))
     if data.get('logic',{}).get('format')=='timecat.program':
-        from content.organization import organize
+        from engine.content.organization import organize
         organize(data['logic'])
-    from content.ownership import sources
-    from content.program import templates
+    from engine.content.ownership import sources
+    from engine.content.program import templates
     return {"content":data,"revision":stamp,"source":str(path),"operations":NODES,'related_graphs':sources(data['level'],Path(server.data_path)) if kind=='level' else [],
             "entity_ports":ENTITY_PORTS,"definitions":catalog(server),"syntax_templates":syntax_templates() if data.get('logic',{}).get('format')=='timecat.syntax' else {},'program_templates':templates(),
             "libraries":[{"id":read(path)["module"],"source":str(path)} for folder in (Path(server.data_path),server.art_path) for path in folder.glob("_*.timecat") if read(path).get("module") and read(path).get("logic")]}
@@ -62,14 +62,14 @@ def syntax_templates():
 def save(server,payload):
     path=locate(server,payload["kind"],payload["id"]);current,stamp=read_with_revision(path)
     if current.get('logic',{}).get('format')=='timecat.program':
-        from content.organization import organize
+        from engine.content.organization import organize
         organize(current['logic'])
     updates=payload.get("changes",{})
     allowed={"graph","logic","editor"} if payload["kind"]=="level" else {"graphs","logic","properties","children","functions","editor","public"}
     if set(updates)-allowed:raise ValueError("Only graphs and definition properties can be edited here")
     if payload.get('revision')!=stamp:
         if not isinstance(payload.get('base'),dict):raise FileExistsError('Node content changed on disk. Reload the graph before saving.')
-        from content.merge import merge
+        from engine.content.merge import merge
         if current['kind']=='level':current['graph']=placement_graph(current['level'],current.get('graph'))
         updates={key:merge(payload['base'].get(key),current.get(key),value,key) for key,value in updates.items()}
     if current.get('logic',{}).get('format')=='timecat.program' and updates.get('logic',{}).get('format')=='timecat.syntax':raise FileExistsError('The implementation format was converted. Reload this graph before editing its implementation.')
@@ -85,7 +85,7 @@ def save(server,payload):
         for graph in current.get("graphs",{}).values():validate(graph)
         if current.get('blueprint'):
             from compiler.blueprints import entity_tree
-            from content.files import project_root
+            from engine.content.files import project_root
             compile(ast.fix_missing_locations(ast.Module(body=entity_tree(current,project_root(path)),type_ignores=[])),str(path),'exec')
         elif not current.get("logic"):compile(compile_entity(current),str(path),"exec")
     saved_revision=write(path,current,stamp)

@@ -12,10 +12,10 @@ class NativeWorkshopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import pygame
-        from content.files import ROOT
+        from engine.content.files import ROOT
         from editor.native import Editor
         cls.pg=pygame
-        cls.app=Editor(pygame,ROOT/'assets/levels/level2.timecat',size=(1440,900))
+        cls.app=Editor(pygame,ROOT/'content/levels/level2.timecat',size=(1440,900))
         cls.original_project=cls.app.project
         cls.original=copy.deepcopy(cls.app.project.data)
 
@@ -156,9 +156,9 @@ class NativeWorkshopTests(unittest.TestCase):
         self.assertTrue(app._preview_dirty)
 
     def test_library_keeps_current_world_context(self):
-        from content.files import ROOT
+        from engine.content.files import ROOT
         app=self.app;identifier=app.project.level['id']
-        app.open_path(ROOT/'assets/levels/_story_chase.timecat')
+        app.open_path(ROOT/'content/levels/_story_chase.timecat')
         self.assertEqual(app.display_level['id'],identifier)
         app.game_view=False;app.tick([],1/60)
         self.assertEqual(app.display_level['id'],identifier)
@@ -277,10 +277,10 @@ class MapCacheTests(unittest.TestCase):
     def test_external_edits_and_live_undo_invalidate_cached_geometry(self):
         import tempfile
         from pathlib import Path
-        from content.files import write
+        from engine.content.files import write
         from editor.world_tools import SpatialTools
         with tempfile.TemporaryDirectory() as folder:
-            path=Path(folder)/'assets/levels/level1.timecat';path.parent.mkdir()
+            path=Path(folder)/'content/levels/level1.timecat';path.parent.mkdir(parents=True)
             level={'id':'test','name':'Room','left':0,'right':100,'floor':0,'checkpoint':[10,0],
                    'objects':[{'id':'box','type':'box','x':20,'y':0}]}
             document={'format':'timecat','version':1,'kind':'level','level':level}
@@ -304,11 +304,11 @@ class MapCacheTests(unittest.TestCase):
 class TitleEditorTests(unittest.TestCase):
     def test_graphical_title_opens_editor_on_existing_display(self):
         import pygame
-        from UI.title_screen import TitleMenu
-        from render.render_pygame import run_preview
+        from engine.ui.title_screen import TitleMenu
+        from engine.render.render_pygame import run_preview
         menu=TitleMenu(profile={'settings':{},'saves':{}});menu.index=3;menu.key('enter')
         self.assertTrue(menu.done);self.assertEqual(menu.result['action'],'editor')
-        with patch('UI.title_screen.pygame_title',return_value=menu.result),patch('editor.native.run_in_window') as open_editor:
+        with patch('engine.ui.title_screen.pygame_title',return_value=menu.result),patch('editor.native.run_in_window') as open_editor:
             run_preview(show_title=True)
         self.assertEqual(open_editor.call_count,1)
         self.assertIs(open_editor.call_args.args[0],pygame)
@@ -321,8 +321,8 @@ class TitleEditorTests(unittest.TestCase):
 
     def test_terminal_playtest_uses_selected_level_timeline_and_spawn(self):
         from editor.playtest import launch_terminal
-        from content.files import ROOT
-        project=SimpleNamespace(path=ROOT/'assets/levels/level2.timecat')
+        from engine.content.files import ROOT
+        project=SimpleNamespace(path=ROOT/'content/levels/level2.timecat')
         with patch('subprocess.Popen') as launch:
             launch_terminal(project,{'id':'timebox'},'lab',[20,5])
         command=launch.call_args.args[0];environment=launch.call_args.kwargs['env']
@@ -332,6 +332,6 @@ class TitleEditorTests(unittest.TestCase):
         self.assertEqual(environment['ASCIICAT_EDITOR_SPAWN'],'[20, 5]')
 
     def test_terminal_editor_entry_is_inactive_and_labelled(self):
-        from UI.title_screen import TitleMenu
+        from engine.ui.title_screen import TitleMenu
         menu=TitleMenu(terminal=True,profile={'settings':{},'saves':{}});menu.index=3;menu.key('enter')
         self.assertFalse(menu.done);self.assertIn('graphical only',menu.entries()[3])

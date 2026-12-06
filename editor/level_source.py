@@ -244,7 +244,7 @@ def level_files(path):
     import re
     path=Path(path)
     if any(path.glob("level*.timecat")):
-        from content.levels import level_files as json_files
+        from engine.content.levels import level_files as json_files
         return json_files(path)
     return sorted((file for file in path.glob('level*.py') if re.fullmatch(r'level\d+\.py',file.name)),key=lambda file:int(re.search(r'\d+',file.stem).group()))
 
@@ -253,7 +253,7 @@ def source_owners(path):
     result={}
     for file in level_files(path):
         if file.suffix == ".timecat":
-            from content.files import read
+            from engine.content.files import read
             result[read(file)["level"]["id"]] = file
             continue
         text=file.read_text(encoding='utf-8')
@@ -267,7 +267,7 @@ def source_owners(path):
 
 def read_repository(path):
     if any(Path(path).glob("level*.timecat")):
-        from content.levels import read_document
+        from engine.content.levels import read_document
         return read_document(path)
     levels=[]
     for file in level_files(path):
@@ -284,7 +284,7 @@ def save_repository(path,document,expected_revision=None):
     path=Path(path)
     if expected_revision and revision(path)!=expected_revision:raise FileExistsError('A level file changed outside the editor. Reload before saving.')
     if any(path.glob("level*.timecat")):
-        from content.levels import save_document
+        from engine.content.levels import save_document
         save_document(path,document)
         return revision(path)
     owners=source_owners(path)
@@ -330,7 +330,7 @@ def read_source(path):
     if text.lstrip().startswith("{"):
         data = json.loads(text)
         if data.get("format") == "timecat" and data.get("kind") == "level":
-            from content.levels import apply_circuits
+            from engine.content.levels import apply_circuits
             return {"version":1,"levels":[apply_circuits(data)]}
         return data
     if "LEVEL_DOCUMENT" not in text:

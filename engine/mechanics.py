@@ -780,7 +780,7 @@ class LevelSession:
 
     def respawn(self, game, reason="fall"):
         if game.recovery is None:
-            from content.graph import emit_event
+            from engine.content.graph import emit_event
             emit_event(self, game, "death", payload={"reason": reason})
             from engine.mechanics import RecoverySequence
 
@@ -813,7 +813,7 @@ class LevelSession:
         if result and self.boss.active:
             self.boss.timeline_changed()
         if result:
-            from content.graph import emit_event
+            from engine.content.graph import emit_event
             emit_event(self, game, "time_travel", payload={"timeline": self.timeline})
         self.switch_blocked = not result
         return result
@@ -828,7 +828,7 @@ class LevelSession:
             return
         if self.chase.update(delta_time):
             return
-        from content.graph import emit_event
+        from engine.content.graph import emit_event
         if getattr(self, "_graph_level", None) != self.active_data["id"]:
             self._graph_level = self.active_data["id"]
             emit_event(self, game, "initialize")
@@ -906,7 +906,7 @@ class LevelSession:
     def draw_background(self, game, canvas):
         handler = self.handlers.get(self.active_data["id"])
         if not self.boss.active:
-            from render import draw_dungeon_materials
+            from engine.render import draw_dungeon_materials
 
             draw_dungeon_materials(self, game, canvas)
         if handler and hasattr(handler, "draw_background"):

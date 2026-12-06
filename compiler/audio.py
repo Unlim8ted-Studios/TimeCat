@@ -46,8 +46,8 @@ class Archive:
 
 
 def official_audio(name):
-    from content.native import release_manifest
-    from content.files import install_root
+    from engine.content.native import release_manifest
+    from engine.content.files import install_root
     if not release_manifest():return None
     from _release_manifest import AUDIO_KEY
     path=install_root()/"audio.tcat";stamp=path.stat()
@@ -57,5 +57,5 @@ def official_audio(name):
 
 @lru_cache(maxsize=4)
 def _official_archive(path,mtime,size,key):
-    from content.native import verified_path
+    from engine.content.native import verified_path
     return Archive(verified_path("audio.tcat"),key)

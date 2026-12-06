@@ -6,11 +6,11 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 from editor.level_data import read_document
-from tools.convert_svg import convert
-from render import Canvas
+from tools.artwork.convert_svg import convert
+from engine.render import Canvas
 
 
 def translate(data,dx,dy):
@@ -83,7 +83,7 @@ class WorldSectionTests(unittest.TestCase):
 
     def test_story_and_tools_are_in_the_requested_locations(self):
         for index in range(1,8):self.assertTrue(Path(f'levels/level{index}.timecat').exists())
-        self.assertTrue(Path('assets/levels/level8.timecat').exists())
+        self.assertTrue(Path('content/levels/level8.timecat').exists())
         self.assertFalse(Path('story/levels').exists());self.assertFalse(Path('story/cutscenes').exists())
         for name in ('edit_levels.cmd','preview.cmd','pygame_full.py'):
             self.assertTrue((Path('tools')/name).exists());self.assertFalse(Path(name).exists())

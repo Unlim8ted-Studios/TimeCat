@@ -12,8 +12,8 @@ if importlib.util.find_spec("pygame"):
 else:
     pygame = None
 
-from render.render_pygame import PygameInput, PygameRenderer, create_game, run_preview
-from render import Canvas
+from engine.render.render_pygame import PygameInput, PygameRenderer, create_game, run_preview
+from engine.render import Canvas
 
 
 @unittest.skipIf(pygame is None, "Pygame preview is an optional dependency")
@@ -113,8 +113,8 @@ class PygamePreviewTests(unittest.TestCase):
         clock = Mock()
         clock.tick.return_value = 16
         clock.get_fps.return_value = 60
-        with patch("UI.debug_panel.DebugPanel") as debug, patch(
-            "render.render_pygame.create_game", side_effect=[first, second]
+        with patch("engine.ui.debug_panel.DebugPanel") as debug, patch(
+            "engine.render.render_pygame.create_game", side_effect=[first, second]
         ) as create, patch.object(PygameRenderer, "draw"), patch.object(
             pygame.event, "get", side_effect=frames
         ), patch.object(

@@ -11,9 +11,9 @@ class EditorPolishTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import pygame
-        from content.files import ROOT
+        from engine.content.files import ROOT
         from editor.native import Editor
-        cls.pg=pygame;cls.app=Editor(pygame,ROOT/'assets/levels/level2.timecat',size=(1920,1080))
+        cls.pg=pygame;cls.app=Editor(pygame,ROOT/'content/levels/level2.timecat',size=(1920,1080))
 
     def test_default_is_schematic_and_static_artwork_is_cached(self):
         app=self.app
@@ -63,7 +63,7 @@ class EditorPolishTests(unittest.TestCase):
 
     def test_svg_viewbox_text_clipping_and_multiline_docs(self):
         from editor.svg_renderer import surface
-        from editor.documentation import render
+        from editor.documentation import engine.render as render
         source='''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="100 100 200 100">
 <rect x="100" y="100" width="200" height="100" fill="black"/>
 <clipPath id="clip"><rect x="200" y="120" width="40" height="40"/></clipPath>
@@ -91,9 +91,9 @@ class EditorPolishTests(unittest.TestCase):
         import ast
         from compiler.blueprints import entity_tree
         from editor.project import clone_definition
-        from content.files import ROOT,read
+        from engine.content.files import ROOT,read
         from engine.entities import Door
-        data=clone_definition(read(ROOT/'assets/entities/puzzles/door.timecat'),'UniqueManualDoor')
+        data=clone_definition(read(ROOT/'content/entities/puzzles/door.timecat'),'UniqueManualDoor')
         namespace={};exec(compile(ast.fix_missing_locations(ast.Module(body=entity_tree(data),type_ignores=[])),'<unique-door>','exec'),namespace)
         door=namespace['UniqueManualDoor'](self.app.game.dungeon.puzzles,100,100)
         self.assertIsInstance(door,Door)
@@ -101,10 +101,10 @@ class EditorPolishTests(unittest.TestCase):
         self.assertFalse(door.powered)
 
     def test_puzzle_blueprints_have_no_generated_implementation(self):
-        from content.files import ROOT,read
+        from engine.content.files import ROOT,read
         from engine.entities import PressurePlate,Door
         for filename in ('door','pressure_plate'):
-            data=read(ROOT/'assets/entities/puzzles'/(filename+'.timecat'))
+            data=read(ROOT/'content/entities/puzzles'/(filename+'.timecat'))
             self.assertNotIn('logic',data)
             self.assertEqual(data['blueprint']['authoring'],'manual')
         app=self.app;world=app.game.dungeon.puzzles
@@ -134,7 +134,7 @@ class EditorPolishTests(unittest.TestCase):
         from editor.entity_catalog import catalog,create_actor
         from editor.object_factory import make_object
         from editor.search import matches
-        from render import Canvas
+        from engine.render import Canvas
         entry=next(e for e in catalog() if e.get('entity_class')=='Vent')
         self.assertIn('Vent',entry['label'])
         record=make_object(entry,100,100,'lab',self.app.project.level)

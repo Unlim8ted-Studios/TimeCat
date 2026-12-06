@@ -4,15 +4,15 @@ import copy
 import unittest
 from pathlib import Path
 from compiler.generate import implementation_tree,module_tree
-from content.files import ROOT,read
-from content.graph import validate
-from content.ir import decode
-from content.ownership import sources
+from engine.content.files import ROOT,read
+from engine.content.graph import validate
+from engine.content.ir import decode
+from engine.content.ownership import sources
 from editor.project import Project
 
 class StoryOrganizationTests(unittest.TestCase):
     def test_opening_fall_is_an_authoritative_cutscene_node(self):
-        project=Project(ROOT/'assets/levels/level1.timecat')
+        project=Project(ROOT/'content/levels/level1.timecat')
         node=next(n for n in project.graph()['nodes'] if n['id']=='cutscene_ground_collapse')
         self.assertEqual(node['op'],'cutscene.definition')
         definition=node['implementation']
@@ -30,7 +30,7 @@ class StoryOrganizationTests(unittest.TestCase):
 
     def test_every_story_entry_resolves_to_a_real_editable_group(self):
         entries=0
-        for path in (ROOT/'assets/levels').rglob('*.timecat'):
+        for path in (ROOT/'content/levels').rglob('*.timecat'):
             data=read(path)
             if data['kind']!='level':continue
             validate(data.get('graph',{}))
@@ -48,7 +48,7 @@ class StoryOrganizationTests(unittest.TestCase):
 
     def test_chase_fall_is_present_on_its_owning_level(self):
         # Locate by authored identifier rather than depending on room numbering.
-        project=next(Project(p) for p in (ROOT/'assets/levels').glob('level*.timecat') if read(p)['level']['id']=='rat_chase_6')
+        project=next(Project(p) for p in (ROOT/'content/levels').glob('level*.timecat') if read(p)['level']['id']=='rat_chase_6')
         entries=[n for n in project.graph()['nodes'] if n.get('source_group')=='ChaseStory.cinematic']
         self.assertEqual(len(entries),1)
         self.assertEqual(entries[0]['source_cutscene'],'cutscene_ChaseStory')

@@ -16,9 +16,9 @@ from editor.level_source import (
     save_source,
     revision,
 )
-from tools.svg_shapes import compile_svg
+from tools.artwork.svg_shapes import compile_svg
 from editor.entity_catalog import catalog, create_actor
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 
 
@@ -222,13 +222,13 @@ class WorkshopTests(unittest.TestCase):
 
     def test_playtest_launch_passes_source_timeline_and_spawn(self):
         from editor.playtest import launch_terminal
-        project=SimpleNamespace(path=self.path.parent/'assets/levels/level1.timecat')
+        project=SimpleNamespace(path=self.path.parent/'content/levels/level1.timecat')
         with patch('subprocess.Popen') as launch:
             launch_terminal(project,{'id':'timebox'},'lab',[1100,-28])
         arguments=launch.call_args
         self.assertIn('--terminal',arguments.args[0])
         self.assertEqual(arguments.kwargs['env']['ASCIICAT_EDITOR_TIMELINE'],'lab')
-        self.assertEqual(arguments.kwargs['env']['ASCIICAT_LEVEL_SOURCE'],str(self.path.parent/'assets/levels'))
+        self.assertEqual(arguments.kwargs['env']['ASCIICAT_LEVEL_SOURCE'],str(self.path.parent/'content/levels'))
         self.assertEqual(json.loads(arguments.kwargs['env']['ASCIICAT_EDITOR_SPAWN']),[1100,-28])
 
     def test_vector_rat_capture_remains_available_natively(self):

@@ -7,10 +7,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from content.files import ROOT,read,write
-from content.ir import decode
-from content.program import encode
-from content.merge import merge
+from engine.content.files import ROOT,read,write
+from engine.content.ir import decode
+from engine.content.program import encode
+from engine.content.merge import merge
 from editor import documentation
 
 
@@ -38,7 +38,7 @@ class ProgramConversionTests(unittest.TestCase):
             path,_,library=name.partition('#')
             data=read(ROOT/path)
             if library:
-                from content.modules import library_document
+                from engine.content.modules import library_document
                 data=library_document(data,library)
             if data['kind']=='entity_index':
                 self.assertNotIn('logic',data)
@@ -85,7 +85,7 @@ class ProgramConversionTests(unittest.TestCase):
     def test_two_plate_and_opens_door_only_when_both_pressed(self):
         from types import SimpleNamespace
         from engine.entities import Door
-        from content.examples import graph,node,link
+        from engine.content.examples import graph,node,link
         from tools.tests.test_timecat import world,callback
         game,scene,puzzle=world();puzzle.timeline='moss';puzzle.signal=lambda name:False
         a=SimpleNamespace(pressed=False);b=SimpleNamespace(pressed=False);door=Door(puzzle,30,0)

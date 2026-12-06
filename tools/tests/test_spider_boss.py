@@ -1,10 +1,10 @@
 """Playable encounter checks: inputs, hit rules, causality, recovery and ending."""
 
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 from engine.helpers import PAST, PRESENT
-from render import Canvas
+from engine.render import Canvas
 from engine.entities import WebStrand
 
 
@@ -245,7 +245,7 @@ class SpiderBossTests(unittest.TestCase):
         self.assertFalse(self.boss.temporal_lock)
 
     def test_terminal_camera_offsets_keep_detail_sampling_stable(self):
-        from render import draw_masonry
+        from engine.render import draw_masonry
 
         images = []
         for offset in (0.05, 0.15, 0.3, 0.45):

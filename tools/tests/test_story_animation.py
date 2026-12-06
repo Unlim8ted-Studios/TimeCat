@@ -3,7 +3,7 @@ import math
 import unittest
 from unittest.mock import patch
 
-from game import Game
+from engine.game import Game
 from engine.rig import blood_strokes, solve_limb, writing_target
 from tools.tests.test_story import Keyboard
 
@@ -88,7 +88,7 @@ class StoryAnimationTests(unittest.TestCase):
 
     def test_running_rat_changes_articulation_and_can_face_left(self):
         from rat_poses import draw_running_rat
-        from render import Canvas
+        from engine.render import Canvas
         a = Canvas(60, 30, -20, -5, (0, 0, 0))
         b = Canvas(60, 30, -20, -5, (0, 0, 0))
         c = Canvas(60, 30, -20, -5, (0, 0, 0))

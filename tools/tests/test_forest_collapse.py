@@ -6,7 +6,7 @@ import threading
 
 class ForestCollapseTests(unittest.TestCase):
     def test_scenery_falls_and_folds_inward_and_ground_opens(self):
-        from game import Game
+        from engine.game import Game
         game=Game(SimpleNamespace(down=lambda key:False))
         game.player.x=180;game.player.y=game.surface(180)
         game.enter_stage('collapse');fall=game.cutscene
@@ -38,7 +38,7 @@ class ForestCollapseTests(unittest.TestCase):
 
 
     def test_ballistic_tiles_preserve_original_pixel_output(self):
-        from render import Canvas
+        from engine.render import Canvas
         tiles=[(x,8,1.5,1.5,.1,-2,12,[82,63,44]) for x in range(-10,30)]
         for age in (0,.3,1,2):
             actual=Canvas(50,30,-5,-10,(0,0,0));expected=Canvas(50,30,-5,-10,(0,0,0))

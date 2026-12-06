@@ -4,7 +4,7 @@ import io
 import unittest
 from unittest.mock import patch
 
-from render import TerminalOutput
+from engine.render import TerminalOutput
 
 
 def frame(first="first", second="second"):
@@ -15,7 +15,7 @@ class TerminalOutputTests(unittest.TestCase):
     def test_only_changed_rows_are_sent_and_each_row_resets_color(self):
         stream = io.StringIO()
         writer = TerminalOutput(stream)
-        with patch("render.time.monotonic", return_value=1):
+        with patch("engine.render.time.monotonic", return_value=1):
             writer.write(frame())
             first = stream.getvalue()
             writer.write(frame())
@@ -30,10 +30,10 @@ class TerminalOutputTests(unittest.TestCase):
     def test_periodic_repair_and_resize_resend_all_rows(self):
         stream = io.StringIO()
         writer = TerminalOutput(stream)
-        with patch("render.time.monotonic", return_value=1):
+        with patch("engine.render.time.monotonic", return_value=1):
             writer.write(frame())
         first = len(stream.getvalue())
-        with patch("render.time.monotonic", return_value=3):
+        with patch("engine.render.time.monotonic", return_value=3):
             writer.write(frame())
             self.assertIn("\x1b[1;1f", stream.getvalue()[first:])
             writer.invalidate()

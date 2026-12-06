@@ -3,7 +3,7 @@
 import unittest
 
 from engine.entities import Decoration
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 
 

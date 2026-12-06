@@ -10,7 +10,7 @@ from engine.entities import LooseObject, ButtonPedestal
 from engine.entities import LightFixture, PlacementMark
 from engine.entities import Decoration, Rat, Collapse
 
-DATA_PATH = Path(__file__).resolve().parents[1] / 'assets/levels'
+DATA_PATH = Path(__file__).resolve().parents[1] / 'content/levels'
 TYPES = {
     "color_block",
     "terrain",
@@ -259,16 +259,16 @@ def _point(value, label):
 
 def read_document(path=DATA_PATH):
     import os
-    if os.environ.get("TIMECAT_PROJECT_ROOT") and Path(path)==Path(__file__).resolve().parents[1]/'assets/levels':path=Path(os.environ["TIMECAT_PROJECT_ROOT"])/'assets/levels'
+    if os.environ.get("TIMECAT_PROJECT_ROOT") and Path(path)==Path(__file__).resolve().parents[1]/'content/levels':path=Path(os.environ["TIMECAT_PROJECT_ROOT"])/'content/levels'
     from editor.level_source import read_source
     import os
 
     if Path(path) == DATA_PATH:
         path = os.environ.get("ASCIICAT_LEVEL_SOURCE", path)
     if not Path(path).exists():
-        from content.native import release_manifest
+        from engine.content.native import release_manifest
         if release_manifest():
-            from content.levels import read_document as native_document
+            from engine.content.levels import read_document as native_document
             return validate_document(native_document(path))
     return validate_document(read_source(path))
 

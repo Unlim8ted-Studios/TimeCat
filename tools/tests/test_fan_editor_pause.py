@@ -5,11 +5,11 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock,patch
 
-from game import Game
+from engine.game import Game
 from engine.entities import Fan
 from engine.mechanics import PuzzleWorld
-from render import Canvas,draw_entity
-from render.vector import TranslatedCanvas
+from engine.render import Canvas,draw_entity
+from engine.render.vector import TranslatedCanvas
 
 
 def fan_world():
@@ -85,8 +85,8 @@ class FanTests(unittest.TestCase):
         self.assertEqual(apply_wind(game,fan,0,120,40,10,.1),0)
 
     def test_node_wire_drives_signal_in_real_fan_graph(self):
-        from content.graph import compile_function
-        from content.levels import placement_graph
+        from engine.content.graph import compile_function
+        from engine.content.levels import placement_graph
         game,scene,world=fan_world();fan=Fan(world,100,10,initially_on=False)
         plate=SimpleNamespace(pressed=True)
         world.level_objects.update(plate=plate,fan=fan)
@@ -137,8 +137,8 @@ class PauseTests(unittest.TestCase):
     def tearDown(self):self.pg.quit();self.environment.stop()
 
     def test_pause_frame_presents_only_after_menu(self):
-        from render.render_pygame import PygameRenderer
-        from UI.pause_menu import PauseMenu
+        from engine.render.render_pygame import PygameRenderer
+        from engine.ui.pause_menu import PauseMenu
         game=SimpleNamespace(stage='hike',dungeon=None,preferences={})
         renderer=PygameRenderer(self.pg,self.screen)
         canvas=Canvas(80,36,0,0,(10,20,30))
@@ -149,7 +149,7 @@ class PauseTests(unittest.TestCase):
             self.pg.display.flip();self.assertEqual(present.call_count,1)
 
     def test_pause_keyboard_resumes_and_mouse_opens_settings(self):
-        from UI.pause_menu import PauseMenu
+        from engine.ui.pause_menu import PauseMenu
         game=SimpleNamespace(preferences={});menu=PauseMenu(self.pg,game);menu.draw(self.screen)
         result=menu.process(self.pg.event.Event(self.pg.KEYDOWN,key=self.pg.K_ESCAPE))
         self.assertEqual(result,'resume')
@@ -159,8 +159,8 @@ class PauseTests(unittest.TestCase):
 
     def test_editor_palette_wheel_is_monotonic_over_thumbnail_images(self):
         from editor.native import Editor
-        from content.files import ROOT
-        editor=Editor(self.pg,ROOT/'assets/levels/level6.timecat',size=(1280,800))
+        from engine.content.files import ROOT
+        editor=Editor(self.pg,ROOT/'content/levels/level6.timecat',size=(1280,800))
         ui=editor.ui;offsets=[]
         for _ in range(25):
             ui.process(self.pg.event.Event(self.pg.MOUSEWHEEL,x=0,y=-1,pos=ui.palette_rect.center))
@@ -174,10 +174,10 @@ class PauseTests(unittest.TestCase):
 
     def test_editor_reuses_existing_window_without_resizing(self):
         from editor.native import Editor
-        from content.files import ROOT
+        from engine.content.files import ROOT
         original=self.screen.get_size()
         with patch('editor.native.set_mode') as recreate:
-            editor=Editor(self.pg,ROOT/'assets/levels/level6.timecat',screen=self.screen)
+            editor=Editor(self.pg,ROOT/'content/levels/level6.timecat',screen=self.screen)
         recreate.assert_not_called()
         self.assertIs(editor.screen,self.screen)
         self.assertEqual(editor.screen.get_size(),original)
@@ -196,10 +196,10 @@ class PauseTests(unittest.TestCase):
         self.assertTrue(has_breakpoints({'graph':{'nodes':[{'implementation':{'graphs':{'update':{'nodes':[{'breakpoint':True}]}}}}]}}))
 
     def test_game_session_reuses_window_and_does_not_quit_between_menus(self):
-        from render.render_pygame import _run_preview_session
-        with patch('render.render_pygame.create_game',return_value=SimpleNamespace()), \
+        from engine.render.render_pygame import _run_preview_session
+        with patch('engine.render.render_pygame.create_game',return_value=SimpleNamespace()), \
              patch.object(self.pg.event,'get',return_value=[self.pg.event.Event(self.pg.QUIT)]), \
-             patch('render.render_pygame.set_mode') as recreate, \
+             patch('engine.render.render_pygame.set_mode') as recreate, \
              patch.object(self.pg,'quit') as shutdown:
             _run_preview_session(keep_window=True)
         recreate.assert_not_called();shutdown.assert_not_called()
@@ -221,7 +221,7 @@ class PauseTests(unittest.TestCase):
         self.assertFalse(changed[:90].any());self.assertFalse(changed[211:].any())
 
     def test_normal_game_does_not_activate_experimental_art(self):
-        from render.render_pygame import PygameRenderer
+        from engine.render.render_pygame import PygameRenderer
         game=Game(SimpleNamespace(down=lambda key:False))
         self.assertFalse(any(getattr(e,'native_visuals',False)for e in game.entities))
         canvas,hint=PygameRenderer(self.pg,self.screen).frame(game)

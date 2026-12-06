@@ -17,7 +17,7 @@ class ClearanceTests(unittest.TestCase):
         self.assertIsNone(destination_clearance(game,[wall]))
         self.assertEqual((game.player.x,game.player.y),(0,0))
     def test_destination_outline_fades_and_expires(self):
-        from render import Canvas
+        from engine.render import Canvas
         game,wall=self.game(2);show_blocked_destination(game,[wall],'lab')
         game.elapsed_time+=.4
         canvas=Canvas(40,30,-15,-10,(0,0,0));draw_destination_ghost(game,canvas)

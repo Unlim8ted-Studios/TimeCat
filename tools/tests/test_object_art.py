@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 
-from game import Game
+from engine.game import Game
 from engine.mechanics import PuzzleWorld
-from render import Canvas
+from engine.render import Canvas
 from editor.rendering import EditorRenderer
 from editor.level_data import read_document, load_level, validate_document
 from editor.object_art import capture_object, compile_art

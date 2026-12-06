@@ -14,8 +14,8 @@ import shutil
 import subprocess
 import sys
 
-from content.files import ROOT, read, user_root
-from content.levels import level_files
+from engine.content.files import ROOT, read, user_root
+from engine.content.levels import level_files
 from compiler.generate import generated_source
 
 
@@ -70,26 +70,28 @@ def stage(destination,root=ROOT):
         if obsolete.is_dir():shutil.rmtree(obsolete)
         elif obsolete.exists():obsolete.unlink()
     modules={"entities_impl":"entities.tcat"};levels={};all_levels=[]
-    from content.modules import LIBRARIES
+    from engine.content.modules import LIBRARIES
     for module in ("entities_impl",*LIBRARIES):
         (source/(module+".py")).write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
-    for path in level_files(Path(root)/'assets/levels'):
-        module="levels."+path.stem;modules[module]='assets/levels/'+path.stem+".tcat";all_levels.append(module)
+    for path in level_files(Path(root)/'content/levels'):
+        module="levels."+path.stem;modules[module]='content/levels/'+path.stem+".tcat";all_levels.append(module)
         data=read(path)
         if data["level"].get("scene")!="origin":levels[data["level"]["id"]]=module
         target=source/"levels"/(path.stem+".py");target.parent.mkdir(exist_ok=True)
         target.write_text(obfuscate(generated_source(module,root,release=True)),encoding="utf-8")
-    engine_files=["main.py","game.py"]
-    engine_files += [str(path.relative_to(root)) for package in ("content","compiler","editor","render","UI","engine") for path in (Path(root)/package).glob("*.py")]
-    #engine_files += ["tools/__init__.py","tools/pygame_full.py","tools/svg_shapes.py","tools/svg_paths.py","tools/convert_svg.py","tools/migrate_timecat.py"] Is this line needed?
+    engine_files=["main.py"]
+    engine_files += [str(path.relative_to(root)) for package in ("engine","compiler","editor") for path in (Path(root)/package).rglob("*.py")]
+    #engine_files += ["tools/__init__.py","tools/maintenance/pygame_full.py","tools/artwork/svg_shapes.py","tools/artwork/svg_paths.py","tools/artwork/convert_svg.py","tools/migration/migrate_timecat.py"] Is this line needed?
+    engine_files += ["tools/__init__.py","tools/artwork/__init__.py"]+[str(path.relative_to(root)) for path in (Path(root)/"tools/artwork").glob("svg_*.py")]+["tools/artwork/convert_svg.py"]
     for filename in engine_files:
         path=source/filename;path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(obfuscate((Path(root)/filename).read_text(encoding="utf-8-sig")),encoding="utf-8")
-    shutil.copytree(Path(root)/"assets/icons",source/"assets/icons",dirs_exist_ok=True)
-    shutil.copytree(Path(root)/"editor/docs",source/"editor/docs",dirs_exist_ok=True)
+    shutil.copytree(Path(root)/"content/branding/icons",source/"content/branding/icons",dirs_exist_ok=True)
+    shutil.copytree(Path(root)/"content/docs",source/"content/docs",dirs_exist_ok=True)
+    (source/"tools").mkdir(exist_ok=True)
     (source/"tools/release_smoke.py").write_text('''
 def run():
-    from game import Game
+    from engine.game import Game
     class Input:
         mouse_world=None
         shift_held=False
@@ -108,8 +110,8 @@ def run():
     text=main.read_text();text=text.replace("    main()", "    if '--release-smoke' in sys.argv:\n        from tools.release_smoke import run\n        run()\n    elif '--editor' in sys.argv:\n        from editor.native import main as edit\n        sys.argv.remove('--editor')\n        edit()\n    else:\n        main()")
     main.write_text(text,encoding="utf-8")
     manifest={"version":1,"editor":{"allow_official_project":False},"modules":modules,"levels":levels,"all_levels":all_levels,"files":{},
-              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","compiler/pure_graphs.py","compiler/library_graphs.py","content/modules.py","content/cache.py","content/vector_artwork.py","content/ir.py","content/program.py","content/graph.py","content/operations.py","content/timeline.py"))).hexdigest(),
-              "public_entities":[read(Path(root)/'assets/entities'/filename).get("public",{"name":read(Path(root)/'assets/entities'/filename)["id"]}) for filename in read(Path(root)/'assets/entities/_index.timecat')["definitions"]]}
+              "compiler_sha256":hashlib.sha256(b"".join((Path(root)/path).read_bytes() for path in ("compiler/generate.py","compiler/blueprints.py","compiler/pure_graphs.py","compiler/library_graphs.py","engine/content/modules.py","engine/content/cache.py","engine/content/vector_artwork.py","engine/content/ir.py","engine/content/program.py","engine/content/graph.py","engine/content/operations.py","engine/content/timeline.py"))).hexdigest(),
+              "public_entities":[read(Path(root)/'content/entities'/filename).get("public",{"name":read(Path(root)/'content/entities'/filename)["id"]}) for filename in read(Path(root)/'content/entities/_index.timecat')["definitions"]]}
     (work_root(destination)/"plan.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
     return source,manifest
 
@@ -181,7 +183,7 @@ def compile_engine(source,destination,manifest):
     # Windows-specific options
     if os.name == "nt":
         extra.append("--output-filename=TimeCat.exe")
-        extra.append(f"--windows-icon-from-ico={source / 'assets/icons/timecat.ico'}")
+        extra.append(f"--windows-icon-from-ico={source / 'content/branding/icons/timecat.ico'}")
         if pyg:
             extra.append("--windows-console-mode=disable")
         else:
@@ -205,13 +207,13 @@ def compile_engine(source,destination,manifest):
         "--include-package-data=i18n",
         "--include-package=cryptography",
         "--include-package=editor",
-        "--include-package=render",
+        "--include-package=engine.render",
         "--include-module=compiler.generate",
         "--include-module=compiler.audio",
         "--include-package=resvg_py",
-        "--include-package=content",
-        f"--include-data-files={source / 'assets/icons/timecat.png'}=assets/icons/timecat.png",
-        f"--include-data-dir={source / 'editor/docs'}=editor/docs",
+        "--include-package=engine.content",
+        f"--include-data-files={source / 'content/branding/icons/timecat.png'}=content/branding/icons/timecat.png",
+        f"--include-data-dir={source / 'content/docs'}=content/docs",
         "--include-module=_release_manifest",
         "--include-module=tools.release_smoke",
         "--nofollow-import-to=entities_impl",
@@ -221,7 +223,7 @@ def compile_engine(source,destination,manifest):
         "--nofollow-import-to=pygame.tests",
         "--nofollow-import-to=pygame.examples",
     ])
-    from content.modules import LIBRARIES
+    from engine.content.modules import LIBRARIES
     extra += ["--include-module="+name for name in LIBRARIES]
     # Dependencies imported only by .tcat modules are invisible to engine analysis.
     extra += ["--include-module="+path.stem for path in source.glob("*.py")
@@ -279,7 +281,7 @@ def build(destination,generate_only=False,workers=2):
     if generate_only:return source
     compile_content(source,destination,manifest,workers)
     from compiler.audio import pack
-    audio_key=os.urandom(32);pack(ROOT/"assets",destination/"audio.tcat",audio_key)
+    audio_key=os.urandom(32);pack(ROOT/"content/audio",destination/"audio.tcat",audio_key)
     manifest["files"]["audio.tcat"]={"sha256":hashlib.sha256((destination/"audio.tcat").read_bytes()).hexdigest()}
     sign(source,manifest,audio_key)
     compile_engine(source,destination,manifest)

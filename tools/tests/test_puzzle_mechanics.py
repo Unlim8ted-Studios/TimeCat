@@ -1,7 +1,7 @@
 """Solution sequences for both new levels, using the shared puzzle simulation."""
 
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 from engine.entities import Box, Door
 from engine.helpers import PAST, PRESENT

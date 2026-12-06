@@ -14,8 +14,8 @@ class WindowAndDebugTests(unittest.TestCase):
     def tearDown(self):self.pg.quit();self.environment.stop()
 
     def test_game_fills_window_and_keeps_grid_pixels_approximately_square(self):
-        from game import Game
-        from render.render_pygame import PygameRenderer
+        from engine.game import Game
+        from engine.render.render_pygame import PygameRenderer
         game=Game(SimpleNamespace(down=lambda key:False));renderer=PygameRenderer(self.pg,self.screen)
         for size in ((1280,720),(900,700),(640,360)):
             renderer.screen=self.pg.display.set_mode(size)
@@ -25,7 +25,7 @@ class WindowAndDebugTests(unittest.TestCase):
             self.assertEqual(canvas.height,36)
 
     def test_level_selector_search_keyboard_and_controls(self):
-        from UI.debug_panel import DebugPanel
+        from engine.ui.debug_panel import DebugPanel
         game=SimpleNamespace(dungeon=SimpleNamespace(layout=[{'id':'rat_chase_6','name':'Rat chase six'},{'id':'boss','name':'Spider chamber'}]))
         panel=DebugPanel(self.pg,game)
         panel.process(self.pg.event.Event(self.pg.TEXTINPUT,text='rat_chase_6'))
@@ -38,8 +38,8 @@ class WindowAndDebugTests(unittest.TestCase):
         panel.close()
 
     def test_editor_reuses_cached_object_art_when_camera_zooms(self):
-        import render
-        from game import Game
+        import engine.render as render
+        from engine.game import Game
         from engine.mechanics import PuzzleWorld
         from engine.entities import Fan
         from editor.scene_view import draw_artwork
@@ -49,7 +49,7 @@ class WindowAndDebugTests(unittest.TestCase):
         game.camera=SimpleNamespace(x=0,y=-4,visible_width=40,visible_height=24)
         editor=SimpleNamespace(pg=self.pg,screen=self.screen,game=game,preview_timeline='lab',spatial=SimpleNamespace(drag=None),world_screen=lambda x,y:(x*10,240-(y+4)*10))
         record={'id':'fan','type':'actor','x':10,'y':2}
-        with patch('render.draw_entity',wraps=render.draw_entity) as draw:
+        with patch('engine.render.draw_entity',wraps=render.draw_entity) as draw:
             draw_artwork(editor,self.screen.get_rect(),record)
             game.camera.visible_width=35
             draw_artwork(editor,self.screen.get_rect(),record)
@@ -58,7 +58,7 @@ class WindowAndDebugTests(unittest.TestCase):
 
 class PhysicsContractTests(unittest.TestCase):
     def test_particle_integration_matches_constant_acceleration(self):
-        from game import Game
+        from engine.game import Game
         from engine.entities import Particle
         game=Game(SimpleNamespace(down=lambda key:False),level_builder=lambda game:None)
         particle=Particle(2,50,velocity_x=7,velocity_y=8,gravity=10,lifetime=3,angle=.2,rotation_speed=3)
@@ -69,10 +69,10 @@ class PhysicsContractTests(unittest.TestCase):
         self.assertAlmostEqual(particle.angle,3.2,places=10)
 
     def test_spring_converges_and_keeps_authored_graph(self):
-        from game import Game
+        from engine.game import Game
         from engine.entities import Grass
-        from content.files import ROOT,read
-        graph=read(ROOT/'assets/entities/scenery/grass.timecat')['graphs']['update']
+        from engine.content.files import ROOT,read
+        graph=read(ROOT/'content/entities/scenery/grass.timecat')['graphs']['update']
         self.assertTrue(any(n['op']=='animation.spring' for n in graph['nodes']))
         game=Game(SimpleNamespace(down=lambda key:False),level_builder=lambda game:None);game.storm=True;game.player.x=-100
         grass=Grass(5,0,0)

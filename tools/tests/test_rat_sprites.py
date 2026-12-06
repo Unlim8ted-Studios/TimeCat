@@ -1,10 +1,10 @@
 """Converted SVG sheets render through Canvas and follow the story animation states."""
 
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
-from render import Canvas
-from render import draw_world, draw_screen
+from engine.render import Canvas
+from engine.render import draw_world, draw_screen
 from engine.entities import Rat, Player
 from engine.helpers import tunnel_profile as profile
 

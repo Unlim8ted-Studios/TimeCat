@@ -1,7 +1,7 @@
 """Story order, physical props, death resets, and the archive solution."""
 
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
 from engine.helpers import PAST, PRESENT, overlaps
 from editor.level_data import read_document

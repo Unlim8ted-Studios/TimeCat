@@ -16,7 +16,7 @@ from tools.tests.test_story import Keyboard
 @unittest.skipIf(pygame is None, "Optional Pygame backend")
 class NativeTests(unittest.TestCase):
     def setUp(self):
-        from tools.pygame_full import ArtworkCache
+        from tools.maintenance.pygame_full import ArtworkCache
 
         pygame.display.init()
         pygame.font.init()
@@ -28,7 +28,7 @@ class NativeTests(unittest.TestCase):
 
     def game_and_canvas(self, scene, width=800, height=400):
         from tools.tests.pygame_preview import create_game
-        from tools.pygame_full import NativeCanvas
+        from tools.maintenance.pygame_full import NativeCanvas
 
         game = create_game(Keyboard(), 100, 100 * height / width, scene)
         return game, NativeCanvas(
@@ -39,7 +39,7 @@ class NativeTests(unittest.TestCase):
         for scene in ("forest", "dungeon", "restoration", "timebox", "archive", "boss"):
             game, canvas = self.game_and_canvas(scene)
             with patch(
-                "render.Canvas.__init__",
+                "engine.render.Canvas.__init__",
                 side_effect=AssertionError("Terminal buffer used"),
             ):
                 result, hint = game.render_frame(canvas)
@@ -51,7 +51,7 @@ class NativeTests(unittest.TestCase):
             )
 
     def test_all_boss_phases_render_with_native_shapes(self):
-        from tools.pygame_full import NativeCanvas
+        from tools.maintenance.pygame_full import NativeCanvas
 
         game, _ = self.game_and_canvas("boss")
         game.player.x = 1990
@@ -79,7 +79,7 @@ class NativeTests(unittest.TestCase):
                     pygame, pygame.Surface((800, 400)), game.camera, self.art
                 )
                 with patch(
-                    "render.Canvas.__init__",
+                    "engine.render.Canvas.__init__",
                     side_effect=AssertionError("Terminal grid used"),
                 ):
                     game.render_frame(canvas)
@@ -109,7 +109,7 @@ class NativeTests(unittest.TestCase):
         for time in (0, 4, 8.5, 12, 17.9):
             sequence.time = time
             sequence.update(game, 0)
-            from tools.pygame_full import NativeCanvas
+            from tools.maintenance.pygame_full import NativeCanvas
 
             canvas = NativeCanvas(
                 pygame, pygame.Surface((800, 400)), game.camera, self.art
@@ -144,7 +144,7 @@ class NativeTests(unittest.TestCase):
             )
 
     def test_camera_subpixel_motion_does_not_change_world_detail_coverage(self):
-        from tools.pygame_full import NativeCanvas
+        from tools.maintenance.pygame_full import NativeCanvas
 
         game, _ = self.game_and_canvas("dungeon")
         game.camera.zoom = 1
@@ -204,7 +204,7 @@ class NativeTests(unittest.TestCase):
         scene.rat.draw(game, canvas)
 
     def test_runtime_and_main_entry_point_do_not_use_preview_scaling(self):
-        from tools.pygame_full import run
+        from tools.maintenance.pygame_full import run
         from tools.tests.pygame_preview import PygameRenderer
 
         with patch.object(
@@ -215,7 +215,7 @@ class NativeTests(unittest.TestCase):
             run("dungeon", 640, 360, max_frames=2)
         import main
 
-        with patch("tools.pygame_full.run") as native, patch(
+        with patch("tools.maintenance.pygame_full.run") as native, patch(
             "main.KeyboardInput"
         ) as keyboard:
             main.main(

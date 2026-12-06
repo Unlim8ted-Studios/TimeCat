@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from tools.bundle_game import ROOT, build
+from tools.maintenance.bundle_game import ROOT, build
 
 
 class BundleTests(unittest.TestCase):
@@ -41,7 +41,7 @@ pygame.quit()
 print("Native export OK")
 '''
         with tempfile.TemporaryDirectory() as directory:
-            output = build(Path(directory) / "game.py")
+            output = build(Path(directory) / "engine/game.py")
             result = subprocess.run(
                 [sys.executable, "-I", "-c", script, str(output)],
                 cwd=directory, capture_output=True, text=True, timeout=60,
@@ -51,22 +51,22 @@ print("Native export OK")
 
     def test_export_runs_all_scenes_outside_repository(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = build(Path(directory) / "game.py")
+            output = build(Path(directory) / "engine/game.py")
             result = subprocess.run(
                 [sys.executable, "-I", str(output), "--bundle-check"],
                 cwd=directory, capture_output=True, text=True, timeout=60,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("Bundle OK: 14 scenes; 38 authored sections.", result.stdout)
-            self.assertEqual([path.name for path in Path(directory).iterdir()], ["game.py"])
+            self.assertEqual([path.name for path in Path(directory).iterdir()], ["engine/game.py"])
 
     def test_includes_native_preview_but_no_editor_or_tests(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = build(Path(directory) / "game.py")
+            output = build(Path(directory) / "engine/game.py")
             tree = ast.parse(output.read_text(encoding="utf-8"))
             source = output.read_text(encoding="utf-8")
             self.assertIn("# levels/level8.py", source)
-            self.assertIn("# render/render_full.py", source)
+            self.assertIn("# engine/render/render_full.py", source)
             self.assertNotIn("_SOURCES =", source)
             self.assertNotIn("MetaPathFinder", source)
             self.assertNotIn("sys.meta_path", source)

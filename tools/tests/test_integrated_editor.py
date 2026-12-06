@@ -8,7 +8,7 @@ from unittest.mock import patch
 class IntegratedEditorTests(unittest.TestCase):
     def test_editor_and_game_share_display(self):
         import pygame
-        from render.render_pygame import run_preview
+        from engine.render.render_pygame import run_preview
         from editor.native import Editor
         screens = []
         initialize = Editor.__init__

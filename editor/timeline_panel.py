@@ -2,8 +2,8 @@
 import copy
 import math
 
-from content.ids import new_id
-from content.timeline import MODES,sample,handle
+from engine.content.ids import new_id
+from engine.content.timeline import MODES,sample,handle
 
 
 class TimelinePanel:
@@ -100,7 +100,7 @@ class TimelinePanel:
 
     def ensure_preview(self):
         if self.preview:return
-        from content.preview import TimelinePreview
+        from engine.content.preview import TimelinePreview
         from types import SimpleNamespace
         def factory():
             self.editor.rebuild();game=self.editor.game

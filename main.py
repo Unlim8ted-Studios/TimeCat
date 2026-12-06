@@ -7,9 +7,9 @@ if os.name == "nt":
     
 import sys, time
 import argparse
-from game import Game
-from UI.keyboard import KeyboardInput
-from render import choose_viewport_size
+from engine.game import Game
+from engine.ui.keyboard import KeyboardInput
+from engine.render import choose_viewport_size
 from engine.timing import STEP
 
 
@@ -99,7 +99,7 @@ def main(arguments=None):
             parser.error("Choose --pygame or --pygame-full.")
         if options.window_width < 640 or options.window_height < 360:
             parser.error("Full-resolution windows must be at least 640 x 360.")
-        from render.render_full import run
+        from engine.render.render_full import run
 
         run(options.scene or "forest", options.window_width, options.window_height, show_title=options.scene is None)
         return
@@ -110,13 +110,13 @@ def main(arguments=None):
             )
         try:
             import pygame
-            from render.render_pygame import run_preview
+            from engine.render.render_pygame import run_preview
             run_preview(options.scene or "forest", options.width, options.height, options.scale, show_title=options.scene is None)
             return
         except (ImportError, pygame.error if "pygame" in locals() else ImportError) as error:
             print("Pygame unavailable; using terminal: " + str(error), file=sys.stderr)
     keyboard = KeyboardInput()
-    from render import TerminalOutput
+    from engine.render import TerminalOutput
     terminal_output = TerminalOutput()
     try:
         sys.stdout.write("\x1b[?1049h\x1b[2J\x1b[?25l")
@@ -125,7 +125,7 @@ def main(arguments=None):
         if viewport_size is None:
             return
         width, height = viewport_size
-        from UI.title_screen import terminal_title,configure_game
+        from engine.ui.title_screen import terminal_title,configure_game
         choice=terminal_title(keyboard) if options.scene is None else None
         if options.scene is None and choice is None:return
         sys.stdout.write("\x1b[2J")
@@ -157,7 +157,7 @@ def main(arguments=None):
                 pending_presses.clear()
                 accumulator -= STEP
             if now >= next_frame_time:
-                from render import viewport_limits
+                from engine.render import viewport_limits
 
                 limit_width, limit_rows = viewport_limits()
                 if (

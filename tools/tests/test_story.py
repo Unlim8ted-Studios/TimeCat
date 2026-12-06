@@ -6,8 +6,8 @@ from unittest.mock import patch
 from engine.collisions import overlap_depth, support_height
 from engine.entities import DungeonBlock
 from engine.entities import Terrain
-from game import Game
-from render import Canvas
+from engine.game import Game
+from engine.render import Canvas
 
 
 class Keyboard:
@@ -269,7 +269,7 @@ class StoryTests(unittest.TestCase):
         self.assertFalse(any(68 < prop.x < 140 for prop in world.props))
 
     def test_lab_foreground_is_visibly_brighter_than_background(self):
-        from render import draw_masonry
+        from engine.render import draw_masonry
 
         background = Canvas(24, 16, 0, 0, (0, 0, 0))
         foreground = Canvas(24, 16, 0, 0, (0, 0, 0))
@@ -340,7 +340,7 @@ class StoryTests(unittest.TestCase):
         self.assertEqual((canvas.width, canvas.height), (80, 36))
 
     def test_masonry_is_anchored_to_world_when_camera_moves(self):
-        from render import draw_masonry
+        from engine.render import draw_masonry
 
         first = Canvas(32, 24, 0.25, 0.25, (0, 0, 0))
         second = Canvas(32, 24, 1.25, 0.25, (0, 0, 0))

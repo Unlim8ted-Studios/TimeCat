@@ -1,7 +1,7 @@
 """World-space targets for the cat's existing hip/knee/paw limb chains."""
 import math
 from engine.helpers import clamp
-from render import FONT
+from engine.render import FONT
 
 
 def solve_limb(hip, target, upper=1.7, lower=1.7, bend=1):

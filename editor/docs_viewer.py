@@ -24,7 +24,8 @@ class DocsViewer:
     def open(self,path,push=True):
         path=path.split('#',1)[0] or self.current
         if push and path!=self.current:self.history.append(self.current)
-        text=documentation.locate(path).read_text(encoding='utf-8');self.current=path
+        resolved=documentation.locate(path);path=resolved.relative_to(documentation.ROOT).as_posix()
+        text=resolved.read_text(encoding='utf-8');self.current=path
         self.sections=[text]
         self.section=0;self._layout_size=None;self.layout();self.show_section()
 

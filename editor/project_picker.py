@@ -1,6 +1,6 @@
 """Project picker shown before entering the native workshop."""
 
-from render.display import set_mode
+from engine.render.display import set_mode
 from pathlib import Path
 from editor import project_library as library
 
@@ -12,7 +12,7 @@ class ProjectPicker:
         pygame.freetype.init()
         from editor.theme import apply_theme
         pg.font.init();pg.display.set_caption('TimeCat | Projects')
-        from content.assets import set_window_icon
+        from engine.content.assets import set_window_icon
         set_window_icon(pg)
         self.pg=pg;self.gui=gui;self.screen=screen;self.manager=gui.UIManager(screen.get_size());apply_theme(pg,self.manager)
         self.result=None;self.running=True;self.quit_requested=False;self.modal=None;self.status='';self.items=[];self.selected=None
@@ -74,7 +74,8 @@ class ProjectPicker:
                     self.close_modal();w,h=self.screen.get_size()
                     self.modal=gui.windows.UIFileDialog(pg.Rect((w-720)//2,(h-500)//2,720,500),self.manager,window_title='Open project folder',allow_picking_directories=True)
             elif event.type==gui.UI_FILE_DIALOG_PATH_PICKED and event.ui_element==self.modal:
-                path=Path(event.text);root=path if path.is_dir() else path.parent if path.name=='project.timecat' else path.parent.parent
+                from engine.content.files import project_root
+                path=Path(event.text);root=project_root(path) or (path if path.is_dir() else path.parent)
                 self.result=library.resolve_level(root);library.remember(root);self.running=False
             elif event.type==gui.UI_WINDOW_CLOSE and event.ui_element==self.modal:self.close_modal()
         except (ValueError,OSError) as error:self.status=str(error)

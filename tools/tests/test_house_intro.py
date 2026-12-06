@@ -3,7 +3,7 @@
 import unittest
 
 from engine.entities import HouseFurniture, HouseProp, WarmHouse, FallingEarth
-from game import Game
+from engine.game import Game
 from levels.level1 import GroundCollapse
 from tools.tests.test_story import Keyboard
 
@@ -197,7 +197,7 @@ class HouseIntroTests(unittest.TestCase):
         self.assertEqual(sum(isinstance(entity,SludgeStain) for entity in self.game.entities),1)
         stains[0].update(self.game,100)
         self.assertFalse(stains[0].dead)
-        from render import Canvas
+        from engine.render import Canvas
         brown = (99, 74, 47)
         canvas = Canvas(40, 40, x-5, floor-7, brown, .25)
         stains[0].draw(self.game, canvas)

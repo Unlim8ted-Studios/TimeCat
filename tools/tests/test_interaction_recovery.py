@@ -1,8 +1,8 @@
 """Physical box interactions, stable terminal presentation and recovery sequences."""
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
-from render import Canvas
+from engine.render import Canvas
 from engine.entities import Box
 from engine.helpers import overlaps
 from engine.mechanics import SoftlockWatch

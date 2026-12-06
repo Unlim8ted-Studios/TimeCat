@@ -1,9 +1,9 @@
 """Puzzle state, physical gates, and directional historical changes."""
 
 import unittest
-from game import Game
+from engine.game import Game
 from tools.tests.test_story import Keyboard
-from render import Canvas
+from engine.render import Canvas
 
 
 class CausalityTests(unittest.TestCase):

@@ -7,7 +7,7 @@ import random
 
 
 def snapshot():
-    from game import Game
+    from engine.game import Game
     from tools.tests.test_story import Keyboard
     from editor.level_data import read_document
     result = {"levels": read_document(), "scenes": {}}

@@ -4,13 +4,13 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from UI.title_screen import TitleMenu,configure_game,autosave_checkpoint,read_profile
+from engine.ui.title_screen import TitleMenu,configure_game,autosave_checkpoint,read_profile
 from engine.entities import Entity,Calendar
 from editor.object_art import compile_art
 from editor.python_artwork import replace_class_artwork
 from editor.level_data import read_document
-from game import Game
-from render import Canvas,draw_entity
+from engine.game import Game
+from engine.render import Canvas,draw_entity
 from tools.tests.test_story import Keyboard
 
 
@@ -48,7 +48,7 @@ class RequestedUpdateTests(unittest.TestCase):
     def test_pygame_title_accepts_keyboard_and_mouse(self):
         import os,threading,time
         import pygame
-        from UI.title_screen import pygame_title
+        from engine.ui.title_screen import pygame_title
         with tempfile.TemporaryDirectory() as directory,patch.dict(os.environ,{"SDL_VIDEODRIVER":"dummy","ASCIICAT_PROFILE":str(Path(directory)/"profile.json")}):
             pygame.display.init();pygame.font.init()
             try:

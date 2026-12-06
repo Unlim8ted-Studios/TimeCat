@@ -1,11 +1,13 @@
-"""Publication preferences UI. This is a local draft, with no upload service."""
+"""Publication preferences engine.ui. This is a local draft, with no upload service."""
 from editor import project_library as library
 
 
 class PublishDialog:
     def __init__(self,widgets):
         self.widgets=widgets;self.editor=widgets.editor;self.pg=widgets.pg;self.gui=widgets.gui
-        self.root=self.editor.project.path.parent.parent;self.data=library.metadata(self.root)
+        from engine.content.files import project_root
+        self.root=getattr(self.editor.project,'root',None) or project_root(self.editor.project.path) or self.editor.project.path.parent.parent
+        self.data=library.metadata(self.root)
         if self.data.get('official') and not library.official_editing_allowed():raise ValueError('Create your own project before publishing. The official TimeCat campaign is not publishable here.')
         widgets.close();pg=self.pg;gui=self.gui;w,h=self.editor.screen.get_size();width=min(620,w-60);height=min(650,h-60)
         self.window=gui.elements.UIWindow(pg.Rect((w-width)//2,(h-height)//2,width,height),widgets.manager,window_display_title='Update project' if self.data.get('publishing',{}).get('publication_id') else 'Publish project')

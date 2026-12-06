@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timecat"
+version = "0.1.0"
+description = "TimeCat game, native editor, and visual content tools"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = ["pygame==2.6.1", "pygame_gui==0.6.8", "resvg_py==0.2.6"]
+
+[project.optional-dependencies]
+release = ["nuitka", "cryptography"]
+artwork = ["moderngl", "numpy", "Pillow"]
+
+[project.scripts]
+timecat = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "editor*", "compiler*", "tools*"]
+exclude = ["tools.tests*", "tools.artwork.art_studies*", "tools.artwork.procedural_animation*"]

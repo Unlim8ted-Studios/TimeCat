@@ -1,6 +1,6 @@
 """Native Python world and typed-node editor using the actual game renderer."""
 
-from render.display import set_mode
+from engine.render.display import set_mode
 import argparse
 import copy
 import json
@@ -8,11 +8,11 @@ import math
 from pathlib import Path
 import sys
 
-from content.files import ROOT, read, write, user_root
-from content.graph import NODES, ports
-from content.ir import unpack_literal
+from engine.content.files import ROOT, read, write, user_root
+from engine.content.graph import NODES, ports
+from engine.content.ir import unpack_literal
 from editor.project import Project, definition_path, create_entity
-from content.ids import new_id
+from engine.content.ids import new_id
 from engine.timing import STEP
 
 COLORS={"execution":(230,237,232),"number":(164,212,129),"boolean":(236,129,148),"string":(204,155,229),
@@ -25,17 +25,17 @@ class Editor:
         self.pg=pygame;pygame.display.init();pygame.font.init()
         self.screen=screen if screen is not None else set_mode(pygame,size,pygame.RESIZABLE)
         pygame.display.set_caption("TimeCat | World + Nodes")
-        from content.assets import set_window_icon
+        from engine.content.assets import set_window_icon
         set_window_icon(pygame)
         self.font=pygame.font.SysFont('segoeui',14);self.small=pygame.font.SysFont('segoeui',12)
         path=Path(path)
-        from content.files import project_root
+        from engine.content.files import project_root
         root=project_root(path)
         if root:
             from editor.project_library import ensure_editable
             ensure_editable(root)
         if root and root!=ROOT:
-            from content.projects import activate
+            from engine.content.projects import activate
             activate(root)
         self.project=Project(path);self.projects={self.project.path.resolve():self.project};self.stack=[];self.group='graph' if self.project.level else 'logic' if self.project.data.get('logic') else next(iter(self.project.data.get('graphs',{})),'update');self.syntax_root=None
         self.world_owner=self.project if self.project.level else None
@@ -57,7 +57,7 @@ class Editor:
             from editor.widgets import Widgets
             self.ui=Widgets(self)
         except ImportError:pass
-        from render.render_pygame import PygameInput, PygameRenderer
+        from engine.render.render_pygame import PygameInput, PygameRenderer
         self.keyboard=PygameInput(pygame);self.renderer=PygameRenderer(pygame,self.screen)
         self.camera=None;self.rebuild()
         if self.project.level and self.project.level['id']=='rat_chase_6':self.open_path(path)
@@ -93,14 +93,14 @@ class Editor:
         """Preview buffers through the game engine, reloading definitions as needed."""
         import importlib
         import engine.entities as entities
-        from game import Game
-        from content.files import ROOT as current_root
-        from content.levels import read_document
-        from content.native import release_manifest
-        from content.modules import load_entities
+        from engine.game import Game
+        from engine.content.files import ROOT as current_root
+        from engine.content.levels import read_document
+        from engine.content.native import release_manifest
+        from engine.content.modules import load_entities
         from engine.scene_audio import SceneAudio
         SceneAudio.stop_music()
-        stamp=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((current_root/'assets/entities').rglob('*.timecat')))
+        stamp=tuple((str(path),path.stat().st_mtime_ns) for path in sorted((current_root/'content/entities').rglob('*.timecat')))
         if hasattr(self,"_entity_stamp") and self._entity_stamp!=stamp:
             load_entities(vars(entities))
             if not release_manifest():
@@ -113,9 +113,9 @@ class Editor:
             if source:
                 stat=Path(source).stat()
                 if getattr(module,'__timecat_revision__',None)!=(stat.st_mtime_ns,stat.st_size):importlib.reload(module)
-        document=read_document(current_root/'assets/levels')
+        document=read_document(current_root/'content/levels')
         for project in self.projects.values():
-            if project.level and project.path.parent.resolve()==(current_root/'assets/levels').resolve():
+            if project.level and project.path.parent.resolve()==(current_root/'content/levels').resolve():
                 document["levels"]=[copy.deepcopy(project.level) if level["id"]==project.level["id"] else level for level in document["levels"]]
         level=self.project.level
         definition=None
@@ -129,7 +129,7 @@ class Editor:
         custom=document.get('campaign')=='custom'
         self.game=Game(self.keyboard,100,54,level_builder=lambda game:None)
         if custom:
-            from content.campaign import CampaignSession
+            from engine.content.campaign import CampaignSession
             self.game.dungeon=CampaignSession(self.game,document);self.game.enter_stage('dungeon')
             self.game.dungeon.puzzles.respawn(self.game,tuple(level['checkpoint']));self.game.dungeon.locate(self.game)
             self.game.dungeon.timeline=self.preview_timeline;self.apply_preview_timeline(self.preview_timeline)
@@ -166,12 +166,12 @@ class Editor:
 
     def follow_game(self,game):
         """Keep the workshop on the room currently being played without dropping drafts."""
-        from content.files import ROOT as root
+        from engine.content.files import ROOT as root
         level=getattr(getattr(game,'dungeon',None),'active_data',None)
         identifier=level['id'] if level else 'origin'
         if self.display_level and self.display_level['id']==identifier:return
-        from content.levels import level_files
-        path=next((path for path in level_files(root/'assets/levels') if read(path)['level']['id']==identifier),None)
+        from engine.content.levels import level_files
+        path=next((path for path in level_files(root/'content/levels') if read(path)['level']['id']==identifier),None)
         if path:self.open_path(path)
 
     def watch_files(self,elapsed):
@@ -179,7 +179,7 @@ class Editor:
         blocked=self.ui and (self.ui.modal is not None or self.ui.art is not None and not self.ui.art.closed)
         if self.watch_elapsed<1 or self.playing or blocked:return
         self.watch_elapsed=0
-        from content.files import revision
+        from engine.content.files import revision
         projects=[self.project]
         if self.world_owner and self.world_owner is not self.project:projects.append(self.world_owner)
         for project in projects:
@@ -235,7 +235,7 @@ class Editor:
     def visible_nodes(self):
         graph=self.graph();nodes=graph.get("nodes",[])
         if self.program():
-            from content.organization import view_nodes
+            from engine.content.organization import view_nodes
             return view_nodes(graph,self.syntax_root)
         if not self.syntax():
             linked={key for link in graph.get("links",[]) for key in (link["from"][0],link["to"][0])}
@@ -257,12 +257,12 @@ class Editor:
         if not self.syntax():
             result=ports(node,output)
             if node.get("op")=="entity.instance":
-                from content.graph import ENTITY_PORTS
+                from engine.content.graph import ENTITY_PORTS
                 signature=getattr(self,'_entity_stamp',None)
                 if getattr(self,'_port_stamp',None)!=signature:
                     from editor.node_api import catalog
                     from types import SimpleNamespace
-                    self._port_definitions={item['id']:item for item in catalog(SimpleNamespace(art_path=self.project.root/'assets/entities'))}
+                    self._port_definitions={item['id']:item for item in catalog(SimpleNamespace(art_path=self.project.root/'content/entities'))}
                     self._port_stamp=signature
                 definition=self._port_definitions.get(node.get('definition'),{})
                 edited=next((project.data for project in self.projects.values() if project.data.get('id')==node.get('definition')),None)
@@ -506,7 +506,7 @@ class Editor:
                     graph["links"]=[link for link in graph["links"] if not identifiers.intersection((link["from"][0],link["to"][0]))];self.selected=None;self.node_selection=set()
                 elif self.object_id:
                     self.project.checkpoint();self.project.level["objects"]=[r for r in self.project.level["objects"] if r["id"]!=self.object_id]
-                    from content.levels import placement_graph
+                    from engine.content.levels import placement_graph
                     self.project.data["graph"]=placement_graph(self.project.level,self.graph());self.object_id=None;self.rebuild()
             elif event.key==pg.K_ESCAPE:
                 self.wire=None;self.drag=None
@@ -632,14 +632,14 @@ class Editor:
         for part in parts[:-1]:target=target[int(part)] if isinstance(target,list) else target[part]
         key=int(parts[-1]) if isinstance(target,list) else parts[-1];old=target[key];target[key]={"node":identifier}
         try:
-            from content.ir import decode
+            from engine.content.ir import decode
             decode(graph)
         except Exception:
             target[key]=old;raise
 
     def palette_items(self):
         if self.palette=='scripts':
-            from content.ownership import sources
+            from engine.content.ownership import sources
             owner=self.project if self.project.level else next((p for p,_,_ in reversed(self.stack) if p.level),None)
             self.script_sources=sources(owner.level,owner.path.parent) if owner else []
             items=[source['group'] for source in self.script_sources]
@@ -648,7 +648,7 @@ class Editor:
             from editor.entity_catalog import catalog
             self.catalog=catalog();items=[entry["label"] for entry in self.catalog]
         elif self.program():
-            from content.program import templates
+            from engine.content.program import templates
             items=sorted(templates())
         elif self.syntax():
             from editor.node_api import syntax_templates
@@ -694,7 +694,7 @@ class Editor:
             record=make_object(entry,self.spatial.snap(x),self.spatial.snap(y),self.preview_timeline,self.project.level)
             self.project.add_object(record);self.spatial.select(record);self.rebuild()
         elif self.program():
-            from content.program import templates,insert_template
+            from engine.content.program import templates,insert_template
             self.project.checkpoint();root=next((n for n in self.graph()['nodes'] if n['id']==self.syntax_root),None)
             self.selected=insert_template(self.graph(),templates()[item],root.get('body_scope','') if root else '',(-self.pan[0]+30,-self.pan[1]+30))
         elif self.syntax():
@@ -717,7 +717,7 @@ class Editor:
 
     def append_statement(self):
         if self.program() and self.selected:
-            from content.program import append_statement
+            from engine.content.program import append_statement
             self.project.checkpoint();self.selected=append_statement(self.graph(),self.selected['id'],self.syntax_root);return
         if not self.syntax() or self.selected is None:return
         root=next(node for node in self.graph()["nodes"] if node["id"]==(self.syntax_root or self.graph()["root"]))
@@ -734,24 +734,24 @@ class Editor:
     def new_entity(self,name):
         if not name.isidentifier():raise ValueError("Use a valid identifier")
         root=self.project.root
-        path=root/'assets/entities'/(name.lower()+".timecat")
+        path=root/'content/entities'/(name.lower()+".timecat")
         if path.exists():raise ValueError("Definition exists")
         self.stack.append((self.project,self.group,self.syntax_root));self.project=create_entity(path,name);self.group="update";self.syntax_root=None;self.pan=[20,20]
 
     def new_level(self):
-        from content.levels import level_files
-        root=self.project.root;files=level_files(root/'assets/levels');number=max(int(f.stem[5:]) for f in files)+1
+        from engine.content.levels import level_files
+        root=self.project.root;files=level_files(root/'content/levels');number=max(int(f.stem[5:]) for f in files)+1
         previous=max((read(f)["level"] for f in files if read(f)["level"].get("scene")!="origin"),key=lambda item:item["right"])
         left=previous["right"];identifier="custom_level_"+str(number)
         level={"id":identifier,"name":"New chamber","left":left,"right":left+200,"floor":previous["floor"],"checkpoint":[left+12,previous["floor"]+2],"objects":[{"id":identifier+"_floor","type":"block","x":left,"y":previous["floor"]-8,"width":200,"height":8,"timelines":["lab","moss"]}]}
-        path=root/'assets/levels'/("level"+str(number)+".timecat")
+        path=root/'content/levels'/("level"+str(number)+".timecat")
         write(path,{"format":"timecat","version":1,"kind":"level","module":"levels."+path.stem,"level":level,"graph":{"nodes":[],"links":[]},"editor":{}})
         self.open_path(path)
 
     def open_path(self,path,rebuild=True):
         path=Path(path)
         if not rebuild and path.resolve()==self.project.path.resolve():return
-        from content.files import project_root
+        from engine.content.files import project_root
         root=project_root(path)
         if root:
             from editor.project_library import ensure_editable
@@ -1086,7 +1086,7 @@ def main(arguments=None):
             app.tick();count+=1
             if options.smoke_frames and count>=options.smoke_frames:break
         if app.exit_to_menu:
-            from render.render_pygame import run_preview
+            from engine.render.render_pygame import run_preview
             run_preview(show_title=True)
     finally:pygame.quit()
 

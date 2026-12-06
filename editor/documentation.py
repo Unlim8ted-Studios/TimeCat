@@ -8,7 +8,7 @@ import io
 import xml.etree.ElementTree as ET
 from urllib.parse import quote,urlsplit
 
-ROOT=Path(__file__).with_name('docs')
+ROOT=Path(__file__).resolve().parents[1]/'content/docs'
 
 
 def svg_image(source,native=False,width=620):
@@ -23,7 +23,7 @@ def svg_image(source,native=False,width=620):
             if name.lower().startswith('on')  or name in ('href','src') and not value.startswith('#') or 'url(' in value and not re.fullmatch(r'url\(#[\w-]+\)',value):del node.attrib[key]
     clean(tree);ET.register_namespace('','http://www.w3.org/2000/svg');data=ET.tostring(tree,encoding='utf-8')
     if not native:return '<img class="docs-diagram" alt="'+html.escape(tree.attrib.get('aria-label','Documentation diagram'),quote=True)+'" src="data:image/svg+xml;base64,'+base64.b64encode(data).decode()+'">'
-    from content.cache import cache_directory
+    from engine.content.cache import cache_directory
     import pygame
     width=max(100,min(1200,int(width)))
     path=cache_directory()/'docs'/(hashlib.sha256(b"resvg-v2"+data+str(width).encode()).hexdigest()+'.png')
@@ -36,6 +36,7 @@ def svg_image(source,native=False,width=620):
 
 def locate(name,root=ROOT):
     path=(Path(root)/name).resolve()
+    if not path.exists() and (Path(root)/'editor'/name).is_file():path=(Path(root)/'editor'/name).resolve()
     if not path.is_relative_to(Path(root).resolve()) or path.suffix.lower()!='.md' or not path.is_file():raise ValueError('Unknown documentation page')
     return path
 
@@ -58,7 +59,7 @@ def inline(text,page='README.md',native=False,image_width=620):
         label,url=match.groups();path=(ROOT/Path(page).parent/html.unescape(url)).resolve()
         if not path.is_relative_to(ROOT.resolve()) or path.suffix.lower() not in ('.svg','.png','.jpg','.jpeg','.webp','.gif'):return label
         if not path.exists() and path.name=='workspace.svg':
-            guide=ROOT/'01-getting-started.md'
+            guide=ROOT/'editor/01-getting-started.md'
             diagram=re.search(r'<svg\b.*?</svg>',guide.read_text(encoding='utf-8'),re.S) if guide.exists() else None
             if diagram:return token(svg_image(diagram[0],native,image_width))
         if native:
@@ -133,7 +134,8 @@ def render(text,page='README.md',native=False,image_width=620):
 
 
 def page(name='README.md',native=False):
-    text=locate(name).read_text(encoding='utf-8')
+    path=locate(name);name=path.relative_to(ROOT).as_posix()
+    text=path.read_text(encoding='utf-8')
     return {'path':name,'text':text,'html':render(text,name,native)}
 
 

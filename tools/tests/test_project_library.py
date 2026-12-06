@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from editor import project_library as library
-from content.files import read,write,ENGINE_ROOT
+from engine.content.files import read,write,ENGINE_ROOT
 
 
 class ProjectLibraryTests(unittest.TestCase):
@@ -27,17 +27,17 @@ class ProjectLibraryTests(unittest.TestCase):
     def test_release_disables_timecat_but_not_custom_projects(self):
         with tempfile.TemporaryDirectory() as folder:
             root=library.create('Custom',folder)
-            with patch('content.native.release_manifest',return_value={'editor':{'allow_official_project':False}}):
+            with patch('engine.content.native.release_manifest',return_value={'editor':{'allow_official_project':False}}):
                 entries=library.projects(folder)
                 self.assertFalse(entries[0]['enabled']);self.assertTrue(entries[1]['enabled'])
                 with self.assertRaises(ValueError):library.resolve_level(ENGINE_ROOT)
                 self.assertEqual(library.resolve_level(root).name,'level1.timecat')
-            with patch('content.native.release_manifest',return_value=None):self.assertTrue(library.projects(folder)[0]['enabled'])
+            with patch('engine.content.native.release_manifest',return_value=None):self.assertTrue(library.projects(folder)[0]['enabled'])
 
     def test_publication_is_only_a_local_draft_and_keeps_existing_id(self):
         with tempfile.TemporaryDirectory() as folder:
             root=library.create('Campaign',folder);metadata=library.metadata(root)
-            metadata['publishing']['publication_id']='existing-id';write(root/'project.timecat',metadata)
+            metadata['publishing']['publication_id']='existing-id';write(root/'content/project.timecat',metadata)
             settings={'title':'My title','description':'A description','visibility':'Unlisted','allow_editing':True,'allow_redistribution':False,'require_attribution':True}
             saved=library.save_publication(root,settings)['publishing']
             self.assertEqual(saved['status'],'draft');self.assertEqual(saved['publication_id'],'existing-id')
@@ -46,14 +46,14 @@ class ProjectLibraryTests(unittest.TestCase):
 
     def test_invalid_publication_preferences_do_not_write(self):
         with tempfile.TemporaryDirectory() as folder:
-            root=library.create('Campaign',folder);path=root/'project.timecat';before=path.read_bytes()
+            root=library.create('Campaign',folder);path=root/'content/project.timecat';before=path.read_bytes()
             settings=library.metadata(root)['publishing'];settings['visibility']='World'
             with self.assertRaises(ValueError):library.save_publication(root,settings)
             self.assertEqual(path.read_bytes(),before)
 
     def test_geometry_only_save_preserves_story_and_external_metadata(self):
         import ast
-        from content.program import encode,decode
+        from engine.content.program import encode,decode
         from editor.project import Project
         with tempfile.TemporaryDirectory() as folder:
             root=library.create('Lazy geometry',folder);path=library.resolve_level(root)
@@ -97,7 +97,7 @@ class ProjectLibraryTests(unittest.TestCase):
 import tempfile,pygame
 from editor.project_library import create,resolve_level
 from editor.native import Editor
-from content.files import read
+from engine.content.files import read
 with tempfile.TemporaryDirectory() as folder:
  root=create('Runtime test',folder)
  app=Editor(pygame,resolve_level(root),size=(1280,800))
@@ -127,7 +127,7 @@ class ProjectPickerTests(unittest.TestCase):
 
     def test_disabled_official_project_cannot_open(self):
         from editor.project_picker import ProjectPicker
-        with patch('content.native.release_manifest',return_value={'editor':{'allow_official_project':False}}):
+        with patch('engine.content.native.release_manifest',return_value={'editor':{'allow_official_project':False}}):
             picker=ProjectPicker(self.pg,self.screen)
             picker.choose(picker.items[0]);picker.tick([],1/60)
             self.assertIsNone(picker.result);self.assertTrue(picker.running)

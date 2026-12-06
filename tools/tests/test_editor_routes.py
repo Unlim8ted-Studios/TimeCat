@@ -23,7 +23,7 @@ class RouteEditingTests(unittest.TestCase):
 
     def test_route_and_layer_save_reload_and_undo(self):
         from editor.project import Project
-        source=next(p for p in Path('assets/levels').glob('*.timecat') if any(o['type']=='wire' for o in json.loads(p.read_text())['level']['objects']))
+        source=next(p for p in Path('content/levels').glob('*.timecat') if any(o['type']=='wire' for o in json.loads(p.read_text())['level']['objects']))
         with TemporaryDirectory() as directory:
             target=Path(directory)/'level1.timecat';target.write_bytes(source.read_bytes())
             project=Project(target,geometry_only=True)
@@ -42,7 +42,7 @@ class PlaytestZoomTests(unittest.TestCase):
         import pygame
         from editor.native import Editor
         pygame.display.init();self.addCleanup(pygame.display.quit)
-        from render import Camera
+        from engine.render import Camera
         editor=SimpleNamespace(pg=pygame,input_text=None,palette=None,timeline_panel=None,
             spatial=SimpleNamespace(process=lambda event:False),playing=True,
             regions=lambda:(pygame.Rect(0,0,800,600),None),game=SimpleNamespace(camera=Camera(80,36)))
@@ -54,7 +54,7 @@ class PlaytestZoomTests(unittest.TestCase):
     def test_play_starts_at_game_scale_instead_of_editor_scale(self):
         import pygame
         from editor.widgets import Widgets
-        from render import Camera
+        from engine.render import Camera
         camera=Camera(200,150,zoom=4)
         editor=SimpleNamespace(project=SimpleNamespace(level=None),play_from_cursor=False,play_mode='Pygame',
             game=SimpleNamespace(camera=camera),rebuild=Mock(),regions=lambda:(pygame.Rect(0,0,800,450),None))

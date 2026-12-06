@@ -76,11 +76,11 @@ class SceneAudio:
         try:
             if not pygame.mixer.get_init():pygame.mixer.init()
         except pygame.error:return
-        from content.files import ROOT
+        from engine.content.files import ROOT
         root=str(ROOT)
         if root in cls._warming:return
         cls._warming.add(root)
-        from content.assets import audio_path
+        from engine.content.assets import audio_path
         paths=[(name,audio_path(name)) for name in ('raining.mp3','storm-thunder.mp3','thunder.mp3','earth-crumble.wav','rocks-falling.mp3')]
         def load():
             for name,path in paths:
@@ -158,7 +158,7 @@ class SceneAudio:
             pitch=round(max(.1,min(4,pitch)),3)
             key=name if pitch==1 else (name,pitch)
             if pitch==1 and key not in self.cache:
-                from content.files import ROOT
+                from engine.content.files import ROOT
                 warmed=self._prewarmed.get((str(ROOT),name))
                 if warmed is not None:self.cache[key]=warmed
             if key not in self.cache:
@@ -171,7 +171,7 @@ class SceneAudio:
                     def load_environment():
                         try:
                             from compiler.audio import official_audio
-                            from content.assets import audio_path
+                            from engine.content.assets import audio_path
                             data=official_audio(name)
                             sound=pygame.mixer.Sound(file=io.BytesIO(data)) if data is not None else pygame.mixer.Sound(str(audio_path(name)))
                             self.cache[key]=sound
@@ -185,7 +185,7 @@ class SceneAudio:
                     return
                 from compiler.audio import official_audio
                 data=official_audio(name)
-                from content.assets import audio_path
+                from engine.content.assets import audio_path
                 path=audio_path(name)
                 if data is None: data=path.read_bytes() if path.is_file() else scene_sound_wav(name)
                 sound=pygame.mixer.Sound(file=io.BytesIO(data))
@@ -230,7 +230,7 @@ class SceneAudio:
             SceneAudio.stop_music()
             from compiler.audio import official_audio
             data=official_audio(filename)
-            from content.assets import audio_path
+            from engine.content.assets import audio_path
             path = audio_path(filename)
             if data is not None or path.is_file():
                 if data is not None:

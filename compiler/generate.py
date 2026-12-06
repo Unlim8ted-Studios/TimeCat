@@ -4,13 +4,13 @@ import copy
 import keyword
 from pathlib import Path
 
-from content.files import ROOT, read
-from content.ir import decode
+from engine.content.files import ROOT, read
+from engine.content.ir import decode
 
 
 def import_bindings(records):
     """Declared engine interfaces are module metadata, not executable content."""
-    from content.program import CAPABILITIES
+    from engine.content.program import CAPABILITIES
     result=[]
     for record in records:
         module=record['module']
@@ -55,7 +55,7 @@ def implementation_tree(data):
 
 
 def module_tree(data, release=False):
-    from content.levels import apply_circuits
+    from engine.content.levels import apply_circuits
     body=import_bindings(data.get('imports',[]))
     for name,value in data.get('constants',{}).items():
         if not name.isidentifier() or name.startswith('_') or keyword.iskeyword(name):
@@ -87,7 +87,7 @@ def module_tree(data, release=False):
             module=data["official_module"]
             if not module.startswith("levels.level") or not module.rsplit(".",1)[1][5:].isdigit():raise ValueError("Invalid official level reference")
             leaf=module.rsplit(".",1)[1]
-            body.extend(ast.parse("from content.native import load_official\n_official=load_official("+repr("timecat_official."+leaf)+","+repr('assets/levels/'+leaf+".tcat")+")\nglobals().update({key:value for key,value in vars(_official).items() if not key.startswith('__')})").body)
+            body.extend(ast.parse("from engine.content.native import load_official\n_official=load_official("+repr("timecat_official."+leaf)+","+repr('content/levels/'+leaf+".tcat")+")\nglobals().update({key:value for key,value in vars(_official).items() if not key.startswith('__')})").body)
         level = apply_circuits(data)
         if release:
             level.pop("editor", None)
@@ -116,7 +116,7 @@ def update_camera(game, camera, dt):
                 build.body.insert(-1,ast.parse("timecat_graph_level_load(scene,scene.puzzles.game,0,payload={'objects':objects,'level':data})").body[0])
         body.extend(ast.parse(builder_source(level)).body)
         body.extend(ast.parse("def timecat_level_data():\n    return " + repr(level)).body)
-        from content.graph import compile_function
+        from engine.content.graph import compile_function
         graph = data.get("graph", {})
         events = {"update"}
         for node in graph.get("nodes", []):
@@ -140,10 +140,10 @@ def module_source(data, release=False):
 
 
 def entities_tree(root=ROOT, release=False):
-    index = read(Path(root) / 'assets/entities' / "_index.timecat")
+    index = read(Path(root) / 'content/entities' / "_index.timecat")
     body = decode(index["logic"]).body if index.get('logic') else import_bindings(index.get('imports',[]))
     for filename in index["definitions"]:
-        data = read(Path(root) / 'assets/entities' / filename)
+        data = read(Path(root) / 'content/entities' / filename)
         if data.get('blueprint'):
             from compiler.blueprints import entity_tree
             body.extend(entity_tree(data,root))
@@ -175,7 +175,7 @@ def entities_tree(root=ROOT, release=False):
             for cls in (part for part in parts if isinstance(part,ast.ClassDef)):
                 for method_name,graph in data.get('graphs',{}).items():
                     if graph.get('method')!=method_name:continue
-                    from content.graph import compile_function
+                    from engine.content.graph import compile_function
                     callback_name='_nodes_'+cls.name+'_'+method_name
                     body.append(compile_function(graph,callback_name,event=method_name))
                     wrapper=ast.parse('def '+method_name+'(self,game):\n    return '+callback_name+'(self.world.scene,game,0,owner=self)').body[0]
@@ -196,14 +196,14 @@ def entities_tree(root=ROOT, release=False):
             if data.get("graphs"):
                 body.extend(extension_tree(data))
         else:
-            from content.graph import compile_entity
+            from engine.content.graph import compile_entity
             body.extend(node for node in ast.parse(compile_entity(data)).body if not (isinstance(node,ast.ImportFrom) and node.module=="entities"))
     return ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))
 
 
 def extension_tree(data):
     """Additional visual events compose with preserved official behavior."""
-    from content.graph import compile_function
+    from engine.content.graph import compile_function
     name=data["id"];body=[]
     if not name.isidentifier():raise ValueError("Invalid entity identifier")
     for event,graph in data["graphs"].items():
@@ -214,7 +214,7 @@ def extension_tree(data):
         body.extend(ast.parse(name+"._graph_"+event+"=staticmethod("+function.name+")").body)
     source=f'''
 def _{name}_event(self,event,game,dt=0,payload=None,canvas=None):
-    from content.graph import dispatch_entity
+    from engine.content.graph import dispatch_entity
     return dispatch_entity(self,event,game,dt,payload,canvas)
 {name}.timecat_event=_{name}_event
 {name}._timecat_original_update={name}.update
@@ -247,10 +247,10 @@ def generated_source(module, root=ROOT, release=False):
     if module in ("entities", "entities_impl"):
         return ast.unparse(entities_tree(root, release)) + "\n"
     if module.startswith("levels.level"):
-        return module_source(read(Path(root) / 'assets/levels' / (module.rsplit(".", 1)[1] + ".timecat")), release)
-    from content.modules import LIBRARIES as libraries
+        return module_source(read(Path(root) / 'content/levels' / (module.rsplit(".", 1)[1] + ".timecat")), release)
+    from engine.content.modules import LIBRARIES as libraries
     if module in libraries:
-        from content.modules import library_document
+        from engine.content.modules import library_document
         data=library_document(read(Path(root)/libraries[module]),module)
         return module_source(data,release)
     raise KeyError(module)

@@ -2,7 +2,7 @@
 import copy
 import inspect
 from pathlib import Path
-from content.files import read,write
+from engine.content.files import read,write
 
 
 def draw_graph(resource,frames=1):
@@ -21,7 +21,7 @@ def draw_graph(resource,frames=1):
 
 def calls(result):
     if 'vector_calls' in result:return copy.deepcopy(result['vector_calls'])
-    from content.vector_artwork import Recorder
+    from engine.content.vector_artwork import Recorder
     namespace={};exec(compile(result['code'],'<artwork import>','exec'),namespace)
     function=next(value for value in namespace.values() if inspect.isfunction(value))
     recorder=Recorder();function(recorder,0,0,1,1);return recorder.calls
@@ -37,8 +37,8 @@ def save(pending,root):
         data={'format':'timecat','version':1,'kind':'entity','id':name,'official':False,
               'public':{'name':name,'properties':{}},'blueprint':{'authoring':'shared_template','template':'imported_vector_artwork','base':'ArtworkEntity','inherit_constructor':True},
               'artwork':{'resources':{resource:drawing},'metadata':metadata},'graphs':{'draw':draw_graph(resource)}}
-        path=root/'assets/entities/artwork'/(name.lower()+'.timecat');path.parent.mkdir(parents=True,exist_ok=True);write(path,data)
-        index_path=root/'assets/entities/_index.timecat';index=read(index_path);relative=path.relative_to(root/'assets/entities').as_posix()
+        path=root/'content/entities/artwork'/(name.lower()+'.timecat');path.parent.mkdir(parents=True,exist_ok=True);write(path,data)
+        index_path=root/'content/entities/_index.timecat';index=read(index_path);relative=path.relative_to(root/'content/entities').as_posix()
         if relative not in index['definitions']:index['definitions'].append(relative);write(index_path,index)
 
 

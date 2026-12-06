@@ -5,15 +5,15 @@ from pathlib import Path
 import re
 import keyword
 
-from content.files import ROOT, read, write, revision, read_with_revision
-from content.graph import NODES, ports, validate
-from content.ir import decode
-from content.program import encode
-from content.ids import new_id
+from engine.content.files import ROOT, read, write, revision, read_with_revision
+from engine.content.graph import NODES, ports, validate
+from engine.content.ir import decode
+from engine.content.program import encode
+from engine.content.ids import new_id
 
 
 def definitions(root=ROOT):
-    return [(path, read(path)) for path in (Path(root)/'assets/entities').rglob("*.timecat")
+    return [(path, read(path)) for path in (Path(root)/'content/entities').rglob("*.timecat")
             if not path.name.startswith("_") and read(path).get('kind')=='entity']
 
 
@@ -23,16 +23,16 @@ def definition_path(name, root=ROOT):
 
 def store_class(node, root=None):
     """Legacy artwork import is converted to nodes immediately, never persisted as Python."""
-    from content.files import ROOT
+    from engine.content.files import ROOT
     root=root or ROOT
-    from tools.migrate_timecat import public_definition
-    path = definition_path(node.name, root) or Path(root)/'assets/entities'/(node.name.lower()+".timecat")
+    from tools.migration.migrate_timecat import public_definition
+    path = definition_path(node.name, root) or Path(root)/'content/entities'/(node.name.lower()+".timecat")
     data = {"format":"timecat","version":1,"kind":"entity","id":node.name,"official":False,
             "public":public_definition(node),"logic":encode(node),"editor":{}}
     write(path,data)
-    index_path = Path(root)/'assets/entities/_index.timecat'
+    index_path = Path(root)/'content/entities/_index.timecat'
     index = read(index_path)
-    relative=path.relative_to(Path(root)/'assets/entities').as_posix()
+    relative=path.relative_to(Path(root)/'content/entities').as_posix()
     if relative not in index["definitions"]:
         index["definitions"].append(relative)
         write(index_path,index)
@@ -57,12 +57,12 @@ class Project:
 
     def normalize(self):
         if self.data['kind']=='level':
-            from content.ids import ensure_object_ids
+            from engine.content.ids import ensure_object_ids
             ensure_object_ids(self.data['level'])
-            from content.levels import placement_graph
+            from engine.content.levels import placement_graph
             self.data['graph']=placement_graph(self.data['level'],self.data.get('graph'))
         if self.data.get('logic',{}).get('format')=='timecat.program':
-            from content.organization import organize
+            from engine.content.organization import organize
             organize(self.data['logic'])
 
     def materialize(self):
@@ -73,7 +73,7 @@ class Project:
 
     @property
     def root(self):
-        from content.files import project_root
+        from engine.content.files import project_root
         return project_root(self.path) or self.path.parent
 
     @property
@@ -163,13 +163,13 @@ class Project:
         self.materialize()
         current,stamp=read_with_revision(self.path)
         if current.get('logic',{}).get('format')=='timecat.program':
-            from content.organization import organize
+            from engine.content.organization import organize
             organize(current['logic'])
         if stamp!=self.revision:
             if self.level:
-                from content.levels import placement_graph
+                from engine.content.levels import placement_graph
                 current['graph']=placement_graph(current['level'],current.get('graph'))
-            from content.merge import merge
+            from engine.content.merge import merge
             self.data=merge(self.base,current,self.data)
             self.revision=stamp
         if self.data.get("logic"):
@@ -181,10 +181,10 @@ class Project:
             from compiler.blueprints import entity_tree
             compile(ast.fix_missing_locations(ast.Module(body=entity_tree(self.data,self.root),type_ignores=[])),str(self.path),'exec')
         if self.level:
-            from content.levels import apply_circuits
+            from engine.content.levels import apply_circuits
             self.data["level"]=apply_circuits(self.data)
             from editor.level_data import validate_document
-            from content.levels import read_document
+            from engine.content.levels import read_document
             document=read_document(self.path.parent)
             document["levels"]=[self.level if level["id"]==self.level["id"] else level for level in document["levels"]]
             validate_document(document)
@@ -216,7 +216,7 @@ class Project:
         self.checkpoint();graph.update(candidate)
 
     def add_object(self, record):
-        from content.levels import placement_graph
+        from engine.content.levels import placement_graph
         if any(item['id']==record['id'] for item in self.level['objects']):raise ValueError('Duplicate entity ID')
         self.checkpoint();self.level["objects"].append(record)
         self.data["graph"]=placement_graph(self.level,self.graph())
@@ -228,11 +228,11 @@ class Project:
         original=record.get("definition",record.get("entity_class",CATALOG.get(record["type"],{}).get("class",record["type"])))
         path=definition_path(original,root)
         if path is None: raise ValueError("Choose a custom actor to make unique")
-        destination=root/'assets/entities'/(new_name.lower()+".timecat")
+        destination=root/'content/entities'/(new_name.lower()+".timecat")
         if destination.exists(): raise ValueError("Definition already exists")
         data=clone_definition(read(path),new_name)
         write(destination,data)
-        index_path=root/'assets/entities/_index.timecat';index=read(index_path)
+        index_path=root/'content/entities/_index.timecat';index=read(index_path)
         index["definitions"].append(destination.name);write(index_path,index)
         self.checkpoint()
         if record["type"]=="actor":record["entity_class"]=new_name
@@ -285,7 +285,7 @@ def clone_definition(original,name):
 
 def arrange_graph(graph,visible=None,heights=None):
     """Layer connections from left to right, with measured non-overlapping rows."""
-    from content.graph import ports
+    from engine.content.graph import ports
     records={node["id"]:node for node in graph.get("nodes",[]) if visible is None or node["id"] in visible}
     incoming={key:[] for key in records};outgoing={key:[] for key in records}
     for link in graph.get("links",[]):

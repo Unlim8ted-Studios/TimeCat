@@ -1,6 +1,6 @@
 """Object defaults shared by native palette placement and drag/drop."""
 import copy
-from content.ids import new_id
+from engine.content.ids import new_id
 
 
 def make_object(entry,x,y,timeline,level):
@@ -27,5 +27,7 @@ def make_object(entry,x,y,timeline,level):
     if kind=='tunnel':record.update(width=40,height=8,roughness=1,seed=17)
     if kind=='particles':record.update(width=5,height=5,rate=6,burst=0,max_particles=150,particle_class='Particle',particle_settings={'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
     if kind=='actor':record.update(entity_class=entry.get('entity_class',entry.get('class')),settings={k:copy.deepcopy(v) for k,v in entry.get('defaults',{}).items() if v is not None})
+    if record.get('entity_class')=='CameraTrigger':
+        record['settings'].update(affect_position=True,target_x=x-47.5,target_y=y-17,target_width=120,target_height=54)
     if kind not in ('box','wire'):record['timelines']=[timeline]
     return record

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/timecat-banner.png" alt="TimeCat: one cat, two timelines" width="100%">
+  <img src="content/branding/images/timecat-banner.png" alt="TimeCat: one cat, two timelines" width="100%">
 </p>
 
 <p align="center">
@@ -26,15 +26,19 @@ Explore forests and laboratories, climb through the environment, and switch betw
 
 The current version uses a custom Python engine, a pixel-grid Pygame renderer, a terminal fallback, and an integrated level editor. Development is ongoing: some rooms are placeholders, and the manual node migration is not yet complete.
 
+## License
+
+TimeCat is **source available** for learning, inspection, and portfolio evaluation. You may build, run, and modify it privately for noncommercial learning and experimentation. **Commercial use and redistribution of source, assets, or builds require prior written permission.** See [LICENSE](LICENSE) for the full terms and hosting-platform exceptions.
+
 ## Getting started
 
 **Python + Pygame** &middot; Run `main.py`
 
 1. Open a terminal in the project folder and create or activate a Python virtual environment. The current development environment uses Python 3.9.
-2. Install the dependencies with `python -m pip install -r requirements.txt`.
+2. Install the dependencies with `python -m pip install -e .`.
 3. Start the game with `python main.py`.
 
-Use `python main.py --terminal` for terminal rendering. Open **Level editor** from the title screen or run `python -m editor`. On Windows, the launchers in `tools/` use `.venv-preview` when it is available.
+Use `python main.py --terminal` for terminal rendering. Open **Level editor** from the title screen or run `python -m editor`. On Windows, the launchers in `tools/maintenance/` use `.venv-preview` when it is available.
 
 Gameplay fills the window while retaining grid pixels. **Escape** opens the pause menu. **~** opens the searchable debug level selector, single-step control and editor shortcut.
 
@@ -51,7 +55,7 @@ The first command generates release sources for inspection; the second builds th
 
 ## Editing the art
 
-Artwork, animation, entity properties, and level logic are edited through the native editor and saved in JSON-based `.timecat` files. Reusable definitions live under [`assets/entities`](assets/entities), with each entity's artwork and helper graphs stored in its own definition. Source music and sound effects also live in [`assets`](assets).
+Artwork, animation, entity properties, and level logic are edited through the native editor and saved in JSON-based `.timecat` files. Reusable definitions live under [`content/entities`](content/entities), with each entity's artwork and helper graphs stored in its own definition. Source music and sound effects live in [`content/audio`](content/audio).
 
 ```sh
 python -m editor
@@ -61,7 +65,7 @@ Select an object to edit its properties, open its definition, or use the artwork
 
 **Game View** toggles the engine preview. During play, press **~** and choose **Editor**. Editor previews start muted, and **Main menu** returns from editing with an unsaved-changes check.
 
-The application icon's editable source is [`assets/icons/timecat.svg`](assets/icons/timecat.svg). Rebuild its PNG and Windows ICO exports with `python -m tools.build_icon`.
+The application icon's editable source is [`content/branding/icons/timecat.svg`](content/branding/icons/timecat.svg). Rebuild its PNG and Windows ICO exports with `python -m tools.artwork.build_icon`.
 
 ## Inside the project
 
@@ -71,14 +75,15 @@ The application icon's editable source is [`assets/icons/timecat.svg`](assets/ic
 | Folder | Contents |
 | :--- | :--- |
 | [`engine`](engine) | World mechanics, physics, animation, effects, audio, and recovery |
-| [`render`](render) | Shared grid drawing, Pygame presentation, and terminal output |
-| [`UI`](UI) | Title screens, game interface, and keyboard input |
-| [`assets/levels`](assets/levels) | Individual `.timecat` levels and shared story definitions |
-| [`assets/entities`](assets/entities) | Actors, puzzle objects, geometry, scenery, effects, and their embedded artwork |
-| [`content`](content) | Content loading, graph execution, project data, and asset lookup |
+| [`engine/render`](engine/render) | Shared grid drawing, Pygame presentation, and terminal output |
+| [`engine/ui`](engine/ui) | Title screens, game interface, and keyboard input |
+| [`content/levels`](content/levels) | Individual `.timecat` levels and shared story definitions |
+| [`content/entities`](content/entities) | Actors, puzzle objects, geometry, scenery, effects, and their embedded artwork |
+| [`engine/content`](engine/content) | Content loading, graph execution, project data, and asset lookup |
 | [`editor`](editor) | Native world, node, artwork, and timeline editor |
-| [`editor/docs`](editor/docs) | Editor guides available in the built-in documentation viewer |
-| [`assets`](assets) | Music, sound effects, application icons, and presentation artwork |
+| [`content/docs/editor`](content/docs/editor) | Editor guides available in the built-in documentation viewer |
+| [`content/audio`](content/audio) | Music and sound effects |
+| [`content/branding`](content/branding) | Application icons and presentation artwork |
 | [`compiler`](compiler) | Content compilation, native release builds, and audio packaging |
 | [`tools`](tools) | Launchers, artwork tools, content audits, formatting, and tests |
 

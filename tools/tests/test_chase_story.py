@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from editor.level_data import read_document, validate_document
-from game import Game
+from engine.game import Game
 from engine.helpers import PRESENT, PAST
 from levels.level2 import INTRO_DIALOGUE
 from story_chase import second_iteration_document
@@ -141,7 +141,7 @@ class ChaseStoryTests(unittest.TestCase):
         self.assertTrue(self.scene.puzzles.level_objects["chase_return_past_wall"].enabled)
 
     def test_saved_second_iteration_resumes_in_copies_with_warning(self):
-        from UI.title_screen import configure_game
+        from engine.ui.title_screen import configure_game
         game = Game(Keyboard(), 100, 44)
         configure_game(game, {"slot": "1", "settings": {}, "saved": {
             "section": "restoration", "timeline": PRESENT, "iteration": 2,

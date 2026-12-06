@@ -56,12 +56,12 @@ def share_expressions(body):
 
 
 def static_operation(operation,arguments):
-    from content.operations import execute
+    from engine.content.operations import execute
     return execute(None,'pure',operation,arguments)
 
 
 def fast_body(function,graph):
-    from content.operations import PURE
+    from engine.content.operations import PURE
     allowed={'event.function','function.parameter','function.return','function.evaluate','control.if','entity.self','entity.get',
              'collection.pack','array.make','array.get','dictionary.make','dictionary.get','draw.gradient','era.current'}
     excluded={'math.random','logic.changed','time.elapsed','time.delta','draw.pixel_size','draw.snap_to_pixel'}
@@ -74,7 +74,7 @@ def fast_body(function,graph):
 
     class NativeMath(ast.NodeTransformer):
         def visit_ImportFrom(self,node):
-            if node.module=='content.graph':return ast.parse('from content.graph import lerp, Context\nfrom compiler.pure_graphs import static_operation\nfrom engine.helpers import mix').body
+            if node.module=='engine.content.graph':return ast.parse('from engine.content.graph import lerp, Context\nfrom compiler.pure_graphs import static_operation\nfrom engine.helpers import mix').body
             return node
 
         def visit_Assign(self,node):

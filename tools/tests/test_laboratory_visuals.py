@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from content.files import ROOT,read,write
-from render import Canvas
-from render.laboratory import draw_decay,weathering
+from engine.content.files import ROOT,read,write
+from engine.render import Canvas
+from engine.render.laboratory import draw_decay,weathering
 
 
 class LaboratoryVisualTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class LaboratoryVisualTests(unittest.TestCase):
         self.assertTrue(all(p==(0,0,0) for row in canvas.pixels for p in row))
 
     def test_campaign_aging_increases_and_replayed_rooms_match(self):
-        levels=[read(path)['level'] for path in sorted((ROOT/'assets/levels').glob('level*.timecat'),key=lambda p:int(p.stem[5:]))]
+        levels=[read(path)['level'] for path in sorted((ROOT/'content/levels').glob('level*.timecat'),key=lambda p:int(p.stem[5:]))]
         previous=0;by_id={room['id']:room for room in levels}
         for room in levels:
             if room['id'].startswith('loop_'):
@@ -61,17 +61,17 @@ class LaboratoryVisualTests(unittest.TestCase):
 
     def test_artwork_clock_updates_once_per_tick(self):
         from engine.entities import ArtworkEntity
-        from content.graph import emit_event
+        from engine.content.graph import emit_event
         scene=SimpleNamespace(active_data={'id':'test'},handlers={})
         actor=ArtworkEntity(0,0);game=SimpleNamespace(dungeon=scene,entities=[actor])
         actor.update(game,.125);emit_event(scene,game,'update',.125)
         self.assertEqual(actor.animation_time,.125)
 
     def test_cache_write_failure_does_not_prevent_execution(self):
-        from content.cache import compiled
+        from engine.content.cache import compiled
         with tempfile.TemporaryDirectory(dir=ROOT/'.cache') as directory:
             source=Path(directory)/'input';source.write_text('source')
-            with patch('content.cache.cache_directory',return_value=Path(directory)/'cache'),patch('content.cache.tempfile.mkstemp',side_effect=OSError('disk full')):
+            with patch('engine.content.cache.cache_directory',return_value=Path(directory)/'cache'),patch('engine.content.cache.tempfile.mkstemp',side_effect=OSError('disk full')):
                 code=compiled([source],lambda:ast.parse('answer=42'),source)
             namespace={};exec(code,namespace);self.assertEqual(namespace['answer'],42)
 
@@ -79,15 +79,15 @@ class LaboratoryVisualTests(unittest.TestCase):
         from editor.vector_resources import save,replace_imported
         from compiler.blueprints import entity_tree
         with tempfile.TemporaryDirectory(dir=ROOT/'.cache') as directory:
-            root=Path(directory);(root/'assets/entities').mkdir(parents=True)
-            write(root/'assets/entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':[]})
+            root=Path(directory);(root/'content/entities').mkdir(parents=True)
+            write(root/'content/entities/_index.timecat',{'format':'timecat','version':1,'kind':'entity_index','definitions':[]})
             call={'operation':'rectangle','arguments':[0,0,1,1,[40,80,120]],'options':{}}
             save({'ExampleArt':{'vector_calls':[call],'aspect':2}},root)
-            definition=read(root/'assets/entities/artwork/exampleart.timecat')
+            definition=read(root/'content/entities/artwork/exampleart.timecat')
             self.assertNotIn('logic',definition)
             compile(ast.fix_missing_locations(ast.Module(body=entity_tree(definition,root),type_ignores=[])),'<art>','exec')
             self.assertTrue(replace_imported({'x':{'replace_class':'ExampleArt','timeline':'moss','vector_calls':[call]}},root))
-            resource=read(root/'assets/entities/artwork/exampleart.timecat')['artwork']['resources']['drawing']
+            resource=read(root/'content/entities/artwork/exampleart.timecat')['artwork']['resources']['drawing']
             self.assertEqual(resource['variants']['moss']['frames'],[[call]])
 
 

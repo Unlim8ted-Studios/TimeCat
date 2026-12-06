@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from content.files import ENGINE_ROOT
-from content.assets import audio_path
+from engine.content.files import ENGINE_ROOT
+from engine.content.assets import audio_path
 from editor.search import matches,object_matches
 
 
@@ -20,13 +20,13 @@ class AssetTests(unittest.TestCase):
 
     def test_project_audio_overrides_official_audio(self):
         with tempfile.TemporaryDirectory() as folder:
-            root=Path(folder);(root/'assets/audio').mkdir(parents=True)
-            custom=root/'assets/audio/LabBossLoop.wav';custom.write_bytes(b'custom')
-            with patch('content.files.ROOT',root):self.assertEqual(audio_path(custom.name),custom)
+            root=Path(folder);(root/'content/audio').mkdir(parents=True)
+            custom=root/'content/audio/LabBossLoop.wav';custom.write_bytes(b'custom')
+            with patch('engine.content.files.ROOT',root):self.assertEqual(audio_path(custom.name),custom)
         with self.assertRaises(ValueError):audio_path('../LabBossLoop.wav')
 
     def test_icon_has_editable_source_and_multiple_windows_sizes(self):
-        folder=ENGINE_ROOT/'assets/icons'
+        folder=ENGINE_ROOT/'content/branding/icons'
         self.assertTrue((folder/'timecat.svg').is_file())
         png=(folder/'timecat.png').read_bytes()
         self.assertEqual(struct.unpack('>II',png[16:24]),(256,256))

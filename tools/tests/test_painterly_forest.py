@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class ForestIntegrationTests(unittest.TestCase):
     def test_native_background_skips_old_parallax_drawing(self):
-        from game import Game
+        from engine.game import Game
         from levels.level1 import OriginIntro
-        from render import Canvas
+        from engine.render import Canvas
         game=Game(None)
         canvas=Canvas(80,36,0,0,(0,0,0))
         canvas.polygon=Mock()
@@ -22,8 +22,8 @@ class ForestIntegrationTests(unittest.TestCase):
         game._draw_entities.assert_called_once()
 
     def test_painted_furnishings_follow_live_entities_without_changing_them(self):
-        from game import Game
-        from art_studies.forest.house import furnishings
+        from engine.game import Game
+        from tools.artwork.art_studies.forest.house import furnishings
         game=Game(None)
         house=next(e for e in game.entities if type(e).__name__=='WarmHouse')
         prop=next(e for e in game.entities if type(e).__name__=='HouseProp')
@@ -41,9 +41,9 @@ class ForestIntegrationTests(unittest.TestCase):
 
     def test_painterly_house_materials_have_no_white_nan_blocks(self):
         import numpy as np
-        from game import Game
-        from art_studies.forest.house import furnishings
-        from art_studies.forest.gpu import GPUForest
+        from engine.game import Game
+        from tools.artwork.art_studies.forest.house import furnishings
+        from tools.artwork.art_studies.forest.gpu import GPUForest
         game=Game(None)
         house=next(e for e in game.entities if type(e).__name__=='WarmHouse')
         objects,_=furnishings(game,house)
@@ -64,7 +64,7 @@ class ForestIntegrationTests(unittest.TestCase):
                 self.assertGreater(system.position(game)[0],game.camera.x+game.camera.visible_width)
 
     def test_screen_shake_is_visible_and_respects_reduced_motion(self):
-        from art_studies.forest.presentation import shake_offset
+        from tools.artwork.art_studies.forest.presentation import shake_offset
         game=SimpleNamespace(camera=SimpleNamespace(shake_time=1.1),storm_intensity=1.,elapsed_time=0.,preferences={})
         offsets=[]
         for frame in range(60):
@@ -76,7 +76,7 @@ class ForestIntegrationTests(unittest.TestCase):
         self.assertEqual(shake_offset(game,1080),(0,0))
 
     def test_forest_camera_places_cat_near_foreground(self):
-        from game import Game
+        from engine.game import Game
         from levels.level1 import update_camera
         game=Game(None)
         game.cutscene=None
@@ -89,7 +89,7 @@ class ForestIntegrationTests(unittest.TestCase):
     def test_large_house_uses_visible_crop_instead_of_legacy_fallback(self):
         import numpy as np
         import pygame
-        from art_studies.forest import adapter
+        from tools.artwork.art_studies.forest import adapter
         calls=[]
         def render_house(width,height,*args,**kwargs):
             calls.append((width,height,kwargs['uv_bounds']))
@@ -104,7 +104,7 @@ class ForestIntegrationTests(unittest.TestCase):
         self.assertNotEqual(calls[0][2],(0,0,1,1))
 
     def test_storm_does_not_recede_when_walking_home(self):
-        from game import Game
+        from engine.game import Game
         from levels.level1 import OriginIntro
         game = Game(None)
         game.storm = True
@@ -115,7 +115,7 @@ class ForestIntegrationTests(unittest.TestCase):
         self.assertGreaterEqual(game.storm_intensity, .85)
 
     def test_lightning_plays_authored_thunder(self):
-        from game import Game
+        from engine.game import Game
         from levels.level1 import OriginIntro
         game = Game(None)
         game.storm = True
@@ -127,7 +127,7 @@ class ForestIntegrationTests(unittest.TestCase):
         self.assertIn('storm-thunder.mp3', sounds)
 
     def test_music_lookup_finds_real_nested_track(self):
-        from content.assets import audio_path
+        from engine.content.assets import audio_path
         self.assertTrue(audio_path('BeachDance-happy.wav').is_file())
 
     def test_missing_music_does_not_synthesize_replacement(self):
@@ -144,8 +144,8 @@ class ForestIntegrationTests(unittest.TestCase):
 
     def test_lightning_and_wind_render_without_flattening_scene(self):
         import numpy as np
-        from art_studies.forest.gpu import GPUForest
-        from art_studies.forest.reference import Camera
+        from tools.artwork.art_studies.forest.gpu import GPUForest
+        from tools.artwork.art_studies.forest.reference import Camera
         forest = GPUForest(320, 180)
         try:
             calm = forest.render(Camera(-2, 0), 0, atmosphere={'storm':0, 'sunlight':1})

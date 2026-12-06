@@ -8,20 +8,20 @@ import shutil
 import tempfile
 from datetime import datetime
 import engine.entities as entities
-from render import artwork_metadata, draw_artwork
+from engine.render import artwork_metadata, draw_artwork
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def authoring_root(path):
-    from content.files import project_root
+    from engine.content.files import project_root
     found=project_root(path)
     if found:return found
-    if path.name=='entities':return path.parent.parent if path.parent.name=='assets' else path.parent
+    if path.name=='entities':return path.parent.parent if path.parent.name in ('assets','content') else path.parent
     return path.parent if path.suffix=='.py' else path
 
 
-from render.vector import VectorCommands
+from engine.render.vector import VectorCommands
 
 
 class DrawingPreview(VectorCommands):
@@ -73,16 +73,16 @@ def preview(name, index=0):
     return dict(data, shapes=recorder.shapes)
 
 
-def save_artwork(pending, path=ROOT / "assets/entities/_index.timecat"):
+def save_artwork(pending, path=ROOT / "content/entities/_index.timecat"):
     if not pending:
         return
     import ast
 
     path = Path(path)
-    node_storage = path.resolve()==(ROOT/'assets/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
+    node_storage = path.resolve()==(ROOT/'content/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
     if node_storage:
         from editor.vector_resources import save
-        from content.modules import load_entities
+        from engine.content.modules import load_entities
         root=authoring_root(path)
         save(pending,root);load_entities(vars(entities));return
     text = path.read_text(encoding="utf-8")
@@ -119,20 +119,20 @@ def save_artwork(pending, path=ROOT / "assets/entities/_index.timecat"):
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
-    if path.resolve() == (ROOT / "assets/entities/_index.timecat").resolve():
+    if path.resolve() == (ROOT / "content/entities/_index.timecat").resolve():
         for definition in definitions:
             exec(compile(definition, str(path), "exec"), entities.__dict__)
 
 
-def replace_class_artwork(pending, path=ROOT / "assets/entities/_index.timecat"):
+def replace_class_artwork(pending, path=ROOT / "content/entities/_index.timecat"):
     """Replace only an entity's drawing, preserving its constructor and mechanics."""
     if not pending:return
     import ast, textwrap
     path=Path(path)
-    node_storage=path.resolve()==(ROOT/'assets/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
+    node_storage=path.resolve()==(ROOT/'content/entities/_index.timecat').resolve() or not path.is_file() or path.is_dir()
     if node_storage:
         from editor.vector_resources import replace_imported
-        from content.modules import load_entities
+        from engine.content.modules import load_entities
         root=authoring_root(path)
         if replace_imported(pending,root):load_entities(vars(entities));return
     if node_storage:
@@ -177,7 +177,7 @@ def replace_class_artwork(pending, path=ROOT / "assets/entities/_index.timecat")
     shutil.copy2(path,backups/("entities.class-art."+datetime.now().strftime("%Y%m%d-%H%M%S-%f")+".py"))
     from editor.art_library import atomic_write
     atomic_write(path,source)
-    if path.resolve()==(ROOT/"assets/entities/_index.timecat").resolve():
+    if path.resolve()==(ROOT/"content/entities/_index.timecat").resolve():
         for name,method in functions:
             namespace=dict(vars(entities));exec(compile(method,str(path),"exec"),namespace)
             getattr(entities,name).draw=namespace["draw"]

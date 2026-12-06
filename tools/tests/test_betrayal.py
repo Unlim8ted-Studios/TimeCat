@@ -7,7 +7,7 @@ import wave
 
 from editor.level_data import read_document, validate_document
 from editor.level_source import builder_document, generate_builders
-from game import Game
+from engine.game import Game
 from engine.scene_audio import scene_sound_wav
 from tools.tests.test_story import Keyboard
 

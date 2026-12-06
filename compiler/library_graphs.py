@@ -2,7 +2,7 @@
 import ast
 import keyword
 
-from content.graph import compile_function
+from engine.content.graph import compile_function
 
 
 def function_tree(functions):

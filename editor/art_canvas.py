@@ -1,4 +1,4 @@
-"""Native vector artwork editing using the same capture/compiler as the HTML UI."""
+"""Native vector artwork editing using the same capture/compiler as the HTML engine.ui."""
 import copy
 import math
 import uuid
@@ -28,7 +28,7 @@ class ArtCanvas:
     def __init__(self,widgets,record):
         self.widgets=widgets;self.editor=widgets.editor;self.pg=widgets.pg;self.gui=widgets.gui;self.record=record
         from editor.object_art import ArtCapture
-        from render import draw_entity
+        from engine.render import draw_entity
         actor=next(item for item in self.editor.game.entities if getattr(item,"editor_id",None)==record["id"])
         self.initial_timeline=self.editor.preview_timeline;self.active_timeline=self.initial_timeline;self.drafts={};self.base_class=type(actor).__name__
         self.width,self.height=max(.1,actor.width),max(.1,actor.height);self.aspect=self.width/self.height
@@ -117,7 +117,7 @@ class ArtCanvas:
             self.width,self.height,self.aspect=draft['width'],draft['height'],draft['aspect'];self.shapes=copy.deepcopy(draft['shapes'])
         else:
             from editor.object_art import ArtCapture
-            from render import draw_entity
+            from engine.render import draw_entity
             self.width,self.height=max(.1,actor.width),max(.1,actor.height);self.aspect=self.width/self.height
             capture=ArtCapture(actor.x,actor.y,self.width,self.height);draw_entity(self.editor.game,actor,capture);self.shapes=copy.deepcopy(capture.shapes)
         self.selected=set();self.history=[];self.future=[];self.zoom=1;self.pan=[0,0];self.fit_bounds=None;self.changed=True;self.update_list()
@@ -125,16 +125,16 @@ class ArtCanvas:
     def apply(self):
         from editor.object_art import compile_art
         from editor.python_artwork import save_artwork,replace_class_artwork
-        from content.files import ROOT
+        from engine.content.files import ROOT
         self.stash();owner=self.editor.world_owner or self.editor.project;owner.checkpoint()
         for (identifier,timeline),draft in self.drafts.items():
             result=compile_art({'shapes':draft['shapes'],'aspect':draft['aspect']})
             name='ArtEdited'+uuid.uuid4().hex[:10]
             if self.save_mode.selected_option=='Replace original class drawing':
                 result.update(replace_class=draft['class'],timeline=timeline)
-                replace_class_artwork({name:result},ROOT/'assets/entities')
+                replace_class_artwork({name:result},ROOT/'content/entities')
             else:
-                save_artwork({name:result},ROOT/'assets/entities')
+                save_artwork({name:result},ROOT/'content/entities')
                 draft['record']['artwork_past' if timeline=='lab' else 'artwork_present']=name
                 draft['record']['art_width']=draft['width'];draft['record']['art_height']=draft['height']
         self.close();self.editor.rebuild()
@@ -238,8 +238,8 @@ class ArtCanvas:
 
     def draw(self):
         if self.closed:return
-        from render import Camera
-        from render.render_full import NativeCanvas,ArtworkCache
+        from engine.render import Camera
+        from engine.render.render_full import NativeCanvas,ArtworkCache
         if self.changed:
             from editor.object_art import compile_art
             result=compile_art({"shapes":self.shapes,"aspect":self.aspect});namespace={};exec(compile(result["code"],"<art-preview>","exec"),namespace)
