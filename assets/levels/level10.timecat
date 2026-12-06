@@ -7,7 +7,7 @@
     "id": "deep_lab_2",
     "name": "Deep Laboratory 2 (Empty)",
     "left": 2151,
-    "right": 2391,
+    "right": 2327.0,
     "floor": -68,
     "checkpoint": [
       2163,
@@ -20,17 +20,184 @@
         "id": "deep_lab_2_floor",
         "type": "block",
         "x": 2151,
-        "y": -107,
-        "width": 240,
-        "height": 39
+        "y": -145.0,
+        "width": 38.0,
+        "height": 77.0,
+        "source": null
       },
       {
         "id": "deep_lab_2_ceiling",
         "type": "block",
         "x": 2151,
         "y": -28,
-        "width": 240,
-        "height": 36
+        "width": 176.0,
+        "height": 36,
+        "source": null
+      },
+      {
+        "id": "actor_40fd39157dc549a2be4d36de2566999c",
+        "type": "actor",
+        "x": 2178.0,
+        "y": -71.0,
+        "entity_class": "Fan",
+        "settings": {
+          "initially_on": true,
+          "wind_power": 120,
+          "wind_distance": 40,
+          "wind_width": 10,
+          "direction": 90,
+          "timelines": [
+            "lab",
+            "moss"
+          ]
+        },
+        "timelines": [
+          "lab"
+        ],
+        "scale_x": 1.1,
+        "scale_y": 1.0,
+        "source": null
+      },
+      {
+        "id": "actor_0e0500adfd9e45bca479d9e2e9f187bc",
+        "type": "actor",
+        "x": 2169.0,
+        "y": -39.0,
+        "entity_class": "Fan",
+        "settings": {
+          "initially_on": true,
+          "wind_power": 120,
+          "wind_distance": 40,
+          "wind_width": 10,
+          "direction": 0,
+          "timelines": [
+            "lab",
+            "moss"
+          ]
+        },
+        "timelines": [
+          "lab"
+        ],
+        "rotation": 270,
+        "scale_x": 1.0,
+        "scale_y": 1.6666666666666667,
+        "source": null
+      },
+      {
+        "id": "block_9f4e2b04ed7b462ebe269f991bc4ae04",
+        "type": "block",
+        "x": 2151.0,
+        "y": -44.0,
+        "width": 25.0,
+        "height": 16.0,
+        "material": "slab",
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "source": null
+      },
+      {
+        "id": "block_eee4ad7109b640799db18822c772d738",
+        "type": "block",
+        "x": 2281.0,
+        "y": -143.0,
+        "width": 46.0,
+        "height": 75.0,
+        "material": "slab",
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "source": null
+      },
+      {
+        "id": "block_b2753e8637e94fccafcd714e63101397",
+        "type": "block",
+        "x": 2203.0,
+        "y": -145.0,
+        "width": 4.0,
+        "height": 117.0,
+        "material": "slab",
+        "timelines": [
+          "lab"
+        ],
+        "source": null
+      },
+      {
+        "id": "block_8b430057ed9749e0a0e520fbe840bc58",
+        "type": "block",
+        "x": 2231.0,
+        "y": -145.0,
+        "width": 4.0,
+        "height": 117.0,
+        "material": "slab",
+        "timelines": [
+          "moss"
+        ],
+        "source": null
+      },
+      {
+        "id": "block_3ccf92797843423c97385fa1fc9850e9",
+        "type": "block",
+        "x": 2259.0,
+        "y": -144.0,
+        "width": 4.0,
+        "height": 116.0,
+        "material": "slab",
+        "timelines": [
+          "lab"
+        ],
+        "source": null
+      },
+      {
+        "id": "actor_c6ff942c29",
+        "type": "actor",
+        "x": 2169.0,
+        "y": -39.0,
+        "entity_class": "Fan",
+        "settings": {
+          "initially_on": false,
+          "wind_power": 120,
+          "wind_distance": 40,
+          "wind_width": 10,
+          "direction": 0,
+          "timelines": [
+            "lab",
+            "moss"
+          ]
+        },
+        "timelines": [
+          "moss"
+        ],
+        "rotation": 270,
+        "scale_x": 1.0,
+        "scale_y": 1.6666666666666667,
+        "source": null
+      },
+      {
+        "id": "actor_3b5a0567c5",
+        "type": "actor",
+        "x": 2178.0,
+        "y": -71.0,
+        "entity_class": "Fan",
+        "settings": {
+          "initially_on": false,
+          "wind_power": 120,
+          "wind_distance": 40,
+          "wind_width": 10,
+          "direction": 90,
+          "timelines": [
+            "lab",
+            "moss"
+          ]
+        },
+        "timelines": [
+          "moss"
+        ],
+        "scale_x": 1.1,
+        "scale_y": 1.0,
+        "source": null
       }
     ],
     "visuals": {
@@ -62,6 +229,141 @@
         "editor": {
           "x": 240,
           "y": 0
+        }
+      },
+      {
+        "id": "actor_40fd39157dc549a2be4d36de2566999c",
+        "op": "entity.instance",
+        "entity": "actor_40fd39157dc549a2be4d36de2566999c",
+        "definition": "Fan",
+        "sockets": {
+          "initially_on": "boolean",
+          "wind_power": "number",
+          "wind_distance": "number",
+          "wind_width": "number",
+          "direction": "number",
+          "timelines": "array",
+          "signal": "boolean",
+          "active": "boolean"
+        },
+        "editor": {
+          "x": 480,
+          "y": 0
+        }
+      },
+      {
+        "id": "actor_0e0500adfd9e45bca479d9e2e9f187bc",
+        "op": "entity.instance",
+        "entity": "actor_0e0500adfd9e45bca479d9e2e9f187bc",
+        "definition": "Fan",
+        "sockets": {
+          "initially_on": "boolean",
+          "wind_power": "number",
+          "wind_distance": "number",
+          "wind_width": "number",
+          "direction": "number",
+          "timelines": "array",
+          "signal": "boolean",
+          "active": "boolean"
+        },
+        "editor": {
+          "x": 720,
+          "y": 0
+        }
+      },
+      {
+        "id": "block_9f4e2b04ed7b462ebe269f991bc4ae04",
+        "op": "entity.instance",
+        "entity": "block_9f4e2b04ed7b462ebe269f991bc4ae04",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 960,
+          "y": 0
+        }
+      },
+      {
+        "id": "block_eee4ad7109b640799db18822c772d738",
+        "op": "entity.instance",
+        "entity": "block_eee4ad7109b640799db18822c772d738",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 0,
+          "y": 150
+        }
+      },
+      {
+        "id": "block_b2753e8637e94fccafcd714e63101397",
+        "op": "entity.instance",
+        "entity": "block_b2753e8637e94fccafcd714e63101397",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 240,
+          "y": 150
+        }
+      },
+      {
+        "id": "block_8b430057ed9749e0a0e520fbe840bc58",
+        "op": "entity.instance",
+        "entity": "block_8b430057ed9749e0a0e520fbe840bc58",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 150
+        }
+      },
+      {
+        "id": "block_3ccf92797843423c97385fa1fc9850e9",
+        "op": "entity.instance",
+        "entity": "block_3ccf92797843423c97385fa1fc9850e9",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 150
+        }
+      },
+      {
+        "id": "actor_c6ff942c29",
+        "op": "entity.instance",
+        "entity": "actor_c6ff942c29",
+        "definition": "Fan",
+        "sockets": {
+          "initially_on": "boolean",
+          "wind_power": "number",
+          "wind_distance": "number",
+          "wind_width": "number",
+          "direction": "number",
+          "timelines": "array",
+          "signal": "boolean",
+          "active": "boolean"
+        },
+        "editor": {
+          "x": 240,
+          "y": 300
+        }
+      },
+      {
+        "id": "actor_3b5a0567c5",
+        "op": "entity.instance",
+        "entity": "actor_3b5a0567c5",
+        "definition": "Fan",
+        "sockets": {
+          "initially_on": "boolean",
+          "wind_power": "number",
+          "wind_distance": "number",
+          "wind_width": "number",
+          "direction": "number",
+          "timelines": "array",
+          "signal": "boolean",
+          "active": "boolean"
+        },
+        "editor": {
+          "x": 0,
+          "y": 450
         }
       }
     ],

@@ -96,6 +96,15 @@ class SpatialTools:
         step=max(.05,self.editor.snap)
         return round(round(value/step)*step,6)
 
+    @staticmethod
+    def snap_route(value):
+        return round(value*2)/2
+
+    def route_record(self,record):
+        """Resolve live geometry after save/undo replaces the level snapshot."""
+        return next((item for item in self.editor.project.level['objects']
+                     if item['id']==record['id']),record)
+
     def select(self,record,extend=False):
         editor=self.editor;identifier=record['id'] if record else None
         if extend and identifier:
@@ -128,7 +137,7 @@ class SpatialTools:
         if record and record['type']=='wire':
             for index,p in enumerate(record.get('route',[])):
                 if math.dist(editor.world_screen(*p),event.pos)<8:
-                    editor.project.checkpoint();self.drag=('wire_point',record,index);return True
+                    editor.project.checkpoint_level();self.drag=('wire_point',self.route_record(record),index);return True
         if record and record['type'] not in ('wire','particles') and not points(record) and len(editor.selection)<=1:
             for side,x,y in resize_handles(record):
                 if math.dist(editor.world_screen(x,y),event.pos)<7:
@@ -154,7 +163,10 @@ class SpatialTools:
                     route=hit.get('route',[])
                     if len(route)>1:
                         index=min(range(len(route)-1),key=lambda i:segment_distance((wx,wy),route[i],route[i+1]))
-                        editor.project.checkpoint();route.insert(index+1,[self.snap(wx),self.snap(wy)])
+                        editor.project.checkpoint_level()
+                        route=self.route_record(hit)['route']
+                        route.insert(index+1,[self.snap_route(wx),self.snap_route(wy)])
+                        editor.rebuild()
                 else:editor.open_definition(hit)
                 return True
             originals={r['id']:copy.deepcopy(r) for r in level['objects'] if r['id'] in editor.selection}
@@ -380,7 +392,10 @@ class SpatialTools:
                     bottom=min(wy,y+h-.25) if 'bottom' in side else y;top=max(wy,y+.25) if 'top' in side else y+h
                     record.clear();record.update(copy.deepcopy(original));resize_object(record,right-left,top-bottom)
                     rx,ry,_,_=bounds(record);translate(record,left-rx,bottom-ry);self.sync_routes()
-                elif mode=='wire_point':self.drag[1]['route'][self.drag[2]]=[wx,wy]
+                elif mode=='wire_point':
+                    # Route precision is independent of the object placement grid.
+                    x,y=editor.pick_world(event.pos)
+                    self.route_record(self.drag[1])['route'][self.drag[2]]=[self.snap_route(x),self.snap_route(y)]
                 elif mode=='bounds':
                     side=self.drag[1];other=editor.project.level['right' if side=='left' else 'left']
                     editor.project.level[side]=min(wx,other-1) if side=='left' else max(wx,other+1)
@@ -456,6 +471,9 @@ class SpatialTools:
                 editor.label(f'{side.title()} bound: {level[side]:g} (drag)',(x+8,area.y+22),'#f0c77b',small=True)
             for record in level['objects']:
                 if record['type']!='collision' or editor.preview_timeline not in record.get('timelines',['lab','moss']):continue
+                if record.get('entity_class')=='Fan':
+                    from editor.fan_preview import draw as draw_fan_preview
+                    draw_fan_preview(editor,record)
                 x,y,w,h=bounds(record);left,top=editor.world_screen(x,y+h);right,bottom=editor.world_screen(x+w,y)
                 rect=pg.Rect(left,top,max(1,right-left),max(1,bottom-top)).clip(area)
                 if rect.w and rect.h:
@@ -472,6 +490,9 @@ class SpatialTools:
             for record in (editor.display_level or {}).get('objects',[]):
                 from editor.visibility import visible
                 if record['id'] not in editor.selection or not visible(record,editor.preview_timeline,editor.display_level):continue
+                if record.get('entity_class')=='Fan':
+                    from editor.fan_preview import draw as draw_fan_preview
+                    draw_fan_preview(editor,record)
                 x,y,w,h=bounds(record);left,top=editor.world_screen(x,y+h);right,bottom=editor.world_screen(x+w,y)
                 pg.draw.rect(editor.screen,'#e9e3a7',(left,top,max(1,right-left),max(1,bottom-top)),1)
                 if record['type']=='wire':

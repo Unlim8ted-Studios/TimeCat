@@ -159,6 +159,8 @@ class UI:
                 if self.recovery.softlock
                 else "Returning to the checkpoint..."
             )
+        from engine.time_travel import draw_destination_ghost
+        draw_destination_ghost(self,canvas)
         return canvas, hint
 
     def draw(self):

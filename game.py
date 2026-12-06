@@ -43,6 +43,7 @@ class Game(UI):
         self._effect_groups = {}
         self.stage = "hike"
         self.cutscene = None
+        self.timeline_ghost = None
         self.dungeon = None
         self.elapsed_time = self.stage_time = self.flash_time = self.storm_intensity = 0
         self.storm = False

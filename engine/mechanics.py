@@ -141,36 +141,23 @@ class PuzzleWorld:
         for piston in self.pistons:
             piston.enabled = target in piston.timelines
             piston.x, piston.y = piston.target_pose()
-        # Test the target's closed doors even if the safety interlock held them open.
-        blocked = any(
-            block.enabled and overlaps(game.player, block) for block in self.blocks
-        )
-        blocked = blocked or any(
-            piston.enabled and overlaps(game.player, piston) for piston in self.pistons
-        )
-        blocked = blocked or any(
-            target in door.timelines
-            and not door.powered
-            and overlaps(game.player, door)
-            for door in self.doors
-        )
-        blocked = blocked or any(
-            box.enabled
-            and not (box.timebox and box.carried)
-            and overlaps(game.player, box)
-            for box in self.boxes
-        )
-        if self.carried is not None and self.carried.timebox:
-            cube = self.carried
-            enabled = cube.enabled
-            cube.enabled = False
-            blocked = (
-                blocked
-                or overlap_depth(game, cube.x, cube.y, cube.width, cube.height, 0)
-                > 0.01
-            )
-            cube.enabled = enabled
+        # Closed destination doors must count even when their safety interlock
+        # temporarily holds them open for the player.
+        from engine.time_travel import destination_clearance,show_blocked_destination
+        colliders=[block for block in self.blocks+self.pistons if block.enabled]
+        colliders += [door for door in self.doors if target in door.timelines and not door.powered]
+        colliders += [box for box in self.boxes if box.enabled and not box.carried]
+        cube=self.carried if self.carried is not None and self.carried.timebox else None
+        enabled=cube.enabled if cube is not None else None
+        if cube is not None:cube.enabled=False
+        try:correction=destination_clearance(game,colliders,cube)
+        finally:
+            if cube is not None:cube.enabled=enabled
+        blocked=correction is None
+        if not blocked and cube is not None:
+            cube.x+=correction[0];cube.y+=correction[1]
         if blocked:
+            show_blocked_destination(game,colliders,target)
             self.scene.timeline = old_timeline
             for piston, x, y, enabled in piston_positions:
                 piston.x, piston.y, piston.enabled = x, y, enabled
@@ -463,6 +450,13 @@ class Dialogue:
     def update(self, game, delta_time):
         self.time += delta_time
         speaker, text = self.lines[self.index]
+        # One short vocal phrase per line, independent of typing speed.
+        if getattr(self,'_voiced_line',None)!=self.index:
+            self._voiced_line=self.index
+            if speaker.casefold() in ('cat','rat'):
+                from engine.scene_audio import SceneAudio
+                if not hasattr(self,'_voice_audio'):self._voice_audio=SceneAudio(game)
+                self._voice_audio.play(speaker.casefold()+'-talking-placeholder.wav',volume=.45)
         self.revealed = min(len(text), self.revealed + delta_time * getattr(game,"preferences",{}).get("text_speed",42))
         if self.time > 0.18 and any(
             game.key_pressed(key) for key in ("enter", "space", "e")

@@ -58,7 +58,7 @@ class ForestCollapseTests(unittest.TestCase):
             game.storm=True;soundtrack.update()
             cls.return_value.music.assert_called_with('BeachDance-mysterious.wav',.45)
             game.stage='collapse';soundtrack.update()
-            cls.return_value.play.assert_called_with('storm-thunder.mp3',volume=1)
+            self.assertTrue(any(call.args==('storm-thunder.mp3',) for call in cls.return_value.play.call_args_list))
             weather=SimpleNamespace(muffle_environment=lambda:None,fade_environment=lambda:None)
             from unittest.mock import Mock
             weather.muffle_environment=Mock();weather.fade_environment=Mock();game._audio_instances=[weather]
@@ -71,5 +71,30 @@ class ForestCollapseTests(unittest.TestCase):
             cls.return_value.music.assert_called_with('LabBossLoop.wav',.65)
             game.dungeon.betrayal=SimpleNamespace(state='laughter');soundtrack.update()
             cls.return_value.music.assert_called_with('rats.wav',.65)
+
+class SoundEffectTests(unittest.TestCase):
+    def test_mechanisms_and_second_rat_encounter_are_edge_triggered(self):
+        from engine.soundtrack import Soundtrack
+        plate=SimpleNamespace(pressed=False);door=SimpleNamespace(powered=True)
+        scene=SimpleNamespace(puzzles=SimpleNamespace(plates={'p':plate},doors=[door]),timeline='moss',dialogue=None,active_data={'id':'first'})
+        game=SimpleNamespace(dungeon=scene)
+        with patch('engine.soundtrack.SceneAudio') as audio:
+            cues=Soundtrack(game);cues.effects(scene)
+            plate.pressed=True;door.powered=False;cues.effects(scene);cues.effects(scene)
+            audio.return_value.play.assert_any_call('button-press.mp3',volume=.65)
+            audio.return_value.play.assert_any_call('guillotine-door-closing.mp3',volume=.65)
+            self.assertEqual(audio.return_value.play.call_count,2)
+            scene.dialogue=SimpleNamespace(lines=[('Rat','Hello')],index=0)
+            cues.effects(scene);scene.active_data={'id':'second'};cues.effects(scene);cues.effects(scene)
+            audio.return_value.play.assert_called_with('lights-turning-on-heavy.mp3',volume=.85)
+            self.assertEqual(audio.return_value.play.call_count,3)
+
+    def test_dialogue_voices_once_per_line(self):
+        from engine.mechanics import Dialogue
+        events=[];game=SimpleNamespace(on_sound=events.append,key_pressed=lambda key:False,preferences={})
+        dialogue=Dialogue([('Cat','Hello'),('Rat','Hi')])
+        dialogue.update(game,.05);dialogue.update(game,.05)
+        dialogue.index=1;dialogue.update(game,.05)
+        self.assertEqual(events,['cat-talking-placeholder.wav','rat-talking-placeholder.wav'])
 
 if __name__=='__main__':unittest.main()

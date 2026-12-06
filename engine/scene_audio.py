@@ -203,6 +203,8 @@ class SceneAudio:
             if self.channel is not None:
                 self.channels.append(self.channel)
                 self.playing[name]=(self.channel,self.cache[key],loops,volume)
+                if name in ('storm-thunder.mp3','thunder.mp3','thunder-1.mp3') and getattr(self.game,'dungeon',None) is None:
+                    self.game.flash_time=max(getattr(self.game,'flash_time',0),.45)
         except pygame.error:
             pass
 

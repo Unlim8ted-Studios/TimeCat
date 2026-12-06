@@ -192,6 +192,7 @@ class Widgets:
         self.prompt('New event name','custom_event',self.choose_group)
 
     def refresh_inspector(self):
+        self.flush_fields()
         editor=self.editor;gui=self.gui;pg=self.pg
         for item in self.inspector_widgets:item.kill()
         self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
@@ -203,13 +204,16 @@ class Widgets:
         self.inspector_widgets.append(gui.elements.UILabel(pg.Rect(x,editor.toolbar_bottom+45,width,30),title,self.manager))
         self.inspector_actions={}
         offset=0
-        for index,(label,action) in enumerate([('Duplicate',editor.spatial.duplicate),('Delete',editor.spatial.delete),('-90',lambda:editor.spatial.rotate(-90)),('+90',lambda:editor.spatial.rotate(90))]):
-            span=round(width*(.33 if index==0 else .25 if index==1 else .21))
+        for index,(label,action) in enumerate([('Duplicate',editor.spatial.duplicate),('Delete',editor.spatial.delete)]):
+            span=round(width*.5)
             button=gui.elements.UIButton(pg.Rect(x+offset,editor.toolbar_bottom+77,span-3,25),label,self.manager);offset+=span
             self.inspector_widgets.append(button);self.inspector_actions[button]=action
             if record is None:button.disable()
 
         values=record if record else (node.get("fields",{}) if editor.syntax() else node.setdefault("inputs",{})) if node else {}
+        if record:
+            from editor.world_tools import object_layer
+            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**record,'layer':object_layer(record)}
         if level_target:
             from editor.level_settings import values as level_values
             values=level_values(level_target)
@@ -227,7 +231,9 @@ class Widgets:
         self.inspector_widgets.append(scroll)
         node_values=values if node and not record else node.get('inputs',{}) if node else {}
         if node and editor.nodes_visible:
-            if record:values=record
+            if record:
+                from editor.world_tools import object_layer
+                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**record,'layer':object_layer(record)}
             elif editor.display_level:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
@@ -254,6 +260,12 @@ class Widgets:
                 if isinstance(value,(dict,list,tuple)):entry.disable()
             self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,record,None if node and editor.nodes_visible else node)
             top+=61
+            if key=='rotation' and record is not None:
+                for index,angle in enumerate((-90,90)):
+                    button=gui.elements.UIButton(pg.Rect(2+index*(width-18)//2,top-5,(width-24)//2,25),f'{angle:+d}',self.manager,container=scroll)
+                    self.inspector_actions[button]=lambda angle=angle:editor.spatial.rotate(angle)
+                    self.inspector_widgets.append(button)
+                top+=29
         scroll.set_scrollable_area_dimensions((width-14,max(top,80)))
         button=gui.elements.UIButton(pg.Rect(x,h-63,width,32),"Properties are edited above",self.manager);button.disable()
         self.inspector_widgets.append(button);self.full_properties=button
@@ -358,12 +370,36 @@ class Widgets:
             self.editor.camera=(camera.x,camera.y,camera.zoom)
         self.editor.status='Drag route points. Double-click a segment to add a point. Right-click an interior point to remove it.'
 
+    def flush_fields(self,strict=False):
+        """Read widget text before queued GUI events or selection changes lose it."""
+        if getattr(self,'_flushing_fields',False):return
+        self._flushing_fields=True
+        try:self._flush_fields(strict)
+        finally:self._flushing_fields=False
+
+    def _flush_fields(self,strict=False):
+        from types import SimpleNamespace
+        for entry,(key,original,record,node) in list(self.field_actions.items()):
+            if entry not in self.field_actions:continue
+            if entry in getattr(self,'boolean_fields',set()) or entry in getattr(self,'timeline_fields',{}):continue
+            if isinstance(original,(dict,list,tuple,bool)) or not hasattr(entry,'get_text'):continue
+            text=entry.get_text()
+            if text==('' if original is None else str(original)):continue
+            try:self.apply_field(SimpleNamespace(ui_element=entry,text=text))
+            except (ValueError,TypeError) as error:
+                self.editor.status='Invalid '+field_label(key)+': '+str(error)
+                if strict:raise
+
     def apply_field(self,event):
         key,original,record,node=self.field_actions[event.ui_element];text=event.text
         value=(None if not text.strip() else json.loads(text)) if isinstance(original,(dict,list,tuple,bool)) or original is None else float(text) if isinstance(original,(int,float)) else text
         if isinstance(original,int) and not isinstance(original,bool) and isinstance(value,float) and value.is_integer():value=int(value)
+        if value==original:return
         owner=self.editor.world_owner if record is None and node is None and self.level_target else self.editor.project
         owner.checkpoint()
+        # Rebuilding refreshes the inspector synchronously. Mark this text as
+        # committed before that refresh can attempt to flush it again.
+        self.field_actions[event.ui_element]=(key,value,record,node)
         if record is None and node is None and self.level_target:
             from editor.level_settings import apply
             if isinstance(key,tuple):
@@ -501,6 +537,10 @@ class Widgets:
             if previous is not None and previous.poll() is None:previous.terminate()
             self.terminal_test=launch_terminal(editor.project,level,editor.preview_timeline,spawn);return
         editor.rebuild()
+        editor.game.camera.zoom=.72 if level and level.get('scene')=='origin' else 1
+        viewport,_=editor.regions()
+        editor.game.camera.viewport_height=36
+        editor.game.camera.viewport_width=max(1,round(36*viewport.w/max(1,viewport.h)))
         if level:
             from editor.playtest import apply_editor_checkpoint
             apply_editor_checkpoint(editor.game,level['id'],editor.preview_timeline,spawn)
@@ -695,6 +735,12 @@ class Widgets:
             self.editor.screen=set_mode(self.pg,size,self.pg.RESIZABLE)
             self.manager.set_window_resolution(size);self.build_toolbar();self.refresh_panels(force=True)
             return True
+        # pygame_gui posts FINISHED to the next event batch. Commit before this
+        # click can deselect the object and destroy its inspector widgets.
+        if event.type in (self.pg.MOUSEBUTTONDOWN,self.pg.QUIT) or (
+            event.type==self.pg.KEYDOWN and (event.key in (self.pg.K_RETURN,self.pg.K_TAB,self.pg.K_F5) or
+            event.key==self.pg.K_s and event.mod&self.pg.KMOD_CTRL)):
+            self.flush_fields()
         consumed=self.manager.process_events(event)
         if event.type==self.pg.KEYDOWN and event.key==self.pg.K_F1:self.open_docs();return True
         if self.publishing is not None and not self.publishing.closed:return self.publishing.process(event)
@@ -802,7 +848,9 @@ class Widgets:
             value=self.timeline_fields[event.ui_element][event.text]
             self.apply_field(SimpleNamespace(ui_element=event.ui_element,text=json.dumps(value)))
             self.refresh_inspector();return True
-        if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in self.field_actions:self.apply_field(event);return True
+        if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in self.field_actions:
+            from types import SimpleNamespace
+            self.apply_field(SimpleNamespace(ui_element=event.ui_element,text=event.ui_element.get_text()));return True
         if event.type==gui.UI_BUTTON_PRESSED:
             if event.ui_element in getattr(self,'timeline_buttons',{}):
                 from types import SimpleNamespace

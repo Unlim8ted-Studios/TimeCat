@@ -200,6 +200,7 @@ class Editor:
             self.status='Reloaded external changes: '+project.path.name
 
     def save_all(self):
+        if self.ui:self.ui.flush_fields(strict=True)
         self.projects[self.project.path.resolve()]=self.project
         for project in self.projects.values():
             if project.dirty or project is self.project:project.save()
@@ -511,7 +512,12 @@ class Editor:
                 self.wire=None;self.drag=None
                 if self.stack:self.project,self.group,self.syntax_root=self.stack.pop();self.pan=[20,20];self.selected=None
                 else:self.playing=False
-        if self.playing:return
+        if self.playing:
+            if event.type==pg.MOUSEWHEEL:
+                world,_=self.regions()
+                if world.collidepoint(getattr(event,'pos',pg.mouse.get_pos())):
+                    self.game.camera.zoom=max(.25,min(12,self.game.camera.zoom*(.9**event.y)))
+            return
         world,graph_area=self.regions()
         if event.type==pg.MOUSEWHEEL:
             mouse=pg.mouse.get_pos()
@@ -806,8 +812,12 @@ class Editor:
         pg=self.pg
         oldclip=self.screen.get_clip();self.screen.set_clip(world)
         self._pane_area=world;self.preview_timeline=timeline
-        self.game.camera.viewport_width=max(30,world.w//6)
-        self.game.camera.viewport_height=max(18,world.h//6)
+        if self.playing:
+            self.game.camera.viewport_height=36
+            self.game.camera.viewport_width=max(1,round(36*world.w/max(1,world.h)))
+        else:
+            self.game.camera.viewport_width=max(30,world.w//6)
+            self.game.camera.viewport_height=max(18,world.h//6)
         if self.game_view or self.playing:
             # HTML refreshes the live engine preview at 180 ms intervals. Keep
             # expensive scene lighting out of ordinary UI-only redraws here too.
@@ -821,6 +831,12 @@ class Editor:
                 if not self.playing:self.game.elapsed_time=now/1000
                 try:
                     self.apply_preview_timeline(timeline)
+                    if not self.playing:
+                        from editor.preview_effects import advance
+                        clock=getattr(self,'_effects_preview_clock',{})
+                        previous_tick=clock.get((id(self.game),timeline),now-100)
+                        advance(self.game,min(.25,max(0,(now-previous_tick)/1000)),timeline)
+                        self._effects_preview_clock={(id(self.game),timeline):now,**{key:value for key,value in clock.items() if key[0]==id(self.game) and key[1]!=timeline}}
                     canvas,hint=self.renderer.frame(self.game,size=world.size);image=self.renderer.pixel_surface(canvas)
                 finally:
                     if not self.playing:self.game.elapsed_time=elapsed
@@ -971,7 +987,10 @@ class Editor:
                 event=self.pg.event.Event(event.type,fields)
             compact.append(event)
         events=compact
+        from editor.shortcuts import ClipboardKeys
+        if not hasattr(self,'_clipboard_keys'):self._clipboard_keys=ClipboardKeys()
         for event in events:
+            if not self._clipboard_keys.accept(self.pg,event):continue
             if event.type==self.pg.MOUSEBUTTONDOWN and event.button==1:
                 previous=getattr(self,"_last_click",None);now=self.pg.time.get_ticks()
                 event.clicks=max(getattr(event,'clicks',1),2 if previous and now-previous[0]<500 and math.dist(event.pos,previous[1])<7 else 1)
@@ -1013,7 +1032,8 @@ class Editor:
              camera.x,camera.y,camera.zoom,self.screen.get_size(),self.preview_timeline,
              id(getattr(ui,'entity_search',None)),getattr(ui,'inspector_stamp',None),
              id(getattr(ui,'modal',None)),getattr(getattr(ui,'docs',None),'closed',True))
-        animated=self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing)
+        selected_record=self.selected_object()
+        animated=self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing) or (selected_record is not None and selected_record.get('entity_class')=='Fan')
         if animated or events or key!=getattr(self,'_frame_key',None) or now<getattr(self,'_input_animation_until',0) or now-getattr(self,'_last_paint',0)>=250:
             self.draw();self._frame_key=key;self._last_paint=now
 

@@ -45,6 +45,32 @@ class FanTests(unittest.TestCase):
             fan.signal=False;fan.update(game,.1);self.assertEqual(fan.active,initial)
             self.assertEqual(fan.phase>phase,initial)
 
+    def test_off_and_other_timeline_fans_emit_nothing(self):
+        game,scene,world=fan_world()
+        off=Fan(world,100,10,initially_on=False,timelines=['lab'])
+        hidden=Fan(world,100,10,initially_on=True,timelines=['moss'])
+        for _ in range(20):off.update(game,.1);hidden.update(game,.1)
+        self.assertFalse(off.active);self.assertFalse(hidden.active)
+        self.assertEqual(off.phase,0);self.assertEqual(hidden.phase,0)
+        self.assertFalse(any(system.particles for system in game.particle_systems))
+        scene.timeline='moss';hidden.enabled=True
+        for _ in range(3):hidden.update(game,.1)
+        particles=[p for system in game.particle_systems for p in system.particles]
+        self.assertTrue(particles)
+        self.assertTrue(all(tuple(p.editor_timelines)==('moss',) for p in particles))
+
+    def test_wind_tears_a_box_free_only_inside_airflow(self):
+        from engine.wind import apply_wind
+        from engine.entities import Box
+        game,scene,world=fan_world();fan=Fan(world,100,10,direction=0)
+        box=Box(world,115,10);game.add(box);world.carried=box;box.carried=True
+        apply_wind(game,fan,0,120,40,10,.1)
+        self.assertIsNone(world.carried);self.assertFalse(box.carried)
+        self.assertGreater(box.velocity_x,6)
+        world.carried=box;box.carried=True;box.x=200
+        apply_wind(game,fan,0,120,40,10,.1)
+        self.assertIs(world.carried,box);self.assertTrue(box.carried)
+
     def test_wind_respects_direction_range_and_timeline(self):
         from engine.wind import apply_wind
         game,scene,world=fan_world();fan=Fan(world,100,10,direction=0)

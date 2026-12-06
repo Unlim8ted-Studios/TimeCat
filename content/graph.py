@@ -69,7 +69,7 @@ NODES = {
     "draw.ellipse": spec("Drawing", {"exec": "execution", "position": "vector", "radius": "vector", "color": "color"}, {"exec": "execution"}),
     "animation.state": spec("Animation", {"name": "string"}, {"value": "string"}),
     "animation.play": spec("Animation", {"exec": "execution", "name": "string", "duration": "number"}, {"exec": "execution"}),
-    "audio.play": spec("Audio", {"exec": "execution", "name": "string", "volume": "number", "pitch": "number"}, {"exec": "execution"}),
+    "audio.play": spec("Audio", {"exec": "execution", "name": "string", "volume": "number", "pitch": "number", "loops": "number"}, {"exec": "execution"}),
     "audio.stop": spec("Audio", {"exec": "execution"}, {"exec": "execution"}),
     "time.delay": spec("Time", {"exec": "execution", "seconds": "number"}, {"exec": "execution"}),
     "time.timer": spec("Time", {"seconds": "number"}, {"value": "boolean"}),
@@ -449,7 +449,7 @@ def compile_function(graph, name, event="update"):
                 emit(f"ctx.draw({op.split('.')[1]!r}, {options})")
         elif op == "array.append": emit(f"({inp(node,'array',[])}).append({inp(node,'value')})")
         elif op == "dictionary.set": emit(f"({inp(node,'dictionary',{})})[{inp(node,'key','')}] = {inp(node,'value')}")
-        elif op == "audio.play": emit(f"ctx.audio_play({inp(node,'name','')}, {inp(node,'volume',1)}, {inp(node,'pitch',1)})")
+        elif op == "audio.play": emit(f"ctx.audio_play({inp(node,'name','')}, {inp(node,'volume',1)}, {inp(node,'pitch',1)}, {inp(node,'loops',0)})")
         elif op == "audio.stop": emit("ctx.audio.stop()")
         elif op == "animation.play": emit(f"ctx.play_animation({inp(node,'name','')}, {inp(node,'duration',0)})")
         elif op == "event.emit": emit(f"ctx.emit({inp(node,'name','')}, {inp(node,'payload',{})})")
@@ -824,9 +824,9 @@ class Context:
         self.canvas=rotated if tuple(scale)==(1,1) else ScaledCanvas(rotated,*position,*scale)
         try:yield
         finally:self.canvas=old
-    def audio_play(self,name,volume,pitch):
+    def audio_play(self,name,volume,pitch,loops=0):
         self.writable()
-        if not getattr(self.game,'_timecat_preview_seeking',False):self.audio.play(name,volume=volume,pitch=pitch)
+        if not getattr(self.game,'_timecat_preview_seeking',False):self.audio.play(name,volume=volume,pitch=pitch,loops=int(loops))
     def call(self,name,arguments,receiver=None):
         old=self.payload
         self.payload=arguments

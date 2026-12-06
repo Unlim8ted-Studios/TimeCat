@@ -651,6 +651,84 @@
             "x": 1400,
             "y": 1440
           }
+        },
+        {
+          "id": "fan_timelines",
+          "op": "entity.get",
+          "name": "Fan timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 600,
+            "y": 2692
+          }
+        },
+        {
+          "id": "timeline",
+          "op": "era.current",
+          "name": "Current timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2704
+          }
+        },
+        {
+          "id": "in_timeline",
+          "op": "logic.contains",
+          "name": "Fan exists in this timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2716
+          }
+        },
+        {
+          "id": "running_here",
+          "op": "logic.and",
+          "name": "Run only in the fan timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2728
+          }
+        },
+        {
+          "id": "particle_timeline",
+          "op": "entity.set",
+          "name": "Keep airflow in its fan timeline",
+          "inputs": {
+            "property": "editor_timelines"
+          },
+          "editor": {
+            "x": 2400,
+            "y": 2500
+          }
+        },
+        {
+          "id": "half_wind_width",
+          "op": "math.multiply",
+          "name": "Half airflow width",
+          "inputs": {
+            "b": 0.5
+          },
+          "editor": {
+            "x": 1200,
+            "y": 2700
+          }
+        },
+        {
+          "id": "negative_wind_width",
+          "op": "math.multiply",
+          "name": "Left airflow edge",
+          "inputs": {
+            "b": -1
+          },
+          "editor": {
+            "x": 1200,
+            "y": 2850
+          }
         }
       ],
       "links": [
@@ -766,7 +844,7 @@
         },
         {
           "from": [
-            "running",
+            "running_here",
             "value"
           ],
           "to": [
@@ -786,7 +864,7 @@
         },
         {
           "from": [
-            "running",
+            "running_here",
             "value"
           ],
           "to": [
@@ -1292,6 +1370,126 @@
           "to": [
             "indicator_only",
             "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "fan_timelines",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "fan_timelines",
+            "value"
+          ],
+          "to": [
+            "in_timeline",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "timeline",
+            "value"
+          ],
+          "to": [
+            "in_timeline",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "running",
+            "value"
+          ],
+          "to": [
+            "running_here",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "in_timeline",
+            "value"
+          ],
+          "to": [
+            "running_here",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "fan_timelines",
+            "value"
+          ],
+          "to": [
+            "particle_timeline",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "air_particle",
+            "entity"
+          ],
+          "to": [
+            "particle_timeline",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "indicator_only",
+            "exec"
+          ],
+          "to": [
+            "particle_timeline",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "wind_width",
+            "value"
+          ],
+          "to": [
+            "half_wind_width",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "half_wind_width",
+            "value"
+          ],
+          "to": [
+            "negative_wind_width",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "half_wind_width",
+            "value"
+          ],
+          "to": [
+            "spread",
+            "max"
+          ]
+        },
+        {
+          "from": [
+            "negative_wind_width",
+            "value"
+          ],
+          "to": [
+            "spread",
+            "min"
           ]
         }
       ],
