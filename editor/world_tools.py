@@ -43,8 +43,11 @@ def object_layer(record):
 
 def resize_object(record,width,height):
     x,y,w,h=base_bounds(record)
-    if record['type'] in ('block','color_block','collision','tunnel','collapse'):
+    if record['type'] in ('block','color_block','collision','tunnel','collapse','particles'):
         record.update(width=width,height=height);record.pop('scale_x',None);record.pop('scale_y',None)
+    elif record.get('entity_class') in ('Effector','CameraTrigger'):
+        record.setdefault('settings',{}).update(width=width,height=height)
+        record.pop('scale_x',None);record.pop('scale_y',None)
     else:record.update(scale_x=width/(w or 1),scale_y=height/(h or 1))
 
 
@@ -132,13 +135,19 @@ class SpatialTools:
         if event.button!=1:return False
         from editor.visibility import visible
         pane,timeline=editor.pane_at(event.pos)
+        if self.mode=='marquee':
+            shift=bool(pg.key.get_mods()&pg.KMOD_SHIFT)
+            originals=set(editor.selection) if shift else set()
+            if not shift:self.select(None)
+            self.drag=('marquee',(wx,wy),(wx,wy),originals,timeline)
+            return True
         record=editor.selected_object()
         if record and not visible(record,timeline,level):record=None
         if record and record['type']=='wire':
             for index,p in enumerate(record.get('route',[])):
                 if math.dist(editor.world_screen(*p),event.pos)<8:
                     editor.project.checkpoint_level();self.drag=('wire_point',self.route_record(record),index);return True
-        if record and record['type'] not in ('wire','particles') and not points(record) and len(editor.selection)<=1:
+        if record and record['type']!='wire' and not points(record) and len(editor.selection)<=1:
             for side,x,y in resize_handles(record):
                 if math.dist(editor.world_screen(x,y),event.pos)<7:
                     editor.project.checkpoint();self.drag=('resize',record,copy.deepcopy(record),side,bounds(record));return True
@@ -313,6 +322,11 @@ class SpatialTools:
         if editor.playing:return False
         if event.type==pg.KEYDOWN:
             if event.key==pg.K_ESCAPE:self.place_entry=None;self.mode='select'
+            if event.key==pg.K_b and not event.mod&(pg.KMOD_CTRL|pg.KMOD_ALT):
+                self.mode='marquee';editor.focus='world'
+                editor.status='Box select: drag a rectangle. Shift adds to selection. Escape returns to Select.'
+                if editor.ui:editor.ui.build_toolbar()
+                return True
             if event.key==pg.K_c and event.mod&pg.KMOD_CTRL and getattr(editor,'focus','world')=='world' and editor.project.level:
                 editor.clipboard=copy.deepcopy([r for r in editor.project.level['objects'] if r['id'] in (editor.selection or {editor.object_id})]);return True
             if event.key==pg.K_v and event.mod&pg.KMOD_CTRL and getattr(editor,'focus','world')=='world':self.paste();return True
@@ -359,7 +373,7 @@ class SpatialTools:
                 if math.dist(editor.world_screen(*checkpoint),event.pos)<12:
                     editor.project.checkpoint();self.drag=('checkpoint',);editor.object_id=None;editor.selected=None;return True
                 if self.mode=="wire":
-                    hit=next((record for record in reversed(editor.project.level["objects"]) if (record["type"] in ("plate","door","piston","particles") or record.get('entity_class')=='Fan') and editor.preview_timeline in record.get('timelines',['lab','moss']) and bounds(record)[0]-1<=wx<=bounds(record)[0]+bounds(record)[2]+1 and bounds(record)[1]-1<=wy<=bounds(record)[1]+bounds(record)[3]+1),None)
+                    hit=next((record for record in reversed(editor.project.level["objects"]) if (record["type"] in ("plate","door","piston","particles") or record.get('entity_class') in ('Fan','Effector')) and editor.preview_timeline in record.get('timelines',['lab','moss']) and bounds(record)[0]-1<=wx<=bounds(record)[0]+bounds(record)[2]+1 and bounds(record)[1]-1<=wy<=bounds(record)[1]+bounds(record)[3]+1),None)
                     if hit and hit["type"]=="plate":self.wire_start=hit;editor.status="Select the destination door, piston or fan"
                     elif hit and self.wire_start:self.connect(self.wire_start,hit);self.wire_start=None
                     return True

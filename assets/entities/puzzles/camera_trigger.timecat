@@ -1,0 +1,175 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "CameraTrigger",
+  "official": true,
+  "public": {
+    "name": "Camera trigger",
+    "properties": {
+      "width": {
+        "type": "number",
+        "default": 25
+      },
+      "height": {
+        "type": "number",
+        "default": 20
+      },
+      "zoom": {
+        "type": "number",
+        "default": 1.5
+      },
+      "transition_seconds": {
+        "type": "number",
+        "default": 0.6
+      },
+      "restore_on_exit": {
+        "type": "boolean",
+        "default": true
+      },
+      "priority": {
+        "type": "number",
+        "default": 0
+      },
+      "offset_x": {
+        "type": "number",
+        "default": 0
+      },
+      "offset_y": {
+        "type": "number",
+        "default": 0
+      },
+      "timelines": {
+        "type": "array",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 25
+      },
+      {
+        "name": "height",
+        "default": 20
+      },
+      {
+        "name": "zoom",
+        "default": 1.5
+      },
+      {
+        "name": "transition_seconds",
+        "default": 0.6
+      },
+      {
+        "name": "restore_on_exit",
+        "default": true
+      },
+      {
+        "name": "priority",
+        "default": 0
+      },
+      {
+        "name": "offset_x",
+        "default": 0
+      },
+      {
+        "name": "offset_y",
+        "default": 0
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      1
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "enabled": true,
+      "zoom": {
+        "parameter": "zoom"
+      },
+      "transition_seconds": {
+        "parameter": "transition_seconds"
+      },
+      "restore_on_exit": {
+        "parameter": "restore_on_exit"
+      },
+      "priority": {
+        "parameter": "priority"
+      },
+      "offset_x": {
+        "parameter": "offset_x"
+      },
+      "offset_y": {
+        "parameter": "offset_y"
+      },
+      "timelines": {
+        "parameter": "timelines"
+      }
+    },
+    "flags": {
+      "solid": false,
+      "camera_trigger": true
+    }
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "tick",
+          "op": "event.update",
+          "name": "Camera region (handled by camera system)",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "links": []
+    },
+    "draw": {
+      "nodes": [],
+      "links": []
+    }
+  }
+}

@@ -29,9 +29,9 @@
         "id": "deep_lab_2_ceiling",
         "type": "block",
         "x": 2151,
-        "y": -28,
+        "y": -17.0,
         "width": 176.0,
-        "height": 36,
+        "height": 25.0,
         "source": null
       },
       {
@@ -62,13 +62,13 @@
         "id": "actor_0e0500adfd9e45bca479d9e2e9f187bc",
         "type": "actor",
         "x": 2169.0,
-        "y": -39.0,
+        "y": -35.0,
         "entity_class": "Fan",
         "settings": {
           "initially_on": true,
-          "wind_power": 120,
-          "wind_distance": 40,
-          "wind_width": 10,
+          "wind_power": 600,
+          "wind_distance": 120,
+          "wind_width": 30,
           "direction": 0,
           "timelines": [
             "lab",
@@ -80,7 +80,7 @@
         ],
         "rotation": 270,
         "scale_x": 1.0,
-        "scale_y": 1.6666666666666667,
+        "scale_y": 2.6666666666666665,
         "source": null
       },
       {
@@ -89,7 +89,7 @@
         "x": 2151.0,
         "y": -44.0,
         "width": 25.0,
-        "height": 16.0,
+        "height": 27.0,
         "material": "slab",
         "timelines": [
           "lab",
@@ -117,7 +117,7 @@
         "x": 2203.0,
         "y": -145.0,
         "width": 4.0,
-        "height": 117.0,
+        "height": 128.0,
         "material": "slab",
         "timelines": [
           "lab"
@@ -130,7 +130,7 @@
         "x": 2231.0,
         "y": -145.0,
         "width": 4.0,
-        "height": 117.0,
+        "height": 128.0,
         "material": "slab",
         "timelines": [
           "moss"
@@ -143,7 +143,7 @@
         "x": 2259.0,
         "y": -144.0,
         "width": 4.0,
-        "height": 116.0,
+        "height": 127.0,
         "material": "slab",
         "timelines": [
           "lab"
@@ -154,7 +154,7 @@
         "id": "actor_c6ff942c29",
         "type": "actor",
         "x": 2169.0,
-        "y": -39.0,
+        "y": -35.0,
         "entity_class": "Fan",
         "settings": {
           "initially_on": false,
@@ -172,7 +172,7 @@
         ],
         "rotation": 270,
         "scale_x": 1.0,
-        "scale_y": 1.6666666666666667,
+        "scale_y": 2.6666666666666665,
         "source": null
       },
       {
@@ -198,6 +198,65 @@
         "scale_x": 1.1,
         "scale_y": 1.0,
         "source": null
+      },
+      {
+        "id": "particles_69f172ddd8c044618610e3f99526d29b",
+        "type": "particles",
+        "x": 2235.0,
+        "y": -143.0,
+        "width": 46.0,
+        "height": 72.0,
+        "rate": 20,
+        "burst": 0,
+        "max_particles": 150,
+        "particle_class": "Particle",
+        "particle_settings": {
+          "velocity_x": [
+            -1,
+            1
+          ],
+          "velocity_y": [
+            16,
+            20
+          ],
+          "lifetime": [
+            6,
+            3
+          ],
+          "color": [
+            109,
+            23,
+            23
+          ],
+          "opacity": 0.5
+        },
+        "timelines": [
+          "moss"
+        ]
+      },
+      {
+        "id": "actor_5e43fa336fae4d04af81ac6e5826cc86",
+        "type": "actor",
+        "x": 2235.0,
+        "y": -136.0,
+        "entity_class": "Effector",
+        "settings": {
+          "width": 47.0,
+          "height": 112.0,
+          "force_x": 0,
+          "force_y": 40,
+          "initially_on": true,
+          "affect_player": true,
+          "affect_boxes": false,
+          "affect_particles": true,
+          "timelines": [
+            "lab",
+            "moss"
+          ]
+        },
+        "timelines": [
+          "moss"
+        ]
       }
     ],
     "visuals": {
@@ -364,6 +423,28 @@
         "editor": {
           "x": 0,
           "y": 450
+        }
+      },
+      {
+        "id": "particles_69f172ddd8c044618610e3f99526d29b",
+        "op": "entity.instance",
+        "entity": "particles_69f172ddd8c044618610e3f99526d29b",
+        "definition": "particles",
+        "sockets": {},
+        "editor": {
+          "x": 240,
+          "y": 300
+        }
+      },
+      {
+        "id": "actor_5e43fa336fae4d04af81ac6e5826cc86",
+        "op": "entity.instance",
+        "entity": "actor_5e43fa336fae4d04af81ac6e5826cc86",
+        "definition": "Effector",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 300
         }
       }
     ],

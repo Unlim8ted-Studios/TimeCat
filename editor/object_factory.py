@@ -25,7 +25,7 @@ def make_object(entry,x,y,timeline,level):
     if kind=='rat':record['sleeping']=True
     if kind=='collapse':record.update(width=5,height=8,trigger_x=x+12)
     if kind=='tunnel':record.update(width=40,height=8,roughness=1,seed=17)
-    if kind=='particles':record.update(rate=6,burst=0,max_particles=150,particle_class='Particle',particle_settings={'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
+    if kind=='particles':record.update(width=5,height=5,rate=6,burst=0,max_particles=150,particle_class='Particle',particle_settings={'velocity_x':[-1,1],'velocity_y':[1,4],'lifetime':[1,3],'color':[160,190,160],'opacity':.5})
     if kind=='actor':record.update(entity_class=entry.get('entity_class',entry.get('class')),settings={k:copy.deepcopy(v) for k,v in entry.get('defaults',{}).items() if v is not None})
     if kind not in ('box','wire'):record['timelines']=[timeline]
     return record

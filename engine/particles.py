@@ -88,7 +88,7 @@ class ParticleSystem:
         if callable(value):
             return value(game)
         if (
-            isinstance(value, tuple)
+            isinstance(value, (tuple,list))
             and len(value) == 2
             and all(isinstance(item, (int, float)) for item in value)
         ):
@@ -105,7 +105,9 @@ class ParticleSystem:
             }
             if self.on_impact is not None:
                 settings["on_impact"] = self.on_impact
-            self.add(self.particle_type(x, y, **settings))
+            particle=self.particle_type(x,y,**settings)
+            if hasattr(self,'timelines'):particle.editor_timelines=self.timelines
+            self.add(particle)
 
     def update(self, game, delta_time):
         delta_time = max(0, delta_time)
@@ -145,3 +147,15 @@ class ParticleSystem:
             if (canvas.x-padding<=particle.x<=canvas.x+canvas.world_width+padding
                     and canvas.y-padding<=particle.y<=canvas.y+canvas.world_height+padding):
                 yield particle
+
+
+def emitter_position(record):
+    """Sample the authored emitter rectangle; legacy emitters remain points."""
+    def sample(game):
+        x=record['x'];y=record['y']
+        width=record.get('width',0)*record.get('scale_x',1)
+        height=record.get('height',0)*record.get('scale_y',1)
+        px=random.uniform(-width/2,width/2);py=random.uniform(-height/2,height/2)
+        angle=math.radians(record.get('rotation',0));c=math.cos(angle);s=math.sin(angle)
+        return x+width/2+px*c-py*s,y+height/2+px*s+py*c
+    return sample

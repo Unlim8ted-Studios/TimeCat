@@ -175,7 +175,7 @@ def validate_document(document):
             if not isinstance(item.get("settings", {}), dict):
                 raise ValueError("Actor settings must be an object.")
         if item["type"] == "particles":
-            from engine.particles import ParticleSystem
+            from engine.particles import ParticleSystem,emitter_position
             import engine.entities as entities
 
             name = item.get("particle_class", "Particle")
@@ -234,7 +234,7 @@ def validate_document(document):
             raise ValueError("Circuit references an unknown pressure plate.")
         if item["type"] == "wire" and (
             item.get("target") not in by_id
-            or (by_id[item["target"]]["type"] not in ("door", "piston", "particles") and by_id[item['target']].get('entity_class')!='Fan')
+            or (by_id[item["target"]]["type"] not in ("door", "piston", "particles") and by_id[item['target']].get('entity_class') not in ('Fan','Effector'))
         ):
             raise ValueError("Wire target must reference a door, piston, particle system or fan.")
     return document
@@ -356,14 +356,14 @@ def load_level(world, document, level_id):
                 )
             )
         elif kind == "particles":
-            from engine.particles import ParticleSystem
+            from engine.particles import ParticleSystem,emitter_position
             import engine.entities as entities
 
             particle_class = getattr(entities, data.get("particle_class", "Particle"))
             item = world.game.add(
                 ParticleSystem(
                     name=data["id"],
-                    position=(x, y),
+                    position=emitter_position(data),
                     rate=data.get("rate", 5),
                     burst=data.get("burst", 0),
                     duration=data.get("duration"),
@@ -427,7 +427,8 @@ def load_level(world, document, level_id):
                     )[0]
                 )
         if kind == "particles":
-            item.x, item.y, item.width, item.height = x, y, 1, 1
+            item.x, item.y, item.width, item.height = x, y, data.get("width",1), data.get("height",1)
+            item.timelines=tuple(timelines)
         elif "layer" in data:
             item.layer = data["layer"]
         if kind != "particles":

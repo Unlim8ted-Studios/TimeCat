@@ -1,0 +1,510 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "Effector",
+  "official": true,
+  "public": {
+    "name": "Force effector",
+    "properties": {
+      "width": {
+        "type": "number",
+        "default": 20
+      },
+      "height": {
+        "type": "number",
+        "default": 15
+      },
+      "force_x": {
+        "type": "number",
+        "default": 0
+      },
+      "force_y": {
+        "type": "number",
+        "default": 40
+      },
+      "initially_on": {
+        "type": "boolean",
+        "default": true
+      },
+      "affect_player": {
+        "type": "boolean",
+        "default": true
+      },
+      "affect_boxes": {
+        "type": "boolean",
+        "default": true
+      },
+      "affect_particles": {
+        "type": "boolean",
+        "default": true
+      },
+      "timelines": {
+        "type": "array",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    }
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 20
+      },
+      {
+        "name": "height",
+        "default": 15
+      },
+      {
+        "name": "force_x",
+        "default": 0
+      },
+      {
+        "name": "force_y",
+        "default": 40
+      },
+      {
+        "name": "initially_on",
+        "default": true
+      },
+      {
+        "name": "affect_player",
+        "default": true
+      },
+      {
+        "name": "affect_boxes",
+        "default": true
+      },
+      {
+        "name": "affect_particles",
+        "default": true
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      1
+    ],
+    "initial_state": {
+      "force_x": {
+        "parameter": "force_x"
+      },
+      "force_y": {
+        "parameter": "force_y"
+      },
+      "initially_on": {
+        "parameter": "initially_on"
+      },
+      "affect_player": {
+        "parameter": "affect_player"
+      },
+      "affect_boxes": {
+        "parameter": "affect_boxes"
+      },
+      "affect_particles": {
+        "parameter": "affect_particles"
+      },
+      "signal": false,
+      "world": {
+        "parameter": "world"
+      },
+      "timelines": {
+        "parameter": "timelines"
+      },
+      "enabled": true
+    },
+    "flags": {
+      "solid": false
+    }
+  },
+  "graphs": {
+    "update": {
+      "nodes": [
+        {
+          "id": "tick",
+          "op": "event.update",
+          "name": "Update",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Effector region",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 0
+          }
+        },
+        {
+          "id": "apply",
+          "op": "physics.force_field",
+          "name": "Apply custom force inside region",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 0
+          }
+        },
+        {
+          "id": "on",
+          "op": "control.if",
+          "name": "Effector is on",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 0
+          }
+        },
+        {
+          "id": "default",
+          "op": "entity.get",
+          "name": "Initially on",
+          "inputs": {
+            "property": "initially_on"
+          },
+          "editor": {
+            "x": 0,
+            "y": 150
+          }
+        },
+        {
+          "id": "signal",
+          "op": "entity.get",
+          "name": "Held input",
+          "inputs": {
+            "property": "signal"
+          },
+          "editor": {
+            "x": 300,
+            "y": 150
+          }
+        },
+        {
+          "id": "same",
+          "op": "logic.equal",
+          "name": "Input matches default",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 150
+          }
+        },
+        {
+          "id": "active",
+          "op": "logic.not",
+          "name": "Invert default while input held",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 150
+          }
+        },
+        {
+          "id": "force_x",
+          "op": "entity.get",
+          "name": "Force x",
+          "inputs": {
+            "property": "force_x"
+          },
+          "editor": {
+            "x": 0,
+            "y": 300
+          }
+        },
+        {
+          "id": "force_y",
+          "op": "entity.get",
+          "name": "Force y",
+          "inputs": {
+            "property": "force_y"
+          },
+          "editor": {
+            "x": 300,
+            "y": 300
+          }
+        },
+        {
+          "id": "affect_player",
+          "op": "entity.get",
+          "name": "Affect player",
+          "inputs": {
+            "property": "affect_player"
+          },
+          "editor": {
+            "x": 600,
+            "y": 300
+          }
+        },
+        {
+          "id": "affect_boxes",
+          "op": "entity.get",
+          "name": "Affect boxes",
+          "inputs": {
+            "property": "affect_boxes"
+          },
+          "editor": {
+            "x": 900,
+            "y": 300
+          }
+        },
+        {
+          "id": "affect_particles",
+          "op": "entity.get",
+          "name": "Affect particles",
+          "inputs": {
+            "property": "affect_particles"
+          },
+          "editor": {
+            "x": 0,
+            "y": 450
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "tick",
+            "exec"
+          ],
+          "to": [
+            "on",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "default",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "signal",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "default",
+            "value"
+          ],
+          "to": [
+            "same",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "signal",
+            "value"
+          ],
+          "to": [
+            "same",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "same",
+            "value"
+          ],
+          "to": [
+            "active",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "active",
+            "value"
+          ],
+          "to": [
+            "on",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "on",
+            "then"
+          ],
+          "to": [
+            "apply",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "tick",
+            "dt"
+          ],
+          "to": [
+            "apply",
+            "dt"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "force_x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "force_x",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "force_x"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "force_y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "force_y",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "force_y"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "affect_player",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "affect_player",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "affect_player"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "affect_boxes",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "affect_boxes",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "affect_boxes"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "affect_particles",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "affect_particles",
+            "value"
+          ],
+          "to": [
+            "apply",
+            "affect_particles"
+          ]
+        }
+      ]
+    },
+    "draw": {
+      "nodes": [],
+      "links": []
+    }
+  }
+}

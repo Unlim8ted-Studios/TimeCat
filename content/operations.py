@@ -14,6 +14,7 @@ def spec(category,inputs,outputs=None,defaults=None):
 REGISTRY={}
 REGISTRY['physics.integrate']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number','acceleration':'vector','angular_velocity':'number'},{'exec':'execution'},{'acceleration':[0,0],'angular_velocity':0})
 REGISTRY['animation.spring']=spec('Animation',{'exec':'execution','entity':'entity','value_property':'string','speed_property':'string','target':'number','stiffness':'number','damping':'number','dt':'number'},{'exec':'execution'},{'value_property':'value','speed_property':'speed','stiffness':35,'damping':7})
+REGISTRY['physics.force_field']=spec('Physics',{'exec':'execution','entity':'entity','force_x':'number','force_y':'number','dt':'number','affect_player':'boolean','affect_boxes':'boolean','affect_particles':'boolean'},{'exec':'execution','value':'number'},{'force_x':0,'force_y':40,'affect_player':True,'affect_boxes':True,'affect_particles':True})
 REGISTRY['physics.wind']=spec('Physics',{'exec':'execution','entity':'entity','direction':'number','power':'number','distance':'number','width':'number','dt':'number'},{'exec':'execution','value':'number'},{'direction':90,'power':120,'distance':40,'width':10})
 REGISTRY['draw.procedural_forest']=spec('Drawing',{'exec':'execution','seed':'number','camera_scale':'number','wind_speed':'number','storm':'number','collapse':'number','impact':'vector'},{'exec':'execution'},{'seed':612,'camera_scale':.01,'wind_speed':1,'storm':0,'collapse':0,'impact':[0,0]})
 REGISTRY['draw.painterly_house']=spec('Drawing',{'exec':'execution','entity':'entity','seed':'number','wall_color':'color','roof_color':'color'},{'exec':'execution','value':'boolean'},{'seed':53,'wall_color':[139,111,63],'roof_color':[43,66,55]})
@@ -151,6 +152,9 @@ def execute(ctx,key,op,args):
         speed=(speed+(get('target')-value)*get('stiffness')*dt)*math.exp(-get('damping')*dt)
         ctx.set_property(entity,speed_field,speed);ctx.set_property(entity,field,value+speed*dt)
         return
+    if op=='physics.force_field':
+        from engine.force_fields import apply
+        return apply(ctx.game,get('entity'),get('force_x',0),get('force_y',40),get('dt',ctx.dt),get('affect_player',True),get('affect_boxes',True),get('affect_particles',True))
     if op=='physics.wind':
         from engine.wind import apply_wind
         return apply_wind(ctx.game,get('entity'),get('direction'),get('power'),get('distance'),get('width'),get('dt'))

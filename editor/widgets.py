@@ -192,12 +192,23 @@ class Widgets:
         self.prompt('New event name','custom_event',self.choose_group)
 
     def refresh_inspector(self):
+        from editor.scroll_state import offset,restore
+        positions=getattr(self,'_inspector_positions',{})
+        previous_key=getattr(self,'_inspector_position_key',None)
+        if previous_key is not None:
+            for pane in ('properties','nodes'):
+                container=getattr(self,'_inspector_'+pane,None)
+                if container is not None:positions[(previous_key,pane)]=offset(container)
+        self._inspector_positions=positions
         self.flush_fields()
         editor=self.editor;gui=self.gui;pg=self.pg
         for item in self.inspector_widgets:item.kill()
         self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
         w,h=editor.screen.get_size();x=w-editor.inspector_width+12;width=editor.inspector_width-26
         record=editor.selected_object();node=editor.selected
+        position_key=(str(editor.project.path),editor.group,record['id'] if record else node['id'] if node else 'level')
+        self._inspector_position_key=position_key
+        self._inspector_properties=self._inspector_nodes=None
         level_target=editor.project.level if record is None and node is None else None
         self.level_target=level_target
         title=record["id"] if record else "Level settings" if editor.display_level else node["op"] if node else "Select an object or node"
@@ -229,6 +240,7 @@ class Widgets:
             values={**{key:node.get(key,default) for key,default in metadata.get(node['op'],{}).items()},**values}
         scroll=gui.elements.UIScrollingContainer(pg.Rect(x-4,editor.toolbar_bottom+110,width+8,max(80,h-editor.toolbar_bottom-178)),self.manager)
         self.inspector_widgets.append(scroll)
+        self._inspector_properties=scroll
         node_values=values if node and not record else node.get('inputs',{}) if node else {}
         if node and editor.nodes_visible:
             if record:
@@ -242,6 +254,12 @@ class Widgets:
         for key,value in inspector_fields(values):
             if key in ("id","type","op"):continue
             label=gui.elements.UILabel(pg.Rect(2,top,width-18,21),field_label(key),self.manager,container=scroll)
+            if 'color' in str(key).lower() and isinstance(value,(list,tuple)) and len(value) in (3,4) and all(isinstance(c,(int,float)) for c in value):
+                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'Choose color  #'+''.join(f'{max(0,min(255,round(c))):02X}' for c in value[:3]),self.manager,container=scroll)
+                self.field_actions[entry]=(key,value,record,None if node and editor.nodes_visible else node)
+                self.inspector_actions[entry]=lambda entry=entry:self.pick_color(entry)
+                self.inspector_widgets.extend((label,entry));top+=61
+                continue
             if key=='route' and record is not None and isinstance(value,list):
                 entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),f'Edit route: {len(value)} points',self.manager,container=scroll)
                 self.inspector_actions[entry]=lambda:self.edit_route()
@@ -267,6 +285,7 @@ class Widgets:
                     self.inspector_widgets.append(button)
                 top+=29
         scroll.set_scrollable_area_dimensions((width-14,max(top,80)))
+        restore(scroll,positions.get((position_key,'properties'),0))
         button=gui.elements.UIButton(pg.Rect(x,h-63,width,32),"Properties are edited above",self.manager);button.disable()
         self.inspector_widgets.append(button);self.full_properties=button
         if editor.nodes_visible:
@@ -277,6 +296,7 @@ class Widgets:
             self.inspector_widgets.append(title)
             fields=gui.elements.UIScrollingContainer(pg.Rect(area.right+5,area.y+35,node_width-10,max(35,area.h-40)),self.manager)
             self.inspector_widgets.append(fields);top=0
+            self._inspector_nodes=fields
             for key,value in inspector_fields(node_values):
                 label=gui.elements.UILabel(pg.Rect(1,top,node_width-32,21),node.get('socket_labels',{}).get(key,field_label(key)),self.manager,container=fields)
                 if key in ('timeline','exit_timeline') and value in ('lab','moss'):
@@ -311,6 +331,7 @@ class Widgets:
                     item=gui.elements.UIButton(pg.Rect(1,top,node_width-32,28),label,self.manager,container=fields)
                     self.inspector_widgets.append(item);self.node_detail_actions[item]=action;top+=33
             fields.set_scrollable_area_dimensions((node_width-32,max(35,top)))
+            restore(fields,positions.get((position_key,'nodes'),0))
 
     def edit_switch_cases(self,node):
         def apply(text):
@@ -369,6 +390,14 @@ class Widgets:
             camera.x=x+w/2-camera.visible_width/2;camera.y=y+h/2-camera.visible_height/2
             self.editor.camera=(camera.x,camera.y,camera.zoom)
         self.editor.status='Drag route points. Double-click a segment to add a point. Right-click an interior point to remove it.'
+
+    def pick_color(self,entry):
+        self.flush_fields()
+        value=self.field_actions[entry][1]
+        color=self.pg.Color(*[max(0,min(255,round(c))) for c in value])
+        self.close();self.color_target=entry
+        rect=self.pg.Rect(0,0,420,400);rect.center=self.editor.screen.get_rect().center
+        self.modal=self.gui.windows.UIColourPickerDialog(rect,self.manager,initial_colour=color,window_title='Particle / artwork color')
 
     def flush_fields(self,strict=False):
         """Read widget text before queued GUI events or selection changes lose it."""
@@ -442,7 +471,7 @@ class Widgets:
             'Make instance unique':self.make_unique}
         tools=[('World map',self.show_map,86),('Edit section',self.show_section,89),
                ('+ Chamber',editor.new_level,88),('Fit',self.fit,39),
-               ('Select',lambda:self.tool('select'),55),('+ Add objects',lambda:self.palette('objects'),103),
+               ('Select',lambda:self.tool('select'),55),('Box select B',lambda:self.tool('marquee'),91),('+ Add objects',lambda:self.palette('objects'),103),
                ('Edit terrain',lambda:self.tool('terrain'),88),
                ('Game view: '+('on' if editor.game_view else 'off'),self.toggle_game_view,112),
                ('Connect circuit',lambda:self.tool('wire'),110),
@@ -455,6 +484,7 @@ class Widgets:
             item=button(label,action,x,y,width)
             active=(label=='World map' and editor.spatial.map or label=='Edit section' and not editor.spatial.map
                     or label=='Select' and editor.spatial.mode=='select'
+                    or label=='Box select B' and editor.spatial.mode=='marquee'
                     or label=='Edit terrain' and editor.spatial.mode=='terrain'
                     or label=='Connect circuit' and editor.spatial.mode=='wire')
             if active:item.select()
@@ -703,6 +733,12 @@ class Widgets:
 
     def process(self,event):
         gui=self.gui
+        if event.type==gui.UI_COLOUR_PICKER_COLOUR_PICKED and event.ui_element is self.modal:
+            from types import SimpleNamespace
+            entry=self.color_target;original=self.field_actions[entry][1]
+            color=list(event.colour)[:len(original)]
+            self.apply_field(SimpleNamespace(ui_element=entry,text=json.dumps(color)))
+            self.close();self.refresh_inspector();return True
         if event.type==self.pg.MOUSEWHEEL:
             position=getattr(event,'pos',self.pg.mouse.get_pos())
             lists=([getattr(self,'palette_list',None)] if self.modal is not None else
@@ -897,6 +933,8 @@ class Widgets:
         if event.type in (self.pg.KEYDOWN,self.pg.TEXTINPUT) and any(getattr(entry,"is_focused",False) for entry in [*self.field_actions,getattr(self,"entity_search",None),getattr(self,"object_search",None),getattr(self,"snap_entry",None)]):
             if event.type==self.pg.TEXTINPUT or (event.key not in (self.pg.K_F5,self.pg.K_F6,self.pg.K_ESCAPE) and not(event.mod&self.pg.KMOD_CTRL and event.key==self.pg.K_s)):return True
         if event.type in (self.pg.MOUSEBUTTONDOWN,self.pg.MOUSEBUTTONUP,self.pg.MOUSEMOTION) and event.pos[1]<self.editor.toolbar_bottom+5:return True
+        if event.type in (self.pg.MOUSEBUTTONDOWN,self.pg.MOUSEBUTTONUP,self.pg.MOUSEMOTION):
+            if self.editor.spatial.drag or self.editor.regions()[0].collidepoint(event.pos):return False
         return bool(consumed)
 
     def update(self,elapsed):

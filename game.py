@@ -209,7 +209,12 @@ class Game(UI):
         if self.dungeon is not None and not self.controls_locked:
             self.dungeon.puzzles.sync_boxes()
             self.dungeon.puzzles.refresh()
+        previous_camera_offset=getattr(self.camera,'_region_applied_offset',(0,0))
+        self.camera.x-=previous_camera_offset[0];self.camera.y-=previous_camera_offset[1]
+        self.camera._region_applied_offset=(0,0)
         self.camera.update(self, delta_time)
+        from engine.camera_triggers import update as update_camera_regions
+        update_camera_regions(self,delta_time)
         from levels import current_level
         handler = current_level(self)
         if hasattr(handler, "update_effects"):

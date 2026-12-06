@@ -259,6 +259,8 @@ class Camera:
         self.y = -8
         self.shake_time = 0
         self.node_locked=False
+        self._region_state=None
+        self._region_applied_offset=(0,0)
         self.node_follow=None
 
     def update(self, game, delta_time):

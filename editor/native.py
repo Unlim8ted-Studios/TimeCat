@@ -818,25 +818,26 @@ class Editor:
         else:
             self.game.camera.viewport_width=max(30,world.w//6)
             self.game.camera.viewport_height=max(18,world.h//6)
+        if not self.playing:
+            self.apply_preview_timeline(timeline)
+            from editor.preview_effects import advance
+            now=pg.time.get_ticks();clock=getattr(self,'_effects_preview_clock',{})
+            tick=clock.get((id(self.game),timeline),now-100)
+            advance(self.game,min(.25,max(0,(now-tick)/1000)),timeline)
+            self._effects_preview_clock={(id(self.game),timeline):now,**{key:value for key,value in clock.items() if key[0]==id(self.game) and key[1]!=timeline}}
         if self.game_view or self.playing:
             # HTML refreshes the live engine preview at 180 ms intervals. Keep
             # expensive scene lighting out of ordinary UI-only redraws here too.
             key=(id(self.game),timeline,self.game.camera.x,self.game.camera.y,self.game.camera.zoom,self.game.camera.viewport_width,self.game.camera.viewport_height)
             cache=getattr(self,'_game_images',{})
             previous=cache.get(timeline);now=pg.time.get_ticks()
-            if not self.playing and previous and previous[0]==key and now-previous[1]<180:
+            if not self.playing and previous and previous[0]==key and now-previous[1]<(33 if self.game.particle_systems else 180):
                 image=previous[2]
             else:
                 elapsed=self.game.elapsed_time
                 if not self.playing:self.game.elapsed_time=now/1000
                 try:
                     self.apply_preview_timeline(timeline)
-                    if not self.playing:
-                        from editor.preview_effects import advance
-                        clock=getattr(self,'_effects_preview_clock',{})
-                        previous_tick=clock.get((id(self.game),timeline),now-100)
-                        advance(self.game,min(.25,max(0,(now-previous_tick)/1000)),timeline)
-                        self._effects_preview_clock={(id(self.game),timeline):now,**{key:value for key,value in clock.items() if key[0]==id(self.game) and key[1]!=timeline}}
                     canvas,hint=self.renderer.frame(self.game,size=world.size);image=self.renderer.pixel_surface(canvas)
                 finally:
                     if not self.playing:self.game.elapsed_time=elapsed
@@ -867,6 +868,9 @@ class Editor:
                 draw_scene(self,world)
                 cache[timeline]=(key,self.screen.subsurface(world).copy());self._scene_images=cache
             else:self.screen.blit(cached[1],world)
+        if not self.game_view and not self.playing:
+            from editor.preview_effects import draw_particles
+            draw_particles(self,timeline)
         if not self.playing and self.display_level:
             for record in self.display_level["objects"]:
                 from editor.visibility import visible
@@ -1033,7 +1037,7 @@ class Editor:
              id(getattr(ui,'entity_search',None)),getattr(ui,'inspector_stamp',None),
              id(getattr(ui,'modal',None)),getattr(getattr(ui,'docs',None),'closed',True))
         selected_record=self.selected_object()
-        animated=self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing) or (selected_record is not None and selected_record.get('entity_class')=='Fan')
+        animated=self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing) or (selected_record is not None and (selected_record.get('entity_class') in ('Fan','Effector') or selected_record.get('type')=='particles'))
         if animated or events or key!=getattr(self,'_frame_key',None) or now<getattr(self,'_input_animation_until',0) or now-getattr(self,'_last_paint',0)>=250:
             self.draw();self._frame_key=key;self._last_paint=now
 

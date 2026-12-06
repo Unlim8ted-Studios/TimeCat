@@ -4,7 +4,9 @@ PRESERVE={'route','timeline','timelines','active_timelines','editor_timelines','
 
 def fields(values):
     def walk(value,path):
-        if isinstance(value,dict) and value:
+        if 'color' in str(path[-1]).lower() and isinstance(value,(list,tuple)) and len(value) in (3,4) and all(isinstance(channel,(int,float)) for channel in value):
+            yield (path[0] if len(path)==1 else path),value
+        elif isinstance(value,dict) and value:
             for key,item in value.items():yield from walk(item,path+(key,))
         elif isinstance(value,(list,tuple)) and value and not (len(path)==1 and path[0] in PRESERVE):
             for index,item in enumerate(value):yield from walk(item,path+(index,))
@@ -13,7 +15,9 @@ def fields(values):
 
 
 def label(path):
-    return ' / '.join(str(part+1) if isinstance(part,int) else part.replace('_',' ').capitalize() for part in (path if isinstance(path,tuple) else (path,)))
+    parts=path if isinstance(path,tuple) else (path,)
+    ranges={'velocity_x','velocity_y','lifetime','gravity','rotation_speed','opacity','size'}
+    return ' / '.join(('Minimum' if part==0 else 'Maximum') if isinstance(part,int) and index and parts[index-1] in ranges and part in (0,1) else str(part+1) if isinstance(part,int) else part.replace('_',' ').capitalize() for index,part in enumerate(parts))
 
 
 def assign(mapping,path,value):
