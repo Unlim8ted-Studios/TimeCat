@@ -102,6 +102,45 @@ class SceneAudio:
         self.channel = None
         self.channels = []
         self.cache = {}
+        self.playing = {}
+        self.pending = set()
+        self.generation = 0
+        self.environment_muffled = False
+        import weakref
+        if game is not None:
+            if not hasattr(game,'_audio_instances'):game._audio_instances=weakref.WeakSet()
+            game._audio_instances.add(self)
+
+    def muffle_environment(self):
+        """Replace outside weather with a quiet low-pass version underground."""
+        self.environment_muffled=True
+        pygame=sys.modules.get('pygame')
+        if pygame is None or not pygame.mixer.get_init():return
+        generation=self.generation
+        for name,(channel,sound,loops,volume) in list(self.playing.items()):
+            if name not in ('raining.mp3','storm-thunder.mp3','thunder.mp3'):continue
+            channel.set_volume(.18)
+            def filter_sound(channel=channel,sound=sound,loops=loops,volume=volume):
+                try:
+                    import numpy as np
+                    rate,fmt,channels=pygame.mixer.get_init()
+                    if fmt!=-16:return
+                    samples=np.frombuffer(sound.get_raw(),dtype=np.int16).reshape(-1,channels)
+                    window=max(1,int(rate/700))
+                    sums=np.vstack((np.zeros((1,channels)),np.cumsum(samples,axis=0,dtype=np.float64)))
+                    filtered=(sums[window:]-sums[:-window])/window
+                    muffled=pygame.mixer.Sound(buffer=np.ascontiguousarray(filtered,dtype=np.int16).tobytes())
+                    if generation==self.generation and channel.get_busy():
+                        channel.play(muffled,loops=loops,fade_ms=250);channel.set_volume(volume*.3)
+                except (ImportError,ValueError,pygame.error):pass
+            import threading
+            threading.Thread(target=filter_sound,name='timecat-weather-muffle',daemon=True).start()
+
+    def fade_environment(self,milliseconds=3000):
+        self.generation+=1
+        for name,(channel,*_) in self.playing.items():
+            if name in ('raining.mp3','storm-thunder.mp3','thunder.mp3','earth-crumble.wav','rocks-falling.mp3'):
+                channel.fadeout(milliseconds)
 
     def play(self, name, loops=0, volume=1, pitch=1):
         if name in ('opening_theme','ending_theme','chase_pulse'):return
@@ -123,6 +162,27 @@ class SceneAudio:
                 warmed=self._prewarmed.get((str(ROOT),name))
                 if warmed is not None:self.cache[key]=warmed
             if key not in self.cache:
+                # A direct level start can beat title-screen prewarming. Never
+                # decode a long environmental recording on the simulation thread.
+                if pitch == 1 and name in ('raining.mp3','storm-thunder.mp3','thunder.mp3','earth-crumble.wav','rocks-falling.mp3'):
+                    if key in self.pending:return
+                    self.pending.add(key)
+                    generation=self.generation
+                    def load_environment():
+                        try:
+                            from compiler.audio import official_audio
+                            from content.assets import audio_path
+                            data=official_audio(name)
+                            sound=pygame.mixer.Sound(file=io.BytesIO(data)) if data is not None else pygame.mixer.Sound(str(audio_path(name)))
+                            self.cache[key]=sound
+                            if generation==self.generation:
+                                self.play(name,loops,volume,pitch)
+                                if self.environment_muffled:self.muffle_environment()
+                        except (pygame.error,OSError):pass
+                        finally:self.pending.discard(key)
+                    import threading
+                    threading.Thread(target=load_environment,name='timecat-environment-audio',daemon=True).start()
+                    return
                 from compiler.audio import official_audio
                 data=official_audio(name)
                 from content.assets import audio_path
@@ -142,10 +202,12 @@ class SceneAudio:
             self.channel = self.cache[key].play(loops=loops)
             if self.channel is not None:
                 self.channels.append(self.channel)
+                self.playing[name]=(self.channel,self.cache[key],loops,volume)
         except pygame.error:
             pass
 
     def stop(self):
+        self.generation += 1
         for channel in self.channels:
             channel.stop()
         self.channels = []

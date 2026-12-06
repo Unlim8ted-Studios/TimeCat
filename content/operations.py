@@ -124,6 +124,7 @@ REGISTRY['timeline.marker_time']=spec('Animation',{'timeline':'string','marker':
 REGISTRY['dialogue.show']=spec('Dialogue',{'exec':'execution','speaker':'string','text':'string'},{'exec':'execution'})
 REGISTRY['dialogue.completed']=spec('Dialogue',{}, {'value':'boolean'})
 REGISTRY['dialogue.hide']=spec('Dialogue',{'exec':'execution'},{'exec':'execution'})
+REGISTRY['draw.ballistic_tiles']=spec('Drawing',{'exec':'execution','tiles':'array','age':'number'},{'exec':'execution'})
 REGISTRY['audio.music']=spec('Audio',{'exec':'execution','name':'string','volume':'number'},{'exec':'execution'},{'volume':.5})
 REGISTRY['audio.stop_music']=spec('Audio',{'exec':'execution'},{'exec':'execution'})
 REGISTRY['effects.clear']=spec('Effects',{'exec':'execution'},{'exec':'execution'})
@@ -133,7 +134,7 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 
 def execute(ctx,key,op,args):
     get=lambda name,default=None:args.get(name,default)
-    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
+    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.ballistic_tiles','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
     if op=='physics.integrate':
         entity=get('entity');dt=max(0,get('dt',0));ax,ay=get('acceleration',[0,0])
         vx,vy=entity.velocity_x,entity.velocity_y;squared=dt*dt
@@ -469,6 +470,9 @@ def execute(ctx,key,op,args):
         ctx.scene.dialogue=Dialogue([(get('speaker',''),get('text',''))]);ctx.scene.popup=True;return
     if op=='dialogue.hide':ctx.scene.dialogue=None;ctx.scene.popup=False;return
     if op=='dialogue.completed':return getattr(ctx.scene,'dialogue',None) is None
+    if op=='draw.ballistic_tiles':
+        if ctx.canvas is not None:ctx.canvas.ballistic_tiles(get('tiles',[]),get('age',0))
+        return
     if op=='audio.music':
         if not getattr(ctx.game,'_timecat_preview_seeking',False):ctx.audio.music(get('name',''),get('volume',.5))
         return

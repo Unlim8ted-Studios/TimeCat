@@ -21,6 +21,7 @@ class Game(UI):
         from engine.softlock import SoftlockWatch
 
         self.recovery = None
+        if hasattr(self,"soundtrack"):self.soundtrack.audio.stop();del self.soundtrack
         self.node_globals = {}
         self.node_input_locked=False
         self.node_released_keys=set()
@@ -223,6 +224,10 @@ class Game(UI):
                     entity.timecat_event("death", self)
         self.entities = [entity for entity in self.entities if not entity.dead]
         self.softlock_watch.update(self, delta_time)
+        if not hasattr(self,"soundtrack"):
+            from engine.soundtrack import Soundtrack
+            self.soundtrack=Soundtrack(self)
+        self.soundtrack.update()
         if getattr(self,"preferences",{}).get("reduced_motion"):self.camera.shake_time=0
         if hasattr(self,"save_slot"):
             from UI.title_screen import autosave_checkpoint

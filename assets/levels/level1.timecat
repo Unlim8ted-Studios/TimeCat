@@ -5550,6 +5550,16 @@
                   "side",
                   "y"
                 ]
+              },
+              "attach_scenery": {
+                "parameters": [
+                  "game"
+                ]
+              },
+              "open_sinkhole": {
+                "parameters": [
+                  "game"
+                ]
               }
             }
           },
@@ -6687,6 +6697,42 @@
                     "web_y": 1136,
                     "native_layout": true,
                     "web_layout": true
+                  }
+                },
+                {
+                  "id": "inward_side",
+                  "op": "math.subtract",
+                  "name": "Distance from collapse center",
+                  "inputs": {
+                    "b": 3
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 3000
+                  }
+                },
+                {
+                  "id": "inward_spin",
+                  "op": "math.multiply",
+                  "name": "Fold soil inward",
+                  "inputs": {
+                    "b": 0.48
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 3008
+                  }
+                },
+                {
+                  "id": "set_inward_spin",
+                  "op": "entity.set",
+                  "name": "Trees fold into the sinkhole",
+                  "inputs": {
+                    "property": "spin"
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 3016
                   }
                 }
               ],
@@ -7869,6 +7915,56 @@
                   "to": [
                     "particle_options",
                     "particle_settings"
+                  ]
+                },
+                {
+                  "from": [
+                    "slabs",
+                    "index"
+                  ],
+                  "to": [
+                    "inward_side",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "inward_side",
+                    "value"
+                  ],
+                  "to": [
+                    "inward_spin",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "inward_spin",
+                    "value"
+                  ],
+                  "to": [
+                    "set_inward_spin",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "create_slab",
+                    "value"
+                  ],
+                  "to": [
+                    "set_inward_spin",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "crumbled_slab",
+                    "exec"
+                  ],
+                  "to": [
+                    "set_inward_spin",
+                    "exec"
                   ]
                 }
               ],
@@ -10100,9 +10196,11 @@
                 },
                 {
                   "id": "terrain_snapshot",
-                  "op": "collection.copy",
+                  "op": "collection.slice",
                   "name": "Terrain snapshot",
-                  "inputs": {},
+                  "inputs": {
+                    "start": 0
+                  },
                   "editor": {
                     "x": 600,
                     "y": 690,
@@ -16923,7 +17021,8 @@
                   ]
                 }
               ],
-              "variables": {}
+              "variables": {},
+              "pure": true
             },
             "draw": {
               "nodes": [
@@ -99615,12 +99714,9 @@
           },
           {
             "id": "opening_music",
-            "op": "audio.music",
-            "name": "Opening music",
-            "inputs": {
-              "name": "BeachDanceIntro-full-mysterious.wav",
-              "volume": 0.35
-            },
+            "op": "control.sequence",
+            "name": "Continue scene soundtrack",
+            "inputs": {},
             "editor": {
               "x": 300,
               "y": 1488,

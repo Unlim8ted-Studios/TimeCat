@@ -185,9 +185,22 @@ class Canvas(VectorCommands):
                     left, screen_y, right - left + 1, 1, color, alpha
                 )
 
+    def ballistic_tiles(self, tiles, age):
+        """Draw delayed falling rectangular fragments with viewport culling."""
+        right=self.x+self.world_width;top=self.y+self.world_height
+        for x,y,width,height,delay,drift,gravity,color in tiles:
+            elapsed=max(0,age-delay)
+            x+=drift*elapsed;y-=gravity*elapsed*elapsed
+            if x+width<self.x or x>right or y<self.y or y-height>top:continue
+            self.rectangle(x,y-height,width,height,color)
+
     def tint(self, color, amount):
+        # Grid artwork repeats colors heavily. Blend each distinct color once
+        # rather than allocating a channel generator for every screen pixel.
+        palette = {pixel: mix(pixel, color, amount) for pixel in
+                   {tuple(pixel) for row in self.pixels for pixel in row}}
         self.pixels = [
-            [mix(pixel, color, amount) for pixel in row] for row in self.pixels
+            [palette[tuple(pixel)] for pixel in row] for row in self.pixels
         ]
 
     def distort_rows(self, time, strength=1):
