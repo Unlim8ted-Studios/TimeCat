@@ -31,5 +31,10 @@ def draw(editor,record):
     pg.draw.lines(editor.screen,'#80d6f0',True,corners,2)
     for side,px,py in handles(rect):
         sx,sy=editor.world_screen(px,py);pg.draw.rect(editor.screen,'#80d6f0',(sx-4,sy-4,8,8))
-    editor.label('Camera view ? drag / resize',editor.world_screen(x,y+h+2),'#80d6f0',small=True)
+    cx,cy=editor.world_screen(x+w/2,y+h/2)
+    pg.draw.rect(editor.screen,'#102c36',(cx-7,cy-7,14,14))
+    pg.draw.rect(editor.screen,'#80d6f0',(cx-7,cy-7,14,14),2)
+    pg.draw.line(editor.screen,'#80d6f0',(cx-4,cy),(cx+4,cy),1)
+    pg.draw.line(editor.screen,'#80d6f0',(cx,cy-4),(cx,cy+4),1)
+    editor.label('Camera view - drag center / resize edges' ,editor.world_screen(x,y+h+2),'#80d6f0',small=True)
     editor.label('Trigger area',editor.world_screen(record['x'],record['y']+record.get('settings',{}).get('height',20)+1),'#e9e3a7',small=True)

@@ -106,7 +106,19 @@ class PuzzleWorld:
 
     def refresh(self):
         for plate in self.plates.values():
-            plate.sample(self.game)
+            # A plate only depends on the bodies over its own small footprint.
+            # Reuse its result while remote actors move elsewhere in the lab.
+            bodies=[self.game.player]+self.boxes
+            nearby=tuple((id(body),body.x,body.y,body.width,body.height,
+                          getattr(body,'enabled',True),getattr(body,'carried',False),body.dead)
+                         for body in bodies if body.x+body.width>plate.x-1
+                         and body.x<plate.x+plate.width+1
+                         and body.y+body.height>plate.y-1 and body.y<plate.y+plate.height+1)
+            stamp=(self.timeline,tuple(plate.timelines),plate.x,plate.y,plate.width,
+                   plate.height,plate.weight_mode,nearby)
+            if getattr(plate,'_sample_stamp',None)!=stamp or getattr(self.game,'_timecat_debug_enabled',False):
+                plate.sample(self.game)
+                plate._sample_stamp=stamp
         for door in self.doors:
             door.evaluate(self.game)
 
@@ -147,6 +159,8 @@ class PuzzleWorld:
         colliders=[block for block in self.blocks+self.pistons if block.enabled]
         colliders += [door for door in self.doors if target in door.timelines and not door.powered]
         colliders += [box for box in self.boxes if box.enabled and not box.carried]
+        from engine.piston_collision import collision_parts
+        colliders=[part for solid in colliders for part in collision_parts(solid)]
         cube=self.carried if self.carried is not None and self.carried.timebox else None
         enabled=cube.enabled if cube is not None else None
         if cube is not None:cube.enabled=False
@@ -171,6 +185,9 @@ class PuzzleWorld:
             self.message = "Move clear before switching."
             return False
         for box in self.boxes:
+            # Dates carry authored position/state, not momentum from the other
+            # date's fans or forces. Failed switches leave velocities untouched.
+            box.velocity_x = box.velocity_y = 0
             if not box.timebox:
                 box.carried = False
                 box.positions[target] = (box.x, box.y)
@@ -532,6 +549,8 @@ class RecoverySequence:
                 game.player.tail_nodes = game.player.tail_previous_nodes = None
                 game.camera.x = game.player.x - game.camera.visible_width * 0.36
                 game.camera.y = game.player.y - 8
+                from engine.camera_triggers import respawn as settle_respawn_camera
+                settle_respawn_camera(game)
         self.finished = self.time >= self.duration
 
     def draw(self, game, canvas):

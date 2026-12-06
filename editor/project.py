@@ -55,6 +55,17 @@ class Project:
             self.base=self.data;self.data=dict(self.data)
             self.data['level']=copy.deepcopy(self.base['level'])
 
+    @classmethod
+    def from_geometry(cls,path,level,source_revision=None):
+        """Open a cached map room without parsing or copying its story graph."""
+        project=cls.__new__(cls);project.path=Path(path)
+        project.revision=source_revision or revision(path)
+        project.history=[];project.future=[];project.dirty=False;project.edit_version=0
+        project._materialized=False;project._geometry_base=copy.deepcopy(level)
+        project.data={'format':'timecat','version':1,'kind':'level','level':copy.deepcopy(level)}
+        project.base=None
+        return project
+
     def normalize(self):
         if self.data['kind']=='level':
             from engine.content.ids import ensure_object_ids
@@ -68,6 +79,17 @@ class Project:
     def materialize(self):
         if self._materialized:return
         level=self.data['level']
+        if hasattr(self,'_geometry_base'):
+            current,stamp=read_with_revision(self.path)
+            if stamp!=self.revision:
+                from engine.content.merge import merge
+                level=merge(self._geometry_base,current['level'],level)
+            self.data=current;self.normalize();self.base=copy.deepcopy(self.data)
+            self.data['level']=level;self.revision=stamp;self._materialized=True
+            from engine.content.levels import placement_graph
+            self.data['graph']=placement_graph(level,self.data.get('graph'))
+            del self._geometry_base
+            return
         self.data=copy.deepcopy(self.base);self.normalize();self.base=copy.deepcopy(self.data)
         self.data['level']=level;self._materialized=True
 

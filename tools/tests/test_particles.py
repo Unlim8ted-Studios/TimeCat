@@ -204,3 +204,19 @@ class ParticleSystemTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ParticleReloadTests(unittest.TestCase):
+    def test_existing_emitter_accepts_previous_generation_particle_class(self):
+        from unittest.mock import patch
+        from engine.entities import Particle
+        from engine.particles import ParticleSystem
+        old_type=Particle
+        reloaded=type('Particle',(old_type,),{'__module__':old_type.__module__})
+        system=ParticleSystem(particle_type=old_type,burst=2,particle_settings={'lifetime':1})
+        with patch('engine.particles.Particle',reloaded):
+            system.update(None,.1)
+            self.assertEqual(len(system.particles),2)
+            system.add(old_type(0,0))
+            self.assertEqual(len(system.particles),3)
+            with self.assertRaises(TypeError):system.add(object())

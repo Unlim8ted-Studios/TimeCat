@@ -21,6 +21,8 @@ class Widgets:
         self.modal_actions={}
         self.panel_widgets=[];self.inspector_widgets=[];self.panel_stamp=None;self.inspector_stamp=None;self.field_actions={};self.object_drag=None;self.entity_drag=None;self.art=None
         self.docs=None;self.publishing=None
+        from editor.reference_fields import ReferenceFields
+        self.references=ReferenceFields(self)
         self.node_widgets=[];self.node_stamp=None;self.node_actions={}
         self.entity_filter="";self.object_filter="";self.palette_mode="Thumbnails"
         self.palette_widgets=[];self.palette_tiles={};self.thumbnail_images=[]
@@ -153,7 +155,7 @@ class Widgets:
         if stamp==self.node_stamp:return
         for widget in self.node_widgets:widget.kill()
         self.node_widgets=[];self.node_actions={};self.node_stamp=stamp
-        if not editor.nodes_visible:return
+        if not editor.nodes_visible or editor.spatial.map:return
         graph=editor.graph()
         groups=graph.get('groups',{})
         self.node_groups={'Level graph' if editor.project.level else editor.group:None,**groups}
@@ -203,6 +205,7 @@ class Widgets:
         self.flush_fields()
         editor=self.editor;gui=self.gui;pg=self.pg
         for item in self.inspector_widgets:item.kill()
+        self.references.rows=[];self.references.menus={}
         self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
         w,h=editor.screen.get_size();x=w-editor.inspector_width+12;width=editor.inspector_width-26
         record=editor.selected_object();node=editor.selected
@@ -224,7 +227,7 @@ class Widgets:
         values=record if record else (node.get("fields",{}) if editor.syntax() else node.setdefault("inputs",{})) if node else {}
         if record:
             from editor.world_tools import object_layer
-            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**record,'layer':object_layer(record)}
+            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
         if level_target:
             from editor.level_settings import values as level_values
             values=level_values(level_target)
@@ -245,7 +248,7 @@ class Widgets:
         if node and editor.nodes_visible:
             if record:
                 from editor.world_tools import object_layer
-                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**record,'layer':object_layer(record)}
+                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
             elif editor.display_level:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
@@ -260,6 +263,10 @@ class Widgets:
                 self.inspector_actions[entry]=lambda entry=entry:self.pick_color(entry)
                 self.inspector_widgets.extend((label,entry));top+=61
                 continue
+            if key=='inputs' and record is not None and isinstance(value,(list,tuple)):
+                self.inspector_widgets.append(label)
+                top=self.references.build(record,key,value,scroll,top+23,width)
+                continue
             if key=='route' and record is not None and isinstance(value,list):
                 entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),f'Edit route: {len(value)} points',self.manager,container=scroll)
                 self.inspector_actions[entry]=lambda:self.edit_route()
@@ -270,14 +277,16 @@ class Widgets:
             elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                 entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
             elif isinstance(value,bool):
-                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'[x]' if value else '[ ]',self.manager,container=scroll);self.boolean_fields.add(entry)
+                label.set_text(field_label(key)+':')
+                label.set_dimensions((width-58,25))
+                entry=gui.elements.UIButton(pg.Rect(width-52,top,30,25),'',self.manager,container=scroll);self.boolean_fields.add(entry)
                 if value:entry.select()
             else:
                 entry=gui.elements.UITextEntryLine(pg.Rect(2,top+23,width-18,29),self.manager,container=scroll)
                 entry.set_text("" if value is None else "No items" if isinstance(value,(dict,list,tuple)) else str(value))
                 if isinstance(value,(dict,list,tuple)):entry.disable()
             self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,record,None if node and editor.nodes_visible else node)
-            top+=61
+            top+=32 if isinstance(value,bool) else 61
             if key=='rotation' and record is not None:
                 for index,angle in enumerate((-90,90)):
                     button=gui.elements.UIButton(pg.Rect(2+index*(width-18)//2,top-5,(width-24)//2,25),f'{angle:+d}',self.manager,container=scroll)
@@ -304,13 +313,15 @@ class Widgets:
                 elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                     entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
                 elif isinstance(value,bool):
-                    entry=gui.elements.UIButton(pg.Rect(1,top+23,node_width-32,28),'[x]' if value else '[ ]',self.manager,container=fields);self.boolean_fields.add(entry)
+                    label.set_text(node.get('socket_labels',{}).get(key,field_label(key))+':')
+                    label.set_dimensions((node_width-67,25))
+                    entry=gui.elements.UIButton(pg.Rect(node_width-62,top,30,25),'',self.manager,container=fields);self.boolean_fields.add(entry)
                     if value:entry.select()
                 else:
                     entry=gui.elements.UITextEntryLine(pg.Rect(1,top+23,node_width-32,28),self.manager,container=fields)
                     entry.set_text("" if value is None else "No items" if isinstance(value,(dict,list,tuple)) else str(value))
                     if isinstance(value,(dict,list,tuple)):entry.disable()
-                self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,None,node);top+=59
+                self.inspector_widgets.extend((label,entry));self.field_actions[entry]=(key,value,None,node);top+=32 if isinstance(value,bool) else 59
             self.output_type_menu=None
             if node:
                 actions=[]
@@ -471,7 +482,7 @@ class Widgets:
             'Make instance unique':self.make_unique}
         tools=[('World map',self.show_map,86),('Edit section',self.show_section,89),
                ('+ Chamber',editor.new_level,88),('Fit',self.fit,39),
-               ('Select',lambda:self.tool('select'),55),('Box select B',lambda:self.tool('marquee'),91),('+ Add objects',lambda:self.palette('objects'),103),
+               ('Select',lambda:self.tool('select'),55),('+ Add objects',lambda:self.palette('objects'),103),
                ('Edit terrain',lambda:self.tool('terrain'),88),
                ('Game view: '+('on' if editor.game_view else 'off'),self.toggle_game_view,112),
                ('Connect circuit',lambda:self.tool('wire'),110),
@@ -484,7 +495,6 @@ class Widgets:
             item=button(label,action,x,y,width)
             active=(label=='World map' and editor.spatial.map or label=='Edit section' and not editor.spatial.map
                     or label=='Select' and editor.spatial.mode=='select'
-                    or label=='Box select B' and editor.spatial.mode=='marquee'
                     or label=='Edit terrain' and editor.spatial.mode=='terrain'
                     or label=='Connect circuit' and editor.spatial.mode=='wire')
             if active:item.select()
@@ -497,9 +507,13 @@ class Widgets:
         self.panel_stamp=None
 
     def undo(self):
+        from editor.map_selection import history
+        if history(self.editor.spatial):return
         self.editor.project.undo();self.editor.rebuild();self.refresh_panels(force=True)
 
     def redo(self):
+        from editor.map_selection import history
+        if history(self.editor.spatial,redo=True):return
         self.editor.project.redo();self.editor.rebuild();self.refresh_panels(force=True)
 
     def stop(self):
@@ -733,6 +747,7 @@ class Widgets:
 
     def process(self,event):
         gui=self.gui
+        if self.references.process(event):return True
         if event.type==gui.UI_COLOUR_PICKER_COLOUR_PICKED and event.ui_element is self.modal:
             from types import SimpleNamespace
             entry=self.color_target;original=self.field_actions[entry][1]
@@ -811,7 +826,7 @@ class Widgets:
                 if button and button.rect.collidepoint(event.pos):
                     identifier=self.object_labels.get(item["text"])
                     record=next((r for r in (self.editor.project.level or {}).get("objects",[]) if r["id"]==identifier),None)
-                    if record:self.object_drag={"record":record,"start":event.pos,"dragging":False}
+                    if record:self.object_drag={"record":record,"start":event.pos,"dragging":False,"reference_slots":self.references.drop_slots()}
                     break
         if event.type==self.pg.MOUSEMOTION and self.object_drag and event.buttons[0]:
             import math
@@ -819,6 +834,10 @@ class Widgets:
             if self.object_drag["dragging"]:return True
         if event.type==self.pg.MOUSEBUTTONUP and event.button==1 and self.object_drag:
             drag=self.object_drag;self.object_drag=None
+            if drag['dragging']:
+                for rect,slot in drag.get('reference_slots',[]):
+                    if rect.collidepoint(event.pos):
+                        record=drag['record'];self.references.set_slot(slot,record.get('name') or record['id']);return True
             area=self.editor.regions()[1]
             if drag["dragging"] and area.collidepoint(event.pos):
                 self.editor.group="graph";graph=self.editor.graph();record=drag["record"]
@@ -932,6 +951,7 @@ class Widgets:
             return True
         if event.type in (self.pg.KEYDOWN,self.pg.TEXTINPUT) and any(getattr(entry,"is_focused",False) for entry in [*self.field_actions,getattr(self,"entity_search",None),getattr(self,"object_search",None),getattr(self,"snap_entry",None)]):
             if event.type==self.pg.TEXTINPUT or (event.key not in (self.pg.K_F5,self.pg.K_F6,self.pg.K_ESCAPE) and not(event.mod&self.pg.KMOD_CTRL and event.key==self.pg.K_s)):return True
+        if self.editor.spatial.drag and event.type in (self.pg.MOUSEBUTTONUP,self.pg.MOUSEMOTION):return False
         if event.type in (self.pg.MOUSEBUTTONDOWN,self.pg.MOUSEBUTTONUP,self.pg.MOUSEMOTION) and event.pos[1]<self.editor.toolbar_bottom+5:return True
         if event.type in (self.pg.MOUSEBUTTONDOWN,self.pg.MOUSEBUTTONUP,self.pg.MOUSEMOTION):
             if self.editor.spatial.drag or self.editor.regions()[0].collidepoint(event.pos):return False
@@ -952,6 +972,8 @@ class Widgets:
                 if count>=2:break
     def draw(self):
         self.manager.draw_ui(self.editor.screen)
+        from editor.reference_fields import draw_checkboxes
+        draw_checkboxes(self)
         if self.art is not None and not self.art.closed:self.art.draw()
         if self.entity_drag and self.entity_drag['dragging']:
             x,y=self.pg.mouse.get_pos();self.editor.label(self.entity_drag['entry']['label'],(x+14,y+12),(224,233,181))

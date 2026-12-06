@@ -446,6 +446,7 @@ def load_level(world, document, level_id):
             item.art_rotation = data["rotation"]
         if kind == "block":
             item.material = data.get("material", "slab")
+            item.slippery = bool(data.get("slippery", False))
         if kind == "piston":
             item.rotation = data.get("rotation", 0)
             item.starts_extended = data.get("starts_extended", False)
@@ -454,7 +455,7 @@ def load_level(world, document, level_id):
             item.active_timelines = tuple(data.get("active_timelines", ["lab"]))
             item.inputs = tuple(data.get("inputs", [item.source]))
             item.signal_mode = data.get("signal_mode", "any")
-            angle = math.radians(item.rotation)
+            angle = math.radians(item.rotation + (90 if item.axis == "horizontal" else 0))
             item.width = abs(14 * math.cos(angle)) + abs(4 * math.sin(angle))
             item.height = abs(14 * math.sin(angle)) + abs(4 * math.cos(angle))
             item.x, item.y = item.target_pose()

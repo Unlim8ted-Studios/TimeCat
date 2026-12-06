@@ -70,10 +70,11 @@ class Game(UI):
             self.level_builder(self)
 
     def add(self, entity):
-        if isinstance(entity, ParticleSystem):
+        from engine.particles import ParticleSystem,is_particle_type
+        if isinstance(entity, ParticleSystem) or (type(entity).__name__=='ParticleSystem' and type(entity).__module__==ParticleSystem.__module__):
             self.particle_systems.append(entity)
             return entity
-        if isinstance(entity, Particle):
+        if is_particle_type(type(entity)):
             if entity.dead:
                 return None
             self.particle_systems.append(ParticleSystem(particles=[entity]))
@@ -107,6 +108,21 @@ class Game(UI):
 
     def blocked(self, entity, delta_x):
         return abs(horizontal_limit(self, entity, delta_x) - delta_x) > 1e-5
+
+    def climbable_wall(self, entity, delta_x):
+        """A solid wall can block motion without providing a climbing grip."""
+        if not self.blocked(entity, delta_x):
+            return False
+        from engine.collisions import nearby_solids
+        for solid in nearby_solids(self, entity.x + min(0, delta_x), entity.width + abs(delta_x)):
+            if (getattr(solid, 'slippery', False) and not solid.dead
+                    and getattr(solid, 'enabled', True)
+                    and entity.x + delta_x + entity.width > solid.x
+                    and entity.x + delta_x < solid.x + solid.width
+                    and entity.y + entity.height > solid.y + .01
+                    and entity.y < solid.y + solid.height - .01):
+                return False
+        return True
 
     @property
     def controls_locked(self):

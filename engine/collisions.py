@@ -33,7 +33,15 @@ def nearby_solids(game, x, width):
             if solid not in seen:
                 seen.add(solid)
                 yield solid
-    yield from index[3]
+    from engine.piston_collision import collision_parts
+    for solid in index[3]:
+        if type(solid).__name__=="Piston":
+            # The shaft stays between the fixed base and moving head. Avoid
+            # expanding remote pistons for every wall probe or plate query.
+            left=min(solid.x,solid.anchor_x+7)-25
+            right=max(solid.x+solid.width,solid.anchor_x+7)+25
+            if x+width<left or x>right:continue
+        yield from collision_parts(solid)
 
 
 def support_height(game, x, width, maximum_y=None):

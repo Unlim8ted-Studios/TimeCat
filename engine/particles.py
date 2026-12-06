@@ -6,6 +6,11 @@ from engine.entities import Particle
 from engine.helpers import clamp
 
 
+def is_particle_type(kind):
+    """Recognize the particle family across editor entity-class reloads."""
+    return isinstance(kind,type) and any(base.__name__=='Particle' and base.__module__==Particle.__module__ for base in kind.__mro__)
+
+
 class ParticleSystem:
     """One emitter and its particles, independent of every other emitter.
 
@@ -35,7 +40,7 @@ class ParticleSystem:
         particles=(),
         name=None,
     ):
-        if not issubclass(particle_type, Particle):
+        if not is_particle_type(particle_type):
             raise TypeError("particle_type must inherit from Particle.")
         if not callable(rate) and (not math.isfinite(rate) or rate < 0):
             raise ValueError("Emission rate must be finite and nonnegative.")
@@ -67,7 +72,7 @@ class ParticleSystem:
         return not self.emitting and self._pending_burst == 0 and not self.particles
 
     def add(self, particle):
-        if not isinstance(particle, Particle):
+        if not is_particle_type(type(particle)):
             raise TypeError("Particle systems can only contain particles.")
         if particle.dead or len(self.particles) >= self.max_particles:
             return None

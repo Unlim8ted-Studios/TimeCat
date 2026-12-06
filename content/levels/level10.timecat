@@ -7,7 +7,7 @@
     "id": "deep_lab_2",
     "name": "Deep Laboratory 2 (Empty)",
     "left": 2151,
-    "right": 2327.0,
+    "right": 2300.0,
     "floor": -68,
     "checkpoint": [
       2163,
@@ -30,7 +30,7 @@
         "type": "block",
         "x": 2151,
         "y": -17.0,
-        "width": 176.0,
+        "width": 149.0,
         "height": 25.0,
         "source": null
       },
@@ -52,7 +52,8 @@
           ]
         },
         "timelines": [
-          "lab"
+          "lab",
+          "moss"
         ],
         "scale_x": 1.1,
         "scale_y": 1.0,
@@ -76,7 +77,7 @@
           ]
         },
         "timelines": [
-          "lab"
+          "moss"
         ],
         "rotation": 270,
         "scale_x": 1.0,
@@ -100,9 +101,9 @@
       {
         "id": "block_eee4ad7109b640799db18822c772d738",
         "type": "block",
-        "x": 2281.0,
+        "x": 2254.0,
         "y": -143.0,
-        "width": 46.0,
+        "width": 45.0,
         "height": 75.0,
         "material": "slab",
         "timelines": [
@@ -114,7 +115,7 @@
       {
         "id": "block_b2753e8637e94fccafcd714e63101397",
         "type": "block",
-        "x": 2203.0,
+        "x": 2253.0,
         "y": -145.0,
         "width": 4.0,
         "height": 128.0,
@@ -122,33 +123,22 @@
         "timelines": [
           "lab"
         ],
-        "source": null
+        "source": null,
+        "slippery": true
       },
       {
         "id": "block_8b430057ed9749e0a0e520fbe840bc58",
         "type": "block",
-        "x": 2231.0,
+        "x": 2225.0,
         "y": -145.0,
-        "width": 4.0,
+        "width": 5.0,
         "height": 128.0,
         "material": "slab",
         "timelines": [
           "moss"
         ],
-        "source": null
-      },
-      {
-        "id": "block_3ccf92797843423c97385fa1fc9850e9",
-        "type": "block",
-        "x": 2259.0,
-        "y": -144.0,
-        "width": 4.0,
-        "height": 127.0,
-        "material": "slab",
-        "timelines": [
-          "lab"
-        ],
-        "source": null
+        "source": null,
+        "slippery": true
       },
       {
         "id": "actor_c6ff942c29",
@@ -168,7 +158,7 @@
           ]
         },
         "timelines": [
-          "moss"
+          "lab"
         ],
         "rotation": 270,
         "scale_x": 1.0,
@@ -176,35 +166,11 @@
         "source": null
       },
       {
-        "id": "actor_3b5a0567c5",
-        "type": "actor",
-        "x": 2178.0,
-        "y": -71.0,
-        "entity_class": "Fan",
-        "settings": {
-          "initially_on": false,
-          "wind_power": 120,
-          "wind_distance": 40,
-          "wind_width": 10,
-          "direction": 90,
-          "timelines": [
-            "lab",
-            "moss"
-          ]
-        },
-        "timelines": [
-          "moss"
-        ],
-        "scale_x": 1.1,
-        "scale_y": 1.0,
-        "source": null
-      },
-      {
         "id": "particles_69f172ddd8c044618610e3f99526d29b",
         "type": "particles",
-        "x": 2235.0,
+        "x": 2190.0,
         "y": -143.0,
-        "width": 46.0,
+        "width": 63.0,
         "height": 72.0,
         "rate": 20,
         "burst": 0,
@@ -231,29 +197,185 @@
           "opacity": 0.5
         },
         "timelines": [
+          "lab",
           "moss"
-        ]
+        ],
+        "layer": 1,
+        "source": null
       },
       {
         "id": "actor_5e43fa336fae4d04af81ac6e5826cc86",
         "type": "actor",
-        "x": 2235.0,
+        "x": 2197.0,
         "y": -136.0,
         "entity_class": "Effector",
         "settings": {
-          "width": 47.0,
+          "width": 56.0,
           "height": 112.0,
           "force_x": 0,
           "force_y": 40,
           "initially_on": true,
           "affect_player": true,
-          "affect_boxes": false,
+          "affect_boxes": true,
           "affect_particles": true,
           "timelines": [
             "lab",
             "moss"
           ]
         },
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "layer": 0,
+        "source": null
+      },
+      {
+        "id": "actor_531862d9d44649ebbc9448524849b512",
+        "type": "actor",
+        "x": 2151.0,
+        "y": -78.0,
+        "entity_class": "CameraTrigger",
+        "settings": {
+          "width": 148.0,
+          "height": 63.0,
+          "zoom": 1.5,
+          "transition_seconds": 3.0,
+          "restore_on_exit": true,
+          "priority": 0,
+          "offset_x": 0,
+          "offset_y": 0,
+          "timelines": [
+            "lab",
+            "moss"
+          ],
+          "target_width": 144.0,
+          "target_height": 65.0,
+          "affect_size": true,
+          "affect_position": true,
+          "affect_shake": false,
+          "shake_strength": 1,
+          "shake_speed": 12,
+          "shake_horizontal": true,
+          "shake_vertical": true,
+          "target_x": 2153.0,
+          "target_y": -78.0
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "layer": -1,
+        "source": null
+      },
+      {
+        "id": "block_71dd72425cdf4e2d83d99ca2fe4d6279",
+        "type": "block",
+        "x": 2292.0,
+        "y": -60.0,
+        "width": 8.0,
+        "height": 43.0,
+        "material": "slab",
+        "timelines": [
+          "moss"
+        ],
+        "source": null
+      },
+      {
+        "id": "door_50ed2cd78bc64e19af169d1a6d39f182",
+        "type": "door",
+        "x": 2294.0,
+        "y": -68.0,
+        "inputs": [
+          "plate_4ed046a34add45fdbee8c00d0f9ebaa7"
+        ],
+        "normally_open": false,
+        "broken": false,
+        "latch": false,
+        "timelines": [
+          "moss"
+        ],
+        "source": null
+      },
+      {
+        "id": "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+        "type": "plate",
+        "x": 2220.0,
+        "y": -36.0,
+        "name": "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+        "weight_mode": "any",
+        "timelines": [
+          "moss"
+        ],
+        "source": null,
+        "rotation": 90
+      },
+      {
+        "id": "box_7aedcca8a6ad4d968a41229a560cb4c3",
+        "type": "box",
+        "x": 2169.0,
+        "y": -68.0,
+        "timebox": false,
+        "timeline": "moss",
+        "trapped_region": null,
+        "source": null
+      },
+      {
+        "id": "block_0f8d3673d6474703a3ce9c8785a7aa84",
+        "type": "block",
+        "x": 2291.0,
+        "y": -68.0,
+        "width": 8.0,
+        "height": 51.0,
+        "material": "slab",
+        "timelines": [
+          "lab"
+        ],
+        "source": null
+      },
+      {
+        "id": "wire_5e3a1bc478",
+        "type": "wire",
+        "x": 2214.0,
+        "y": -28.0,
+        "source": "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+        "target": "door_50ed2cd78bc64e19af169d1a6d39f182",
+        "timelines": [
+          "moss"
+        ],
+        "route": [
+          [
+            2224.5,
+            -36.0
+          ],
+          [
+            2227.5,
+            -35.0
+          ],
+          [
+            2227.5,
+            -14.0
+          ],
+          [
+            2296.5,
+            -14.5
+          ],
+          [
+            2296.5,
+            -68.0
+          ]
+        ],
+        "layer": 5
+      },
+      {
+        "id": "block_08fc494469a04034afad3398111d22db",
+        "type": "block",
+        "x": 2253.0,
+        "y": -143.0,
+        "width": 3.0,
+        "height": 75.0,
+        "material": "slab",
+        "slippery": true,
         "timelines": [
           "moss"
         ]
@@ -375,17 +497,6 @@
         }
       },
       {
-        "id": "block_3ccf92797843423c97385fa1fc9850e9",
-        "op": "entity.instance",
-        "entity": "block_3ccf92797843423c97385fa1fc9850e9",
-        "definition": "block",
-        "sockets": {},
-        "editor": {
-          "x": 720,
-          "y": 150
-        }
-      },
-      {
         "id": "actor_c6ff942c29",
         "op": "entity.instance",
         "entity": "actor_c6ff942c29",
@@ -403,26 +514,6 @@
         "editor": {
           "x": 240,
           "y": 300
-        }
-      },
-      {
-        "id": "actor_3b5a0567c5",
-        "op": "entity.instance",
-        "entity": "actor_3b5a0567c5",
-        "definition": "Fan",
-        "sockets": {
-          "initially_on": "boolean",
-          "wind_power": "number",
-          "wind_distance": "number",
-          "wind_width": "number",
-          "direction": "number",
-          "timelines": "array",
-          "signal": "boolean",
-          "active": "boolean"
-        },
-        "editor": {
-          "x": 0,
-          "y": 450
         }
       },
       {
@@ -446,9 +537,109 @@
           "x": 480,
           "y": 300
         }
+      },
+      {
+        "id": "actor_531862d9d44649ebbc9448524849b512",
+        "op": "entity.instance",
+        "entity": "actor_531862d9d44649ebbc9448524849b512",
+        "definition": "CameraTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 300
+        }
+      },
+      {
+        "id": "block_71dd72425cdf4e2d83d99ca2fe4d6279",
+        "op": "entity.instance",
+        "entity": "block_71dd72425cdf4e2d83d99ca2fe4d6279",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 0,
+          "y": 450
+        }
+      },
+      {
+        "id": "door_50ed2cd78bc64e19af169d1a6d39f182",
+        "op": "entity.instance",
+        "entity": "door_50ed2cd78bc64e19af169d1a6d39f182",
+        "definition": "door",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 450
+        }
+      },
+      {
+        "id": "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+        "op": "entity.instance",
+        "entity": "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+        "definition": "plate",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 450
+        }
+      },
+      {
+        "id": "box_7aedcca8a6ad4d968a41229a560cb4c3",
+        "op": "entity.instance",
+        "entity": "box_7aedcca8a6ad4d968a41229a560cb4c3",
+        "definition": "box",
+        "sockets": {},
+        "editor": {
+          "x": 960,
+          "y": 450
+        }
+      },
+      {
+        "id": "block_0f8d3673d6474703a3ce9c8785a7aa84",
+        "op": "entity.instance",
+        "entity": "block_0f8d3673d6474703a3ce9c8785a7aa84",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 240,
+          "y": 600
+        }
+      },
+      {
+        "id": "wire_5e3a1bc478",
+        "op": "entity.instance",
+        "entity": "wire_5e3a1bc478",
+        "definition": "wire",
+        "sockets": {},
+        "editor": {
+          "x": 960,
+          "y": 450
+        }
+      },
+      {
+        "id": "block_08fc494469a04034afad3398111d22db",
+        "op": "entity.instance",
+        "entity": "block_08fc494469a04034afad3398111d22db",
+        "definition": "block",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 450
+        }
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "from": [
+          "plate_4ed046a34add45fdbee8c00d0f9ebaa7",
+          "pressed"
+        ],
+        "to": [
+          "door_50ed2cd78bc64e19af169d1a6d39f182",
+          "open"
+        ],
+        "binding": "circuit"
+      }
+    ],
     "variables": {},
     "functions": {},
     "circuit_version": 2

@@ -46,9 +46,10 @@
         "id": "boss_far_wall",
         "type": "block",
         "x": 2004,
-        "y": -68,
+        "y": -54.0,
         "width": 5,
-        "height": 33
+        "height": 19.0,
+        "slippery": true
       },
       {
         "id": "boss_island_0",
@@ -4045,6 +4046,54 @@
                     "native_layout": true,
                     "web_layout": true
                   }
+                },
+                {
+                  "id": "previous_state",
+                  "op": "entity.get",
+                  "name": "Encounter state before reset",
+                  "inputs": {
+                    "property": "state"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": -450
+                  }
+                },
+                {
+                  "id": "already_escaped",
+                  "op": "logic.contains",
+                  "name": "Spider has already escaped",
+                  "inputs": {
+                    "a": [
+                      "escape",
+                      "rat_arrival",
+                      "aftermath"
+                    ]
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": -450
+                  }
+                },
+                {
+                  "id": "keep_completed",
+                  "op": "control.if",
+                  "name": "Preserve completed encounter",
+                  "inputs": {},
+                  "editor": {
+                    "x": 600,
+                    "y": -450
+                  }
+                },
+                {
+                  "id": "return_completed",
+                  "op": "function.return",
+                  "name": "Keep escape and aftermath progress",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": -450
+                  }
                 }
               ],
               "links": [
@@ -4084,7 +4133,7 @@
                     "exec"
                   ],
                   "to": [
-                    "old_rat",
+                    "keep_completed",
                     "exec"
                   ]
                 },
@@ -5245,6 +5294,56 @@
                   ],
                   "to": [
                     "stop_phase",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "previous_state",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "previous_state",
+                    "value"
+                  ],
+                  "to": [
+                    "already_escaped",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "already_escaped",
+                    "value"
+                  ],
+                  "to": [
+                    "keep_completed",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "keep_completed",
+                    "then"
+                  ],
+                  "to": [
+                    "return_completed",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "keep_completed",
+                    "else"
+                  ],
+                  "to": [
+                    "old_rat",
                     "exec"
                   ]
                 }

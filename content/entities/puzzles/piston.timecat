@@ -6372,7 +6372,9 @@
           "id": "past_width",
           "op": "logic.select",
           "name": "Past width",
-          "inputs": {},
+          "inputs": {
+            "false": 14
+          },
           "editor": {
             "x": 900,
             "y": 1038,
@@ -6398,7 +6400,9 @@
           "id": "past_height",
           "op": "logic.select",
           "name": "Past height",
-          "inputs": {},
+          "inputs": {
+            "false": 4
+          },
           "editor": {
             "x": 900,
             "y": 874,
@@ -6570,7 +6574,7 @@
           "op": "logic.select",
           "name": "Draw axis",
           "inputs": {
-            "true": -90,
+            "true": 90,
             "false": 0
           },
           "editor": {
@@ -7088,6 +7092,53 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "art_half_height",
+          "op": "math.divide",
+          "name": "Half unrotated art height",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 900,
+            "y": 2100
+          }
+        },
+        {
+          "id": "art_bottom",
+          "op": "math.subtract",
+          "name": "Unrotated art bottom",
+          "inputs": {},
+          "editor": {
+            "x": 1200,
+            "y": 2100
+          }
+        },
+        {
+          "id": "past_origin",
+          "op": "value.vector",
+          "name": "Past art centered on piston",
+          "inputs": {},
+          "editor": {
+            "x": 1500,
+            "y": 2100
+          }
+        },
+        {
+          "id": "past_rotation",
+          "op": "draw.transform",
+          "name": "Rotate past piston artwork",
+          "inputs": {
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "editor": {
+            "x": 1800,
+            "y": 2100
+          }
         }
       ],
       "links": [
@@ -7233,16 +7284,6 @@
         },
         {
           "from": [
-            "width",
-            "value"
-          ],
-          "to": [
-            "past_width",
-            "false"
-          ]
-        },
-        {
-          "from": [
             "art_height",
             "value"
           ],
@@ -7269,16 +7310,6 @@
           "to": [
             "past_height",
             "true"
-          ]
-        },
-        {
-          "from": [
-            "height",
-            "value"
-          ],
-          "to": [
-            "past_height",
-            "false"
           ]
         },
         {
@@ -7323,7 +7354,7 @@
         },
         {
           "from": [
-            "position",
+            "past_origin",
             "value"
           ],
           "to": [
@@ -7347,7 +7378,7 @@
             "then"
           ],
           "to": [
-            "past_art",
+            "past_rotation",
             "exec"
           ]
         },
@@ -7773,7 +7804,7 @@
         },
         {
           "from": [
-            "width",
+            "past_width",
             "value"
           ],
           "to": [
@@ -7843,7 +7874,7 @@
         },
         {
           "from": [
-            "height",
+            "past_height",
             "value"
           ],
           "to": [
@@ -7883,7 +7914,7 @@
         },
         {
           "from": [
-            "width",
+            "past_width",
             "value"
           ],
           "to": [
@@ -7943,7 +7974,7 @@
         },
         {
           "from": [
-            "height",
+            "past_height",
             "value"
           ],
           "to": [
@@ -7993,7 +8024,7 @@
         },
         {
           "from": [
-            "y",
+            "art_bottom",
             "value"
           ],
           "to": [
@@ -8013,7 +8044,7 @@
         },
         {
           "from": [
-            "x",
+            "shaft_left",
             "value"
           ],
           "to": [
@@ -8033,7 +8064,7 @@
         },
         {
           "from": [
-            "width",
+            "past_width",
             "value"
           ],
           "to": [
@@ -8088,6 +8119,86 @@
           ],
           "to": [
             "head_art",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "past_height",
+            "value"
+          ],
+          "to": [
+            "art_half_height",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "center_y",
+            "value"
+          ],
+          "to": [
+            "art_bottom",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "art_half_height",
+            "value"
+          ],
+          "to": [
+            "art_bottom",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "shaft_left",
+            "value"
+          ],
+          "to": [
+            "past_origin",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "art_bottom",
+            "value"
+          ],
+          "to": [
+            "past_origin",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "center",
+            "value"
+          ],
+          "to": [
+            "past_rotation",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "draw_angle",
+            "value"
+          ],
+          "to": [
+            "past_rotation",
+            "rotation"
+          ]
+        },
+        {
+          "from": [
+            "past_rotation",
+            "body"
+          ],
+          "to": [
+            "past_art",
             "exec"
           ]
         }

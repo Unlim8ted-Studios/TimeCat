@@ -51,4 +51,14 @@ class EffectEditingTests(unittest.TestCase):
         self.assertTrue(all(isinstance(p.velocity_x,(int,float)) for p in particles))
         self.assertTrue(all(tuple(p.color)==(12,34,56) for p in particles))
 
+    def test_idle_particles_animate_in_either_visible_pane(self):
+        from editor.preview_effects import animated
+        from engine.particles import ParticleSystem
+        scene=SimpleNamespace(timeline='lab');game=SimpleNamespace(dungeon=scene,particle_systems=[])
+        emitter=ParticleSystem(rate=10,enabled=lambda game:game.dungeon.timeline=='moss')
+        game.particle_systems.append(emitter)
+        self.assertFalse(animated(game,('lab',)))
+        self.assertTrue(animated(game,('lab','moss')))
+        self.assertEqual(scene.timeline,'lab')
+
 if __name__=='__main__':unittest.main()

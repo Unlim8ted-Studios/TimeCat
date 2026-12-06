@@ -10,7 +10,7 @@ def make_object(entry,x,y,timeline,level):
         record.update(points=[[x,y],[x+8,y+1],[x+16,y-1],[x+24,y]],bottom=y-12,roughness=0);sync_terrain(record)
     if kind in ('block','color_block','collision','python_art'):record.update(width=12,height=8)
     if kind=='python_art':record.update(type='decoration',kind='art')
-    if kind=='block':record['material']='slab'
+    if kind=='block':record.update(material='slab',slippery=False)
     if kind=='color_block':record.update(color=[161,126,87],opacity=1,layer=1)
     if kind=='box':record.update(timebox=bool(entry.get('timebox')),timeline=timeline,trapped_region=None)
     if kind=='plate':record.update(name=record['id'],weight_mode='any')

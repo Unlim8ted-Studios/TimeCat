@@ -3,7 +3,7 @@ import copy
 import math
 import uuid
 import time
-from engine.content.files import read
+from engine.content.files import read,read_with_revision
 from engine.content.levels import level_files,placement_graph
 
 
@@ -15,8 +15,8 @@ def base_bounds(record):
     if kind=='wire' and record.get('route'):
         xs,ys=zip(*record['route']);return min(xs),min(ys),max(xs)-min(xs),max(ys)-min(ys)
     if kind=='piston':
-        angle=math.radians(record.get('rotation',0));w=abs(14*math.cos(angle))+abs(4*math.sin(angle));h=abs(14*math.sin(angle))+abs(4*math.cos(angle))
-        direction=angle+(0 if record.get('axis')=='horizontal' else -math.pi/2)
+        angle=math.radians(record.get('rotation',0)+(90 if record.get('axis')=='horizontal' else 0));w=abs(14*math.cos(angle))+abs(4*math.sin(angle));h=abs(14*math.sin(angle))+abs(4*math.cos(angle))
+        direction=angle-math.pi/2
         travel=record.get('travel',16 if record.get('axis')=='horizontal' else 15) if record.get('starts_extended') else 0
         return record['x']+7-w/2+math.cos(direction)*travel,record.get('floor',record['y']+2)-h/2+math.sin(direction)*travel,w,h
     defaults={'plate':(9,2),'door':(5,7),'box':(5,5),'swing':(14,5),'rat':(13,17),'fixture':(20,5),'decoration':(20,17),'particles':(5,5),'actor':(12,12)}
@@ -36,7 +36,7 @@ def bounds(record):
 
 
 def object_layer(record):
-    defaults={'block':2,'color_block':1,'box':5,'plate':7,'door':2,'rat':6,'decoration':3,'wire':1}
+    defaults={'block':2,'color_block':1,'box':5,'plate':7,'door':2,'rat':6,'decoration':3,'wire':4}
     actors={'WarmHouse':-3,'HouseFurniture':2,'HouseProp':5,'WoodFloor':2,'HangingLamp':3,'Grass':4,'Terrain':0}
     return record.get('layer',record.get('settings',{}).get('layer',actors.get(record.get('entity_class'),defaults.get(record['type'],3))))
 
@@ -97,7 +97,7 @@ def translate(record,dx,dy):
 class SpatialTools:
     def __init__(self,editor):
         self.editor=editor;self.mode="select";self.drag=None;self.wire_start=None
-        self.map=False;self.map_zoom=.1;self.map_origin=[0,0];self.map_sections=[]
+        self.map=False;self.map_zoom=.1;self.map_origin=[0,0];self.map_sections=[];self.map_selection=set();self._section_revisions={}
 
     def snap(self,value):
         step=max(.05,self.editor.snap)
@@ -125,33 +125,36 @@ class SpatialTools:
         if record and record.get('type')=='wire':editor.status='Route: drag points; double-click a segment to add; right-click an interior point to remove.'
         if editor.ui:editor.ui.inspector_stamp=None
 
-    def sync_routes(self):
+    def sync_routes(self, originals):
+        """Move only endpoints attached to edited objects, retaining hand routing."""
         level=self.editor.project.level
         for wire in level['objects']:
-            if wire['type']!='wire' or not wire.get('route'):continue
+            if wire['type']!='wire' or not wire.get('route') or wire['id'] in originals:continue
             for field,index in [('source',0),('target',-1)]:
                 entity=next((r for r in level['objects'] if r['type']!='wire' and wire.get(field) in (r.get('name',r['id']),r['id'])),None)
-                if entity:
-                    x,y,w,h=bounds(entity);wire['route'][index]=[x+w/2,y]
+                if entity and entity['id'] in originals:
+                    old=originals[entity['id']]
+                    x,y,w,h=bounds(entity);ox,oy,ow,oh=bounds(old)
+                    # Each mouse move is measured from the drag's original
+                    # snapshot, rather than accumulating its total delta again.
+                    baseline=next((r for r in getattr(self,'_route_drag_baseline',[]) if r['id']==wire['id']),None)
+                    if baseline is None:continue
+                    px,py=baseline['route'][index]
+                    wire['route'][index]=[px+x+w/2-ox-ow/2,py+y-oy]
 
     def pointer_down(self,event,wx,wy):
         editor=self.editor;pg=editor.pg;level=editor.project.level
         if event.button!=1:return False
         from editor.visibility import visible
         pane,timeline=editor.pane_at(event.pos)
-        if self.mode=='marquee':
-            shift=bool(pg.key.get_mods()&pg.KMOD_SHIFT)
-            originals=set(editor.selection) if shift else set()
-            if not shift:self.select(None)
-            self.drag=('marquee',(wx,wy),(wx,wy),originals,timeline)
-            return True
         record=editor.selected_object()
         if record and not visible(record,timeline,level):record=None
-        if record and record.get('entity_class')=='CameraTrigger':
+        if record and record.get('entity_class')=='CameraTrigger' and not pg.key.get_mods()&pg.KMOD_ALT:
             from editor.camera_boxes import target_bounds,handles
             rect=target_bounds(record)
             side=next((side for side,x,y in handles(rect) if math.dist(editor.world_screen(x,y),event.pos)<8),None)
             x,y,w,h=rect;tx,ty,tw,th=bounds(record)
+            if math.dist(editor.world_screen(x+w/2,y+h/2),event.pos)<10:side='move'
             if side is None and x<=wx<=x+w and y<=wy<=y+h and not (tx<=wx<=tx+tw and ty<=wy<=ty+th):side='move'
             if side:
                 editor.project.checkpoint_level();self.drag=('camera_target',record,rect,(wx,wy),side)
@@ -160,7 +163,7 @@ class SpatialTools:
             for index,p in enumerate(record.get('route',[])):
                 if math.dist(editor.world_screen(*p),event.pos)<8:
                     editor.project.checkpoint_level();self.drag=('wire_point',self.route_record(record),index);return True
-        if record and record['type']!='wire' and not points(record) and len(editor.selection)<=1:
+        if record and record['type']!='wire' and not points(record) and len(editor.selection)<=1 and not pg.key.get_mods()&pg.KMOD_ALT:
             for side,x,y in resize_handles(record):
                 if math.dist(editor.world_screen(x,y),event.pos)<7:
                     editor.project.checkpoint();self.drag=('resize',record,copy.deepcopy(record),side,bounds(record));return True
@@ -175,9 +178,23 @@ class SpatialTools:
             dx,dy=wx-cx,wy-cy;px=cx+dx*math.cos(angle)-dy*math.sin(angle);py=cy+dx*math.sin(angle)+dy*math.cos(angle)
             return x<=px<=x+w and y<=py<=y+h
         candidates=sorted(enumerate(level['objects']),key=lambda pair:(object_layer(pair[1]),pair[0]),reverse=True)
-        hit=next((r for index,r in candidates if hits(r)),None)
+        overlapping=[r for index,r in candidates if hits(r)]
+        hit=overlapping[0] if overlapping else None
+        if pg.key.get_mods()&pg.KMOD_ALT and overlapping:
+            selected=next((i for i,r in enumerate(overlapping) if r['id']==editor.object_id),-1)
+            hit=overlapping[(selected+1)%len(overlapping)]
+        elif record and record.get('entity_class')=='CameraTrigger' and hits(record):
+            # Selecting a covered trigger from the object list must make it
+            # draggable instead of immediately selecting its topmost neighbor.
+            hit=record
         shift=bool(pg.key.get_mods()&pg.KMOD_SHIFT)
         if hit:
+            # Background geometry fills much of the viewport. A click can select
+            # it, but dragging its unselected surface should start a marquee.
+            background=hit['type'] in ('block','terrain','color_block','collision','tunnel') or hit.get('entity_class') in ('Terrain','WarmHouse')
+            if background and hit['id'] not in editor.selection and getattr(event,'clicks',1)<2:
+                self.drag=('pending_selection',hit,(wx,wy),event.pos,set(editor.selection),timeline,shift)
+                return True
             if hit['id'] not in editor.selection or shift:self.select(hit,shift)
             else:editor.object_id=hit['id']
             if getattr(event,'clicks',1)>1:
@@ -196,6 +213,14 @@ class SpatialTools:
         if not shift:self.select(None)
         self.drag=('marquee',(wx,wy),(wx,wy),set(editor.selection),timeline);return True
 
+    def selection_point(self,pos,timeline):
+        editor=self.editor
+        if hasattr(editor,'world_panes'):
+            pane=next((area for area,era in editor.world_panes() if era==timeline),editor.regions()[0])
+            camera=editor.game.camera
+            return camera.x+(pos[0]-pane.x)/pane.w*camera.visible_width,camera.y+(pane.bottom-pos[1])/pane.h*camera.visible_height
+        return editor.pick_world(pos)
+
     def sections(self,force=False):
         """Cache on-disk records; always overlay live projects, including undo."""
         editor=self.editor;root=editor.project.root/'content/levels';now=time.monotonic()
@@ -213,7 +238,10 @@ class SpatialTools:
                         if editor.world_owner is project:editor.world_owner=replacement
                     updated[path]=(stamp,None)
                 elif previous and previous[0]==stamp and previous[1] is not None:updated[path]=previous
-                else:updated[path]=(stamp,read(path)['level'])
+                else:
+                    document,source_revision=read_with_revision(path)
+                    updated[path]=(stamp,document['level'])
+                    self._section_revisions[canonical]=source_revision
             self._section_cache=updated
             self._section_keys={path:path.resolve() for path in updated}
         return [(path,editor.projects[self._section_keys[path]].level if self._section_keys[path] in editor.projects else value[1]) for path,value in self._section_cache.items()]
@@ -335,11 +363,6 @@ class SpatialTools:
         if editor.playing:return False
         if event.type==pg.KEYDOWN:
             if event.key==pg.K_ESCAPE:self.place_entry=None;self.mode='select'
-            if event.key==pg.K_b and not event.mod&(pg.KMOD_CTRL|pg.KMOD_ALT):
-                self.mode='marquee';editor.focus='world'
-                editor.status='Box select: drag a rectangle. Shift adds to selection. Escape returns to Select.'
-                if editor.ui:editor.ui.build_toolbar()
-                return True
             if event.key==pg.K_c and event.mod&pg.KMOD_CTRL and getattr(editor,'focus','world')=='world' and editor.project.level:
                 editor.clipboard=copy.deepcopy([r for r in editor.project.level['objects'] if r['id'] in (editor.selection or {editor.object_id})]);return True
             if event.key==pg.K_v and event.mod&pg.KMOD_CTRL and getattr(editor,'focus','world')=='world':self.paste();return True
@@ -373,9 +396,24 @@ class SpatialTools:
                     checkpoint=next(((path,data) for path,data in reversed(self.sections()) if self.map_zoom>=.5 and math.dist(self.map_screen(data['checkpoint'][0],data['checkpoint'][1]+(180 if data.get('scene')=='origin' else 0)),event.pos)<6),None)
                     if checkpoint:
                         editor.open_path(checkpoint[0],rebuild=False);editor.project.checkpoint_level();self.drag=('map_checkpoint',);return True
+                    shift=bool(pg.key.get_mods()&pg.KMOD_SHIFT)
                     if hit:
-                        editor.open_path(hit[0],rebuild=False)
-                        self.drag=("section",copy.deepcopy(editor.project.level),(x,y),False);return True
+                        key=hit[0].resolve()
+                        if shift:
+                            if key in self.map_selection:self.map_selection.remove(key);return True
+                            self.map_selection.add(key)
+                        elif key not in self.map_selection:self.map_selection={key}
+                        if len(self.map_selection)>1:
+                            from editor.map_selection import begin
+                            begin(self,(x,y))
+                            editor.open_path(hit[0],rebuild=False)
+                        else:
+                            editor.open_path(hit[0],rebuild=False)
+                            self.drag=("section",copy.deepcopy(editor.project.level),(x,y),False)
+                        return True
+                    original=set(self.map_selection) if shift else set()
+                    self.map_selection=set(original)
+                    self.drag=('map_marquee',(x,y),(x,y),original)
                 return True
             if event.button==1 and pg.key.get_pressed()[pg.K_SPACE]:
                 editor.drag=('pan_world',event.pos);return True
@@ -400,30 +438,48 @@ class SpatialTools:
                 if self.pointer_down(event,wx,wy):return True
         if event.type==pg.MOUSEMOTION and self.drag:
             mode=self.drag[0]
+            if mode=='map_marquee':
+                start,_,originals=self.drag[1:];end=self.map_point(event.pos)
+                self.drag=('map_marquee',start,end,originals)
+                left,right=sorted((start[0],end[0]));bottom,top=sorted((start[1],end[1]))
+                self.map_selection=originals|{path.resolve() for path,data in self.sections() if self.section_bounds(data)[0]<right and self.section_bounds(data)[0]+self.section_bounds(data)[2]>left and self.section_bounds(data)[1]<top and self.section_bounds(data)[1]+self.section_bounds(data)[3]>bottom}
+                editor.status=f'{len(self.map_selection)} levels selected'
+                return True
+            if mode=='sections':
+                from editor.map_selection import move
+                move(self,event.pos);return True
+            if mode=='pending_selection':
+                hit,start,screen_start,originals,timeline,shift=self.drag[1:]
+                if math.dist(screen_start,event.pos)<4:return True
+                self.drag=('marquee',start,start,originals if shift else set(),timeline)
+                editor.selected=None;mode='marquee'
             if mode=='camera_target':
                 from editor.camera_boxes import edit
                 record,rect,start,side=self.drag[1:]
                 edit(self.route_record(record),rect,start,tuple(map(self.snap,editor.pick_world(event.pos))),side)
                 return True
             if mode in ('objects','resize','wire_point','bounds','marquee'):
-                wx,wy=map(self.snap,editor.pick_world(event.pos))
+                if mode=='marquee':wx,wy=self.selection_point(event.pos,self.drag[-1])
+                else:wx,wy=map(self.snap,editor.pick_world(event.pos))
                 if mode=='objects':
                     originals,start,moved=self.drag[1:];dx=self.snap(wx-start[0]);dy=self.snap(wy-start[1])
                     if not moved:
                         if dx==0 and dy==0:return True
-                        editor.project.checkpoint_level();self.drag=('objects',originals,start,True)
+                        editor.project.checkpoint_level();self._route_drag_baseline=copy.deepcopy(editor.project.level['objects']);self.drag=('objects',originals,start,True)
                     for record in editor.project.level['objects']:
                         if record['id'] in originals:
                             original=copy.deepcopy(originals[record['id']])
                             translate(original,dx,dy)
                             record.clear();record.update(original)
-                    self.sync_routes()
+                    self.sync_routes(originals)
                 elif mode=='resize':
                     record,original,side,(x,y,w,h)=self.drag[1:]
                     left=min(wx,x+w-.25) if 'left' in side else x;right=max(wx,x+.25) if 'right' in side else x+w
                     bottom=min(wy,y+h-.25) if 'bottom' in side else y;top=max(wy,y+.25) if 'top' in side else y+h
+                    if getattr(self,'_route_resize_token',None) is not self.drag:
+                        self._route_resize_token=self.drag;self._route_drag_baseline=copy.deepcopy(editor.project.level['objects'])
                     record.clear();record.update(copy.deepcopy(original));resize_object(record,right-left,top-bottom)
-                    rx,ry,_,_=bounds(record);translate(record,left-rx,bottom-ry);self.sync_routes()
+                    rx,ry,_,_=bounds(record);translate(record,left-rx,bottom-ry);self.sync_routes({record['id']:original})
                     if record.get('entity_class')=='CameraTrigger':
                         from editor.camera_boxes import target_bounds
                         tx,ty,tw,th=target_bounds(original)
@@ -438,7 +494,9 @@ class SpatialTools:
                 elif mode=='marquee':
                     start,_,originals,timeline=self.drag[1:];self.drag=('marquee',start,(wx,wy),originals,timeline)
                     left,right=sorted([start[0],wx]);bottom,top=sorted([start[1],wy])
-                    editor.selection=originals|{r['id'] for r in editor.project.level['objects'] if timeline in r.get('timelines',['lab','moss']) and bounds(r)[0]>=left and bounds(r)[0]+bounds(r)[2]<=right and bounds(r)[1]>=bottom and bounds(r)[1]+bounds(r)[3]<=top}
+                    from editor.visibility import visible
+                    editor.selected=None
+                    editor.selection=originals|{r['id'] for r in editor.project.level['objects'] if visible(r,timeline,editor.project.level) and bounds(r)[0]>=left and bounds(r)[0]+bounds(r)[2]<=right and bounds(r)[1]>=bottom and bounds(r)[1]+bounds(r)[3]<=top}
                     editor.object_id=next(iter(editor.selection),None)
                 return True
             if mode=='map_checkpoint':
@@ -460,7 +518,14 @@ class SpatialTools:
                 record,index=self.drag[1:];x,y=editor.pick_world(event.pos);points(record)[index]=[round(x,2),round(y,2)];sync_terrain(record)
             return True
         if event.type==pg.MOUSEBUTTONUP and self.drag:
-            changed=self.drag[0] in ("section","vertex","objects","resize","wire_point","bounds","camera_target")
+            if self.drag[0]=='pending_selection':
+                hit,start,screen_start,originals,timeline,shift=self.drag[1:]
+                self.drag=None;self.select(hit,shift);return True
+            changed=self.drag[0] in ("section","sections","vertex","objects","resize","wire_point","bounds","camera_target")
+            if self.drag[0]=='sections':
+                from editor.map_selection import finish
+                finish(self)
+                if not self.drag[3]:changed=False
             if self.drag[0]=='objects' and not self.drag[3]:changed=False
             if self.drag[0]=='section' and (len(self.drag)<4 or not self.drag[3]):changed=False
             self.drag=None
@@ -491,9 +556,14 @@ class SpatialTools:
                         _,ox,oy,ow,oh,color=item;px,py=self.map_screen(ox,oy+oh)
                         pg.draw.rect(editor.screen,color,(px,py,max(1,ow*self.map_zoom),max(1,oh*self.map_zoom)))
                 editor.screen.set_clip(area)
-                pg.draw.rect(editor.screen,'#d3eab2' if path==editor.project.path else '#658c8c',rect,2 if path==editor.project.path else 1)
+                chosen=path.resolve() in self.map_selection
+                pg.draw.rect(editor.screen,'#80d6f0' if chosen else '#d3eab2' if path==editor.project.path else '#658c8c',rect,3 if chosen else 2 if path==editor.project.path else 1)
                 if rect.w>40:editor.label(data['name'][:40],(rect.x+3,rect.y-16),small=True)
                 pg.draw.circle(editor.screen,'#e9bd72',self.map_screen(data['checkpoint'][0],data['checkpoint'][1]+offset),3)
+            if self.drag and self.drag[0]=='map_marquee':
+                a=self.map_screen(*self.drag[1]);b=self.map_screen(*self.drag[2])
+                rect=pg.Rect(min(a[0],b[0]),min(a[1],b[1]),abs(a[0]-b[0]),abs(a[1]-b[1]))
+                pg.draw.rect(editor.screen,'#80d6f0',rect,1)
         elif self.mode=="terrain":
             record=editor.selected_object();vertices=points(record) if record else None
             if vertices:

@@ -247,9 +247,9 @@ def compile_function(graph, name, event="update"):
     implicit = [link for link in links if nodes[link["to"][0]]["op"] == "entity.instance" and link["to"][1] not in ("entity", "exec")] if event == "update" else []
     if not roots and not implicit and not (updating and any(node["op"]!="entity.instance" for node in nodes.values())) and not (event=='register' and any(node['op']=='timeline' for node in nodes.values())):
         return ast.parse("\n".join(lines + ["    return None"])).body[0]
-    lines.extend(["    from engine.content.graph import get_context, lerp, unobserved", "    import math",
+    lines.extend(["    from engine.content.graph import get_context, lerp, unobserved, debug_enabled", "    import math",
                   f"    ctx = get_context(scene, game, dt, owner, canvas, payload, {name!r}, {graph.get('variables', {})!r}, {graph.get('globals', [])!r})"])
-    lines.append("    _debug = bool(getattr(game, '_timecat_debug_enabled', False))")
+    lines.append("    _debug = debug_enabled(game,owner)")
     lines.append("    _observe = ctx.observe if _debug else unobserved")
     if event == "update": lines.append("    if not ctx.nested_call: ctx.advance(dt)")
     registrations=[]
@@ -305,6 +305,12 @@ def compile_function(graph, name, event="update"):
             elif op=='collection.length':result=f"len({inp(node,'collection')})"
             elif op=='logic.valid':result=f"({inp(node,'value')} is not None)"
             elif op=='logic.is_null':result=f"({inp(node,'value')} is None)"
+            elif op=='logic.contains':result=f"({inp(node,'b')} in {inp(node,'a',[])})"
+            elif op=='era.current':result="getattr(owner,'world',scene).timeline"
+            elif op=='signal.any':result=f"any(ctx.scene.puzzles.signal(_signal_name) for _signal_name in {inp(node,'names',[])})"
+            elif op=='dictionary.get':result=f"({inp(node,'dictionary',{})}).get({inp(node,'key')}, {inp(node,'default')})"
+            elif op=='physics.query':result=f"ctx.query_physics({inp(node,'around')}, {inp(node,'definition','')}, {inp(node,'margin',1)})"
+            elif op=='physics.supports':result=f"ctx.supports({inp(node,'support')}, {inp(node,'item')}, {inp(node,'inset',.5)}, {inp(node,'tolerance',.9)})"
             elif op in EXTRA_PURE:
                 args='{'+', '.join(repr(key)+': '+inp(node,key) for key in ports(node))+'}'
                 result=f"ctx.operation({identifier!r}, {op!r}, {args})"
@@ -495,12 +501,18 @@ def compile_function(graph, name, event="update"):
     if graph.get('pure'):
         from compiler.pure_graphs import fast_body
         fast=fast_body(function,graph)
-        debug=ast.parse("bool(getattr(game,'_timecat_debug_enabled',False))",mode='eval').body
-        function.body=[ast.If(test=debug,body=function.body,orelse=fast)]
+        debug=ast.parse("debug_enabled(game,owner)",mode='eval').body
+        function.body=[ast.ImportFrom(module="engine.content.graph",names=[ast.alias(name="debug_enabled")],level=0),ast.If(test=debug,body=function.body,orelse=fast)]
     return ast.fix_missing_locations(function)
 
 
 def unobserved(identifier,port,value):return value
+
+
+def debug_enabled(game,owner):
+    if not getattr(game,'_timecat_debug_enabled',False):return False
+    scope=getattr(game,'_timecat_debug_owner_ids',None)
+    return scope is None or owner is None or id(owner) in scope
 
 
 def lerp(a, b, factor):
@@ -707,6 +719,28 @@ class Context:
         if identifier == "player": return self.game.player
         if identifier == "self": return self.owner
         return self.scene.puzzles.level_objects.get(identifier)
+    def query_physics(self, anchor, definition, margin=1):
+        from engine.entities import Entity
+        import engine.entities as entities
+        kind=getattr(entities,definition,None)
+        if anchor is None or not isinstance(kind,type) or not issubclass(kind,Entity):return []
+        margin=max(0,min(1000,margin))
+        world=getattr(self.scene,'puzzles',None)
+        if definition=='Box' and hasattr(self.game,'solids'):
+            solids=self.game.solids
+            cache=getattr(self.game,'_box_query_cache',None)
+            if cache is None or cache[0] is not solids or cache[1]!=len(solids):
+                cache=(solids,len(solids),tuple(item for item in solids if isinstance(item,kind)))
+                self.game._box_query_cache=cache
+            candidates=cache[2]
+        elif hasattr(self.game,'solids'):
+            from engine.collisions import nearby_solids
+            candidates=nearby_solids(self.game,anchor.x-margin,anchor.width+margin*2)
+        else:candidates=getattr(world,'boxes',self.game.entities)
+        return [item for item in candidates if isinstance(item,kind) and not item.dead
+                and item.x+item.width>anchor.x-margin and item.x<anchor.x+anchor.width+margin
+                and item.y+item.height>anchor.y-margin and item.y<anchor.y+anchor.height+margin]
+
     def query_entities(self,definition,subclasses=False):
         if not subclasses:return [item for item in self.game.entities if type(item).__name__==definition]
         import engine.entities as entities
@@ -729,6 +763,9 @@ class Context:
     def overlap(self,a,b):
         from engine.helpers import overlaps
         return bool(a is not None and b is not None and overlaps(a,b))
+    @staticmethod
+    def supports(support,item,inset=.5,tolerance=.9):
+        return bool(support is not None and item is not None and item.x+item.width>support.x+inset and item.x<support.x+support.width-inset and abs(item.y-support.y)<tolerance)
     def play_animation(self,name,duration):
         self.writable()
         self.animation=name

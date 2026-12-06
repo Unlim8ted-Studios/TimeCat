@@ -85,4 +85,28 @@ class CameraTriggerTests(unittest.TestCase):
         game.cutscene=object();update(game,.02)
         self.assertEqual(game.camera._region_shake,(0,0))
 
+    def test_exit_does_not_smooth_normal_vertical_follow_a_second_time(self):
+        game,region=self.make_game();region.transition_seconds=1
+        region.affect_position=True;region.affect_size=False
+        update(game,.1)
+        state=game.camera._region_state
+        state['position_y']=0;state['applied_offset']=(0,0)
+        game.player.x=100;game.camera.y=20
+        update(game,1/60)
+        self.assertEqual(game.camera.y,20)
+        self.assertNotIn('position_y',game.camera._region_state or {})
+
+    def test_respawn_settles_trigger_before_screen_is_uncovered(self):
+        from engine.camera_triggers import respawn
+        game,region=self.make_game();region.transition_seconds=3;region.affect_position=True
+        region.target_x=100;region.target_y=200;region.target_width=160;region.target_height=72
+        update(game,.1)
+        respawn(game)
+        self.assertAlmostEqual(game.camera.zoom,2)
+        self.assertAlmostEqual(game.camera.x,100);self.assertAlmostEqual(game.camera.y,200)
+        game.camera.x=game.player.x-game.camera.visible_width*.36;game.camera.y=game.player.y-8
+        update(game,.1)
+        self.assertAlmostEqual(game.camera.x,100);self.assertAlmostEqual(game.camera.y,200)
+        self.assertEqual(game.camera._region_state['baseline'],1)
+
 if __name__=='__main__':unittest.main()

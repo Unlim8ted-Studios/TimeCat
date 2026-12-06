@@ -57,7 +57,11 @@ def draw_scene(editor, area, *, only=None, exclude=(), background=True):
             pg.draw.polygon(surface,'#59452e',[editor.world_screen(*p) for p in polygon]);line(vertices,'#91af69',2)
         elif kind=='wire':line(record.get('route',[]),'#8fc5b2',2)
         elif kind=='block':
-            rect(x,y,w,h,'#bdcbd0' if past else '#667778','#a5b7ae')
+            rect(x,y,w,h,'#4a7b90' if record.get('slippery') else '#bdcbd0' if past else '#667778','#c1edf3' if record.get('slippery') else '#a5b7ae')
+            if record.get('slippery'):
+                for offset in range(2,math.ceil(w),6):
+                    span=min(2,w-offset,h)
+                    if span>0:line([(x+offset,y+h-span),(x+offset+span,y+h)],'#93d1e0',2)
             for edge in range(math.ceil(x/12)*12,math.ceil(x+w),12):line([(edge,y),(edge,y+h)],'#8298a3' if past else '#34494b')
         elif kind=='plate':
             rect(x,y,9,1,'#485961','#9aada6');rect(x+.7,y+1,7.6,.55,'#d69d71')

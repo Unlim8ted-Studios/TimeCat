@@ -108,6 +108,7 @@ class PygameRenderer:
         self.viewport = pygame.Rect(0, 0, 1, 1)
 
     def pixel_surface(self, canvas):
+        self.world_view=(canvas.x,canvas.y,canvas.world_width,canvas.world_height)
         if hasattr(canvas,'surface'):return canvas.surface
         # Canvas has Y up; window images have Y down.
         from engine.render.pixel_buffer import rgb_bytes
@@ -123,10 +124,10 @@ class PygameRenderer:
             game.camera.viewport_width=max(1,round(game.camera.viewport_height*window_width/max(1,window_height)))
         if not any(getattr(e,'native_visuals',False) and not e.dead and getattr(e,'enabled',True) for e in getattr(game,'entities',())):
             game._forest_gpu_visuals=False
-            return game.render_frame()
+            return game.render_frame(game.camera.create_canvas((0,0,0),world_grid=True,output_size=size or self.screen.get_size()))
         from engine.render.render_full import NativeCanvas,ArtworkCache
         try:import numpy,cv2
-        except ImportError:return game.render_frame()
+        except ImportError:return game.render_frame(game.camera.create_canvas((0,0,0),world_grid=True,output_size=size or self.screen.get_size()))
         if size is None:
             available=self.screen.get_size()
             aspect=game.camera.visible_width/game.camera.visible_height
@@ -451,8 +452,8 @@ def _run_preview_session(scene="forest", width=100, height=42, scale=8, show_tit
                 and view.collidepoint(mouse_x, mouse_y)
             ):
                 keyboard.mouse_world = (
-                    game.camera.x + (mouse_x-view.x)/view.width*game.camera.visible_width,
-                    game.camera.y + (view.bottom-mouse_y)/view.height*game.camera.visible_height,
+                    renderer.world_view[0] + (mouse_x-view.x)/view.width*renderer.world_view[2],
+                    renderer.world_view[1] + (view.bottom-mouse_y)/view.height*renderer.world_view[3],
                 )
             else:
                 keyboard.mouse_world = None

@@ -24,7 +24,7 @@ class Editor:
     def __init__(self, pygame, path, size=(1600,1000), screen=None):
         self.pg=pygame;pygame.display.init();pygame.font.init()
         self.screen=screen if screen is not None else set_mode(pygame,size,pygame.RESIZABLE)
-        pygame.display.set_caption("TimeCat | World + Nodes")
+        pygame.display.set_caption("TimeCat | Editor")
         from engine.content.assets import set_window_icon
         set_window_icon(pygame)
         self.font=pygame.font.SysFont('segoeui',14);self.small=pygame.font.SysFont('segoeui',12)
@@ -59,7 +59,7 @@ class Editor:
         except ImportError:pass
         from engine.render.render_pygame import PygameInput, PygameRenderer
         self.keyboard=PygameInput(pygame);self.renderer=PygameRenderer(pygame,self.screen)
-        self.camera=None;self.rebuild()
+        self.camera=None;self._frame_level_pending=True;self.rebuild()
         if self.project.level and self.project.level['id']=='rat_chase_6':self.open_path(path)
 
     @property
@@ -104,9 +104,9 @@ class Editor:
         if hasattr(self,"_entity_stamp") and self._entity_stamp!=stamp:
             load_entities(vars(entities))
             if not release_manifest():
-                for name in ("engine.particles","engine.effects","engine.mechanics","editor.level_data","game"):
+                for name in ("engine.particles","engine.effects","engine.mechanics","editor.level_data","engine.game"):
                     if name in sys.modules:importlib.reload(sys.modules[name])
-                Game=sys.modules["game"].Game
+                Game=sys.modules["engine.game"].Game
         self._entity_stamp=stamp
         for name,module in list(sys.modules.items()):
             source=getattr(module,"__timecat__",None)
@@ -454,6 +454,8 @@ class Editor:
                 items=self.palette_items()
                 if 0<=index<len(items):self.choose_palette(items[index]);self.palette=None
             return
+        if getattr(self.spatial,'drag',None) and event.type in (pg.MOUSEMOTION,pg.MOUSEBUTTONUP):
+            if self.spatial.process(event):return
         if self.timeline_panel and self.group==self.timeline_panel.path and self.timeline_panel.process(event):return
         if self.spatial.process(event):return
         if event.type==pg.KEYDOWN:
@@ -466,8 +468,12 @@ class Editor:
             elif ctrl and event.key==pg.K_s:self.save_all()
             elif ctrl and event.key==pg.K_b and self.selected and not self.syntax():
                 self.project.checkpoint();self.selected['breakpoint']=not self.selected.get('breakpoint',False);self.status='Breakpoint '+('enabled' if self.selected['breakpoint'] else 'disabled')+'; F5 saves and starts debugging'
-            elif ctrl and event.key==pg.K_z:self.project.undo()
-            elif ctrl and event.key==pg.K_y:self.project.redo()
+            elif ctrl and event.key==pg.K_z:
+                from editor.map_selection import history
+                if not history(self.spatial):self.project.undo()
+            elif ctrl and event.key==pg.K_y:
+                from editor.map_selection import history
+                if not history(self.spatial,redo=True):self.project.redo()
             elif ctrl and event.key==pg.K_o:
                 self.prompt("Open .timecat path",str(self.project.path),lambda text:self.open_path(text))
             elif event.key==pg.K_F5:
@@ -750,6 +756,7 @@ class Editor:
 
     def open_path(self,path,rebuild=True):
         path=Path(path)
+        self._frame_level_pending=True
         if not rebuild and path.resolve()==self.project.path.resolve():return
         from engine.content.files import project_root
         root=project_root(path)
@@ -818,6 +825,10 @@ class Editor:
         else:
             self.game.camera.viewport_width=max(30,world.w//6)
             self.game.camera.viewport_height=max(18,world.h//6)
+        if not self.playing and getattr(self,"_frame_level_pending",False):
+            from editor.framing import frame_level
+            if self.display_level:frame_level(self.game.camera,self.display_level)
+            self._frame_level_pending=False
         if not self.playing:
             self.apply_preview_timeline(timeline)
             from editor.preview_effects import advance
@@ -835,11 +846,15 @@ class Editor:
                 image=previous[2]
             else:
                 elapsed=self.game.elapsed_time
+                tracing=self.game._timecat_debug_enabled
+                if self.playing and not getattr(self,'_armed_breakpoints',False) and 'draw' not in self.group:
+                    self.game._timecat_debug_enabled=False
                 if not self.playing:self.game.elapsed_time=now/1000
                 try:
                     self.apply_preview_timeline(timeline)
                     canvas,hint=self.renderer.frame(self.game,size=world.size);image=self.renderer.pixel_surface(canvas)
                 finally:
+                    self.game._timecat_debug_enabled=tracing
                     if not self.playing:self.game.elapsed_time=elapsed
                 cache[timeline]=(key,now,image);self._game_images=cache
             self.screen.blit(pg.transform.scale(image,world.size),world)
@@ -903,7 +918,7 @@ class Editor:
             active=self.preview_timeline
             for pane,timeline in self.world_panes():self.draw_viewport(pane,timeline)
             self.preview_timeline=active
-        moving_room=self.spatial.map and self.spatial.drag is not None
+        moving_room=self.spatial.map
         if self.nodes_visible and moving_room:
             cached=getattr(self,'_last_node_image',None)
             if cached is not None:self.screen.blit(pg.transform.scale(cached,area.size),area)
@@ -1012,14 +1027,23 @@ class Editor:
                 try:self.timeline_panel.tick(elapsed)
                 except Exception as error:self.timeline_panel.playing=False;self.status='Timeline: '+str(error)
         self.keyboard.update(events if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None) else [])
-        self.game._timecat_debug_enabled=self.nodes_visible or getattr(self,'_armed_breakpoints',False)
+        breakpoints=getattr(self,'_armed_breakpoints',False)
+        trace_due=self.pg.time.get_ticks()-getattr(self,'_last_trace_sample',-1000)>=100
+        self.game._timecat_debug_enabled=breakpoints or (self.nodes_visible and trace_due)
+        if self.game._timecat_debug_enabled:self._last_trace_sample=self.pg.time.get_ticks()
+        from editor.debugging import trace_owners
+        self.game._timecat_debug_owner_ids=trace_owners(self)
         if self.playing and self.input_text is None and (not self.ui or self.ui.modal is None):
             self.accumulator+=elapsed
+            # Keep elapsed game time on slow frames. Use at most 1/30 s per
+            # update; movement still performs its own swept collision substeps.
+            # Normal frames retain the standard 1/60 s simulation tick.
             while self.accumulator>=STEP:
-                try:self.game.update(STEP,self.keyboard.pressed_keys)
+                step=min(STEP*2,self.accumulator) if self.accumulator>=STEP*2 else STEP
+                try:self.game.update(step,self.keyboard.pressed_keys)
                 except Exception as error:
                     self.playing=False;self.status='Graph paused: '+str(error);self.accumulator=0;break
-                self.keyboard.pressed_keys.clear();self.accumulator-=STEP
+                self.keyboard.pressed_keys.clear();self.accumulator-=step
         else:self.accumulator=0
         if self.ui:self.ui.refresh_panels()
         if self.playing and self.regions()[0].collidepoint(self.pg.mouse.get_pos()):self.keyboard.mouse_world=self.pick_world(self.pg.mouse.get_pos())
@@ -1037,7 +1061,9 @@ class Editor:
              id(getattr(ui,'entity_search',None)),getattr(ui,'inspector_stamp',None),
              id(getattr(ui,'modal',None)),getattr(getattr(ui,'docs',None),'closed',True))
         selected_record=self.selected_object()
-        animated=self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing) or (selected_record is not None and (selected_record.get('entity_class') in ('Fan','Effector') or selected_record.get('type')=='particles'))
+        from editor.preview_effects import animated as effects_animated
+        particle_animation=not self.playing and not self.spatial.map and effects_animated(self.game,tuple(timeline for pane,timeline in self.world_panes()))
+        animated=particle_animation or self.playing or self.game_view or self.drag or (self.timeline_panel and self.timeline_panel.playing) or (selected_record is not None and (selected_record.get('entity_class') in ('Fan','Effector') or selected_record.get('type')=='particles'))
         if animated or events or key!=getattr(self,'_frame_key',None) or now<getattr(self,'_input_animation_until',0) or now-getattr(self,'_last_paint',0)>=250:
             self.draw();self._frame_key=key;self._last_paint=now
 

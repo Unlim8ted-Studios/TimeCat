@@ -21,6 +21,22 @@ class RouteEditingTests(unittest.TestCase):
         tools.process(pygame.event.Event(pygame.MOUSEMOTION,pos=(1.6,2.4)))
         self.assertEqual(live['route'][1],[1.5,2.5])
 
+    def test_object_motion_preserves_custom_route_and_unrelated_wires(self):
+        plate={'id':'plate','type':'plate','x':0,'y':0}
+        door={'id':'door','type':'door','x':30,'y':0}
+        wire={'id':'wire','type':'wire','source':'plate','target':'door','route':[[2,4],[10,8],[32,3]]}
+        other={'id':'other','type':'wire','source':'unknown','target':'door','route':[[1,1],[8,2],[29,7]]}
+        objects=[plate,door,wire,other]
+        editor=SimpleNamespace(project=SimpleNamespace(level={'objects':objects}))
+        tools=SpatialTools(editor);tools._route_drag_baseline=copy.deepcopy(objects)
+        original=copy.deepcopy(plate);plate['x']=5;plate['y']=2
+        tools.sync_routes({'plate':original})
+        self.assertEqual(wire['route'],[[7,6],[10,8],[32,3]])
+        self.assertEqual(other['route'],[[1,1],[8,2],[29,7]])
+        plate['x']=6
+        tools.sync_routes({'plate':original})
+        self.assertEqual(wire['route'][0],[8,6])
+
     def test_route_and_layer_save_reload_and_undo(self):
         from editor.project import Project
         source=next(p for p in Path('content/levels').glob('*.timecat') if any(o['type']=='wire' for o in json.loads(p.read_text())['level']['objects']))

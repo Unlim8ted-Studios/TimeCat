@@ -96,12 +96,14 @@ class PygamePreviewTests(unittest.TestCase):
             stage="hike",
             dungeon=None,
             update=Mock(),
+            camera=__import__("engine.render",fromlist=["Camera"]).Camera(80,36),
             render_frame=Mock(return_value=(canvas, "")),
         )
         second = SimpleNamespace(
             stage="awakening",
             dungeon=None,
             update=Mock(),
+            camera=__import__("engine.render",fromlist=["Camera"]).Camera(80,36),
             render_frame=Mock(return_value=(canvas, "")),
         )
         frames = [

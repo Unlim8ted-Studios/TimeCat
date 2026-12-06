@@ -1,5 +1,5 @@
 """Structured property paths shared by object and node inspectors."""
-PRESERVE={'route','timeline','timelines','active_timelines','editor_timelines','exit_timeline'}
+PRESERVE={'inputs','route','timeline','timelines','active_timelines','editor_timelines','exit_timeline'}
 
 
 def fields(values):

@@ -437,15 +437,7 @@ def execute(ctx,key,op,args):
             from types import SimpleNamespace
             bounds=SimpleNamespace(x=get('position')[0],y=get('position')[1],width=get('size')[0],height=get('size')[1])
         draw(ctx.canvas,resource,get('frame',0),bounds,timeline);return
-    if op=='physics.query':
-        from engine.entities import Entity
-        import engine.entities as entities
-        from engine.collisions import nearby_solids
-        anchor=get('around');kind=getattr(entities,get('definition',''),None)
-        if anchor is None or not isinstance(kind,type) or not issubclass(kind,Entity):return []
-        margin=max(0,min(1000,get('margin',1)))
-        candidates=nearby_solids(ctx.game,anchor.x-margin,anchor.width+margin*2) if hasattr(ctx.game,'solids') else getattr(ctx.scene.puzzles,'boxes',ctx.game.entities)
-        return [item for item in candidates if isinstance(item,kind) and not item.dead and item.x+item.width>anchor.x-margin and item.x<anchor.x+anchor.width+margin and item.y+item.height>anchor.y-margin and item.y<anchor.y+anchor.height+margin]
+    if op=='physics.query':return ctx.query_physics(get('around'),get('definition',''),get('margin',1))
     if op=='physics.supports':
         support,item=get('support'),get('item')
         return bool(support is not None and item is not None and item.x+item.width>support.x+get('inset',.5) and item.x<support.x+support.width-get('inset',.5) and abs(item.y-support.y)<get('tolerance',.9))

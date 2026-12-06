@@ -279,14 +279,24 @@ class Camera:
         from levels import current_level
         current_level(game).update_camera(game, self, delta_time)
 
-    def create_canvas(self, background):
+    def create_canvas(self, background, *, world_grid=False, output_size=None):
+        width,height=self.viewport_width,self.viewport_height
+        units=self.zoom
+        if world_grid:
+            # Pygame reveals additional world pixels when zooming out. Avoid
+            # drawing more samples than the output window can display.
+            units=1
+            if output_size:
+                units=max(1,self.visible_width/max(1,output_size[0]),self.visible_height/max(1,output_size[1]))
+            width=max(1,math.ceil(self.visible_width/units))
+            height=max(1,math.ceil(self.visible_height/units))
         return Canvas(
-            self.viewport_width,
-            self.viewport_height,
+            width,
+            height,
             self.x + random.uniform(-self.shake_time, self.shake_time) + self._region_shake[0],
             self.y + random.uniform(-self.shake_time, self.shake_time) + self._region_shake[1],
             background,
-            world_units_per_pixel=self.zoom,
+            world_units_per_pixel=units,
         )
 
 
@@ -824,6 +834,9 @@ def draw_entity(game, entity, canvas):
                 bounds=SimpleNamespace(x=entity.x,y=entity.y,width=getattr(entity,'art_width',entity.width),height=getattr(entity,'art_height',entity.height))
                 draw(canvas,resource,getattr(entity,'frame',0),bounds,timeline)
                 return
+        if getattr(entity,"slippery",False):
+            draw_slippery_surface(canvas,(entity.x,entity.y,entity.width,entity.height))
+            return
         if name:
             import engine.entities as entities
             drawing=getattr(entities,name,None)
@@ -838,3 +851,14 @@ def draw_entity(game, entity, canvas):
         entity.width,entity.height=width,height
 
 
+
+
+def draw_slippery_surface(canvas, bounds):
+    """Smooth blue glazed panels with bright, diagonal reflection bands."""
+    x,y,w,h=bounds
+    canvas.rectangle(x,y,w,h,(74,123,144))
+    canvas.line(x,y+h,x+w,y+h,(193,237,243))
+    canvas.line(x,y,x,y+h,(133,202,218))
+    for offset in range(2,math.ceil(w),6):
+        span=min(2,w-offset,h)
+        if span>0:canvas.line(x+offset,y+h-span,x+offset+span,y+h,(147,209,224))

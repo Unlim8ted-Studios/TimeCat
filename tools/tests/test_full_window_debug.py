@@ -22,7 +22,8 @@ class WindowAndDebugTests(unittest.TestCase):
             canvas,hint=renderer.frame(game);renderer.draw(game,canvas,hint)
             self.assertEqual(renderer.viewport,self.pg.Rect(0,0,*size))
             self.assertLessEqual(abs(size[0]/canvas.width-size[1]/canvas.height),.5)
-            self.assertEqual(canvas.height,36)
+            self.assertEqual(canvas.height,__import__("math").ceil(game.camera.visible_height))
+            self.assertEqual(canvas.world_units_per_pixel,1)
 
     def test_level_selector_search_keyboard_and_controls(self):
         from engine.ui.debug_panel import DebugPanel
