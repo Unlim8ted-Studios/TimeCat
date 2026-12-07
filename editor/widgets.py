@@ -227,7 +227,7 @@ class Widgets:
         values=record if record else (node.get("fields",{}) if editor.syntax() else node.setdefault("inputs",{})) if node else {}
         if record:
             from editor.world_tools import object_layer
-            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
             if record.get('type')=='particles':
                 from engine.particles import inspector_values
                 values=inspector_values(values)
@@ -251,7 +251,7 @@ class Widgets:
         if node and editor.nodes_visible:
             if record:
                 from editor.world_tools import object_layer
-                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
                 if record.get('type')=='particles':
                     from engine.particles import inspector_values
                     values=inspector_values(values)

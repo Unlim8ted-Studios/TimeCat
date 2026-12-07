@@ -405,7 +405,7 @@ def load_level(world, document, level_id):
             item = world.game.add(Rat(world, x, y, data.get("sleeping", True)))
         elif kind == "collapse":
             item = world.game.add(
-                Collapse(world, x, y, data["width"], data["height"], data["trigger_x"])
+                Collapse(world, x, y, data["width"], data["height"], data["trigger_x"],timelines=timelines)
             )
         elif kind == "prop":
             item = world.game.add(LooseObject(x, y, data.get("seed", 0)))

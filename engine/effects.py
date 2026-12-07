@@ -211,3 +211,23 @@ def sludge_wash_system(player):
         particle_settings={"player":player,"velocity_x":(-.25,.25),
                            "velocity_y":(-1.5,-.5),"gravity":22,"lifetime":(.6,1),
                            "color":(5,9,12),"layer":8,"fade":False,"collides":True})
+
+
+def advance_visuals(game,delta_time):
+    """Advance accelerated cinematic scenery once per displayed update.
+
+    World animation uses the cinematic clock; particle lifetimes use bounded
+    steps so accelerating a scene cannot multiply graph work without limit.
+    """
+    from engine.level_regions import resident
+    dt=max(0,min(.1,float(delta_time)))
+    for entity in tuple(game.entities):
+        if type(entity).__name__=='Decoration' and not entity.dead and resident(game,entity):entity.update(game,dt)
+    previous=getattr(game,'_updating_section',None)
+    try:
+        for system in tuple(game.particle_systems):
+            if not resident(game,system):continue
+            game._updating_section=getattr(system,'level_id',None)
+            system.update(game,dt)
+    finally:game._updating_section=previous
+    game.particle_systems[:]=[system for system in game.particle_systems if not system.dead]

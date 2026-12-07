@@ -10,6 +10,12 @@ class MotionResult:
     wall_hit: bool = False
 
 
+def date_active(game,solid):
+    dates=getattr(solid,'timelines',None)
+    timeline=getattr(getattr(game,'dungeon',None),'timeline',None)
+    return dates is None or timeline is None or timeline in dates
+
+
 def nearby_solids(game, x, width):
     """Index fixed horizontal extents; moving actors are checked every query."""
     solids = getattr(game, "solids", [])
@@ -33,11 +39,11 @@ def nearby_solids(game, x, width):
             if solid not in seen:
                 seen.add(solid)
                 from engine.level_regions import resident
-                if resident(game,solid):yield solid
+                if resident(game,solid) and date_active(game,solid):yield solid
     from engine.piston_collision import collision_parts
     for solid in index[3]:
         from engine.level_regions import resident
-        if not resident(game,solid):continue
+        if not resident(game,solid) or not date_active(game,solid):continue
         if type(solid).__name__=="Piston":
             # The shaft stays between the fixed base and moving head. Avoid
             # expanding remote pistons for every wall probe or plate query.

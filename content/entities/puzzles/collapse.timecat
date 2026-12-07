@@ -30,6 +30,13 @@
       "trigger_x": {
         "default": null,
         "type": "any"
+      },
+      "timelines": {
+        "default": [
+          "lab",
+          "moss"
+        ],
+        "type": "array"
       }
     },
     "entry_points": [
@@ -69,6 +76,13 @@
       },
       {
         "name": "trigger_x"
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
       }
     ],
     "base_arguments": [
@@ -94,7 +108,12 @@
         "parameter": "trigger_x"
       },
       "time": null,
-      "enabled": false
+      "enabled": false,
+      "timelines": {
+        "tuple": {
+          "parameter": "timelines"
+        }
+      }
     },
     "flags": {
       "solid": true,
@@ -493,6 +512,61 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "available_dates",
+          "op": "entity.get",
+          "name": "Collapse timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 0,
+            "y": -400
+          }
+        },
+        {
+          "id": "current_date",
+          "op": "era.current",
+          "name": "Current timeline",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": -250
+          }
+        },
+        {
+          "id": "in_date",
+          "op": "logic.contains",
+          "name": "Exists in this timeline",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": -400
+          }
+        },
+        {
+          "id": "date_gate",
+          "op": "control.if",
+          "name": "Only run in the configured timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": -400
+          }
+        },
+        {
+          "id": "reset_absent",
+          "op": "function.call",
+          "name": "Reset while absent so it can fall again",
+          "inputs": {
+            "name": "reset"
+          },
+          "parameters": {},
+          "editor": {
+            "x": 900,
+            "y": -250
+          }
         }
       ],
       "links": [
@@ -584,16 +658,6 @@
           "to": [
             "check_trigger",
             "condition"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "exec"
-          ],
-          "to": [
-            "check_trigger",
-            "exec"
           ]
         },
         {
@@ -773,6 +837,76 @@
           ],
           "to": [
             "enable_collision",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "available_dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "available_dates",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "current_date",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "in_date",
+            "value"
+          ],
+          "to": [
+            "date_gate",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "date_gate",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "date_gate",
+            "then"
+          ],
+          "to": [
+            "check_trigger",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "date_gate",
+            "else"
+          ],
+          "to": [
+            "reset_absent",
             "exec"
           ]
         }
@@ -1315,6 +1449,48 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "available_dates",
+          "op": "entity.get",
+          "name": "Collapse timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 0,
+            "y": -400
+          }
+        },
+        {
+          "id": "current_date",
+          "op": "era.current",
+          "name": "Current timeline",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": -250
+          }
+        },
+        {
+          "id": "in_date",
+          "op": "logic.contains",
+          "name": "Exists in this timeline",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": -400
+          }
+        },
+        {
+          "id": "date_gate",
+          "op": "control.if",
+          "name": "Only run in the configured timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": -400
+          }
         }
       ],
       "links": [
@@ -1346,16 +1522,6 @@
           "to": [
             "visible",
             "condition"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "exec"
-          ],
-          "to": [
-            "visible",
-            "exec"
           ]
         },
         {
@@ -1767,9 +1933,209 @@
             "rock",
             "exec"
           ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "available_dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "available_dates",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "current_date",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "in_date",
+            "value"
+          ],
+          "to": [
+            "date_gate",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "date_gate",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "date_gate",
+            "then"
+          ],
+          "to": [
+            "visible",
+            "exec"
+          ]
         }
       ],
       "variables": {}
+    },
+    "time_travel": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.time_travel",
+          "name": "Timeline changed",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 140
+          }
+        },
+        {
+          "id": "available_dates",
+          "op": "entity.get",
+          "name": "Collapse timelines",
+          "inputs": {
+            "property": "timelines"
+          },
+          "editor": {
+            "x": 0,
+            "y": -400
+          }
+        },
+        {
+          "id": "current_date",
+          "op": "era.current",
+          "name": "Current timeline",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": -250
+          }
+        },
+        {
+          "id": "in_date",
+          "op": "logic.contains",
+          "name": "Exists in this timeline",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": -400
+          }
+        },
+        {
+          "id": "date_gate",
+          "op": "control.if",
+          "name": "Only run in the configured timeline",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": -400
+          }
+        },
+        {
+          "id": "reset_absent",
+          "op": "function.call",
+          "name": "Reset while absent so it can fall again",
+          "inputs": {
+            "name": "reset"
+          },
+          "parameters": {},
+          "editor": {
+            "x": 900,
+            "y": -250
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "available_dates",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "available_dates",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "current_date",
+            "value"
+          ],
+          "to": [
+            "in_date",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "in_date",
+            "value"
+          ],
+          "to": [
+            "date_gate",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "date_gate",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "date_gate",
+            "else"
+          ],
+          "to": [
+            "reset_absent",
+            "exec"
+          ]
+        }
+      ]
     }
   }
 }

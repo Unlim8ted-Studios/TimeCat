@@ -73,6 +73,7 @@ REGISTRY['draw.vine_surface']=spec('Drawing',{'exec':'execution','entity':'entit
 REGISTRY['draw.dynamic_fluid']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution'})
 REGISTRY['physics.water_region']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number'},{'exec':'execution'})
 REGISTRY['draw.water_region']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution'})
+REGISTRY['effects.advance_visuals']=spec('Effects',{'exec':'execution','dt':'number'},{'exec':'execution'})
 REGISTRY['draw.water']=spec('Drawing',{'exec':'execution'},{'exec':'execution','value':'boolean'})
 REGISTRY['physics.query']=spec('Physics',{'around':'entity','definition':'string','margin':'number'},{'value':'array'},{'margin':1})
 REGISTRY['physics.supports']=spec('Physics',{'support':'entity','item':'entity','inset':'number','tolerance':'number'},{'value':'boolean'},{'inset':.5,'tolerance':.9})
@@ -252,6 +253,9 @@ def execute(ctx,key,op,args):
     if op=='geometry.sample_strokes':
         from engine.rig import writing_target
         return writing_target(get('strokes',[]),get('progress',0))
+    if op=='effects.advance_visuals':
+        from engine.effects import advance_visuals
+        advance_visuals(ctx.game,get('dt',0));return
     if op=='effects.clear':
         for system in ctx.game.particle_systems:system.clear()
         ctx.game.particle_systems=[];ctx.game._effect_groups={}
