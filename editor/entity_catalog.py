@@ -102,7 +102,7 @@ def catalog():
     puzzles={'box','plate','door','wire','piston','swing','pedestal','collapse'}
     for entry in result:
         kind=entry['kind']
-        entry['category']='Effects and scenery' if entry.get('entity_class') in ('Water','Waterfall','Stream','DynamicRain') else 'Artwork' if entry.get('asset') else 'Geometry' if kind in geometry else 'Puzzle objects' if kind in puzzles else 'Player' if kind=='spawn' else 'Characters and props' if kind in ('rat','actor') else 'Effects and scenery'
+        entry['category']='Effects and scenery' if entry.get('entity_class') in ('Water','Waterfall','Stream','DynamicRain','VineSurface') else 'Artwork' if entry.get('asset') else 'Geometry' if kind in geometry else 'Puzzle objects' if kind in puzzles else 'Player' if kind=='spawn' else 'Characters and props' if kind in ('rat','actor') else 'Effects and scenery'
     order={name:i for i,name in enumerate(('Player','Geometry','Puzzle objects','Characters and props','Effects and scenery','Artwork'))}
     return sorted(result,key=lambda entry:(order[entry['category']],entry['label'].casefold()))
 

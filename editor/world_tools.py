@@ -10,6 +10,8 @@ from engine.content.levels import level_files,placement_graph
 def base_bounds(record):
     kind=record['type'];vertices=points(record)
     if vertices:
+        from editor.polygon_tools import closed
+        if closed(record):return min(x for x,y in vertices),min(y for x,y in vertices),max(x for x,y in vertices)-min(x for x,y in vertices),max(y for x,y in vertices)-min(y for x,y in vertices)
         bottom=record.get('bottom',-record.get('settings',{}).get('depth',100))
         return min(x for x,y in vertices),bottom,max(x for x,y in vertices)-min(x for x,y in vertices),max(y for x,y in vertices)-bottom
     if kind=='wire' and record.get('route'):
@@ -43,9 +45,15 @@ def object_layer(record):
 
 def resize_object(record,width,height):
     x,y,w,h=base_bounds(record)
+    from editor.polygon_tools import vertices
+    polygon=vertices(record)
+    if polygon:
+        field='dirt_polygon' if record['type']=='tunnel' else 'polygon_points'
+        record[field]=[[x+(px-x)*width/max(.001,w),y+(py-y)*height/max(.001,h)] for px,py in polygon]
+        sync_terrain(record);return
     if record['type'] in ('block','color_block','collision','tunnel','collapse','particles'):
         record.update(width=width,height=height);record.pop('scale_x',None);record.pop('scale_y',None)
-    elif record.get('entity_class') in ('Effector','CameraTrigger','Water','Waterfall','Stream','DynamicRain'):
+    elif record.get('entity_class') in ('Effector','CameraTrigger','Water','Waterfall','Stream','DynamicRain','VineSurface'):
         record.setdefault('settings',{}).update(width=width,height=height)
         record.pop('scale_x',None);record.pop('scale_y',None)
     else:record.update(scale_x=width/(w or 1),scale_y=height/(h or 1))
@@ -63,6 +71,9 @@ def segment_distance(point,a,b):
 
 
 def points(record):
+    from editor.polygon_tools import vertices
+    polygon=vertices(record)
+    if polygon:return polygon
     if record["type"]=="terrain":return record["points"]
     if record["type"]=="actor" and record.get("entity_class")=="Terrain":return record.setdefault("settings",{}).get("points")
     return None
@@ -71,6 +82,12 @@ def points(record):
 def sync_terrain(record):
     vertices=points(record)
     if not vertices:return
+    from editor.polygon_tools import closed
+    if closed(record):
+        if record['type']=='block':
+            x=min(p[0] for p in vertices);y=min(p[1] for p in vertices)
+            record.update(x=x,y=y,width=max(p[0] for p in vertices)-x,height=max(p[1] for p in vertices)-y)
+        return
     bottom=record.get("bottom",-record.get("settings",{}).get("depth",100))
     record.update(x=min(point[0] for point in vertices),y=bottom,width=max(point[0] for point in vertices)-min(point[0] for point in vertices),height=max(point[1] for point in vertices)-bottom)
 
@@ -79,7 +96,7 @@ def translate(record,dx,dy):
     record["x"]+=dx;record["y"]+=dy
     for key,value in (("floor",dy),("trigger_x",dx)):
         if key in record:record[key]+=value
-    for key in ("route","points"):
+    for key in ("route","points","polygon_points","dirt_polygon"):
         if key in record:record[key]=[[x+dx,y+dy] for x,y in record[key]]
     if record.get('entity_class')=='CameraTrigger':
         settings=record.get('settings',{})
@@ -174,6 +191,11 @@ class SpatialTools:
             from editor.visibility import visible
             if not visible(record,timeline,level):return False
             if record['type']=='wire':return any(segment_distance(event.pos,editor.world_screen(*a),editor.world_screen(*b))<7 for a,b in zip(record.get('route',[]),record.get('route',[])[1:]))
+            from editor.polygon_tools import vertices
+            polygon=vertices(record)
+            if polygon:
+                from engine.polygon_solids import contains
+                return contains(polygon,wx,wy)
             x,y,w,h=bounds(record);cx=x+w/2;cy=y+h/2;angle=-math.radians(record.get('rotation',0))
             dx,dy=wx-cx,wy-cy;px=cx+dx*math.cos(angle)-dy*math.sin(angle);py=cy+dx*math.sin(angle)+dy*math.cos(angle)
             return x<=px<=x+w and y<=py<=y+h
@@ -351,7 +373,11 @@ class SpatialTools:
     def rotate(self,degrees):
         record=self.editor.selected_object()
         if record:
-            self.editor.project.checkpoint();record["rotation"]=(record.get("rotation",0)+degrees)%360;self.editor.rebuild()
+            self.editor.project.checkpoint()
+            from editor.polygon_tools import change
+            value=(record.get('rotation',0)+degrees)%360
+            if not change(record,'rotation',value):record['rotation']=value
+            self.editor.rebuild()
 
     def settings(self):
         editor=self.editor;editor.activate_world()
@@ -376,6 +402,12 @@ class SpatialTools:
             editor.activate_world()
             if event.button==3 and not self.map:
                 record=editor.selected_object()
+                from editor.polygon_tools import vertices
+                polygon=vertices(record) if record else None
+                if polygon and len(polygon)>3:
+                    index=next((i for i,p in enumerate(polygon) if math.dist(editor.world_screen(*p),event.pos)<9),None)
+                    if index is not None:
+                        editor.project.checkpoint_level();polygon.pop(index);sync_terrain(record);editor.rebuild();return True
                 if record and record['type']=='wire':
                     editor.pick_world(event.pos)
                     from editor.visibility import visible
@@ -429,12 +461,16 @@ class SpatialTools:
                     elif hit and self.wire_start:self.connect(self.wire_start,hit);self.wire_start=None
                     return True
                 record=editor.selected_object();vertices=points(record) if record else None
-                if vertices and (self.mode=="terrain" or pg.key.get_mods()&pg.KMOD_ALT):
+                from editor.polygon_tools import closed
+                if vertices and (self.mode=="terrain" or closed(record) or pg.key.get_mods()&pg.KMOD_ALT):
                     index=next((index for index,p in enumerate(vertices) if math.dist(editor.world_screen(*p),event.pos)<10),None)
                     if index is not None:editor.project.checkpoint();self.drag=("vertex",record,index);return True
                     if getattr(event,"clicks",1)>1:
-                        editor.project.checkpoint();index=min(range(len(vertices)-1),key=lambda index:math.dist(((vertices[index][0]+vertices[index+1][0])/2,(vertices[index][1]+vertices[index+1][1])/2),(wx,wy)))
-                        vertices.insert(index+1,[wx,wy]);sync_terrain(record);editor.rebuild();return True
+                        index=min(range(len(vertices) if closed(record) else len(vertices)-1),key=lambda index:segment_distance(event.pos,editor.world_screen(*vertices[index]),editor.world_screen(*vertices[(index+1)%len(vertices)])))
+                        if segment_distance(event.pos,editor.world_screen(*vertices[index]),editor.world_screen(*vertices[(index+1)%len(vertices)]))>12:return False
+                        editor.project.checkpoint()
+                        from editor.polygon_tools import snap_point
+                        vertices.insert(index+1,snap_point(record,wx,wy));sync_terrain(record);editor.rebuild();return True
                 if self.pointer_down(event,wx,wy):return True
         if event.type==pg.MOUSEMOTION and self.drag:
             mode=self.drag[0]
@@ -515,7 +551,9 @@ class SpatialTools:
                 if "origin_x" in data:data["origin_x"]+=dx;data["origin_y"]+=dy
                 for record in data["objects"]:translate(record,dx,dy)
             elif mode=="vertex":
-                record,index=self.drag[1:];x,y=editor.pick_world(event.pos);points(record)[index]=[round(x,2),round(y,2)];sync_terrain(record)
+                record,index=self.drag[1:];x,y=editor.pick_world(event.pos)
+                from editor.polygon_tools import snap_point
+                points(record)[index]=snap_point(record,x,y);sync_terrain(record)
             return True
         if event.type==pg.MOUSEBUTTONUP and self.drag:
             if self.drag[0]=='pending_selection':
@@ -564,7 +602,7 @@ class SpatialTools:
                 a=self.map_screen(*self.drag[1]);b=self.map_screen(*self.drag[2])
                 rect=pg.Rect(min(a[0],b[0]),min(a[1],b[1]),abs(a[0]-b[0]),abs(a[1]-b[1]))
                 pg.draw.rect(editor.screen,'#80d6f0',rect,1)
-        elif self.mode=="terrain":
+        elif self.mode=="terrain" or (editor.selected_object() and __import__('editor.polygon_tools',fromlist=['closed']).closed(editor.selected_object())):
             record=editor.selected_object();vertices=points(record) if record else None
             if vertices:
                 for vertex in vertices:pg.draw.circle(editor.screen,(227,215,131),tuple(map(int,editor.world_screen(*vertex))),5)

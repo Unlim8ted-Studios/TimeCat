@@ -227,7 +227,7 @@ class Widgets:
         values=record if record else (node.get("fields",{}) if editor.syntax() else node.setdefault("inputs",{})) if node else {}
         if record:
             from editor.world_tools import object_layer
-            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
             if record.get('type')=='particles':
                 from engine.particles import inspector_values
                 values=inspector_values(values)
@@ -251,7 +251,7 @@ class Widgets:
         if node and editor.nodes_visible:
             if record:
                 from editor.world_tools import object_layer
-                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
+                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**record,'layer':object_layer(record)}
                 if record.get('type')=='particles':
                     from engine.particles import inspector_values
                     values=inspector_values(values)
@@ -259,6 +259,10 @@ class Widgets:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
             else:values={}
+        if record and record.get('type')=='tunnel':values={**values,'dirt_polygon':record.get('dirt_polygon',[])}
+        if record:
+            from editor.world_tools import points
+            if points(record) or record.get('type')=='tunnel':values={**values,'snap_points':record.get('snap_points',True)}
         top=0
         for key,value in inspector_fields(values):
             if key in ("id","type","op"):continue
@@ -269,6 +273,11 @@ class Widgets:
                 self.inspector_actions[entry]=lambda entry=entry:self.pick_color(entry)
                 self.inspector_widgets.extend((label,entry));top+=61
                 continue
+            if record is not None and key in ('polygon_points','dirt_polygon'):
+                entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'Edit polygon in viewport',self.manager,container=scroll)
+                from editor.polygon_tools import edit
+                self.inspector_actions[entry]=lambda:edit(self)
+                self.inspector_widgets.extend((label,entry));top+=61;continue
             if key=='inputs' and record is not None and isinstance(value,(list,tuple)):
                 self.inspector_widgets.append(label)
                 top=self.references.build(record,key,value,scroll,top+23,width)
@@ -440,7 +449,7 @@ class Widgets:
         key,original,record,node=self.field_actions[event.ui_element];text=event.text
         value=(None if not text.strip() else json.loads(text)) if isinstance(original,(dict,list,tuple,bool)) or original is None else float(text) if isinstance(original,(int,float)) else text
         if isinstance(original,int) and not isinstance(original,bool) and isinstance(value,float) and value.is_integer():value=int(value)
-        if value==original:return
+        if value==original and not (record is not None and len(self.editor.selection)>1):return
         owner=self.editor.world_owner if record is None and node is None and self.level_target else self.editor.project
         owner.checkpoint()
         # Rebuilding refreshes the inspector synchronously. Mark this text as
@@ -455,7 +464,10 @@ class Widgets:
                 apply(self.level_target,{key[0]:settings[key[0]]})
             else:apply(self.level_target,{key:value})
             self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
-        elif record is not None:assign_field(record,key,value);self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
+        elif record is not None:
+            from editor.multi_edit import apply
+            apply(self.editor,record,key,value)
+            self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
         elif node["op"]=="literal":node["value"]=value
         elif self.editor.syntax():assign_field(node['fields'],key,value)
         elif key in {'timeline':('name','duration','restart_on_start','autostart'),'timeline.event':('name','time'),'timeline.interpolate':('name','clamp','shortest_path')}.get(node['op'],()):node[key]=value
@@ -485,7 +497,7 @@ class Widgets:
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
             'Timeline':self.timeline,'Arrange nodes':editor.arrange_nodes,
             'Append statement':editor.append_statement,'Audio on/off':self.toggle_audio,
-            'Make instance unique':self.make_unique}
+            'Make instance unique':self.make_unique,'Campaign order':self.campaign_order}
         tools=[('World map',self.show_map,86),('Edit section',self.show_section,89),
                ('+ Chamber',editor.new_level,88),('Fit',self.fit,39),
                ('Select',lambda:self.tool('select'),55),('+ Add objects',lambda:self.palette('objects'),103),
@@ -543,6 +555,10 @@ class Widgets:
             camera=self.editor.game.camera;area=self.editor.regions()[0]
             width=level['right']-level['left'];camera.zoom=(width+20)/max(30,area.w//6)
             camera.x=level['left']-10;camera.y=level['floor']-camera.visible_height*.25
+
+    def campaign_order(self):
+        from editor.level_order import LevelOrder
+        self.level_order=LevelOrder(self)
 
     def make_unique(self):
         record=self.editor.selected_object()
@@ -753,6 +769,7 @@ class Widgets:
 
     def process(self,event):
         gui=self.gui
+        if getattr(self,'level_order',None) and self.level_order.process(event):return True
         if self.references.process(event):return True
         if event.type==gui.UI_COLOUR_PICKER_COLOUR_PICKED and event.ui_element is self.modal:
             from types import SimpleNamespace

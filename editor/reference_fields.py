@@ -13,13 +13,19 @@ class ReferenceFields:
         editor=self.ui.editor
         record=next((r for r in self.records() if r['id']==owner),None)
         if record is None:return
-        editor.project.checkpoint_level();assign(record,key,list(values))
+        editor.project.checkpoint_level()
+        from editor.multi_edit import apply,targets
+        affected=targets(editor,record,key)
+        apply(editor,record,key,list(values))
         if key=='inputs':
-            if record.get('type')=='piston':record['source']=next((v for v in values if v),'')
+            for target in affected:
+                if target.get('type')=='piston':target['source']=next((v for v in values if v),'')
             from engine.content.levels import placement_graph
             editor.project.data['graph']=placement_graph(editor.project.level,editor.project.graph())
         editor.camera=(editor.game.camera.x,editor.game.camera.y,editor.game.camera.zoom)
-        editor.object_id=owner;editor.selection={owner};editor.rebuild()
+        editor.object_id=owner
+        if owner not in editor.selection:editor.selection={owner}
+        editor.rebuild()
         self.ui.inspector_stamp=None;self.ui.refresh_inspector()
 
     def build(self,record,key,values,scroll,top,width):

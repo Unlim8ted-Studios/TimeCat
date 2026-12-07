@@ -1,0 +1,378 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "VineSurface",
+  "official": true,
+  "public": {
+    "name": "Custom vine surface",
+    "properties": {
+      "width": {
+        "default": 30,
+        "type": "number"
+      },
+      "height": {
+        "default": 25,
+        "type": "number"
+      },
+      "density": {
+        "default": 2,
+        "type": "number"
+      },
+      "min_length": {
+        "default": 5,
+        "type": "number"
+      },
+      "max_length": {
+        "default": 18,
+        "type": "number"
+      },
+      "direction": {
+        "default": 270,
+        "type": "number"
+      },
+      "fill_surface": {
+        "default": true,
+        "type": "boolean"
+      },
+      "branch_chance": {
+        "default": 0.45,
+        "type": "number"
+      },
+      "branch_length": {
+        "default": 5,
+        "type": "number"
+      },
+      "leaf_density": {
+        "default": 0.75,
+        "type": "number"
+      },
+      "leaf_size": {
+        "default": 1.4,
+        "type": "number"
+      },
+      "thickness": {
+        "default": 0.3,
+        "type": "number"
+      },
+      "curl": {
+        "default": 1.5,
+        "type": "number"
+      },
+      "variation": {
+        "default": 1,
+        "type": "number"
+      },
+      "sway": {
+        "default": 0.15,
+        "type": "number"
+      },
+      "sway_speed": {
+        "default": 1,
+        "type": "number"
+      },
+      "seed": {
+        "default": 0,
+        "type": "number"
+      },
+      "opacity": {
+        "default": 0.9,
+        "type": "number"
+      },
+      "stem_color": {
+        "default": [
+          57,
+          83,
+          52
+        ],
+        "type": "color"
+      },
+      "leaf_color": {
+        "default": [
+          77,
+          124,
+          62
+        ],
+        "type": "color"
+      },
+      "secondary_color": {
+        "default": [
+          112,
+          148,
+          72
+        ],
+        "type": "color"
+      },
+      "timelines": {
+        "default": [
+          "lab",
+          "moss"
+        ],
+        "type": "any"
+      }
+    }
+  },
+  "editor": {},
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world",
+        "default": null
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 30
+      },
+      {
+        "name": "height",
+        "default": 25
+      },
+      {
+        "name": "density",
+        "default": 2
+      },
+      {
+        "name": "min_length",
+        "default": 5
+      },
+      {
+        "name": "max_length",
+        "default": 18
+      },
+      {
+        "name": "direction",
+        "default": 270
+      },
+      {
+        "name": "fill_surface",
+        "default": true
+      },
+      {
+        "name": "branch_chance",
+        "default": 0.45
+      },
+      {
+        "name": "branch_length",
+        "default": 5
+      },
+      {
+        "name": "leaf_density",
+        "default": 0.75
+      },
+      {
+        "name": "leaf_size",
+        "default": 1.4
+      },
+      {
+        "name": "thickness",
+        "default": 0.3
+      },
+      {
+        "name": "curl",
+        "default": 1.5
+      },
+      {
+        "name": "variation",
+        "default": 1
+      },
+      {
+        "name": "sway",
+        "default": 0.15
+      },
+      {
+        "name": "sway_speed",
+        "default": 1
+      },
+      {
+        "name": "seed",
+        "default": 0
+      },
+      {
+        "name": "opacity",
+        "default": 0.9
+      },
+      {
+        "name": "stem_color",
+        "default": [
+          57,
+          83,
+          52
+        ]
+      },
+      {
+        "name": "leaf_color",
+        "default": [
+          77,
+          124,
+          62
+        ]
+      },
+      {
+        "name": "secondary_color",
+        "default": [
+          112,
+          148,
+          72
+        ]
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      3
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "density": {
+        "parameter": "density"
+      },
+      "min_length": {
+        "parameter": "min_length"
+      },
+      "max_length": {
+        "parameter": "max_length"
+      },
+      "direction": {
+        "parameter": "direction"
+      },
+      "fill_surface": {
+        "parameter": "fill_surface"
+      },
+      "branch_chance": {
+        "parameter": "branch_chance"
+      },
+      "branch_length": {
+        "parameter": "branch_length"
+      },
+      "leaf_density": {
+        "parameter": "leaf_density"
+      },
+      "leaf_size": {
+        "parameter": "leaf_size"
+      },
+      "thickness": {
+        "parameter": "thickness"
+      },
+      "curl": {
+        "parameter": "curl"
+      },
+      "variation": {
+        "parameter": "variation"
+      },
+      "sway": {
+        "parameter": "sway"
+      },
+      "sway_speed": {
+        "parameter": "sway_speed"
+      },
+      "seed": {
+        "parameter": "seed"
+      },
+      "opacity": {
+        "parameter": "opacity"
+      },
+      "stem_color": {
+        "parameter": "stem_color"
+      },
+      "leaf_color": {
+        "parameter": "leaf_color"
+      },
+      "secondary_color": {
+        "parameter": "secondary_color"
+      },
+      "timelines": {
+        "parameter": "timelines"
+      }
+    },
+    "flags": {
+      "solid": false
+    }
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "draw",
+          "op": "event.draw",
+          "name": "Draw surface",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Vine surface settings",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 160
+          }
+        },
+        {
+          "id": "vines",
+          "op": "draw.vine_surface",
+          "name": "Draw seeded vines, branches and leaves",
+          "inputs": {},
+          "editor": {
+            "x": 320,
+            "y": 0
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "draw",
+            "exec"
+          ],
+          "to": [
+            "vines",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "vines",
+            "entity"
+          ]
+        }
+      ]
+    }
+  }
+}

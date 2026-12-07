@@ -16,6 +16,27 @@ class ClearanceTests(unittest.TestCase):
         game,wall=self.game(2)
         self.assertIsNone(destination_clearance(game,[wall]))
         self.assertEqual((game.player.x,game.player.y),(0,0))
+    def test_small_terrain_height_difference_lifts_cat_clear(self):
+        from tools.tests.test_fan_editor_pause import fan_world
+        from engine.entities import Terrain
+        for height in (.2,.75,1.):
+            game,scene,world=fan_world();game.player.x=5;game.player.y=0
+            terrain=Terrain([(0,height),(30,height)],depth=10,roughness=0)
+            game.terrain=[terrain]
+            shift=destination_clearance(game,[])
+            self.assertIsNotNone(shift)
+            self.assertGreaterEqual(game.player.y,height-.001)
+            self.assertLessEqual(shift[1],1.002)
+            self.assertEqual(shift[0],0)
+
+    def test_large_terrain_change_is_still_blocked(self):
+        from tools.tests.test_fan_editor_pause import fan_world
+        from engine.entities import Terrain
+        game,scene,world=fan_world();game.player.x=5;game.player.y=0
+        game.terrain=[Terrain([(0,2),(30,2)],depth=10,roughness=0)]
+        self.assertIsNone(destination_clearance(game,[]))
+        self.assertEqual(game.player.y,0)
+
     def test_destination_outline_fades_and_expires(self):
         from engine.render import Canvas
         game,wall=self.game(2);show_blocked_destination(game,[wall],'lab')

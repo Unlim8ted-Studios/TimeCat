@@ -95,6 +95,12 @@ def validate_document(document):
                     _number(item.get(field), field)
                     if item[field] <= 0:
                         raise ValueError("Block dimensions must be positive.")
+            polygon=item.get('dirt_polygon') if item['type']=='tunnel' else item.get('polygon_points') if item.get('polygon_mode') else None
+            if polygon:
+                if not isinstance(polygon,list) or len(polygon)<3:raise ValueError('Polygon needs at least three vertices')
+                for vertex in polygon:_point(vertex,'Polygon vertex')
+                from engine.polygon_solids import area
+                if area(polygon)<.001:raise ValueError('Polygon must enclose an area')
             if item["type"] == "color_block":
                 color=item.get("color",[161,126,87])
                 if not isinstance(color,(list,tuple)) or len(color)!=3 or any(type(channel) is not int or not 0<=channel<=255 for channel in color):raise ValueError("Color needs three RGB integers from 0 to 255.")
@@ -456,6 +462,10 @@ def load_level(world, document, level_id):
         if kind == "block":
             item.material = data.get("material", "slab")
             item.slippery = bool(data.get("slippery", False))
+            if data.get('polygon_mode') and data.get('polygon_points'):
+                from engine.polygon_solids import attach
+                attach(item,data['polygon_points'])
+                item.art_rotation=0;item.scale_x=item.scale_y=1
         if kind == "piston":
             item.rotation = data.get("rotation", 0)
             item.starts_extended = data.get("starts_extended", False)

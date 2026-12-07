@@ -82,6 +82,7 @@ class Editor:
         return self.pg.Rect(left,top,width,max(120,split-top)),self.pg.Rect(left,split+(68 if width<760 else 36),max(150,width-node_inspector),max(60,h-split-(100 if width<760 else 68)-reserve))
 
     def rebuild(self):
+        self._game_images={};self._scene_images={};self._drag_backgrounds={}
         self._preview_dirty=False
         from engine.scene_audio import SceneAudio
         SceneAudio.stop_music()
@@ -471,9 +472,13 @@ class Editor:
             elif ctrl and event.key==pg.K_z:
                 from editor.map_selection import history
                 if not history(self.spatial):self.project.undo()
+                self.camera=(self.game.camera.x,self.game.camera.y,self.game.camera.zoom)
+                self.rebuild()
             elif ctrl and event.key==pg.K_y:
                 from editor.map_selection import history
                 if not history(self.spatial,redo=True):self.project.redo()
+                self.camera=(self.game.camera.x,self.game.camera.y,self.game.camera.zoom)
+                self.rebuild()
             elif ctrl and event.key==pg.K_o:
                 self.prompt("Open .timecat path",str(self.project.path),lambda text:self.open_path(text))
             elif event.key==pg.K_F5:

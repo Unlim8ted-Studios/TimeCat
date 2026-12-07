@@ -65,7 +65,7 @@ def support_height(game, x, width, maximum_y=None):
     )
     for solid in nearby_solids(game, x, width):
         if hasattr(solid, "surface_height") and not solid.dead and getattr(solid, "enabled", True):
-            heights.extend(value for position in positions if (value := solid.surface_height(position)) is not None)
+            heights.extend(value for position in positions if (value := solid.surface_height(position,maximum_y) if getattr(solid,"polygon_points",None) else solid.surface_height(position)) is not None)
     if maximum_y is not None:
         heights = [
             height for height in heights if height is not None and height <= maximum_y
@@ -191,6 +191,11 @@ def move_on_terrain(game, entity, delta_x, delta_y, follow_ground=False):
                         entity.y = terrain.bottom - entity.height
                         entity.velocity_y = 0
             for solid in nearby_solids(game, entity.x, entity.width):
+                if getattr(solid,'polygon_points',None):
+                    if not solid.dead and getattr(solid,'enabled',True):
+                        ceiling=solid.ceiling_height(entity.x,entity.width,previous_head,entity.y+entity.height)
+                        if ceiling is not None:entity.y=min(entity.y,ceiling-entity.height);entity.velocity_y=0
+                    continue
                 if (
                     not solid.dead
                     and getattr(solid, "enabled", True)

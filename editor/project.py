@@ -170,7 +170,10 @@ class Project:
 
     def restore(self,snapshot):
         if isinstance(snapshot,LevelSnapshot):
-            inverse=LevelSnapshot(self.level);self.data['level']=snapshot.level;return inverse
+            inverse=LevelSnapshot(self.level);self.data['level']=snapshot.level
+            from engine.content.levels import placement_graph
+            if self._materialized:self.data['graph']=placement_graph(self.level,self.data.get('graph'))
+            return inverse
         inverse=self.data;self.data=snapshot;return inverse
 
     def undo(self):

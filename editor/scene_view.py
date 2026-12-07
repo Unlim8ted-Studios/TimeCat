@@ -51,7 +51,10 @@ def draw_scene(editor, area, *, only=None, exclude=(), background=True):
         if record.get('entity_class') not in ('Effector','CameraTrigger') and not vertices and draw_artwork(editor,area,record):continue
         x,y,w,h=base_bounds(record)
         if kind not in ('wire','piston') and not vertices:transform=(x,y,w,h,record.get('scale_x',1),record.get('scale_y',1),math.radians(record.get('rotation',0)))
-        if vertices:
+        if vertices and __import__('editor.polygon_tools',fromlist=['closed']).closed(record):
+            color='#59452e' if kind=='tunnel' or record.get('material')=='dirt' else '#4a7b90' if record.get('slippery') else '#bdcbd0' if past else '#667778'
+            pg.draw.polygon(surface,color,[editor.world_screen(*p) for p in vertices]);line(vertices+[vertices[0]],'#a5b7ae',2)
+        elif vertices:
             bottom=record.get('bottom',-record.get('settings',{}).get('depth',100))
             polygon=[[vertices[0][0],bottom],*vertices,[vertices[-1][0],bottom]]
             pg.draw.polygon(surface,'#59452e',[editor.world_screen(*p) for p in polygon]);line(vertices,'#91af69',2)

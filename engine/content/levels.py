@@ -7,8 +7,12 @@ from engine.content.files import read, write
 
 
 def level_files(path):
-    return sorted((file for file in Path(path).glob("level*.timecat") if re.fullmatch(r"level\d+\.timecat", file.name)),
-                  key=lambda file: int(file.stem[5:]))
+    files=sorted((file for file in Path(path).glob("level*.timecat") if re.fullmatch(r"level\d+\.timecat",file.name)),key=lambda file:int(file.stem[5:]))
+    project=Path(path).parent/'project.timecat'
+    order=read(project).get('level_order',[]) if project.exists() else []
+    positions={name:index for index,name in enumerate(order)}
+    return sorted(files,key=lambda file:(positions.get(file.name,len(order)),int(file.stem[5:])))
+
 
 
 def read_document(path):

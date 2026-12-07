@@ -20,6 +20,8 @@ BOTH = (PAST, PRESENT)
 
 
 def overlaps(first, second):
+    if getattr(second,'polygon_points',None):return second.body_overlap(first.x,first.y,first.width,first.height,0)>1e-7
+    if getattr(first,'polygon_points',None):return first.body_overlap(second.x,second.y,second.width,second.height,0)>1e-7
     return (
         first.x < second.x + second.width
         and first.x + first.width > second.x
@@ -61,6 +63,11 @@ def build_burrow(world, data):
             distance, width, height, data.get("seed", 17), data.get("roughness", 1)
         )
         for bottom, top in ((y - 12, y + floor), (y + ceiling, y + height + 48)):
+            polygon=None
+            if data.get('dirt_polygon'):
+                from engine.polygon_solids import clip,area
+                polygon=clip(data['dirt_polygon'],(x+distance,bottom,step,top-bottom))
+                if len(polygon)<3 or area(polygon)<.001:continue
             block = world.block(
                 x + distance,
                 bottom,
@@ -68,6 +75,9 @@ def build_burrow(world, data):
                 top - bottom,
                 data.get("timelines", ("moss",)),
             )
+            if polygon:
+                from engine.polygon_solids import attach
+                attach(block,polygon)
             block.material = "dirt"
             block.editor_id = data["id"]
     return parent

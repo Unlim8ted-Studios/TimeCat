@@ -68,6 +68,7 @@ REGISTRY['draw.actor']=spec('Drawing',{'exec':'execution','entity':'entity','pro
 REGISTRY['draw.view']=spec('Drawing',{'canvas':'any','position':'vector','scale':'vector'},{'value':'any'},{'scale':[1,1]})
 REGISTRY['draw.world']=spec('Drawing',{'exec':'execution','include_particles':'boolean'},{'exec':'execution'})
 REGISTRY['physics.dynamic_fluid']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number'},{'exec':'execution'})
+REGISTRY['draw.vine_surface']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution'})
 REGISTRY['draw.dynamic_fluid']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution'})
 REGISTRY['physics.water_region']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number'},{'exec':'execution'})
 REGISTRY['draw.water_region']=spec('Drawing',{'exec':'execution','entity':'entity'},{'exec':'execution'})
@@ -139,7 +140,7 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 
 def execute(ctx,key,op,args):
     get=lambda name,default=None:args.get(name,default)
-    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.dynamic_fluid','draw.water_region','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.ballistic_tiles','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
+    if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.vine_surface','draw.dynamic_fluid','draw.water_region','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.ballistic_tiles','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
     if op=='physics.integrate':
         entity=get('entity');dt=max(0,get('dt',0));ax,ay=get('acceleration',[0,0])
         vx,vy=entity.velocity_x,entity.velocity_y;squared=dt*dt
@@ -204,6 +205,10 @@ def execute(ctx,key,op,args):
     if op=='physics.dynamic_fluid':
         from engine.dynamic_rain import update
         update(ctx.game,get('entity'),get('dt'));return
+    if op=='draw.vine_surface':
+        from engine.vines import draw
+        if ctx.canvas is not None:draw(ctx.canvas,ctx.game,get('entity'))
+        return
     if op=='draw.dynamic_fluid':
         from engine.dynamic_rain import draw
         if ctx.canvas is not None:draw(ctx.canvas,ctx.game,get('entity'))

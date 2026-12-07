@@ -198,6 +198,11 @@ def break_on_solids(game,particle,previous):
     x,y=previous;dx=particle.x-x;dy=particle.y-y;nearest=None
     for solid in nearby_solids(game,min(x,particle.x),abs(dx)+.01):
         if solid.dead or not getattr(solid,'enabled',True) or getattr(solid,'carried',False):continue
+        if getattr(solid,'polygon_points',None):
+            from engine.polygon_solids import segment_hit
+            hit=segment_hit(solid.polygon_points,previous,(particle.x,particle.y))
+            if hit is not None and (nearest is None or hit<nearest):nearest=hit
+            continue
         enter,leave=0.,1.
         for origin,delta,low,high in ((x,dx,solid.x,solid.x+solid.width),(y,dy,solid.y,solid.y+solid.height)):
             if abs(delta)<1e-10:

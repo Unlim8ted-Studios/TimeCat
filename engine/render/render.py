@@ -454,16 +454,14 @@ def draw_solid_material(canvas, bounds, laboratory=False):
 def draw_dirt(canvas, bounds):
     if hasattr(canvas, "dirt"):
         return canvas.dirt(bounds)
+    from engine.render.dirt_texture import color_at
     left, bottom, width, height = bounds
     sx, sy = canvas.screen_position(left, bottom)
     ex, ey = canvas.screen_position(left + width, bottom + height)
     for y in range(max(0, math.floor(sy)), min(canvas.height, math.ceil(ey))):
         for x in range(max(0, math.floor(sx)), min(canvas.width, math.ceil(ex))):
             wx, wy = canvas.world_position(x, y)
-            seed = (math.floor(wx) * 127 + math.floor(wy) * 73) % 31
-            color = (57 + seed // 3, 41 + seed // 5, 29 + seed // 7)
-            if seed == 3:
-                color = (83, 75, 55)
+            color = color_at(wx,wy)
             canvas.screen_pixel(x, y, color)
 
 
@@ -811,6 +809,10 @@ def draw_entity(game, entity, canvas):
     """Apply authored transforms without changing collision dimensions during play."""
     if type(entity).__name__ in getattr(canvas,'visual_replacements',()):return
     if id(entity) in getattr(canvas,'painterly_hidden_entities',()):return
+    if getattr(entity,'polygon_points',None):
+        from engine.polygon_solids import draw
+        timeline=getattr(getattr(entity,'world',None),'timeline','moss')
+        draw(canvas,entity,timeline=='lab');return
     sx,sy=getattr(entity,"scale_x",1),getattr(entity,"scale_y",1)
     width,height=entity.width,entity.height
     try:

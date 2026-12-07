@@ -292,7 +292,7 @@ class Game(UI):
                 or (isinstance(entity, Earth) and self.dungeon is None)
             ):
                 continue
-            margin=getattr(entity,'draw_margin',40)
-            if getattr(entity,'screen_space',False) or entity.x + max(entity.width,getattr(entity,'art_width',entity.width)) >= canvas.x-margin and entity.x <= canvas.x+canvas.world_width+margin:
+            from engine.render.culling import visible
+            if visible(entity,canvas):
                 from engine.render import draw_entity
                 draw_entity(self, entity, canvas)
