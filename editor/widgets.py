@@ -497,9 +497,9 @@ class Widgets:
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
             'Timeline':self.timeline,'Arrange nodes':editor.arrange_nodes,
             'Append statement':editor.append_statement,'Audio on/off':self.toggle_audio,
-            'Make instance unique':self.make_unique,'Campaign order':self.campaign_order}
+            'Make instance unique':self.make_unique,'Campaign order':self.campaign_order,'Auto level outline':self.auto_level_outline,'Edit level boundary':self.level_boundary,'Click levels in order':self.click_level_order}
         tools=[('World map',self.show_map,86),('Edit section',self.show_section,89),
-               ('+ Chamber',editor.new_level,88),('Fit',self.fit,39),
+               ('+ Level',editor.new_level,88),('Fit',self.fit,39),
                ('Select',lambda:self.tool('select'),55),('+ Add objects',lambda:self.palette('objects'),103),
                ('Edit terrain',lambda:self.tool('terrain'),88),
                ('Game view: '+('on' if editor.game_view else 'off'),self.toggle_game_view,112),
@@ -555,6 +555,18 @@ class Widgets:
             camera=self.editor.game.camera;area=self.editor.regions()[0]
             width=level['right']-level['left'];camera.zoom=(width+20)/max(30,area.w//6)
             camera.x=level['left']-10;camera.y=level['floor']-camera.visible_height*.25
+
+    def auto_level_outline(self):
+        from editor.level_boundary import regenerate
+        regenerate(self.editor)
+
+    def level_boundary(self):
+        from editor.level_boundary import begin
+        begin(self.editor)
+
+    def click_level_order(self):
+        from editor.click_order import begin
+        begin(self.editor)
 
     def campaign_order(self):
         from editor.level_order import LevelOrder
@@ -748,8 +760,8 @@ class Widgets:
         scroll=gui.elements.UIScrollingContainer(pg.Rect(8,8,width-40,height-110),self.manager,container=self.modal)
         fields={};top=4
         for key,value in values(level).items():
-            if key=='width':continue
-            gui.elements.UILabel(pg.Rect(4,top,170,28),key.replace('_',' ').replace('ref:','Reference: '),self.manager,container=scroll)
+            if key in ('width','auto_bounds'):continue
+            gui.elements.UILabel(pg.Rect(4,top,170,28),('Checkpoint name' if key=='name' else key.replace('_',' ').replace('ref:','Reference: ')),self.manager,container=scroll)
             entry=gui.elements.UITextEntryLine(pg.Rect(180,top,max(120,width-250),28),self.manager,container=scroll);entry.set_text(str(value));fields[key]=(entry,value);top+=36
         scroll.set_scrollable_area_dimensions((width-60,top+10))
         def commit():
@@ -760,6 +772,8 @@ class Widgets:
             self.editor.project.checkpoint();level.clear();level.update(candidate);self.close();self.editor.rebuild()
         button=gui.elements.UIButton(pg.Rect(8,height-85,130,32),'Apply',self.manager,container=self.modal);self.modal_actions[button]=commit
         button=gui.elements.UIButton(pg.Rect(150,height-85,130,32),'Cancel',self.manager,container=self.modal);self.modal_actions[button]=self.close
+        button=gui.elements.UIButton(pg.Rect(292,height-85,170,32),'Edit level shape',self.manager,container=self.modal)
+        self.modal_actions[button]=lambda:(self.close(),self.level_boundary())
 
     def close(self):
         if self.modal is getattr(self,'palette_window',None):self.editor.palette=None

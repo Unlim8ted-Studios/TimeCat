@@ -4,9 +4,12 @@ def advance(game,dt,timeline):
     game._editor_visual_only=True
     try:
         with SceneAudio.silenced():
+            from engine.level_regions import resident
             for entity in list(game.entities):
+                if not resident(game,entity):continue
                 if type(entity).__name__ in ('Fan','Effector','Water','Waterfall','Stream','DynamicRain'):entity.update(game,dt)
-            for system in list(game.particle_systems):system.update(game,dt)
+            for system in list(game.particle_systems):
+                if resident(game,system):system.update(game,dt)
             game.particle_systems[:]=[system for system in game.particle_systems if not system.dead]
     finally:game._editor_visual_only=False
 

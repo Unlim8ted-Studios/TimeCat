@@ -38,7 +38,10 @@ def read_document(path):
 @lru_cache(maxsize=128)
 def _cached_level(path,stamp,size):
     """Cache geometry, not runtime state or editor-owned mutable records."""
-    return apply_circuits(read(path))
+    level=apply_circuits(read(path))
+    from engine.level_regions import refresh_outline
+    refresh_outline(level)
+    return level
 
 
 def save_document(path, document):

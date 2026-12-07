@@ -41,12 +41,8 @@ class CampaignSession:
         self.puzzles.respawn(game,tuple(self.active_data['checkpoint']));self.puzzles.refresh()
 
     def locate(self,game):
-        from engine.helpers import section_bounds
-        candidates=[]
-        for data in self.layout:
-            left,bottom,right,top=section_bounds(data)
-            if left<=game.player.x<right and bottom-6<=game.player.y<=top+6:candidates.append(data)
-        if candidates:self.active_data=min(candidates,key=lambda data:abs(game.player.y-data['floor']))
+        from engine.level_regions import locate,update
+        locate(self,game);update(game)
         self.level_entries.setdefault(self.active_data['id'],self.timeline)
 
     def can_time_travel(self):return not getattr(self,'node_time_locked',False)

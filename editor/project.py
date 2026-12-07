@@ -185,6 +185,9 @@ class Project:
         if self.future:self.history.append(self.restore(self.future.pop()));self.dirty=True
 
     def save(self):
+        if self.level:
+            from engine.level_regions import refresh_outline
+            refresh_outline(self.level)
         self.materialize()
         current,stamp=read_with_revision(self.path)
         if current.get('logic',{}).get('format')=='timecat.program':

@@ -57,6 +57,12 @@ def validate_document(document):
         if level["right"] <= level["left"]:
             raise ValueError("Level right bound must exceed its left bound.")
         _point(level.get("checkpoint"), "checkpoint")
+        if level.get('bounds_polygon'):
+            polygon=level['bounds_polygon']
+            if not isinstance(polygon,list) or len(polygon)<3:raise ValueError('Level shape needs at least three vertices')
+            for point in polygon:_point(point,'Level boundary vertex')
+            from engine.polygon_solids import area
+            if area(polygon)<.001:raise ValueError('Level shape must enclose an area')
         if level.get("exit_timeline", "moss") not in BOTH:
             raise ValueError("Unknown exit timeline.")
         if level.get("exit_y") is not None:
@@ -282,6 +288,8 @@ def read_document(path=DATA_PATH):
 
 def load_level(world, document, level_id):
     level = next(level for level in document["levels"] if level["id"] == level_id)
+    previous_section=getattr(world.game,'_building_section',None)
+    world.game._building_section=level_id
     for signal in level.get("signals", []):
         world.external_signals.setdefault(signal, False)
     objects = {}
@@ -516,4 +524,5 @@ def load_level(world, document, level_id):
             item.level_id = level["id"]
             objects[data["id"]] = item
     world.level_objects.update(objects)
+    world.game._building_section=previous_section
     return level, objects

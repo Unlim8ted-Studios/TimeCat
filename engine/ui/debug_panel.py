@@ -8,7 +8,8 @@ class DebugPanel:
             from engine.content.levels import read_document
             from engine.content.files import ROOT
             levels=read_document(ROOT/'content/levels')['levels']
-        self.levels=[] if getattr(scene,'custom_campaign',False) else [('forest','House / forest'),('collapse','Forest collapse')]
+        origin_name=next((level['name'] for level in levels if level.get('scene')=='origin'),'House / forest')
+        self.levels=[] if getattr(scene,'custom_campaign',False) else [('forest',origin_name),('collapse','Forest collapse')]
         self.levels.extend((level['id'],level['name'])for level in levels if level.get('scene')!='origin')
         self.font=pygame.font.Font(None,25);self.small=pygame.font.Font(None,20)
         pygame.key.start_text_input()

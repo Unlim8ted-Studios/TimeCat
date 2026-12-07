@@ -56,6 +56,7 @@ REGISTRY['draw.polyline']=spec('Drawing',{'exec':'execution','points':'geometry'
 REGISTRY['color.mix']=spec('Drawing',{'a':'color','b':'color','factor':'number'},{'value':'color'})
 REGISTRY['geometry.transform']=spec('Drawing',{'points':'geometry','origin':'vector','scale':'vector'},{'value':'geometry'},{'origin':[0,0],'scale':[1,1]})
 REGISTRY['geometry.bounds']=spec('Drawing',{'points':'geometry'},{'position':'vector','size':'vector'})
+REGISTRY['geometry.quadratic_curve']=spec('Geometry',{'start':'vector','control':'vector','end':'vector','samples':'number'},{'value':'geometry'},{'samples':5})
 REGISTRY['geometry.profile_height']=spec('Geometry',{'points':'geometry','x':'number'},{'value':'any'})
 REGISTRY['geometry.profile_spans']=spec('Geometry',{'points':'geometry','y':'number','bottom':'number'},{'value':'array'})
 REGISTRY['animation.sample_frame']=spec('Animation',{'time':'number','fps':'number','offset':'number','loop':'boolean','frames':'number'},{'value':'number'},{'fps':6,'loop':True,'frames':1})
@@ -359,6 +360,9 @@ def execute(ctx,key,op,args):
     if op=='geometry.transform':
         origin,scale=get('origin',[0,0]),get('scale',[1,1])
         return [(point[0]*scale[0]+origin[0],point[1]*scale[1]+origin[1]) for point in get('points',[])]
+    if op=='geometry.quadratic_curve':
+        from engine.render.curves import quadratic
+        return quadratic(tuple(get('start')),tuple(get('control')),tuple(get('end')),get('samples',5))
     if op=='geometry.profile_height':
         points,x=get('points',[]),get('x',0)
         for (sx,sy),(ex,ey) in zip(points,points[1:]):

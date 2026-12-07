@@ -32,9 +32,12 @@ def nearby_solids(game, x, width):
         for solid in index[2].get(cell, ()):
             if solid not in seen:
                 seen.add(solid)
-                yield solid
+                from engine.level_regions import resident
+                if resident(game,solid):yield solid
     from engine.piston_collision import collision_parts
     for solid in index[3]:
+        from engine.level_regions import resident
+        if not resident(game,solid):continue
         if type(solid).__name__=="Piston":
             # The shaft stays between the fixed base and moving head. Avoid
             # expanding remote pistons for every wall probe or plate query.
@@ -49,6 +52,8 @@ def support_height(game, x, width, maximum_y=None):
     left, right = x + inset, x + width - inset
     positions = [left, (left + right) / 2, right]
     for terrain in game.terrain:
+        from engine.level_regions import resident
+        if not resident(game,terrain):continue
         positions.extend(
             point_x for point_x, _ in terrain.points if left <= point_x <= right
         )
@@ -90,6 +95,8 @@ def overlap_depth(game, x, y, width, height, foot_clearance=0.6):
         ):
             depth = max(depth, min(x + width, solid.x + solid.width) - max(x, solid.x))
     for terrain in game.terrain:
+        from engine.level_regions import resident
+        if not resident(game,terrain):continue
         if x + width <= terrain.x or x >= terrain.x + terrain.width:
             continue
         bottom = max(y + min(foot_clearance, height / 2), terrain.bottom)
@@ -180,6 +187,8 @@ def move_on_terrain(game, entity, delta_x, delta_y, follow_ground=False):
             # Height-field terrain has a solid underside at terrain.bottom.
             previous_head = previous_y + entity.height
             for terrain in game.terrain:
+                from engine.level_regions import resident
+                if not resident(game,terrain):continue
                 if (
                     previous_head <= terrain.bottom
                     and entity.y + entity.height >= terrain.bottom

@@ -30,11 +30,32 @@ class NodeModuleLoader(importlib.abc.Loader):
         module.__file__ = str(self.path)
         module.__timecat__ = str(self.path)
         from engine.content.cache import compiled
-        def tree():
-            data=read(self.path)
-            return module_tree(library_document(data,self.name))
-        code = compiled([self.path],tree, str(self.path)+'#'+self.name)
-        exec(code, module.__dict__)
+        data=read(self.path)
+        import hashlib,json,copy
+        def behavior(value):
+            if isinstance(value,dict):
+                if 'nodes' in value and 'links' in value:
+                    connected={end[0] for link in value['links'] for end in (link['from'],link['to'])}
+                    value={**value,'nodes':[node for node in value['nodes'] if node.get('op')!='entity.instance' or node['id'] in connected]}
+                return {k:behavior(v) for k,v in value.items() if k!='editor'}
+            if isinstance(value,list):return [behavior(v) for v in value]
+            return value
+        definition=library_document(data,self.name)
+        signature=hashlib.sha256(json.dumps(behavior({k:v for k,v in definition.items() if k!='level'}),sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        if getattr(module,'__timecat_logic_hash__',None)!=signature:
+            code=compiled([self.path],lambda:module_tree(definition),str(self.path)+'#'+self.name)
+            exec(code,module.__dict__)
+        # Geometry-only edits do not recompile large story/cutscene graphs.
+        # Keep the public geometry accessors current even when code is reused.
+        if definition.get('kind')=='level':
+            level=copy.deepcopy(data['level'])
+            module.timecat_level_data=lambda level=level:copy.deepcopy(level)
+            def build_geometry(builder,level=level):
+                builder.configure(**{k:copy.deepcopy(v) for k,v in level.items() if k!='objects'})
+                for record in level['objects']:
+                    getattr(builder,record['type'])(record['id'],**{k:copy.deepcopy(v) for k,v in record.items() if k not in ('id','type')})
+            setattr(module,'build_'+level['id'],build_geometry)
+        module.__timecat_logic_hash__=signature
         stamp=self.path.stat()
         module.__timecat_revision__=(stamp.st_mtime_ns,stamp.st_size)
 

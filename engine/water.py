@@ -4,6 +4,8 @@ import random
 
 
 def active(game,volume):
+    from engine.level_regions import resident
+    if not resident(game,volume):return False
     timeline=getattr(getattr(game,'dungeon',None),'timeline','moss')
     return not volume.dead and getattr(volume,'enabled',True) and timeline in getattr(volume,'editor_timelines',getattr(volume,'timelines',('lab','moss')))
 

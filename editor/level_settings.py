@@ -4,7 +4,7 @@ import math
 
 
 def values(level):
-    return {'name':level['name'],'left':level['left'],'right':level['right'],'width':level['right']-level['left'],
+    return {'auto_bounds':level.get('auto_bounds',True),'name':level['name'],'left':level['left'],'right':level['right'],'width':level['right']-level['left'],
             'floor':level['floor'],'checkpoint_x':level['checkpoint'][0],'checkpoint_y':level['checkpoint'][1],
             **{'visual:'+key:level.get('visuals',{}).get(key,0) for key in ('decay','vegetation')},
             **{'ref:'+key:value for key,value in level.get('refs',{}).items()}}
@@ -13,10 +13,12 @@ def values(level):
 def apply(level,changes):
     result=copy.deepcopy(level)
     for key,value in changes.items():
-        if key=='name':result['name']=str(value);continue
+        if key=='auto_bounds':result['auto_bounds']=bool(value);continue
+        if key in ('name','checkpoint_name'):result['name']=str(value);continue
         if key.startswith('ref:'):result.setdefault('refs',{})[key[4:]]=str(value);continue
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):raise ValueError(key+' must be a finite number')
         if key.startswith('visual:'):
+
             field=key.split(':',1)[1]
             if field not in ('decay','vegetation') or not 0<=value<=1:raise ValueError('Visual intensity must be between zero and one')
             result.setdefault('visuals',{})[field]=value

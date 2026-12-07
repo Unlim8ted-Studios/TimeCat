@@ -271,6 +271,10 @@ class SpatialTools:
     @staticmethod
     def raw_section_bounds(data):
         offset=180 if data.get('scene')=='origin' else 0
+        if data.get('bounds_polygon'):
+            from engine.level_regions import bounds as region_bounds
+            left,bottom,right,top=region_bounds(data)
+            return left,bottom+offset,right-left,top-bottom
         left,right=data['left'],data['right'];bottom,top=data['floor']-12,data['floor']+36
         for record in data['objects']:
             x,y,w,h=bounds(record);left=min(left,x);right=max(right,x+w);bottom=min(bottom,y);top=max(top,y+h)
@@ -278,7 +282,7 @@ class SpatialTools:
         return left,bottom+offset,right-left,top-bottom
 
     def map_geometry(self,data):
-        key=(id(data),id(data['objects']),data['left'],data['right'],data['floor'],len(data['objects']))
+        key=(id(data),id(data['objects']),data['left'],data['right'],data['floor'],len(data['objects']),tuple(map(tuple,data.get('bounds_polygon',[]))))
         cache=getattr(self,'_map_geometry',{})
         previous=cache.get(data['id'])
         if previous and previous[0]==key:return previous[1]
@@ -387,6 +391,9 @@ class SpatialTools:
     def process(self,event):
         editor=self.editor;pg=editor.pg;area=editor.regions()[0]
         if editor.playing:return False
+        from editor.click_order import process as order_process
+        from editor.level_boundary import process as boundary_process
+        if order_process(self,event) or boundary_process(self,event):return True
         if event.type==pg.KEYDOWN:
             if event.key==pg.K_ESCAPE:self.place_entry=None;self.mode='select'
             if event.key==pg.K_c and event.mod&pg.KMOD_CTRL and getattr(editor,'focus','world')=='world' and editor.project.level:
@@ -420,7 +427,8 @@ class SpatialTools:
                 x,y=self.map_point(event.pos)
                 if event.button==2:self.drag=("map_pan",);return True
                 if event.button==1:
-                    hit=next(((path,data) for path,data in reversed(self.sections()) if self.section_bounds(data)[0]<=x<=self.section_bounds(data)[0]+self.section_bounds(data)[2] and self.section_bounds(data)[1]<=y<=self.section_bounds(data)[1]+self.section_bounds(data)[3]),None)
+                    from editor.click_order import hit as hit_level
+                    hit=hit_level(self,event.pos)
                     if hit and getattr(event,'clicks',1)>1:
                         editor.open_path(hit[0],rebuild=False);self.map=False;self.drag=None
                         if editor.ui:editor.ui.build_toolbar()
@@ -452,6 +460,8 @@ class SpatialTools:
             if event.button==1 and editor.project.level:
                 wx,wy=editor.pick_world(event.pos);editor.last_world_click=(wx,wy)
                 if self.mode=='place' and getattr(self,'place_entry',None):self.place(self.place_entry,event.pos);return True
+                from editor.level_boundary import down
+                if down(self,event,wx,wy):return True
                 checkpoint=editor.project.level['checkpoint']
                 if math.dist(editor.world_screen(*checkpoint),event.pos)<12:
                     editor.project.checkpoint();self.drag=('checkpoint',);editor.object_id=None;editor.selected=None;return True
@@ -474,6 +484,9 @@ class SpatialTools:
                 if self.pointer_down(event,wx,wy):return True
         if event.type==pg.MOUSEMOTION and self.drag:
             mode=self.drag[0]
+            if mode=='level_boundary':
+                from editor.level_boundary import move
+                move(self,event.pos);return True
             if mode=='map_marquee':
                 start,_,originals=self.drag[1:];end=self.map_point(event.pos)
                 self.drag=('map_marquee',start,end,originals)
@@ -549,6 +562,7 @@ class SpatialTools:
                 data.clear();data.update(copy.deepcopy(original))
                 data["left"]+=dx;data["right"]+=dx;data["floor"]+=dy;data["checkpoint"]=[data["checkpoint"][0]+dx,data["checkpoint"][1]+dy]
                 if "origin_x" in data:data["origin_x"]+=dx;data["origin_y"]+=dy
+                if data.get('bounds_polygon'):data['bounds_polygon']=[[px+dx,py+dy] for px,py in data['bounds_polygon']]
                 for record in data["objects"]:translate(record,dx,dy)
             elif mode=="vertex":
                 record,index=self.drag[1:];x,y=editor.pick_world(event.pos)
@@ -559,7 +573,7 @@ class SpatialTools:
             if self.drag[0]=='pending_selection':
                 hit,start,screen_start,originals,timeline,shift=self.drag[1:]
                 self.drag=None;self.select(hit,shift);return True
-            changed=self.drag[0] in ("section","sections","vertex","objects","resize","wire_point","bounds","camera_target")
+            changed=self.drag[0] in ("section","sections","vertex","objects","resize","wire_point","bounds","camera_target","level_boundary")
             if self.drag[0]=='sections':
                 from editor.map_selection import finish
                 finish(self)
@@ -585,6 +599,10 @@ class SpatialTools:
                 a=self.map_screen(x,y+h);b=self.map_screen(x+w,y)
                 rect=pg.Rect(a[0],a[1],max(1,b[0]-a[0]),max(1,b[1]-a[1]))
                 if not rect.colliderect(area):continue
+                from engine.level_regions import polygon
+                shape=[self.map_screen(px,py+offset) for px,py in polygon(data)]
+                visible_rect=rect.clip(area)
+                backdrop=editor.screen.subsurface(visible_rect).copy().convert_alpha() if data.get('bounds_polygon') else None
                 pg.draw.rect(editor.screen,'#30493c' if path==editor.project.path else '#1d3038',rect)
                 editor.screen.set_clip(rect.clip(area))
                 for item in self.map_geometry(data)[1]:
@@ -594,8 +612,13 @@ class SpatialTools:
                         _,ox,oy,ow,oh,color=item;px,py=self.map_screen(ox,oy+oh)
                         pg.draw.rect(editor.screen,color,(px,py,max(1,ow*self.map_zoom),max(1,oh*self.map_zoom)))
                 editor.screen.set_clip(area)
+                if backdrop is not None:
+                    pg.draw.polygon(backdrop,(0,0,0,0),[(px-visible_rect.x,py-visible_rect.y) for px,py in shape])
+                    editor.screen.blit(backdrop,visible_rect)
                 chosen=path.resolve() in self.map_selection
-                pg.draw.rect(editor.screen,'#80d6f0' if chosen else '#d3eab2' if path==editor.project.path else '#658c8c',rect,3 if chosen else 2 if path==editor.project.path else 1)
+                pg.draw.lines(editor.screen,'#80d6f0' if chosen else '#d3eab2' if path==editor.project.path else '#658c8c',True,shape,3 if chosen else 2 if path==editor.project.path else 1)
+                if self.mode=='click_order' and path in self._order_clicks:
+                    editor.label(str(self._order_clicks.index(path)+1),(rect.centerx,rect.centery),'#f7da81')
                 if rect.w>40:editor.label(data['name'][:40],(rect.x+3,rect.y-16),small=True)
                 pg.draw.circle(editor.screen,'#e9bd72',self.map_screen(data['checkpoint'][0],data['checkpoint'][1]+offset),3)
             if self.drag and self.drag[0]=='map_marquee':
@@ -625,7 +648,7 @@ class SpatialTools:
                     pg.draw.rect(editor.screen,'#ef8fb6',rect,1)
         if not self.map and editor.display_level and not editor.playing:
             x,y=editor.world_screen(*editor.display_level['checkpoint']);pg.draw.circle(editor.screen,(238,210,116),(round(x),round(y)),7,2)
-            pg.draw.line(editor.screen,(238,210,116),(x,y-18),(x,y),2);editor.label('Checkpoint',(x+10,y-19),small=True)
+            pg.draw.line(editor.screen,(238,210,116),(x,y-18),(x,y),2);editor.label(editor.display_level['name'],(x+10,y-19),small=True)
         if not self.map and not editor.game_view and editor.display_level:
             for wire in editor.display_level['objects']:
                 from editor.visibility import visible

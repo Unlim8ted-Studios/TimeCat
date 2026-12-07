@@ -15,6 +15,7 @@ def move(spatial,pos):
         data=project.level
         data['left']+=step_x;data['right']+=step_x;data['floor']+=step_y
         data['checkpoint']=[data['checkpoint'][0]+step_x,data['checkpoint'][1]+step_y]
+        if data.get('bounds_polygon'):data['bounds_polygon']=[[x+step_x,y+step_y] for x,y in data['bounds_polygon']]
         if 'origin_x' in data:data['origin_x']+=step_x;data['origin_y']+=step_y
         for record in data['objects']:translate(record,step_x,step_y)
     spatial._group_delta=(dx,dy)

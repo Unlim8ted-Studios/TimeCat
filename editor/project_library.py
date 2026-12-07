@@ -75,6 +75,8 @@ def create(name,directory=None):
     write(root/'content/project.timecat',project)
     level={'id':'chamber_1','name':'First chamber','left':0,'right':200,'floor':0,'checkpoint':[12,0],
            'objects':[{'id':'floor_1','type':'block','x':0,'y':-8,'width':200,'height':8,'timelines':['lab','moss']}]}
+    from engine.level_regions import derive_polygon
+    level['bounds_polygon']=derive_polygon(level)
     write(root/'content/levels/level1.timecat',{'format':'timecat','version':1,'kind':'level','module':'levels.level1','level':level,'graph':{'nodes':[],'links':[]}})
     from engine.content.examples import write_examples
     from engine.content.program import encode

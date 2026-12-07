@@ -36,6 +36,8 @@ class Game(UI):
         self.entities = []
         self.terrain = []
         self.solids = []
+        self.loaded_sections=None
+        self._building_section=None
         self.water_volumes = []
         self.world_left, self.world_right = 0, 865
         for system in self.particle_systems:
@@ -71,6 +73,8 @@ class Game(UI):
             self.level_builder(self)
 
     def add(self, entity):
+        owner=getattr(self,'_building_section',None) or getattr(self,'_updating_section',None)
+        if owner and not hasattr(entity,'level_id'):entity.level_id=owner
         from engine.particles import ParticleSystem,is_particle_type
         if isinstance(entity, ParticleSystem) or (type(entity).__name__=='ParticleSystem' and type(entity).__module__==ParticleSystem.__module__):
             self.particle_systems.append(entity)
@@ -78,7 +82,9 @@ class Game(UI):
         if is_particle_type(type(entity)):
             if entity.dead:
                 return None
-            self.particle_systems.append(ParticleSystem(particles=[entity]))
+            system=ParticleSystem(particles=[entity])
+            if owner:system.level_id=owner
+            self.particle_systems.append(system)
             return entity
         self.entities.append(entity)
         if getattr(entity,"water_volume",False):self.water_volumes.append(entity)
@@ -98,8 +104,9 @@ class Game(UI):
         if cache is None or cache[0]!=stamp:
             cache=(stamp,{});self._surface_query_cache=cache
         if x in cache[1] and not getattr(self,'_timecat_debug_enabled',False):return cache[1][x]
+        from engine.level_regions import resident
         result=max(
-            (y for terrain in self.terrain if (y := terrain.surface(x)) is not None),
+            (y for terrain in self.terrain if resident(self,terrain) and (y := terrain.surface(x)) is not None),
             default=None,
         )
         cache[1][x]=result
@@ -215,7 +222,9 @@ class Game(UI):
             return
         if self.dungeon is not None and self.dungeon.chase.frozen:
             return
+        from engine.level_regions import resident
         for entity in self.entities[:]:
+            if not resident(self,entity):continue
             if not entity.dead and self.cutscene is None:
                 if self._forest_gpu_visuals and type(entity).__name__ in ('Grass','Tree','Rock','LightBeam','Branch'):
                     continue
@@ -226,7 +235,9 @@ class Game(UI):
                         handler=self.dungeon.handlers.get(self.dungeon.active_data["id"])
                         callback=getattr(handler,"timecat_graph_spawn",None)
                         if callback:callback(self.dungeon,self,delta_time,payload={"entity":entity})
-                entity.update(self, delta_time)
+                self._updating_section=getattr(entity,'level_id',getattr(getattr(self,'dungeon',None),'active_data',{}).get('id'))
+                try:entity.update(self, delta_time)
+                finally:self._updating_section=None
                 if getattr(entity,"_graph_collision",None) is not None and self.dungeon is not None:
                     from engine.helpers import overlaps
                     from engine.collisions import nearby_solids
@@ -249,7 +260,10 @@ class Game(UI):
         if hasattr(handler, "update_effects"):
             handler.update_effects(self, delta_time)
         for system in self.particle_systems[:]:
-            system.update(self, delta_time * getattr(self.cutscene, "simulation_speed", 1))
+            if not resident(self,system):continue
+            self._updating_section=getattr(system,'level_id',None)
+            try:system.update(self, delta_time * getattr(self.cutscene, "simulation_speed", 1))
+            finally:self._updating_section=None
         self.particle_systems = [
             system for system in self.particle_systems if not system.dead
         ]
@@ -277,7 +291,9 @@ class Game(UI):
                 for system in self.particle_systems
                 for particle in system.visible_particles(canvas)
             )
+        from engine.level_regions import resident
         for entity in sorted(drawables, key=lambda entity: entity.layer):
+            if not resident(self,entity):continue
             if (
                 entity.dead
                 or (

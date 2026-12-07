@@ -106,6 +106,8 @@ class PuzzleWorld:
 
     def refresh(self):
         for plate in self.plates.values():
+            from engine.level_regions import resident
+            if not resident(self.game,plate):continue
             # A plate only depends on the bodies over its own small footprint.
             # Reuse its result while remote actors move elsewhere in the lab.
             bodies=[self.game.player]+self.boxes
@@ -120,7 +122,8 @@ class PuzzleWorld:
                 plate.sample(self.game)
                 plate._sample_stamp=stamp
         for door in self.doors:
-            door.evaluate(self.game)
+            from engine.level_regions import resident
+            if resident(self.game,door):door.evaluate(self.game)
 
     def switch(self):
         if not self.scene.can_time_travel():
@@ -161,6 +164,8 @@ class PuzzleWorld:
         colliders += [box for box in self.boxes if box.enabled and not box.carried]
         from engine.piston_collision import collision_parts
         colliders=[part for solid in colliders for part in collision_parts(solid)]
+        from engine.level_regions import resident
+        colliders=[solid for solid in colliders if resident(game,getattr(solid,'owner',solid))]
         cube=self.carried if self.carried is not None and self.carried.timebox else None
         enabled=cube.enabled if cube is not None else None
         if cube is not None:cube.enabled=False
@@ -246,9 +251,11 @@ class PuzzleWorld:
                 1, delta_time * 15
             )
         for piston in self.pistons:
-            piston.evaluate(self.game, delta_time)
+            from engine.level_regions import resident
+            if resident(self.game,piston):piston.evaluate(self.game, delta_time)
         for swing in self.swings:
-            swing.tick(self.game, delta_time)
+            from engine.level_regions import resident
+            if resident(self.game,swing):swing.tick(self.game, delta_time)
 
     def drop_box(self):
         box = self.carried
@@ -688,8 +695,8 @@ class LevelSession:
         for index, (identifier, handler) in enumerate(handlers.items()):
             model = handler.build(self, document)
             if model is not None:
-                if index in (1, 2):
-                    self.chambers[index + 1] = model
+                if isinstance(model,Chamber):
+                    self.chambers[model.number] = model
                 else:
                     self.levels.append(model)
         known = set(handlers)
@@ -728,29 +735,17 @@ class LevelSession:
 
     @property
     def story_locked(self):
-        return (getattr(self, "finale", None) is not None and self.finale.locked) or (getattr(self, "chase", None) is not None and self.chase.locked) or any(
-            handler.locked(self)
-            for handler in self.handlers.values()
-            if hasattr(handler, "locked")
-        )
+        handler=self.handlers.get(self.active_data['id'])
+        return (getattr(self,'finale',None) is not None and self.finale.locked) or (getattr(self,'chase',None) is not None and self.chase.locked) or bool(handler and hasattr(handler,'locked') and handler.locked(self))
+
 
     def locate(self, game):
         previous = self.active_data
         from engine.helpers import section_bounds
 
-        matches = []
-        for data in self.layout:
-            left, bottom, right, top = section_bounds(data)
-            if left <= game.player.x < right and bottom - 6 <= game.player.y <= top + 6:
-                matches.append(data)
-        if matches:
-            self.active_data = min(
-                matches,
-                key=lambda data: (
-                    abs(game.player.y - data["floor"]),
-                    data is not previous,
-                ),
-            )
+        from engine.level_regions import locate,update as update_sections
+        locate(self,game)
+        update_sections(game)
         data = self.active_data
         self.level_entries.setdefault(data["id"], self.timeline)
         self.level = next(
@@ -913,17 +908,10 @@ class LevelSession:
         ) = self.gap_seen = self.rat_spoken = True
         self.puzzles.external_signals["rat_lever"] = True
         self.rat.sleeping = False
-        names = {"restoration": 0, "timebox": 1, "archive": 2, "boss": 3}
-        if name in names:
-            self.level = self.levels[names[name]]
-        else:
-            data = next(data for data in self.layout if data["id"] == name)
-            self.level = next(
-                level for level in self.levels if level.left == data["left"]
-            )
-
-        game.enter_stage("dungeon")
-        self.puzzles.respawn(game, self.level.checkpoint)
+        data=next(data for data in self.layout if data['id']==name)
+        self.level=next((level for level in self.levels if level.left==data['left'] and level.right==data['right'] and level.floor==data['floor']),None)
+        game.enter_stage('dungeon')
+        self.puzzles.respawn(game,tuple(data['checkpoint']))
         self.locate(game)
         game.camera.x = game.player.x - game.camera.visible_width * 0.36
         game.camera.y = game.player.y - game.camera.visible_height * 0.35

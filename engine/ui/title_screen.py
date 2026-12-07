@@ -38,6 +38,9 @@ class TitleMenu:
         self.terminal=terminal
         self.profile=read_profile() if profile is None else profile
         self.page="title";self.index=0;self.message="";self.result=None;self.done=False
+        from engine.content.levels import read_document
+        from engine.content.files import ROOT
+        self.checkpoint_names={level['id']:level['name'] for level in read_document(ROOT/'content/levels')['levels']}
         self.settings=self.profile.setdefault("settings",{})
         self.settings.setdefault("fps",60)
         self.settings.setdefault("text_speed",42)
@@ -49,7 +52,7 @@ class TitleMenu:
 
     def entries(self):
         if self.page=="settings":return ["Frame limit: "+str(self.settings["fps"]),"Dialogue speed: "+str(self.settings["text_speed"]),"Reduced motion: "+("On" if self.settings["reduced_motion"] else "Off"),"GPU rendering: "+("On (automatic)" if self.settings['gpu'] else "Off"),"Back"]
-        if self.page=="saves":return ["Slot "+str(i)+": "+self.profile["saves"].get(str(i),{}).get("label","Empty") for i in range(1,4)]+["Back"]
+        if self.page=="saves":return ["Slot "+str(i)+": "+self.checkpoint_names.get(self.profile["saves"].get(str(i),{}).get("section"),self.profile["saves"].get(str(i),{}).get("label","Empty")) for i in range(1,4)]+["Back"]
         return ["Start","Saves","Settings","Level editor" if not self.terminal else "Level editor (graphical only)","Quit"]
 
     def key(self,key):

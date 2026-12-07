@@ -84,6 +84,9 @@ class Editor:
     def rebuild(self):
         self._game_images={};self._scene_images={};self._drag_backgrounds={}
         self._preview_dirty=False
+        from engine.level_regions import refresh_outline
+        for project in self.projects.values():
+            if project.level and (project.dirty or project is self.project):refresh_outline(project.level)
         from engine.scene_audio import SceneAudio
         SceneAudio.stop_music()
         if self.pg.mixer.get_init():self.pg.mixer.stop()
@@ -754,7 +757,9 @@ class Editor:
         root=self.project.root;files=level_files(root/'content/levels');number=max(int(f.stem[5:]) for f in files)+1
         previous=max((read(f)["level"] for f in files if read(f)["level"].get("scene")!="origin"),key=lambda item:item["right"])
         left=previous["right"];identifier="custom_level_"+str(number)
-        level={"id":identifier,"name":"New chamber","left":left,"right":left+200,"floor":previous["floor"],"checkpoint":[left+12,previous["floor"]+2],"objects":[{"id":identifier+"_floor","type":"block","x":left,"y":previous["floor"]-8,"width":200,"height":8,"timelines":["lab","moss"]}]}
+        level={"id":identifier,"name":"New level","left":left,"right":left+200,"floor":previous["floor"],"checkpoint":[left+12,previous["floor"]+2],"objects":[{"id":identifier+"_floor","type":"block","x":left,"y":previous["floor"]-8,"width":200,"height":8,"timelines":["lab","moss"]}]}
+        from engine.level_regions import defaults
+        level['section']=defaults(level)
         path=root/'content/levels'/("level"+str(number)+".timecat")
         write(path,{"format":"timecat","version":1,"kind":"level","module":"levels."+path.stem,"level":level,"graph":{"nodes":[],"links":[]},"editor":{}})
         self.open_path(path)
@@ -835,6 +840,8 @@ class Editor:
             if self.display_level:frame_level(self.game.camera,self.display_level)
             self._frame_level_pending=False
         if not self.playing:
+            from engine.level_regions import update as update_sections
+            update_sections(self.game,editor_preview=True)
             self.apply_preview_timeline(timeline)
             from editor.preview_effects import advance
             now=pg.time.get_ticks();clock=getattr(self,'_effects_preview_clock',{})
@@ -904,6 +911,9 @@ class Editor:
             pg.draw.line(self.screen,(100,185,255),(point[0],world.top) if axis=="x" else (world.left,point[1]),(point[0],world.bottom) if axis=="x" else (world.right,point[1]),3)
         self.screen.set_clip(oldclip)
         self.spatial.draw()
+        if not self.playing:
+            from editor.level_boundary import draw as draw_sections
+            draw_sections(self)
         if self.playing:
             self.renderer.screen=self.screen;self.renderer.viewport=world;self.renderer._popup(self.game)
         self.screen.set_clip(world)
@@ -913,6 +923,9 @@ class Editor:
         self._pane_area=None
 
     def draw(self):
+        if self.display_level and not self.playing:
+            from engine.level_regions import refresh_outline
+            refresh_outline(self.display_level)
         pg=self.pg;world,area=self.regions();oldclip=self.screen.get_clip();self.screen.fill((17,27,29))
         self.label("TimeCat / Level workshop",(16,16),(217,231,223))
         if not self.ui:self.label("Ctrl+S save | Ctrl+O open | Tab graph | G groups | A nodes | E values | F5 play | F6 rebuild | Esc back",(12,30),small=True)
