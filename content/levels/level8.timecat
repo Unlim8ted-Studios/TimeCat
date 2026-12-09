@@ -75,37 +75,6 @@
         "source": null
       },
       {
-        "id": "boss_piston_plate",
-        "type": "plate",
-        "name": "boss_piston_plate",
-        "x": 1450.0,
-        "y": -48.0,
-        "timelines": [
-          "lab"
-        ],
-        "weight_mode": "box",
-        "source": null
-      },
-      {
-        "id": "boss_descent",
-        "type": "piston",
-        "x": 1427.0,
-        "y": -51.0,
-        "floor": -51.0,
-        "source": "boss_piston_plate",
-        "inputs": [
-          "boss_piston_plate"
-        ],
-        "active_timelines": [
-          "lab"
-        ],
-        "travel": 42,
-        "speed": 10,
-        "axis": "vertical",
-        "scale_x": 1.0,
-        "scale_y": 1.5
-      },
-      {
         "id": "boss_past_tunnel_seal",
         "type": "block",
         "x": 1441.0,
@@ -156,7 +125,7 @@
         "type": "block",
         "x": 1612.0,
         "y": -89.0,
-        "width": 60.0,
+        "width": 107.0,
         "height": 12.0,
         "source": null
       },
@@ -168,7 +137,8 @@
         "width": 6.0,
         "height": 66.0,
         "source": null,
-        "layer": 3
+        "layer": 3,
+        "slippery": true
       },
       {
         "id": "boss_final_ceiling",
@@ -183,16 +153,7 @@
         "id": "boss_climb_ledge_0",
         "type": "block",
         "x": 1615.0,
-        "y": -65.0,
-        "width": 15,
-        "height": 2,
-        "source": null
-      },
-      {
-        "id": "boss_climb_ledge_1",
-        "type": "block",
-        "x": 1644.0,
-        "y": -51.0,
+        "y": -46.0,
         "width": 15,
         "height": 2,
         "source": null
@@ -200,8 +161,8 @@
       {
         "id": "boss_climb_ledge_2",
         "type": "block",
-        "x": 1617.0,
-        "y": -37.0,
+        "x": 1676.0,
+        "y": -16.0,
         "width": 15,
         "height": 2,
         "source": null
@@ -237,8 +198,8 @@
         "id": "boss_fan_0",
         "type": "actor",
         "entity_class": "Fan",
-        "x": 1633.0,
-        "y": -76.0,
+        "x": 1634.0,
+        "y": -81.0,
         "settings": {
           "direction": 90,
           "wind_power": 145,
@@ -252,29 +213,14 @@
         "id": "boss_fan_1",
         "type": "actor",
         "entity_class": "Fan",
-        "x": 1620.0,
-        "y": -35.0,
+        "x": 1679.0,
+        "y": -14.0,
         "settings": {
           "direction": 90,
           "wind_power": 145,
           "wind_distance": 38,
           "wind_width": 14,
-          "initially_on": true
-        },
-        "source": null
-      },
-      {
-        "id": "boss_fan_2",
-        "type": "actor",
-        "entity_class": "Fan",
-        "x": 1640.0,
-        "y": -21.0,
-        "settings": {
-          "direction": 90,
-          "wind_power": 145,
-          "wind_distance": 38,
-          "wind_width": 14,
-          "initially_on": true
+          "initially_on": false
         },
         "source": null
       },
@@ -300,8 +246,8 @@
         "id": "boss_set_dressing_2",
         "type": "decoration",
         "kind": "rocks",
-        "x": 1614.0,
-        "y": -77.0,
+        "x": 1613.0,
+        "y": -90.0,
         "seed": 79,
         "source": null
       },
@@ -377,8 +323,8 @@
         "id": "boss_maintenance_prop_5",
         "type": "decoration",
         "kind": "roots",
-        "x": 1619.0,
-        "y": -35.0,
+        "x": 1678.0,
+        "y": -14.0,
         "seed": 125,
         "layer": 2,
         "source": null
@@ -394,39 +340,14 @@
         "source": null
       },
       {
-        "id": "boss_lift_wiring",
-        "type": "wire",
-        "x": 1494,
-        "y": -48,
-        "source": "boss_piston_plate",
-        "target": "boss_descent",
-        "route": [
-          [
-            1454.5,
-            -49.5
-          ],
-          [
-            1454.5,
-            -51.0
-          ],
-          [
-            1441.5,
-            -53.0
-          ]
-        ],
-        "timelines": [
-          "lab"
-        ],
-        "layer": 4
-      },
-      {
         "id": "boss_final_foundation",
         "type": "block",
-        "x": 1669.0,
+        "x": 1719.0,
         "y": -89.0,
         "width": 17.0,
-        "height": 137.0,
-        "source": null
+        "height": 138.0,
+        "source": null,
+        "slippery": true
       },
       {
         "id": "block_8bd5a95098",
@@ -493,7 +414,7 @@
           "width": 31.0,
           "height": 20.0,
           "zoom": 1.5,
-          "transition_seconds": 0.6,
+          "transition_seconds": 4.0,
           "restore_on_exit": true,
           "priority": 0,
           "offset_x": 0,
@@ -531,7 +452,7 @@
           "width": 123.0,
           "height": 20.0,
           "zoom": 1.5,
-          "transition_seconds": 0.6,
+          "transition_seconds": 4.0,
           "restore_on_exit": true,
           "priority": 0,
           "offset_x": 0,
@@ -556,7 +477,8 @@
           "lab",
           "moss"
         ],
-        "source": null
+        "source": null,
+        "layer": 0
       },
       {
         "id": "block_0e9bfac323",
@@ -575,6 +497,110 @@
         "width": 28.0,
         "height": 17.0,
         "source": null
+      },
+      {
+        "id": "piston_86b7c35dd9fb4fa79a7b6fe7ed00f4e4",
+        "type": "piston",
+        "x": 1421.0,
+        "y": -52.5,
+        "floor": -50.5,
+        "axis": "vertical",
+        "rotation": 90,
+        "travel": 15,
+        "speed": 12,
+        "starts_extended": false,
+        "active_timelines": [
+          "lab"
+        ],
+        "source": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "scale_y": 0.35714285714285715,
+        "scale_x": 0.9999999999999993,
+        "inputs": [
+          "plate_9174df5359c54181ba3319eb3b9d08c8"
+        ]
+      },
+      {
+        "id": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "type": "plate",
+        "x": 1450.0,
+        "y": -48.0,
+        "name": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "weight_mode": "any",
+        "timelines": [
+          "lab"
+        ],
+        "source": null
+      },
+      {
+        "id": "wire_2e618a1684",
+        "type": "wire",
+        "x": 1450.0,
+        "y": -52.0,
+        "source": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "target": "piston_86b7c35dd9fb4fa79a7b6fe7ed00f4e4",
+        "timelines": [
+          "lab"
+        ],
+        "route": [
+          [
+            1454.5,
+            -48.0
+          ],
+          [
+            1454.5,
+            -52.0
+          ],
+          [
+            1445.0,
+            -52.0
+          ],
+          [
+            1442.5,
+            -51.0
+          ]
+        ]
+      },
+      {
+        "id": "actor_c2e2f174c8254802bd7669897cf0e519",
+        "type": "actor",
+        "x": 1613.0,
+        "y": -78.0,
+        "entity_class": "CameraTrigger",
+        "settings": {
+          "width": 106.0,
+          "height": 97.0,
+          "zoom": 1.5,
+          "transition_seconds": 0.6,
+          "restore_on_exit": true,
+          "priority": 0,
+          "offset_x": 0,
+          "offset_y": 0,
+          "timelines": [
+            "lab",
+            "moss"
+          ],
+          "target_width": 140.01612498481745,
+          "target_height": 66.88784019484324,
+          "affect_size": true,
+          "affect_position": false,
+          "affect_shake": false,
+          "shake_strength": 1,
+          "shake_speed": 12,
+          "shake_horizontal": true,
+          "shake_vertical": true,
+          "target_x": 1588.0,
+          "target_y": -81.88784019484324
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ],
+        "layer": 0,
+        "source": null
       }
     ],
     "visuals": {
@@ -588,18 +614,10 @@
         -88.0
       ],
       [
-        1427.0,
+        1441.0,
         -88.0
       ],
       [
-        1427.0,
-        -95.0
-      ],
-      [
-        1441.0,
-        -95.0
-      ],
-      [
         1441.0,
         -93.5
       ],
@@ -620,16 +638,48 @@
         -89.0
       ],
       [
-        1686.0,
+        1613.0,
         -89.0
       ],
       [
-        1686.0,
-        46.0
+        1613.0,
+        -90.0
+      ],
+      [
+        1633.0,
+        -90.0
+      ],
+      [
+        1633.0,
+        -89.0
+      ],
+      [
+        1736.0,
+        -89.0
+      ],
+      [
+        1736.0,
+        49.0
+      ],
+      [
+        1719.0,
+        49.0
+      ],
+      [
+        1719.0,
+        -77.0
+      ],
+      [
+        1698.0,
+        -77.0
+      ],
+      [
+        1698.0,
+        3.0
       ],
       [
         1688.0,
-        46.0
+        3.0
       ],
       [
         1688.0,
@@ -720,34 +770,6 @@
         }
       },
       {
-        "id": "boss_piston_plate",
-        "op": "entity.instance",
-        "entity": "boss_piston_plate",
-        "definition": "plate",
-        "sockets": {},
-        "editor": {
-          "x": 0,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
-        "id": "boss_descent",
-        "op": "entity.instance",
-        "entity": "boss_descent",
-        "definition": "piston",
-        "sockets": {},
-        "editor": {
-          "x": 300,
-          "y": 0,
-          "web_y": 0,
-          "native_layout": true,
-          "web_layout": true
-        }
-      },
-      {
         "id": "boss_past_tunnel_seal",
         "op": "entity.instance",
         "entity": "boss_past_tunnel_seal",
@@ -810,17 +832,6 @@
         "sockets": {},
         "editor": {
           "x": 480,
-          "y": 600
-        }
-      },
-      {
-        "id": "boss_climb_ledge_1",
-        "op": "entity.instance",
-        "entity": "boss_climb_ledge_1",
-        "definition": "block",
-        "sockets": {},
-        "editor": {
-          "x": 720,
           "y": 600
         }
       },
@@ -906,26 +917,6 @@
         "editor": {
           "x": 960,
           "y": 750
-        }
-      },
-      {
-        "id": "boss_fan_2",
-        "op": "entity.instance",
-        "entity": "boss_fan_2",
-        "definition": "Fan",
-        "sockets": {
-          "initially_on": "boolean",
-          "wind_power": "number",
-          "wind_distance": "number",
-          "wind_width": "number",
-          "direction": "number",
-          "timelines": "array",
-          "signal": "boolean",
-          "active": "boolean"
-        },
-        "editor": {
-          "x": 0,
-          "y": 900
         }
       },
       {
@@ -1050,17 +1041,6 @@
         }
       },
       {
-        "id": "boss_lift_wiring",
-        "op": "entity.instance",
-        "entity": "boss_lift_wiring",
-        "definition": "wire",
-        "sockets": {},
-        "editor": {
-          "x": 240,
-          "y": 1650
-        }
-      },
-      {
         "id": "boss_final_foundation",
         "op": "entity.instance",
         "entity": "boss_final_foundation",
@@ -1089,8 +1069,8 @@
         "definition": "plate",
         "sockets": {},
         "editor": {
-          "x": 240,
-          "y": 1800
+          "x": 720,
+          "y": 900
         }
       },
       {
@@ -1145,6 +1125,50 @@
         "sockets": {},
         "editor": {
           "x": 240,
+          "y": 1200
+        }
+      },
+      {
+        "id": "piston_86b7c35dd9fb4fa79a7b6fe7ed00f4e4",
+        "op": "entity.instance",
+        "entity": "piston_86b7c35dd9fb4fa79a7b6fe7ed00f4e4",
+        "definition": "piston",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 1200
+        }
+      },
+      {
+        "id": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "op": "entity.instance",
+        "entity": "plate_9174df5359c54181ba3319eb3b9d08c8",
+        "definition": "plate",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 1200
+        }
+      },
+      {
+        "id": "wire_2e618a1684",
+        "op": "entity.instance",
+        "entity": "wire_2e618a1684",
+        "definition": "wire",
+        "sockets": {},
+        "editor": {
+          "x": 240,
+          "y": 1200
+        }
+      },
+      {
+        "id": "actor_c2e2f174c8254802bd7669897cf0e519",
+        "op": "entity.instance",
+        "entity": "actor_c2e2f174c8254802bd7669897cf0e519",
+        "definition": "CameraTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 480,
           "y": 1200
         }
       },
@@ -12523,16 +12547,6 @@
                   "to": [
                     "stage_rat_arrival",
                     "delta_time"
-                  ]
-                },
-                {
-                  "from": [
-                    "stage",
-                    "rat_arrival"
-                  ],
-                  "to": [
-                    "stage_rat_arrival",
-                    "exec"
                   ]
                 },
                 {
@@ -27918,11 +27932,11 @@
     "links": [
       {
         "from": [
-          "boss_piston_plate",
+          "plate_9174df5359c54181ba3319eb3b9d08c8",
           "pressed"
         ],
         "to": [
-          "boss_descent",
+          "piston_86b7c35dd9fb4fa79a7b6fe7ed00f4e4",
           "signal"
         ],
         "binding": "circuit"
