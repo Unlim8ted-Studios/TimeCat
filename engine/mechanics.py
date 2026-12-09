@@ -235,6 +235,7 @@ class PuzzleWorld:
         game.player.x, game.player.y = checkpoint
         game.player.velocity_x = game.player.velocity_y = game.player.tilt = 0
         game.player.grounded = False
+        game.player.wall_jump_grace=game.player.wall_jump_side=0
         self.message = ""
 
     def update(self, delta_time):
@@ -915,6 +916,8 @@ class LevelSession:
         game.enter_stage('dungeon')
         self.puzzles.respawn(game,tuple(data['checkpoint']))
         self.locate(game)
+        preview_timeline=data.get('preview_timeline')
+        if preview_timeline in ('lab','moss') and self.timeline!=preview_timeline:self.puzzles.switch()
         game.camera.x = game.player.x - game.camera.visible_width * 0.36
         game.camera.y = game.player.y - game.camera.visible_height * 0.35
 

@@ -42,6 +42,23 @@ class NativeWorkshopTests(unittest.TestCase):
         self.assertEqual(before,app.project.data)
         self.assertFalse(app.project.dirty)
 
+    def test_coordinate_edit_uses_geometry_undo_without_copying_story(self):
+        from editor.project import LevelSnapshot
+        class NoCopy:
+            def __deepcopy__(self,memo):raise AssertionError('A coordinate edit must not copy the story graphs')
+        app=self.app;marker=NoCopy();app.project.data['logic']={'large_story':marker}
+        record=app.project.level['objects'][0];app.object_id=record['id'];app.selection={record['id']}
+        app.ui.refresh_panels()
+        entry=next(entry for entry,(key,value,target,node) in app.ui.field_actions.items() if key=='x' and target is not None)
+        original=record['x'];text=str(original+.5);entry.set_text(text)
+        with patch.object(app,'rebuild'):
+            app.ui.apply_field(SimpleNamespace(ui_element=entry,text=text))
+        self.assertIsInstance(app.project.history[-1],LevelSnapshot)
+        app.project.undo()
+        restored=next(item for item in app.project.level['objects'] if item['id']==record['id'])
+        self.assertEqual(restored['x'],original)
+        self.assertIs(app.project.data['logic']['large_story'],marker)
+
     def test_stacked_timelines_share_world_coordinates(self):
         app=self.app
         (present,_),(past,_)=app.world_panes()

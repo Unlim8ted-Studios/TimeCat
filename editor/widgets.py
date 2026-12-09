@@ -451,7 +451,11 @@ class Widgets:
         if isinstance(original,int) and not isinstance(original,bool) and isinstance(value,float) and value.is_integer():value=int(value)
         if value==original and not (record is not None and len(self.editor.selection)>1):return
         owner=self.editor.world_owner if record is None and node is None and self.level_target else self.editor.project
-        owner.checkpoint()
+        field=key[0] if isinstance(key,tuple) else key
+        geometry_fields={'x','y','width','height','rotation','scale_x','scale_y','layer','opacity','color','timelines','active_timelines','route','polygon_points','dirt_polygon','settings'}
+        if owner.level and ((record is not None and field in geometry_fields) or (record is None and node is None and self.level_target)):
+            owner.checkpoint_level()
+        else:owner.checkpoint()
         # Rebuilding refreshes the inspector synchronously. Mark this text as
         # committed before that refresh can attempt to flush it again.
         self.field_actions[event.ui_element]=(key,value,record,node)
@@ -463,7 +467,10 @@ class Widgets:
                 settings=copy.deepcopy(values(self.level_target));assign_field(settings,key,value)
                 apply(self.level_target,{key[0]:settings[key[0]]})
             else:apply(self.level_target,{key:value})
-            self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
+            if isinstance(key,str) and key.startswith('ref:'):
+                self.inspector_stamp=None;self.refresh_inspector()
+            else:
+                self.editor.camera=(self.editor.game.camera.x,self.editor.game.camera.y,self.editor.game.camera.zoom);self.editor.rebuild()
         elif record is not None:
             from editor.multi_edit import apply
             apply(self.editor,record,key,value)
@@ -758,6 +765,15 @@ class Widgets:
         for index,(label,action) in enumerate((('Save and exit',lambda:finish(True)),('Discard',lambda:finish(False)),('Cancel',self.cancel_exit))):
             button=self.gui.elements.UIButton(pg.Rect(10+index*145,105,135,34),label,self.manager,container=self.modal);self.modal_actions[button]=action
 
+    def remove_level_reference(self,name):
+        self.flush_fields()
+        editor=self.editor;owner=editor.world_owner if editor.world_owner and editor.world_owner.level else editor.project
+        if not owner.level:return
+        owner.checkpoint_level();owner.level.setdefault('refs',{}).pop(name,None)
+        # Metadata edits can be saved even while the gameplay graph is unfinished.
+        self.inspector_stamp=None;self.refresh_inspector()
+        editor.status='Removed reference: '+name
+
     def level_settings(self):
         from editor.level_settings import values,apply
         level=self.editor.project.level
@@ -770,7 +786,12 @@ class Widgets:
         for key,value in values(level).items():
             if key in ('width','auto_bounds'):continue
             gui.elements.UILabel(pg.Rect(4,top,170,28),('Checkpoint name' if key=='name' else key.replace('_',' ').replace('ref:','Reference: ')),self.manager,container=scroll)
-            entry=gui.elements.UITextEntryLine(pg.Rect(180,top,max(120,width-250),28),self.manager,container=scroll);entry.set_text(str(value));fields[key]=(entry,value);top+=36
+            entry=gui.elements.UITextEntryLine(pg.Rect(180,top,max(120,width-250),28),self.manager,container=scroll);entry.set_text(str(value));fields[key]=(entry,value)
+            if key.startswith('ref:'):
+                entry.set_dimensions((max(80,width-325),28))
+                remove=gui.elements.UIButton(pg.Rect(width-135,top,75,28),'Clear',self.manager,container=scroll)
+                self.modal_actions[remove]=lambda entry=entry:entry.set_text('')
+            top+=36
         scroll.set_scrollable_area_dimensions((width-60,top+10))
         def commit():
             changes={key:float(entry.get_text()) if isinstance(value,(float,int)) else entry.get_text() for key,(entry,value) in fields.items()}

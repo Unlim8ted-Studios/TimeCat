@@ -6,12 +6,12 @@
   "level": {
     "id": "final_boss",
     "name": "Spider Boss Fight 2",
-    "left": 2469,
-    "right": 2809,
-    "floor": 179,
+    "left": 2885,
+    "right": 3225,
+    "floor": 164,
     "checkpoint": [
-      2481,
-      179
+      2897,
+      164
     ],
     "refs": {
       "remains": "final_spider_remains",
@@ -27,50 +27,50 @@
       {
         "id": "final_arena_floor",
         "type": "block",
-        "x": 2469,
-        "y": 167,
+        "x": 2885,
+        "y": 152,
         "width": 340,
         "height": 12
       },
       {
         "id": "final_arena_ceiling",
         "type": "block",
-        "x": 2469,
-        "y": 219,
+        "x": 2885,
+        "y": 204,
         "width": 340,
         "height": 5
       },
       {
         "id": "final_arena_end",
         "type": "block",
-        "x": 2804,
-        "y": 179,
+        "x": 3220,
+        "y": 164,
         "width": 5,
         "height": 40
       },
       {
         "id": "final_spider_remains",
         "type": "mark",
-        "x": 2561,
-        "y": 179
+        "x": 2977,
+        "y": 164
       },
       {
         "id": "betrayal_rat_entry",
         "type": "mark",
-        "x": 2485,
-        "y": 179
+        "x": 2901,
+        "y": 164
       },
       {
         "id": "betrayal_timebox",
         "type": "mark",
-        "x": 2590,
-        "y": 179
+        "x": 3006,
+        "y": 164
       },
       {
         "id": "betrayal_exit",
         "type": "door",
-        "x": 2779,
-        "y": 179,
+        "x": 3195,
+        "y": 164,
         "inputs": [
           "betrayal_door_solved"
         ],
@@ -79,8 +79,8 @@
       {
         "id": "betrayal_exit_lintel",
         "type": "block",
-        "x": 2779,
-        "y": 186,
+        "x": 3195,
+        "y": 171,
         "width": 5,
         "height": 33
       }
@@ -92,20 +92,20 @@
     },
     "bounds_polygon": [
       [
-        2469.0,
-        167.0
+        2885.0,
+        152.0
       ],
       [
-        2809.0,
-        167.0
+        3225.0,
+        152.0
       ],
       [
-        2809.0,
-        224.0
+        3225.0,
+        209.0
       ],
       [
-        2469.0,
-        224.0
+        2885.0,
+        209.0
       ]
     ],
     "auto_bounds": true
@@ -339,6 +339,17 @@
                 "parameters": [
                   "canvas"
                 ],
+                "event": "draw"
+              },
+              "draw_hands": {
+                "parameters": [
+                  "x",
+                  "y"
+                ],
+                "event": "draw"
+              },
+              "draw_recorder": {
+                "parameters": [],
                 "event": "draw"
               }
             }
@@ -21079,6 +21090,18 @@
                     "web_layout": true
                   },
                   "parameters": {}
+                },
+                {
+                  "id": "recorder",
+                  "op": "function.call",
+                  "name": "Internal recorder, facing away from the player",
+                  "inputs": {
+                    "name": "draw_recorder"
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 180
+                  }
                 }
               ],
               "links": [
@@ -21441,6 +21464,16 @@
                     "rat",
                     "exec"
                   ]
+                },
+                {
+                  "from": [
+                    "rat",
+                    "exec"
+                  ],
+                  "to": [
+                    "recorder",
+                    "exec"
+                  ]
                 }
               ],
               "variables": {}
@@ -21610,9 +21643,7 @@
                   "id": "fragment_dx",
                   "op": "math.multiply",
                   "name": "Fragment dx",
-                  "inputs": {
-                    "b": 1.6
-                  },
+                  "inputs": {},
                   "editor": {
                     "x": 1500,
                     "y": 142,
@@ -22349,6 +22380,131 @@
                     "native_layout": true,
                     "web_layout": true
                   }
+                },
+                {
+                  "id": "burst_active",
+                  "op": "logic.equal",
+                  "name": "Shards fly immediately after impact",
+                  "inputs": {
+                    "b": "retrieve"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "burst_time",
+                  "op": "logic.select",
+                  "name": "Settle fragments after retrieving the component",
+                  "inputs": {
+                    "false": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "burst_spread",
+                  "op": "math.lerp",
+                  "name": "Impact sprays fragments outward",
+                  "inputs": {
+                    "a": 0.2,
+                    "b": 1.6
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "shard_variation",
+                  "op": "math.modulo",
+                  "name": "Vary each shard",
+                  "inputs": {
+                    "b": 3
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "shard_speed",
+                  "op": "math.add",
+                  "name": "Different upward speeds",
+                  "inputs": {
+                    "a": 8
+                  },
+                  "editor": {
+                    "x": 1800,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "shard_rise",
+                  "op": "math.multiply",
+                  "name": "Upward impulse",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2100,
+                    "y": 3400
+                  }
+                },
+                {
+                  "id": "burst_square",
+                  "op": "math.multiply",
+                  "name": "Elapsed time squared",
+                  "inputs": {},
+                  "editor": {
+                    "x": 600,
+                    "y": 3560
+                  }
+                },
+                {
+                  "id": "shard_fall",
+                  "op": "math.multiply",
+                  "name": "Gravity pulls fragments down",
+                  "inputs": {
+                    "b": 20
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 3560
+                  }
+                },
+                {
+                  "id": "shard_arc",
+                  "op": "math.subtract",
+                  "name": "Ballistic fragment arc",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1200,
+                    "y": 3560
+                  }
+                },
+                {
+                  "id": "shard_height",
+                  "op": "math.max",
+                  "name": "Fragments settle on the floor",
+                  "inputs": {
+                    "a": 0
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 3560
+                  }
+                },
+                {
+                  "id": "shard_y",
+                  "op": "math.add",
+                  "name": "Fragment world height",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1800,
+                    "y": 3560
+                  }
                 }
               ],
               "links": [
@@ -22494,7 +22650,7 @@
                 },
                 {
                   "from": [
-                    "box_y",
+                    "shard_y",
                     "value"
                   ],
                   "to": [
@@ -22514,7 +22670,7 @@
                 },
                 {
                   "from": [
-                    "box_y",
+                    "shard_y",
                     "value"
                   ],
                   "to": [
@@ -22554,7 +22710,7 @@
                 },
                 {
                   "from": [
-                    "box_y",
+                    "shard_y",
                     "value"
                   ],
                   "to": [
@@ -23200,6 +23356,176 @@
                   "to": [
                     "box_core",
                     "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "read_state",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_active",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_active",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_time",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "read_state_time",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_time",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_time",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_spread",
+                    "factor"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_spread",
+                    "value"
+                  ],
+                  "to": [
+                    "fragment_dx",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "fragments",
+                    "index"
+                  ],
+                  "to": [
+                    "shard_variation",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_variation",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_speed",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_speed",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_rise",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_time",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_rise",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_time",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_square",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_time",
+                    "value"
+                  ],
+                  "to": [
+                    "burst_square",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "burst_square",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_fall",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_rise",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_arc",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_fall",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_arc",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_arc",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_height",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_y",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "shard_height",
+                    "value"
+                  ],
+                  "to": [
+                    "shard_y",
+                    "b"
                   ]
                 }
               ],
@@ -24165,9 +24491,9 @@
                 {
                   "id": "frame_name",
                   "op": "logic.select",
-                  "name": "Frame name",
+                  "name": "Standing body; hands animate separately",
                   "inputs": {
-                    "true": "lever",
+                    "true": "wake",
                     "false": "wake"
                   },
                   "editor": {
@@ -24392,6 +24718,22 @@
                   "parameters": {
                     "x": "any",
                     "y": "any"
+                  }
+                },
+                {
+                  "id": "hands",
+                  "op": "function.call",
+                  "name": "Hands grasp the box, electronics and component",
+                  "inputs": {
+                    "name": "draw_hands"
+                  },
+                  "parameters": {
+                    "x": "number",
+                    "y": "number"
+                  },
+                  "editor": {
+                    "x": 5100,
+                    "y": 200
                   }
                 }
               ],
@@ -25498,16 +25840,6 @@
                 },
                 {
                   "from": [
-                    "rat_art",
-                    "exec"
-                  ],
-                  "to": [
-                    "component",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
                     "component",
                     "then"
                   ],
@@ -25534,6 +25866,46 @@
                   "to": [
                     "component_art",
                     "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "rat_art",
+                    "exec"
+                  ],
+                  "to": [
+                    "hands",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "local_x",
+                    "value"
+                  ],
+                  "to": [
+                    "hands",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "local_y",
+                    "value"
+                  ],
+                  "to": [
+                    "hands",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "hands",
+                    "exec"
+                  ],
+                  "to": [
+                    "component",
+                    "exec"
                   ]
                 }
               ],
@@ -26307,7 +26679,7 @@
                       225,
                       153
                     ],
-                    "alpha": 0.2
+                    "alpha": 1
                   },
                   "editor": {
                     "x": 4500,
@@ -26413,7 +26785,7 @@
                       171,
                       178
                     ],
-                    "alpha": 0.3
+                    "alpha": 1
                   },
                   "editor": {
                     "x": 4800,
@@ -26519,7 +26891,7 @@
                       87,
                       53
                     ],
-                    "alpha": 0.6
+                    "alpha": 1
                   },
                   "editor": {
                     "x": 5100,
@@ -27458,6 +27830,2707 @@
                   ],
                   "to": [
                     "driver_handle",
+                    "exec"
+                  ]
+                }
+              ],
+              "variables": {}
+            },
+            "draw_hands": {
+              "nodes": [
+                {
+                  "id": "entry",
+                  "op": "event.draw",
+                  "name": "Animate the rat handling the machinery",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "self",
+                  "op": "entity.self",
+                  "name": "Betrayal sequence",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "rat",
+                  "op": "entity.get",
+                  "name": "Rat",
+                  "inputs": {
+                    "property": "rat"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "state",
+                  "op": "entity.get",
+                  "name": "State",
+                  "inputs": {
+                    "property": "state"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "time",
+                  "op": "entity.get",
+                  "name": "State Time",
+                  "inputs": {
+                    "property": "state_time"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "x",
+                  "op": "function.parameter",
+                  "name": "Drawn rat x",
+                  "inputs": {
+                    "name": "x"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "y",
+                  "op": "function.parameter",
+                  "name": "Drawn rat y",
+                  "inputs": {
+                    "name": "y"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "anchors",
+                  "op": "entity.get",
+                  "name": "Anchors",
+                  "inputs": {
+                    "property": "anchors"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "box",
+                  "op": "dictionary.get",
+                  "name": "TimeBox anchor",
+                  "inputs": {
+                    "key": "timebox"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "box_x",
+                  "op": "entity.get",
+                  "name": "X",
+                  "inputs": {
+                    "property": "x"
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "box_y",
+                  "op": "entity.get",
+                  "name": "Y",
+                  "inputs": {
+                    "property": "y"
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "lifting",
+                  "op": "logic.equal",
+                  "name": "Lifting",
+                  "inputs": {
+                    "b": "lift_box"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "smashing",
+                  "op": "logic.equal",
+                  "name": "Smashing",
+                  "inputs": {
+                    "b": "smash"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "retrieving",
+                  "op": "logic.equal",
+                  "name": "Retrieving",
+                  "inputs": {
+                    "b": "retrieve"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "swallowing",
+                  "op": "logic.equal",
+                  "name": "Swallowing",
+                  "inputs": {
+                    "b": "swallow"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "lift_fraction_divide",
+                  "op": "math.divide",
+                  "name": "Lift Fraction Divide",
+                  "inputs": {
+                    "b": 0.8
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "lift_fraction",
+                  "op": "math.clamp",
+                  "name": "Lift Fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "lift_height",
+                  "op": "math.multiply",
+                  "name": "Lift Height",
+                  "inputs": {
+                    "b": 13
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "smash_fraction_divide",
+                  "op": "math.divide",
+                  "name": "Smash Fraction Divide",
+                  "inputs": {
+                    "b": 0.25
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 960
+                  }
+                },
+                {
+                  "id": "smash_fraction",
+                  "op": "math.clamp",
+                  "name": "Smash Fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "remaining_smash",
+                  "op": "math.subtract",
+                  "name": "Remaining Smash",
+                  "inputs": {
+                    "a": 1
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "smash_height",
+                  "op": "math.multiply",
+                  "name": "Smash Height",
+                  "inputs": {
+                    "b": 13
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "lowering_box",
+                  "op": "logic.select",
+                  "name": "Lowering Box",
+                  "inputs": {
+                    "false": 0
+                  },
+                  "editor": {
+                    "x": 1800,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "box_height",
+                  "op": "logic.select",
+                  "name": "Box Height",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2100,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "box_moving_y",
+                  "op": "math.add",
+                  "name": "Box Moving Y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2400,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "box_hand_y",
+                  "op": "math.add",
+                  "name": "Box Hand Y",
+                  "inputs": {
+                    "b": 3
+                  },
+                  "editor": {
+                    "x": 2700,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "mouth_fraction_divide",
+                  "op": "math.divide",
+                  "name": "Mouth Fraction Divide",
+                  "inputs": {
+                    "b": 1.2
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1120
+                  }
+                },
+                {
+                  "id": "mouth_fraction",
+                  "op": "math.clamp",
+                  "name": "Mouth Fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "swallow_progress",
+                  "op": "logic.select",
+                  "name": "Swallow Progress",
+                  "inputs": {
+                    "false": 0
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "hand_origin_x",
+                  "op": "math.add",
+                  "name": "Hand Origin X",
+                  "inputs": {
+                    "b": 10
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "mouth_offset_x",
+                  "op": "math.multiply",
+                  "name": "Mouth Offset X",
+                  "inputs": {
+                    "b": 2
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "component_hand_x",
+                  "op": "math.subtract",
+                  "name": "Component Hand X",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1800,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "hand_origin_y",
+                  "op": "math.add",
+                  "name": "Hand Origin Y",
+                  "inputs": {
+                    "b": 8
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "mouth_offset_y",
+                  "op": "math.multiply",
+                  "name": "Mouth Offset Y",
+                  "inputs": {
+                    "b": 4
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "component_hand_y",
+                  "op": "math.add",
+                  "name": "Component Hand Y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1800,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "fragment_core_x",
+                  "op": "math.add",
+                  "name": "Fragment Core X",
+                  "inputs": {
+                    "b": 2
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "retrieve_fraction_divide",
+                  "op": "math.divide",
+                  "name": "Retrieve Fraction Divide",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1280
+                  }
+                },
+                {
+                  "id": "retrieve_fraction",
+                  "op": "math.clamp",
+                  "name": "Retrieve Fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "lift_component_x",
+                  "op": "math.lerp",
+                  "name": "Lift the component out of the wreckage",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2100,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "retrieve_x",
+                  "op": "logic.select",
+                  "name": "Retrieve X",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2400,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "fragment_core_y",
+                  "op": "math.add",
+                  "name": "Fragment Core Y",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "retrieve_y_fraction_divide",
+                  "op": "math.divide",
+                  "name": "Retrieve Y Fraction Divide",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1440
+                  }
+                },
+                {
+                  "id": "retrieve_y_fraction",
+                  "op": "math.clamp",
+                  "name": "Retrieve Y Fraction",
+                  "inputs": {
+                    "min": 0,
+                    "max": 1
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 960
+                  }
+                },
+                {
+                  "id": "lift_component_y",
+                  "op": "math.lerp",
+                  "name": "Raise component to chest",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2100,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "retrieve_y",
+                  "op": "logic.select",
+                  "name": "Retrieve Y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2400,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "working",
+                  "op": "logic.contains",
+                  "name": "Working on spider electronics",
+                  "inputs": {
+                    "a": [
+                      "climb",
+                      "investigate",
+                      "chuckle",
+                      "laughter"
+                    ]
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1600
+                  }
+                },
+                {
+                  "id": "handling_box",
+                  "op": "logic.contains",
+                  "name": "Gripping TimeBox",
+                  "inputs": {
+                    "a": [
+                      "grab_box",
+                      "lift_box",
+                      "smash"
+                    ]
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1760
+                  }
+                },
+                {
+                  "id": "work_x",
+                  "op": "math.add",
+                  "name": "Work X",
+                  "inputs": {
+                    "b": 9
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 960
+                  }
+                },
+                {
+                  "id": "work_y",
+                  "op": "math.add",
+                  "name": "Work Y",
+                  "inputs": {
+                    "b": 6
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 1120
+                  }
+                },
+                {
+                  "id": "box_grip_x",
+                  "op": "math.add",
+                  "name": "Box Grip X",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "inspect_x",
+                  "op": "logic.select",
+                  "name": "Inspect X",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2700,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "target_x",
+                  "op": "logic.select",
+                  "name": "Target X",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3000,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "inspect_y",
+                  "op": "logic.select",
+                  "name": "Inspect Y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 2700,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "target_y",
+                  "op": "logic.select",
+                  "name": "Target Y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3000,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "hands_visible",
+                  "op": "logic.contains",
+                  "name": "Only draw hands while handling props",
+                  "inputs": {
+                    "a": [
+                      "climb",
+                      "investigate",
+                      "chuckle",
+                      "laughter",
+                      "grab_box",
+                      "lift_box",
+                      "smash",
+                      "retrieve",
+                      "adjust",
+                      "swallow"
+                    ]
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 1920
+                  }
+                },
+                {
+                  "id": "visible",
+                  "op": "control.if",
+                  "name": "Hands follow the current prop",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": 1120
+                  }
+                },
+                {
+                  "id": "far_shoulder_x",
+                  "op": "math.add",
+                  "name": "Far Shoulder X",
+                  "inputs": {
+                    "b": 4
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 1280
+                  }
+                },
+                {
+                  "id": "far_shoulder_y",
+                  "op": "math.add",
+                  "name": "Far Shoulder Y",
+                  "inputs": {
+                    "b": 9
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 1440
+                  }
+                },
+                {
+                  "id": "far_hand_x",
+                  "op": "math.add",
+                  "name": "Far Hand X",
+                  "inputs": {
+                    "b": -0.7
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "far_elbow_x",
+                  "op": "math.lerp",
+                  "name": "Elbow bends toward the prop",
+                  "inputs": {
+                    "factor": 0.5
+                  },
+                  "editor": {
+                    "x": 3600,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "far_elbow_mid",
+                  "op": "math.lerp",
+                  "name": "Elbow height",
+                  "inputs": {
+                    "factor": 0.5
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "far_elbow_y",
+                  "op": "math.subtract",
+                  "name": "Far Elbow Y",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 3600,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "far_shoulder",
+                  "op": "value.vector",
+                  "name": "Far Shoulder",
+                  "inputs": {},
+                  "editor": {
+                    "x": 600,
+                    "y": 2080
+                  }
+                },
+                {
+                  "id": "far_elbow",
+                  "op": "value.vector",
+                  "name": "Far Elbow",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3900,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "far_hand",
+                  "op": "value.vector",
+                  "name": "Far Hand",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3600,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "far_upper_arm",
+                  "op": "draw.line",
+                  "name": "Reach toward prop",
+                  "inputs": {
+                    "color": [
+                      109,
+                      87,
+                      51
+                    ],
+                    "alpha": 1
+                  },
+                  "editor": {
+                    "x": 4200,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "far_forearm",
+                  "op": "draw.line",
+                  "name": "Grip the prop",
+                  "inputs": {
+                    "color": [
+                      161,
+                      133,
+                      83
+                    ],
+                    "alpha": 1
+                  },
+                  "editor": {
+                    "x": 4500,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "far_fingers",
+                  "op": "draw.circle",
+                  "name": "Fingers close around prop",
+                  "inputs": {
+                    "radius": 0.55,
+                    "color": [
+                      181,
+                      151,
+                      105
+                    ]
+                  },
+                  "editor": {
+                    "x": 4800,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "near_shoulder_x",
+                  "op": "math.add",
+                  "name": "Near Shoulder X",
+                  "inputs": {
+                    "b": 6
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 1600
+                  }
+                },
+                {
+                  "id": "near_shoulder_y",
+                  "op": "math.add",
+                  "name": "Near Shoulder Y",
+                  "inputs": {
+                    "b": 9
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 1760
+                  }
+                },
+                {
+                  "id": "near_hand_x",
+                  "op": "math.add",
+                  "name": "Near Hand X",
+                  "inputs": {
+                    "b": 0.7
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "near_elbow_x",
+                  "op": "math.lerp",
+                  "name": "Elbow bends toward the prop",
+                  "inputs": {
+                    "factor": 0.5
+                  },
+                  "editor": {
+                    "x": 3600,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "near_elbow_mid",
+                  "op": "math.lerp",
+                  "name": "Elbow height",
+                  "inputs": {
+                    "factor": 0.5
+                  },
+                  "editor": {
+                    "x": 3300,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "near_elbow_y",
+                  "op": "math.subtract",
+                  "name": "Near Elbow Y",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 3600,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "near_shoulder",
+                  "op": "value.vector",
+                  "name": "Near Shoulder",
+                  "inputs": {},
+                  "editor": {
+                    "x": 600,
+                    "y": 2240
+                  }
+                },
+                {
+                  "id": "near_elbow",
+                  "op": "value.vector",
+                  "name": "Near Elbow",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3900,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "near_hand",
+                  "op": "value.vector",
+                  "name": "Near Hand",
+                  "inputs": {},
+                  "editor": {
+                    "x": 3600,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "near_upper_arm",
+                  "op": "draw.line",
+                  "name": "Reach toward prop",
+                  "inputs": {
+                    "color": [
+                      109,
+                      87,
+                      51
+                    ],
+                    "alpha": 1
+                  },
+                  "editor": {
+                    "x": 5100,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "near_forearm",
+                  "op": "draw.line",
+                  "name": "Grip the prop",
+                  "inputs": {
+                    "color": [
+                      161,
+                      133,
+                      83
+                    ],
+                    "alpha": 1
+                  },
+                  "editor": {
+                    "x": 5400,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "near_fingers",
+                  "op": "draw.circle",
+                  "name": "Fingers close around prop",
+                  "inputs": {
+                    "radius": 0.55,
+                    "color": [
+                      181,
+                      151,
+                      105
+                    ]
+                  },
+                  "editor": {
+                    "x": 5700,
+                    "y": 0
+                  }
+                }
+              ],
+              "links": [
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "rat",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "state",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "time",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "anchors",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "anchors",
+                    "value"
+                  ],
+                  "to": [
+                    "box",
+                    "dictionary"
+                  ]
+                },
+                {
+                  "from": [
+                    "box",
+                    "value"
+                  ],
+                  "to": [
+                    "box_x",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "box",
+                    "value"
+                  ],
+                  "to": [
+                    "box_y",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "lifting",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "smashing",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieving",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "swallowing",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_fraction_divide",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "lift_fraction_divide",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "lift_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_height",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "smash_fraction_divide",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "smash_fraction_divide",
+                    "value"
+                  ],
+                  "to": [
+                    "smash_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "smash_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "remaining_smash",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "remaining_smash",
+                    "value"
+                  ],
+                  "to": [
+                    "smash_height",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "smashing",
+                    "value"
+                  ],
+                  "to": [
+                    "lowering_box",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "smash_height",
+                    "value"
+                  ],
+                  "to": [
+                    "lowering_box",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "lifting",
+                    "value"
+                  ],
+                  "to": [
+                    "box_height",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "lift_height",
+                    "value"
+                  ],
+                  "to": [
+                    "box_height",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "lowering_box",
+                    "value"
+                  ],
+                  "to": [
+                    "box_height",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_y",
+                    "value"
+                  ],
+                  "to": [
+                    "box_moving_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_height",
+                    "value"
+                  ],
+                  "to": [
+                    "box_moving_y",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_moving_y",
+                    "value"
+                  ],
+                  "to": [
+                    "box_hand_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "mouth_fraction_divide",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "mouth_fraction_divide",
+                    "value"
+                  ],
+                  "to": [
+                    "mouth_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "swallowing",
+                    "value"
+                  ],
+                  "to": [
+                    "swallow_progress",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "mouth_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "swallow_progress",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "hand_origin_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "swallow_progress",
+                    "value"
+                  ],
+                  "to": [
+                    "mouth_offset_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "hand_origin_x",
+                    "value"
+                  ],
+                  "to": [
+                    "component_hand_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "mouth_offset_x",
+                    "value"
+                  ],
+                  "to": [
+                    "component_hand_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "hand_origin_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "swallow_progress",
+                    "value"
+                  ],
+                  "to": [
+                    "mouth_offset_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "hand_origin_y",
+                    "value"
+                  ],
+                  "to": [
+                    "component_hand_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "mouth_offset_y",
+                    "value"
+                  ],
+                  "to": [
+                    "component_hand_y",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_x",
+                    "value"
+                  ],
+                  "to": [
+                    "fragment_core_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_fraction_divide",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_fraction_divide",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "fragment_core_x",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "component_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_x",
+                    "factor"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieving",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_x",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "lift_component_x",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_x",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "component_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_x",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_y",
+                    "value"
+                  ],
+                  "to": [
+                    "fragment_core_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_y_fraction_divide",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_y_fraction_divide",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_y_fraction",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "fragment_core_y",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "component_hand_y",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_y",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_y_fraction",
+                    "value"
+                  ],
+                  "to": [
+                    "lift_component_y",
+                    "factor"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieving",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_y",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "lift_component_y",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_y",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "component_hand_y",
+                    "value"
+                  ],
+                  "to": [
+                    "retrieve_y",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "working",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "handling_box",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "work_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "work_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_x",
+                    "value"
+                  ],
+                  "to": [
+                    "box_grip_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "working",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_x",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "work_x",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_x",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_x",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_x",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "handling_box",
+                    "value"
+                  ],
+                  "to": [
+                    "target_x",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_grip_x",
+                    "value"
+                  ],
+                  "to": [
+                    "target_x",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "inspect_x",
+                    "value"
+                  ],
+                  "to": [
+                    "target_x",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "working",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_y",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "work_y",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_y",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "retrieve_y",
+                    "value"
+                  ],
+                  "to": [
+                    "inspect_y",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "handling_box",
+                    "value"
+                  ],
+                  "to": [
+                    "target_y",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "box_hand_y",
+                    "value"
+                  ],
+                  "to": [
+                    "target_y",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "inspect_y",
+                    "value"
+                  ],
+                  "to": [
+                    "target_y",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "hands_visible",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "hands_visible",
+                    "value"
+                  ],
+                  "to": [
+                    "visible",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "visible",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_shoulder_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_shoulder_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_hand_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_shoulder_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_shoulder_y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow_mid",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow_mid",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_elbow_mid",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_shoulder_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_shoulder",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_shoulder_y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_shoulder",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_elbow_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_elbow_y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_elbow",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "far_hand",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "far_hand",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_shoulder",
+                    "value"
+                  ],
+                  "to": [
+                    "far_upper_arm",
+                    "start"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_elbow",
+                    "value"
+                  ],
+                  "to": [
+                    "far_upper_arm",
+                    "end"
+                  ]
+                },
+                {
+                  "from": [
+                    "visible",
+                    "then"
+                  ],
+                  "to": [
+                    "far_upper_arm",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_elbow",
+                    "value"
+                  ],
+                  "to": [
+                    "far_forearm",
+                    "start"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_hand",
+                    "value"
+                  ],
+                  "to": [
+                    "far_forearm",
+                    "end"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_upper_arm",
+                    "exec"
+                  ],
+                  "to": [
+                    "far_forearm",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_hand",
+                    "value"
+                  ],
+                  "to": [
+                    "far_fingers",
+                    "position"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_forearm",
+                    "exec"
+                  ],
+                  "to": [
+                    "far_fingers",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_shoulder_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_shoulder_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_hand_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_shoulder_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_shoulder_y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow_mid",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow_mid",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_elbow_mid",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_shoulder_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_shoulder",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_shoulder_y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_shoulder",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_elbow_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_elbow_y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_elbow",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_hand_x",
+                    "value"
+                  ],
+                  "to": [
+                    "near_hand",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "near_hand",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_shoulder",
+                    "value"
+                  ],
+                  "to": [
+                    "near_upper_arm",
+                    "start"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_elbow",
+                    "value"
+                  ],
+                  "to": [
+                    "near_upper_arm",
+                    "end"
+                  ]
+                },
+                {
+                  "from": [
+                    "far_fingers",
+                    "exec"
+                  ],
+                  "to": [
+                    "near_upper_arm",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_elbow",
+                    "value"
+                  ],
+                  "to": [
+                    "near_forearm",
+                    "start"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_hand",
+                    "value"
+                  ],
+                  "to": [
+                    "near_forearm",
+                    "end"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_upper_arm",
+                    "exec"
+                  ],
+                  "to": [
+                    "near_forearm",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_hand",
+                    "value"
+                  ],
+                  "to": [
+                    "near_fingers",
+                    "position"
+                  ]
+                },
+                {
+                  "from": [
+                    "near_forearm",
+                    "exec"
+                  ],
+                  "to": [
+                    "near_fingers",
+                    "exec"
+                  ]
+                }
+              ],
+              "variables": {}
+            },
+            "draw_recorder": {
+              "nodes": [
+                {
+                  "id": "entry",
+                  "op": "event.draw",
+                  "name": "Hidden recording equipment",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "self",
+                  "op": "entity.self",
+                  "name": "Betrayal sequence",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "state",
+                  "op": "entity.get",
+                  "name": "State",
+                  "inputs": {
+                    "property": "state"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "rat",
+                  "op": "entity.get",
+                  "name": "Rat",
+                  "inputs": {
+                    "property": "rat"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "x",
+                  "op": "entity.get",
+                  "name": "X",
+                  "inputs": {
+                    "property": "x"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "y",
+                  "op": "entity.get",
+                  "name": "Y",
+                  "inputs": {
+                    "property": "y"
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "time",
+                  "op": "entity.get",
+                  "name": "State Time",
+                  "inputs": {
+                    "property": "state_time"
+                  },
+                  "editor": {
+                    "x": 300,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "reading",
+                  "op": "logic.contains",
+                  "name": "Reading the internal recorder",
+                  "inputs": {
+                    "a": [
+                      "climb",
+                      "investigate",
+                      "no_response",
+                      "dialogue",
+                      "chuckle",
+                      "laughter"
+                    ]
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "show",
+                  "op": "control.if",
+                  "name": "Electronics face away from the cat",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "monitor_x",
+                  "op": "math.add",
+                  "name": "Monitor X",
+                  "inputs": {
+                    "b": 9
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "monitor_y",
+                  "op": "math.add",
+                  "name": "Monitor Y",
+                  "inputs": {
+                    "b": 2
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "monitor_position",
+                  "op": "value.vector",
+                  "name": "Monitor Position",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1200,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "case",
+                  "op": "draw.rectangle",
+                  "name": "Dark back of recorder",
+                  "inputs": {
+                    "size": [
+                      3,
+                      3
+                    ],
+                    "color": [
+                      25,
+                      33,
+                      36
+                    ]
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "blink_rate",
+                  "op": "math.multiply",
+                  "name": "Blink Rate",
+                  "inputs": {
+                    "b": 8
+                  },
+                  "editor": {
+                    "x": 600,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "blink_wave",
+                  "op": "math.sin",
+                  "name": "Recording read activity",
+                  "inputs": {},
+                  "editor": {
+                    "x": 900,
+                    "y": 480
+                  }
+                },
+                {
+                  "id": "blink",
+                  "op": "logic.greater",
+                  "name": "Activity indicator blinks",
+                  "inputs": {
+                    "b": 0
+                  },
+                  "editor": {
+                    "x": 1200,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "light_x",
+                  "op": "math.add",
+                  "name": "Light X",
+                  "inputs": {
+                    "b": 11
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 640
+                  }
+                },
+                {
+                  "id": "light_y",
+                  "op": "math.add",
+                  "name": "Light Y",
+                  "inputs": {
+                    "b": 4
+                  },
+                  "editor": {
+                    "x": 900,
+                    "y": 800
+                  }
+                },
+                {
+                  "id": "light_position",
+                  "op": "value.vector",
+                  "name": "Light Position",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1200,
+                    "y": 320
+                  }
+                },
+                {
+                  "id": "light_color",
+                  "op": "logic.select",
+                  "name": "Light Color",
+                  "inputs": {
+                    "true": [
+                      99,
+                      172,
+                      140
+                    ],
+                    "false": [
+                      37,
+                      65,
+                      57
+                    ]
+                  },
+                  "editor": {
+                    "x": 1500,
+                    "y": 160
+                  }
+                },
+                {
+                  "id": "indicator",
+                  "op": "draw.circle",
+                  "name": "Tiny activity light, no visible footage",
+                  "inputs": {
+                    "radius": 0.35
+                  },
+                  "editor": {
+                    "x": 1800,
+                    "y": 0
+                  }
+                }
+              ],
+              "links": [
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "state",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "rat",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "rat",
+                    "value"
+                  ],
+                  "to": [
+                    "x",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "rat",
+                    "value"
+                  ],
+                  "to": [
+                    "y",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "time",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "state",
+                    "value"
+                  ],
+                  "to": [
+                    "reading",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "reading",
+                    "value"
+                  ],
+                  "to": [
+                    "show",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "show",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "monitor_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "monitor_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "monitor_x",
+                    "value"
+                  ],
+                  "to": [
+                    "monitor_position",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "monitor_y",
+                    "value"
+                  ],
+                  "to": [
+                    "monitor_position",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "monitor_position",
+                    "value"
+                  ],
+                  "to": [
+                    "case",
+                    "position"
+                  ]
+                },
+                {
+                  "from": [
+                    "show",
+                    "then"
+                  ],
+                  "to": [
+                    "case",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "time",
+                    "value"
+                  ],
+                  "to": [
+                    "blink_rate",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "blink_rate",
+                    "value"
+                  ],
+                  "to": [
+                    "blink_wave",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "blink_wave",
+                    "value"
+                  ],
+                  "to": [
+                    "blink",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "x",
+                    "value"
+                  ],
+                  "to": [
+                    "light_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "y",
+                    "value"
+                  ],
+                  "to": [
+                    "light_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "light_x",
+                    "value"
+                  ],
+                  "to": [
+                    "light_position",
+                    "x"
+                  ]
+                },
+                {
+                  "from": [
+                    "light_y",
+                    "value"
+                  ],
+                  "to": [
+                    "light_position",
+                    "y"
+                  ]
+                },
+                {
+                  "from": [
+                    "blink",
+                    "value"
+                  ],
+                  "to": [
+                    "light_color",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "light_position",
+                    "value"
+                  ],
+                  "to": [
+                    "indicator",
+                    "position"
+                  ]
+                },
+                {
+                  "from": [
+                    "light_color",
+                    "value"
+                  ],
+                  "to": [
+                    "indicator",
+                    "color"
+                  ]
+                },
+                {
+                  "from": [
+                    "case",
+                    "exec"
+                  ],
+                  "to": [
+                    "indicator",
                     "exec"
                   ]
                 }

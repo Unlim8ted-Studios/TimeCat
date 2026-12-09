@@ -6,6 +6,7 @@ python -m compiler --generate-only --output dist/TimeCat
 import argparse
 import ast
 from concurrent.futures import ThreadPoolExecutor
+from threading import Semaphore
 import hashlib
 import json
 import os
@@ -144,26 +145,39 @@ def environment():
     return env
 
 
-def nuitka(path,output,extra,log):
-    command=[sys.executable,"-m","nuitka","--assume-yes-for-downloads","--jobs=2","--lto=no","--no-pyi-file","--output-dir="+str(output)]
+def nuitka(path,output,extra,log,memory_safe=False):
+    command=[sys.executable,"-m","nuitka","--assume-yes-for-downloads","--jobs=1","--low-memory","--lto=no","--no-pyi-file","--output-dir="+str(output)]
     if os.name=="nt":command.append("--mingw64")
     command.extend(extra);command.append(str(path))
     Path(log).parent.mkdir(parents=True,exist_ok=True)
+    env=environment()
+    if memory_safe:
+        # Nuitka appends CFLAGS after its own optimization flags. Large generated
+        # modules benefit from bounded optimizer memory as well as smaller units.
+        env['CFLAGS']=(env.get('CFLAGS','')+' -O1').strip()
     with Path(log).open("w",encoding="utf-8") as stream:
-        result=subprocess.run(command,cwd=path.parent,stdout=stream,stderr=subprocess.STDOUT,env=environment())
-    if result.returncode:raise RuntimeError("Nuitka failed; see "+str(log))
+        result=subprocess.run(command,cwd=path.parent,stdout=stream,stderr=subprocess.STDOUT,env=env)
+    if result.returncode:
+        detail=Path(log).read_text(encoding='utf-8',errors='replace')
+        reason='C compiler ran out of memory' if 'out of memory' in detail.lower() else 'Nuitka failed'
+        raise RuntimeError(reason+'; see '+str(log))
 
 
 def compile_content(source,destination,manifest,workers=2):
+    large_modules=Semaphore(1)
     def build(item):
         name,relative=item
         path=source/(name.replace(".","/")+".py")
         output=work_root(destination)/"native"/name.replace(".","_");output.mkdir(parents=True,exist_ok=True)
         target=destination/relative
-        fingerprint=hashlib.sha256(path.read_bytes()+sys.version.encode()).hexdigest()
+        fingerprint=hashlib.sha256(path.read_bytes()+sys.version.encode()+Path(__file__).read_bytes()).hexdigest()
         stamp=output/"fingerprint"
         if not target.exists() or not stamp.exists() or stamp.read_text()!=fingerprint:
-            nuitka(path,output,["--mode=module"],work_root(destination)/"logs"/(name+".log"))
+            large=path.stat().st_size>200_000
+            if large:large_modules.acquire()
+            try:nuitka(path,output,["--mode=module"],work_root(destination)/"logs"/(name+".log"),memory_safe=large)
+            finally:
+                if large:large_modules.release()
             binaries=list(output.glob(path.stem+"*.pyd"))+list(output.glob(path.stem+"*.so"))
             if len(binaries)!=1:raise RuntimeError("Missing native module "+name)
             target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(binaries[0],target);stamp.write_text(fingerprint)

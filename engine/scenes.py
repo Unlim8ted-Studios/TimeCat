@@ -2,15 +2,27 @@
 from engine.content.modules import install
 install()
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=128)
+def _level_identity(path,stamp,size):
+    from engine.content.files import read
+    level=read(path)['level']
+    return level['id'],level.get('scene')
+
+
 def level_handlers():
     import importlib
     from engine.content.levels import level_files
     from engine.content.files import ROOT
     paths = level_files(ROOT / 'content/levels')
     if paths:
-        from engine.content.files import read
-        return {read(path)["level"]["id"]: importlib.import_module("levels."+path.stem)
-                for path in paths if read(path)["level"].get("scene") != "origin"}
+        handlers={}
+        for path in paths:
+            stat=path.stat();identifier,scene=_level_identity(str(path),stat.st_mtime_ns,stat.st_size)
+            if scene!='origin':handlers[identifier]=importlib.import_module('levels.'+path.stem)
+        return handlers
     from engine.content.native import release_manifest
     manifest=release_manifest()
     return {identifier:importlib.import_module(module) for identifier,module in manifest["levels"].items()}

@@ -198,6 +198,20 @@ def entities_tree(root=ROOT, release=False):
         else:
             from engine.content.graph import compile_entity
             body.extend(node for node in ast.parse(compile_entity(data)).body if not (isinstance(node,ast.ImportFrom) and node.module=="entities"))
+    if release:
+        # The native module defines these classes itself. Importing them back
+        # from engine.entities during its bootstrap creates a circular import.
+        owned={read(Path(root)/'content/entities'/filename)['id'] for filename in index['definitions']}
+        standalone=[]
+        for node in body:
+            if isinstance(node,ast.ImportFrom) and node.module in ('engine.entities','entities'):
+                remaining=[alias for alias in node.names if alias.name not in owned]
+                if remaining:standalone.append(ast.ImportFrom(module=node.module,names=remaining,level=node.level))
+                for alias in node.names:
+                    if alias.name in owned and alias.asname:
+                        standalone.append(ast.Assign(targets=[ast.Name(id=alias.asname,ctx=ast.Store())],value=ast.Name(id=alias.name,ctx=ast.Load())))
+            else:standalone.append(node)
+        body=standalone
     return ast.fix_missing_locations(ast.Module(body=body, type_ignores=[]))
 
 

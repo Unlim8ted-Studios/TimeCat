@@ -1,272 +1,93 @@
-"""Playable encounter checks: inputs, hit rules, causality, recovery and ending."""
-
+"""Playable cinematic spider pursuit, causality, hazards and environmental finale."""
 import unittest
 from engine.game import Game
 from tools.tests.test_story import Keyboard
-from engine.helpers import PAST, PRESENT
-from engine.render import Canvas
-from engine.entities import WebStrand
+from tools.tests.test_fan_editor_pause import fan_world
+from types import SimpleNamespace
 
+class CinematicSpiderTests(unittest.TestCase):
+ def setUp(self):
+  self.game=Game(Keyboard(),100,44);self.game.start_scene('boss');self.scene=self.game.dungeon;self.boss=self.scene.boss;self.world=self.scene.puzzles;self.data=self.scene.active_data;self.left=self.data['left'];self.floor=self.data['floor'];self.player=self.game.player
+ def strike(self,kind,x,y=None):
+  self.player.x=x;self.player.y=self.floor if y is None else y;self.boss.begin_attack(kind)
+  self.player.x=x-15;self.boss.attack_time=self.boss.telegraph+.2;self.boss.update(.02)
+ def test_entry_is_playable_and_wall_only_breaks_in_present(self):
+  self.boss.update(.05);self.assertEqual(self.boss.state,'breach');self.assertFalse(self.game.controls_locked)
+  wall=self.world.level_objects['boss_escape_wall'];self.boss.begin_attack('slam');self.assertTrue(wall.enabled)
+  self.strike('slam',self.left+62)
+  self.assertEqual(self.boss.state,'box_route');self.assertEqual(tuple(wall.timelines),('lab',));self.assertEqual(self.boss.wall_damage,1)
+ def test_past_lift_requires_box_and_present_lift_stays_dead(self):
+  piston=self.world.level_objects['boss_descent'];plate=self.world.level_objects['boss_piston_plate'];box=self.world.level_objects['boss_timebox']
+  self.scene.timeline='lab';box.timeline='lab';box.x=plate.x+1;box.y=plate.y;box.enabled=True;self.player.x=self.left+80;self.world.refresh();piston.target_pose();self.assertTrue(piston.powered)
+  self.scene.timeline='moss';self.world.refresh();piston.target_pose();self.assertFalse(piston.powered)
+ def test_tunnel_has_advance_warning_and_acid_pressure(self):
+  self.boss.change_state('tunnel');self.boss.attack_cooldown=0;self.player.x=self.left+160;self.player.y=self.floor-42
+  self.boss.update(.05);self.assertEqual(self.boss.attack,'stab');self.assertFalse(self.boss.attack_resolved)
+  start=self.boss.acid_front;self.boss.state_time=2;self.boss.attack_cooldown=5;self.boss.update(.1);self.assertGreater(self.boss.acid_front,start)
+  self.player.x=self.left+219;self.boss.update(.05);self.assertEqual(self.boss.state,'climb')
+ def test_climb_burst_is_one_shot_and_has_fans(self):
+  self.boss.change_state('climb');self.player.x=self.left+245;self.player.y=self.floor
+  self.boss.update(.02);self.assertTrue(self.boss.burst_done);wall=self.world.level_objects['boss_climb_burst_wall'];self.assertEqual(tuple(wall.timelines),('lab',))
+  self.assertEqual(len([e for e in self.game.entities if type(e).__name__=='Fan' and getattr(e,'level_id',None)=='boss']),3)
+  self.assertEqual(len(self.boss.actor.surface_feet),8)
+ def test_final_uses_three_different_environmental_counterattacks(self):
+  self.boss.change_state('final')
+  for index,(kind,x) in enumerate([('acid',285),('stab',309),('slam',326)]):
+   self.strike(kind,self.left+x,self.floor+50);self.assertEqual(self.boss.objective,index+1)
+   self.boss.attack=None
+  self.assertEqual(self.boss.state,'escape');self.assertFalse(self.boss.locked)
+  self.boss.update(3.6);self.assertEqual(self.boss.state,'rat_arrival')
+  self.boss.update(1.3);self.assertEqual(self.scene.dialogue.lines[0],('Rat',"So that's where it's been hiding."))
+  self.scene.dialogue.on_finish();self.assertEqual(self.boss.state,'aftermath')
+ def test_near_miss_slows_world_but_keeps_controls(self):
+  self.boss.change_state('breach');self.boss.target_x=self.left+40;self.boss.target_y=self.floor;self.player.x=self.left+46;self.player.y=self.floor
+  self.boss.resolve_attack();self.assertGreater(self.game.cinematic_slow_remaining,0);self.assertFalse(self.game.controls_locked);self.assertIsNone(self.game.recovery)
+ def test_draw_all_sections_and_reset_restores_world(self):
+  for state,x,y in [('breach',40,0),('shaft',110,-34),('tunnel',160,-42),('climb',245,0),('final',300,50),('escape',315,50)]:
+   self.boss.change_state(state);self.player.x=self.left+x;self.player.y=self.floor+y;self.boss.choreograph(.02);self.game.render_frame()
+  self.boss.reset();self.assertEqual(self.boss.state,'waiting');self.assertEqual(self.boss.objective,0);self.assertIsNone(self.boss.actor.surface_foot_state)
 
-class SpiderBossTests(unittest.TestCase):
-    def setUp(self):
-        self.game = Game(Keyboard(), 100, 44)
-        self.game.enter_dungeon()
-        self.scene = self.game.dungeon
-        self.scene.preview_level(self.game, "boss")
-        self.boss = self.scene.boss
-        self.game.player.x = 1942
-        self.game.update(0.02)
+ def test_actual_lift_descent_keeps_authored_travel_and_reaches_tunnel(self):
+  self.boss.state='box_route';self.scene.timeline='lab'
+  box=self.world.level_objects['boss_timebox'];plate=self.world.level_objects['boss_piston_plate']
+  box.timeline='lab';box.enabled=True;box.x=plate.x+1;box.y=plate.y
+  piston=self.world.level_objects['boss_descent'];self.player.x=piston.x+10;self.player.y=self.floor+4;self.player.grounded=True
+  for _ in range(230):self.game.update(.02)
+  self.assertEqual(piston.travel,42)
+  self.assertAlmostEqual(self.player.y,self.floor-38,delta=.25)
+  self.assertEqual(self.boss.state,'shaft')
+  self.assertTrue(self.scene.switch_timeline(self.game))
+  self.game.keyboard.held={'d'}
+  for _ in range(300):
+   self.game.update(.02)
+   if self.boss.state=='climb':break
+  self.assertEqual(self.boss.state,'climb')
+  self.assertIsNone(self.game.recovery)
 
-    def tick(self, seconds):
-        for _ in range(round(seconds / 0.02)):
-            self.game.update(0.02)
+ def test_slow_motion_expires_in_real_time_and_still_accepts_movement(self):
+  self.boss.state='breach';self.boss.attack_cooldown=10
+  self.game.cinematic_slow_remaining=.2;self.game.cinematic_slow_scale=.4
+  self.game.keyboard.held={'d'};x=self.player.x;clock=self.game.elapsed_time
+  self.game.update(.05)
+  self.assertGreater(self.player.x,x)
+  self.assertAlmostEqual(self.game.elapsed_time-clock,.02)
+  self.assertAlmostEqual(self.game.cinematic_slow_remaining,.15)
+  self.game.update(.3)
+  self.assertEqual(self.game.cinematic_slow_remaining,0)
 
-    def test_escape_rat_enters_then_discusses_missing_component(self):
-        self.boss.change_state("escape")
-        self.boss.update(3.7)
-        self.assertEqual(self.boss.state, "rat_arrival")
-        self.assertFalse(self.boss.wall.enabled)
-        self.assertTrue(self.boss.locked)
-        start = self.boss.aftermath_rat.x
-        self.boss.update(.5)
-        self.assertGreater(self.boss.aftermath_rat.x, start)
-        self.boss.update(2)
-        dialogue = self.scene.dialogue
-        self.assertEqual(dialogue.lines[0], ("Rat", "So that's where it's been hiding."))
-        self.assertTrue(self.scene.popup)
-        dialogue.on_finish()
-        self.scene.dialogue = None
-        self.scene.popup = False
-        self.assertEqual(self.boss.state, "aftermath")
-        self.assertTrue(self.boss.rat_conversation_done)
-        self.assertFalse(self.boss.locked)
+ def test_fan_ascent_is_playable_with_attacks_enabled(self):
+  self.boss.state='climb';self.player.x=self.left+235;self.player.y=self.floor-42
+  highest=-42;phase=0
+  for tick in range(700):
+   highest=max(highest,self.player.y-self.floor)
+   if highest>7:phase=max(phase,1)
+   if highest>22:phase=max(phase,2)
+   if highest>50:phase=3
+   target=[244,231,249,283][phase];x=self.player.x-self.left
+   self.game.keyboard.held={'d'} if x<target-.8 else {'a'} if x>target+.8 else set()
+   self.game.update(.02,{'space'} if tick%18==0 else ())
+   if self.boss.state=='final' or self.game.recovery:break
+  self.assertEqual(self.boss.state,'final')
+  self.assertIsNone(self.game.recovery)
 
-    def start_fight(self):
-        self.tick(4.2)
-        self.assertEqual(self.boss.state, "combat")
-
-    def sever_four(self):
-        for index in range(4):
-            for hit in range(2):
-                wx, wy = self.boss.actor.weak_point(index)
-                self.game.player.x = wx - 6
-                self.game.player.y = self.boss.floor
-                self.game.player.facing_direction = 1
-                self.boss.claw_cooldown = 0
-                self.game.pressed_keys = {"j"}
-                self.boss.update(0.02)
-                self.boss.hit_pause = 0
-        self.assertEqual(self.boss.destroyed_legs, 4)
-
-    def test_intro_seals_room_descends_lands_then_returns_control(self):
-        self.assertTrue(self.game.controls_locked)
-        self.assertFalse(self.scene.puzzles.external_signals["boss_entry_open"])
-        initial = self.boss.actor.center_x
-        self.tick(2.95)
-        self.assertLess(self.boss.actor.center_x, initial)
-        self.assertTrue(
-            any(name == "ceiling_impact" for name, _ in self.boss.sound_events)
-        )
-        self.assertTrue(self.boss.shockwaves)
-        self.tick(1.2)
-        self.assertFalse(self.game.controls_locked)
-
-    def test_armor_rejects_and_only_exposed_past_segments_take_claw_damage(self):
-        self.start_fight()
-        wx, wy = self.boss.actor.weak_point(0)
-        player = self.game.player
-        player.x, player.y = wx - 6, wy - 3
-        player.facing_direction = 1
-        self.assertFalse(self.boss.claw())
-        self.assertEqual(self.boss.leg_health, [2] * 8)
-        self.assertTrue(any(name == "armor_ping" for name, _ in self.boss.sound_events))
-        player.y = self.boss.floor
-        self.assertTrue(self.scene.switch_timeline(self.game))
-        self.boss.claw_cooldown = 0
-        # Hitting body armor in the past also fails.
-        player.x = self.boss.actor.center_x - 6
-        player.y = self.boss.actor.center_y - 3
-        self.assertFalse(self.boss.claw())
-        self.boss.claw_cooldown = 0
-        wx, wy = self.boss.actor.weak_point(0)
-        player.x, player.y = wx - 6, self.boss.floor
-        self.assertTrue(self.boss.claw())
-        self.assertEqual(self.boss.leg_health[0], 1)
-        self.assertGreater(self.boss.hit_pause, 0)
-
-    def test_entire_temporal_fight_and_physical_walk_into_safe_aftermath(self):
-        self.start_fight()
-        self.game.update(0.02, {"q"})
-        self.assertEqual(self.scene.timeline, PAST)
-        self.sever_four()
-        self.assertEqual(self.boss.state, "curl")
-        self.tick(1.8)
-        self.assertEqual(self.boss.state, "shell")
-        self.assertFalse(self.boss.claw())
-        self.game.player.y = -68
-        self.game.update(0.02, {"q"})
-        self.assertEqual(self.scene.timeline, PRESENT)
-        self.assertEqual(self.boss.phase, 3)
-        self.assertEqual(self.boss.leg_health[:4], [0] * 4)
-        self.tick(2.1)
-        for cycle in range(5):
-            self.boss.begin_attack("acid")
-            self.boss.resolve_attack()
-            self.boss.actor.center_y = -58
-            self.game.player.x = self.boss.actor.center_x - 6
-            self.game.player.y = -62
-            self.game.player.facing_direction = 1
-            self.boss.claw_cooldown = 0
-            self.assertTrue(self.boss.claw())
-            self.boss.hit_pause = 0
-        self.assertEqual(self.boss.state, "escape")
-        self.assertFalse(self.scene.completed)
-        self.tick(4)
-        self.assertEqual(self.boss.state, "rat_arrival")
-        self.tick(2)
-        self.assertIsNotNone(self.scene.dialogue)
-        # Advance the actual dialogue controls before checking the exit.
-        for _ in range(len(self.scene.dialogue.lines) * 2):
-            self.game.update(.2, {"enter"})
-        self.assertEqual(self.boss.state, "aftermath")
-        self.assertFalse(self.boss.wall.enabled)
-        self.assertFalse(self.boss.actor.dead)
-        self.assertFalse(self.scene.completed)
-        self.game.player.x, self.game.player.y = self.boss.world_x(2175), self.boss.floor
-        self.game.keyboard.held = {"d"}
-        self.tick(3.6)
-        self.assertGreater(self.game.player.x, self.boss.world_x(2220))
-        self.assertFalse(self.scene.completed)
-        self.assertFalse(self.scene.puzzles.level_objects["boss_far_wall"].enabled)
-
-    def test_stab_warns_tracks_locked_target_and_can_be_dodged(self):
-        self.start_fight()
-        self.game.player.x = 2000
-        self.boss.begin_attack("stab")
-        target = self.boss.target_x
-        health = self.boss.player_health
-        self.boss.update(0.3)
-        self.assertEqual(health, self.boss.player_health)
-        self.game.player.x = 2015
-        self.boss.update(0.65)
-        self.assertEqual(target, self.boss.target_x)
-        self.assertEqual(health, self.boss.player_health)
-        self.boss.begin_attack("stab")
-        self.boss.update(1)
-        self.assertEqual(self.boss.player_health, health - 1)
-        self.boss.resolve_attack()
-        self.assertEqual(self.boss.player_health, health - 1)
-
-    def test_second_stage_barrage_and_recovering_islands_never_all_sink(self):
-        self.start_fight()
-        self.scene.timeline = PAST
-        self.boss.timeline_changed()
-        self.boss.leg_health[:2] = [0, 0]
-        self.boss.begin_attack("barrage")
-        self.assertEqual(self.boss.barrage_remaining, 3)
-        self.assertEqual(self.boss.attack, "stab")
-        self.boss.phase = 3
-        for island in self.boss.islands:
-            for _ in range(2):
-                self.boss.damage_platform(island.x + 10)
-        self.assertLessEqual(sum(t > 0 for t in self.boss.sink_timers), 5)
-        self.boss.update_islands(1)
-        self.assertLess(self.boss.islands[0].y, -80)
-        for _ in range(300):
-            self.boss.update_islands(0.02)
-        self.assertTrue(all(t == 0 for t in self.boss.sink_timers))
-        self.assertTrue(all(island.y >= -80 for island in self.boss.islands))
-
-    def test_death_resets_boss_history_and_arena(self):
-        self.start_fight()
-        self.boss.leg_health[0] = 0
-        self.boss.core_health = 1
-        self.boss.damage_platform(1970)
-        self.boss.player_health = 1
-        self.boss.invulnerability = 0
-        self.boss.hurt_player(2000)
-        self.assertIsNotNone(self.game.recovery)
-        self.game.update(2.4)
-        self.assertEqual(self.boss.state, "waiting")
-        self.assertEqual(self.boss.leg_health, [2] * 8)
-        self.assertEqual(self.boss.core_health, 5)
-        self.assertEqual(self.scene.timeline, PRESENT)
-        self.assertEqual(self.boss.wall.timelines, ("lab", "moss"))
-
-    def test_breakable_strands_and_subpixel_lines_remain_visible(self):
-        self.game.player.x, self.game.player.y = 1410, -48
-        self.scene.locate(self.game)
-        strand = self.game.add(WebStrand(self.scene.puzzles, 1412, -48))
-        strand.update(self.game, 0.02)
-        self.assertTrue(strand.broken)
-        for offset in (0.01, 0.3, 0.8, 0.99):
-            canvas = Canvas(20, 10, offset, offset, (0, 0, 0), 2)
-            canvas.rectangle(5, 3, 0.05, 6, (255, 255, 255))
-            self.assertGreater(
-                sum(p != (0, 0, 0) for row in canvas.pixels for p in row), 0
-            )
-
-    def test_present_crawls_on_ceiling_then_past_legs_become_reachable(self):
-        self.start_fight()
-        self.assertAlmostEqual(self.boss.actor.center_y, -8, delta=1)
-        for index in range(8):
-            self.assertGreaterEqual(self.boss.actor.leg_points(index)[2][1], 8)
-        self.boss.begin_attack("stab")
-        self.assertEqual(self.boss.target_x, self.game.player.x + 2)
-        self.assertTrue(self.scene.switch_timeline(self.game))
-        self.assertEqual(self.boss.actor.center_y, self.boss.floor + 17)
-        self.assertLess(self.boss.actor.weak_point(0)[1], self.boss.floor + 6)
-        for _ in range(120):
-            self.game.camera.update(self.game, 0.02)
-        self.assertLessEqual(self.game.camera.visible_width, 151)
-
-    def test_purple_field_locks_each_phase_until_its_objective_is_finished(self):
-        self.start_fight()
-        self.game.update(0.02, {"q"})
-        self.assertEqual(self.scene.timeline, PAST)
-        self.assertTrue(self.boss.temporal_lock)
-        self.assertFalse(self.scene.switch_timeline(self.game))
-        self.assertFalse(self.scene.puzzles.switch())
-        self.game.update(0.02, {"q"})
-        self.assertEqual(self.scene.timeline, PAST)
-        self.sever_four()
-        self.assertTrue(self.boss.temporal_lock)
-        self.tick(1.8)
-        self.assertFalse(self.boss.temporal_lock)
-        self.game.player.y = -68
-        self.assertTrue(self.scene.switch_timeline(self.game))
-        self.assertEqual(self.boss.phase, 3)
-        self.assertTrue(self.boss.temporal_lock)
-        self.tick(2.1)
-        self.assertFalse(self.scene.switch_timeline(self.game))
-        self.assertEqual(self.scene.timeline, PRESENT)
-        self.boss.change_state("aftermath")
-        self.assertFalse(self.boss.temporal_lock)
-
-    def test_terminal_camera_offsets_keep_detail_sampling_stable(self):
-        from engine.render import draw_masonry
-
-        images = []
-        for offset in (0.05, 0.15, 0.3, 0.45):
-            canvas = Canvas(32, 20, offset, offset, (0, 0, 0))
-            draw_masonry(canvas, (0, 0, 40, 30), True, True)
-            canvas.line(3, 2, 23, 17, (245, 210, 180))
-            images.append(canvas.pixels)
-        self.assertTrue(all(image == images[0] for image in images))
-
-    def test_terminal_draws_all_boss_states_in_both_timelines(self):
-        for timeline in (PAST, PRESENT):
-            self.scene.timeline = timeline
-            for state in (
-                "intro",
-                "combat",
-                "curl",
-                "shell",
-                "unfold",
-                "escape",
-                "aftermath",
-            ):
-                self.boss.state = state
-                canvas = Canvas(100, 44, 1930, -76, (5, 9, 12), 2.6)
-                self.game.render_frame(canvas)
+if __name__=='__main__':unittest.main()

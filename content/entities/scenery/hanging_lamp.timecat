@@ -2368,11 +2368,9 @@
         },
         {
           "id": "floor",
-          "op": "entity.get",
-          "name": "Floor",
-          "inputs": {
-            "property": "origin_y"
-          },
+          "op": "logic.select",
+          "name": "Light reaches the local floor, with a numeric fallback",
+          "inputs": {},
           "editor": {
             "x": 300,
             "y": 0,
@@ -2526,6 +2524,52 @@
             "web_y": 0,
             "native_layout": true,
             "web_layout": true
+          }
+        },
+        {
+          "id": "ground_limit",
+          "op": "math.subtract",
+          "name": "Ignore surfaces above the bulb",
+          "inputs": {
+            "b": 0.1
+          },
+          "editor": {
+            "x": 300,
+            "y": 2400
+          }
+        },
+        {
+          "id": "ground",
+          "op": "physics.surface",
+          "name": "Sample the local ground",
+          "inputs": {
+            "width": 0.1
+          },
+          "editor": {
+            "x": 0,
+            "y": 2580
+          }
+        },
+        {
+          "id": "has_ground",
+          "op": "logic.valid",
+          "name": "A supporting surface was found",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 2580
+          }
+        },
+        {
+          "id": "fallback_floor",
+          "op": "entity.get",
+          "name": "Use the lamp base when no ground exists",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 600,
+            "y": 2580
           }
         }
       ],
@@ -2992,16 +3036,6 @@
         },
         {
           "from": [
-            "game",
-            "value"
-          ],
-          "to": [
-            "floor",
-            "entity"
-          ]
-        },
-        {
-          "from": [
             "lamp_x",
             "value"
           ],
@@ -3168,6 +3202,86 @@
           "to": [
             "light_cone",
             "points"
+          ]
+        },
+        {
+          "from": [
+            "lamp_y",
+            "value"
+          ],
+          "to": [
+            "ground_limit",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "ground",
+            "value"
+          ],
+          "to": [
+            "has_ground",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "fallback_floor",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "has_ground",
+            "value"
+          ],
+          "to": [
+            "floor",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "ground",
+            "value"
+          ],
+          "to": [
+            "floor",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "fallback_floor",
+            "value"
+          ],
+          "to": [
+            "floor",
+            "false"
+          ]
+        },
+        {
+          "from": [
+            "lamp_x",
+            "value"
+          ],
+          "to": [
+            "ground",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "ground_limit",
+            "value"
+          ],
+          "to": [
+            "ground",
+            "maximum_y"
           ]
         },
         {

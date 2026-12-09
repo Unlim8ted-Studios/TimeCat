@@ -69,7 +69,9 @@ class ForestCollapseTests(unittest.TestCase):
             cls.return_value.music.assert_called_with('LabBossIntro.wav',.45)
             game.dungeon.boss.state='combat';soundtrack.update()
             cls.return_value.music.assert_called_with('LabBossLoop.wav',.65)
-            game.dungeon.betrayal=SimpleNamespace(state='laughter');soundtrack.update()
+            game.dungeon.betrayal=SimpleNamespace(state='laughter',active=True);soundtrack.update()
+            cls.return_value.stop_music.assert_called_once()
+            game.dungeon.betrayal.state='finished';soundtrack.update()
             cls.return_value.music.assert_called_with('rats.wav',.65)
 
 class SoundEffectTests(unittest.TestCase):

@@ -8883,7 +8883,9 @@
       "pose_scale_y": 1,
       "pose_bob": 0,
       "tail_nodes": null,
-      "tail_previous_nodes": null
+      "tail_previous_nodes": null,
+      "wall_jump_grace": 0,
+      "wall_jump_side": 0
     },
     "flags": {
       "frame_metadata": {
@@ -16249,6 +16251,160 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "wall_grace_remaining",
+          "op": "entity.get",
+          "name": "Remaining wall-jump grace",
+          "inputs": {
+            "property": "wall_jump_grace"
+          },
+          "editor": {
+            "x": 0,
+            "y": 7200
+          }
+        },
+        {
+          "id": "wall_grace_elapsed",
+          "op": "math.subtract",
+          "name": "Wall grace counts down in real seconds",
+          "inputs": {},
+          "editor": {
+            "x": 300,
+            "y": 7200
+          }
+        },
+        {
+          "id": "wall_grace_decay",
+          "op": "math.max",
+          "name": "Do not keep old wall contacts forever",
+          "inputs": {
+            "a": 0
+          },
+          "editor": {
+            "x": 600,
+            "y": 7200
+          }
+        },
+        {
+          "id": "wall_grace_value",
+          "op": "logic.select",
+          "name": "Refresh grace while touching a climbable wall",
+          "inputs": {
+            "true": 0.14
+          },
+          "editor": {
+            "x": 900,
+            "y": 7200
+          }
+        },
+        {
+          "id": "remember_wall_time",
+          "op": "entity.set",
+          "name": "Remember the wall for 140 milliseconds",
+          "inputs": {
+            "property": "wall_jump_grace"
+          },
+          "editor": {
+            "x": 1200,
+            "y": 7200
+          }
+        },
+        {
+          "id": "remembered_wall_side",
+          "op": "entity.get",
+          "name": "Side of last climbable wall",
+          "inputs": {
+            "property": "wall_jump_side"
+          },
+          "editor": {
+            "x": 1500,
+            "y": 7200
+          }
+        },
+        {
+          "id": "wall_side_value",
+          "op": "logic.select",
+          "name": "Turning around does not reverse the remembered wall",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 7360
+          }
+        },
+        {
+          "id": "remember_wall_side",
+          "op": "entity.set",
+          "name": "Store the contacted wall side",
+          "inputs": {
+            "property": "wall_jump_side"
+          },
+          "editor": {
+            "x": 300,
+            "y": 7360
+          }
+        },
+        {
+          "id": "wall_grace_alive",
+          "op": "logic.greater",
+          "name": "Recently left a wall",
+          "inputs": {
+            "b": 0
+          },
+          "editor": {
+            "x": 600,
+            "y": 7360
+          }
+        },
+        {
+          "id": "grace_jump_direction",
+          "op": "logic.select",
+          "name": "Wall jump uses the last actual wall side",
+          "inputs": {
+            "false": 0
+          },
+          "editor": {
+            "x": 900,
+            "y": 7360
+          }
+        },
+        {
+          "id": "capture_jump_wall",
+          "op": "local.set",
+          "name": "Capture the wall-jump direction before consuming grace",
+          "inputs": {
+            "name": "jump_wall"
+          },
+          "editor": {
+            "x": 1200,
+            "y": 7360
+          }
+        },
+        {
+          "id": "jump_wall_direction",
+          "op": "local.get",
+          "name": "Current or recently contacted wall",
+          "inputs": {
+            "name": "jump_wall",
+            "default": 0
+          },
+          "editor": {
+            "x": 1500,
+            "y": 7360
+          }
+        },
+        {
+          "id": "consume_wall_grace",
+          "op": "entity.set",
+          "name": "A jump consumes wall grace",
+          "inputs": {
+            "property": "wall_jump_grace",
+            "value": 0
+          },
+          "editor": {
+            "x": 0,
+            "y": 7520
+          }
         }
       ],
       "links": [
@@ -18564,7 +18720,7 @@
         },
         {
           "from": [
-            "local_wall",
+            "jump_wall_direction",
             "value"
           ],
           "to": [
@@ -18608,7 +18764,7 @@
             "exec"
           ],
           "to": [
-            "jump",
+            "remember_wall_time",
             "exec"
           ]
         },
@@ -18694,7 +18850,7 @@
         },
         {
           "from": [
-            "local_wall",
+            "jump_wall_direction",
             "value"
           ],
           "to": [
@@ -18708,13 +18864,13 @@
             "exec"
           ],
           "to": [
-            "wall_jump",
+            "consume_wall_grace",
             "exec"
           ]
         },
         {
           "from": [
-            "read_facing_direction",
+            "jump_wall_direction",
             "value"
           ],
           "to": [
@@ -19739,6 +19895,236 @@
           ],
           "to": [
             "body_tilt",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "wall_grace_remaining",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_remaining",
+            "value"
+          ],
+          "to": [
+            "wall_grace_elapsed",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "delta_time",
+            "value"
+          ],
+          "to": [
+            "wall_grace_elapsed",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_elapsed",
+            "value"
+          ],
+          "to": [
+            "wall_grace_decay",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "local_wall",
+            "value"
+          ],
+          "to": [
+            "wall_grace_value",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_decay",
+            "value"
+          ],
+          "to": [
+            "wall_grace_value",
+            "false"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "remember_wall_time",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_value",
+            "value"
+          ],
+          "to": [
+            "remember_wall_time",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "remembered_wall_side",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "local_wall",
+            "value"
+          ],
+          "to": [
+            "wall_side_value",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "read_facing_direction",
+            "value"
+          ],
+          "to": [
+            "wall_side_value",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "remembered_wall_side",
+            "value"
+          ],
+          "to": [
+            "wall_side_value",
+            "false"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "remember_wall_side",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "wall_side_value",
+            "value"
+          ],
+          "to": [
+            "remember_wall_side",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_remaining",
+            "value"
+          ],
+          "to": [
+            "wall_grace_alive",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "wall_grace_alive",
+            "value"
+          ],
+          "to": [
+            "grace_jump_direction",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "remembered_wall_side",
+            "value"
+          ],
+          "to": [
+            "grace_jump_direction",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "grace_jump_direction",
+            "value"
+          ],
+          "to": [
+            "capture_jump_wall",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "consume_wall_grace",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "remember_wall_time",
+            "exec"
+          ],
+          "to": [
+            "remember_wall_side",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "remember_wall_side",
+            "exec"
+          ],
+          "to": [
+            "capture_jump_wall",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "capture_jump_wall",
+            "exec"
+          ],
+          "to": [
+            "jump",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "consume_wall_grace",
+            "exec"
+          ],
+          "to": [
+            "wall_jump",
             "exec"
           ]
         }

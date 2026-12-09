@@ -299,7 +299,10 @@ def compile_function(graph, name, event="update"):
             elif op=='context.game':result='game'
             elif op=='context.scene':result='scene'
             elif op=='entity.player':result='game.player'
-            elif op=='physics.surface':result=f"game.surface({inp(node,'x',0)})"
+            elif op=='physics.surface':
+                width=inp(node,'width',0);maximum=inp(node,'maximum_y',None)
+                result=(f"game.surface({inp(node,'x',0)})" if width=='0' else
+                        f"ctx.operation({identifier!r},'physics.surface',{{'x':{inp(node,'x',0)},'width':{width},'maximum_y':{maximum}}})")
             elif op=='math.clamp':result=f"max({inp(node,'min',0)}, min({inp(node,'max',1)}, {inp(node,'value',0)}))"
             elif op in ('math.vector_x','math.vector_y'):result=f"({inp(node,'vector',[0,0])})[{0 if op.endswith('_x') else 1}]"
             elif op=='collection.length':result=f"len({inp(node,'collection')})"
@@ -368,7 +371,46 @@ def compile_function(graph, name, event="update"):
     def targets(identifier, socket="exec"):
         return [link["to"] for link in links if link["from"] == [identifier, socket]]
 
-    def flow(identifier, indent=1, chain=(), input_socket='exec'):
+    # A shared continuation belongs after an If, not in both branches. Repeated
+    # expansion used to turn the cat's 200-node update into 27,000 Python lines
+    # and a C translation unit large enough to exhaust the native compiler.
+    postdom_cache={}
+    def postdominators(identifier,visiting=frozenset()):
+        if identifier in postdom_cache:return postdom_cache[identifier]
+        if identifier in visiting:return {None}
+        current=nodes[identifier];op=current['op']
+        if op in ('time.delay','timeline','event.condition','function.return','control.break','control.continue'):
+            following=[]
+        elif op=='control.if':
+            following=[targets(identifier,'then'),targets(identifier,'else')]
+        elif op=='control.switch':
+            following=[targets(identifier,case) for case in (*current.get('cases',[]),'default')]
+        elif op in ('control.gate','control.do_once'):
+            following=[targets(identifier),[]]
+        else:following=[targets(identifier)]
+        paths=[]
+        for children in following:
+            if not children:paths.append({None})
+            elif len(children)==1:paths.append(postdominators(children[0][0],visiting|{identifier}))
+            else:paths.append({None})  # Preserve explicit fan-out execution counts.
+        result={identifier}|(set.intersection(*paths) if paths else {None})
+        postdom_cache[identifier]=result
+        return result
+
+    def common_join(identifier):
+        branches=[targets(identifier,'then'),targets(identifier,'else')]
+        if any(len(branch)!=1 for branch in branches):return None
+        first,second=[branch[0][0] for branch in branches]
+        shared=(postdominators(first)&postdominators(second))-{None}
+        # The closest common postdominator contains all the later ones.
+        candidates=sorted(shared,key=lambda key:len(postdominators(key)),reverse=True)
+        for key in candidates:
+            incoming=[link for link in links if link['to'][0]==key and ports(nodes[link['from'][0]],True).get(link['from'][1])=='execution']
+            if incoming and all(link['to'][1]=='exec' for link in incoming):return key
+        return None
+
+    def flow(identifier, indent=1, chain=(), input_socket='exec',stop_at=None):
+        if identifier==stop_at:return
         if identifier in chain: raise ValueError("Execution cycle; use a While node")
         chain = chain + (identifier,)
         node = nodes[identifier]; op = node["op"]; pad = "    " * indent
@@ -377,10 +419,11 @@ def compile_function(graph, name, event="update"):
         if not op.startswith(('draw.','control.','event.','local.')) and op not in ('random.sample','animation.pose','function.call','function.return','timeline.event','timeline.update'):
             lines.append(pad+'ctx.writable()')
         def emit(text): lines.append(pad + text)
-        def branch(socket, level=indent):
+        def branch(socket, level=indent,halt=None):
             children = targets(identifier, socket)
-            if not children: lines.append("    " * level + "pass")
-            for child,socket in children: flow(child, level, chain,socket)
+            before=len(lines)
+            for child,socket in children:flow(child,level,chain,socket,None if halt is False else stop_at if halt is None else halt)
+            if len(lines)==before:lines.append("    "*level+"pass")
         if op in EXTRA_NODES:
             options='{'+', '.join(repr(key)+': '+inp(node,key) for key in ports(node) if key!='exec')+'}'
             emit(f"ctx.results[{identifier!r}] = ctx.operation({identifier!r}, {op!r}, {options})")
@@ -391,8 +434,10 @@ def compile_function(graph, name, event="update"):
         elif op in ('timeline.event','timeline.update'):pass
         elif op.startswith("event.") and op != "event.emit": pass
         elif op == "control.if":
-            emit(f"if {inp(node,'condition',False)}:"); branch("then", indent+1)
-            emit("else:"); branch("else", indent+1)
+            join=common_join(identifier)
+            emit(f"if {inp(node,'condition',False)}:");branch("then",indent+1,join)
+            emit("else:");branch("else",indent+1,join)
+            if join is not None:flow(join,indent,chain,'exec',stop_at)
             return
         elif op=='control.switch':
             emit(f"ctx.results[{identifier!r}] = {inp(node,'value','')}")
@@ -407,12 +452,12 @@ def compile_function(graph, name, event="update"):
             emit(f"for _index in range(max(0, int({inp(node,'count',0)}))):")
             lines.append(pad + "    ctx.guard()")
             lines.append(pad + f"    ctx.results[{identifier!r}] = _index")
-            branch("body", indent+1)
+            branch("body", indent+1,False)
         elif op=='control.for_each':
             emit(f"for _index, _item in enumerate({inp(node,'collection',[])}):")
             lines.append(pad+'    ctx.guard()')
             lines.append(pad+f"    ctx.results[{identifier!r}] = {{'index':_index, 'item':_item}}")
-            branch('body',indent+1)
+            branch('body',indent+1,False)
         elif op in ('control.break','control.continue'):
             if not any(nodes[key]['op'] in ('control.for','control.for_each','control.while') for key in chain[:-1]):raise ValueError('Break and Continue require an enclosing loop')
             emit('break' if op=='control.break' else 'continue');return
@@ -431,7 +476,7 @@ def compile_function(graph, name, event="update"):
         elif op == "control.while":
             emit(f"while {inp(node,'condition',False)}:")
             lines.append(pad + "    ctx.guard()")
-            branch("body", indent+1)
+            branch("body", indent+1,False)
         elif op == "time.delay":
             callback = "_after_" + str(len(lines))
             emit(f"def {callback}():"); branch("exec", indent+1)
@@ -446,10 +491,10 @@ def compile_function(graph, name, event="update"):
         elif op.startswith("draw."):
             if op == 'draw.local':
                 emit(f"with ctx.local_canvas({inp(node,'position',[0,0])}, {inp(node,'scale',[1,1])}):")
-                branch('body',indent+1)
+                branch('body',indent+1,False)
             elif op == "draw.transform":
                 emit(f"with ctx.transform({inp(node,'position',[0,0])}, {inp(node,'scale',[1,1])}, {inp(node,'rotation',0)}):")
-                branch("body", indent+1)
+                branch("body", indent+1,False)
             else:
                 options = "{" + ", ".join(repr(key) + ": " + inp(node,key) for key in ports(node) if key != "exec") + "}"
                 emit(f"ctx.draw({op.split('.')[1]!r}, {options})")
@@ -464,7 +509,7 @@ def compile_function(graph, name, event="update"):
             emit(f"ctx.results[{identifier!r}] = ctx.call({inp(node,'name','')}, {arguments}, {inp(node,'receiver')})")
         elif op == "function.return": emit("return " + inp(node,"value")); return
         elif op not in ("control.sequence", "control.else"): raise ValueError("Not an execution node: " + op)
-        for child,socket in targets(identifier): flow(child, indent, chain,socket)
+        for child,socket in targets(identifier):flow(child,indent,chain,socket,stop_at)
 
     for node in roots: flow(node["id"])
     if updating:
@@ -915,6 +960,10 @@ def emit_event(scene,game,event,dt=0,payload=None):
     # Intrinsic entity Update runs once through Game.update, never via broadcast.
     if event=="update":return
     for entity in game.entities:
+        # Level activation is not a second spawn for every existing entity.
+        # Replaying intrinsic initialization overwrites authored instance values
+        # (for example piston travel) and resets distant rooms on each crossing.
+        if event=='initialize' and getattr(entity,'_node_initialized',False):continue
         callback=getattr(entity,"timecat_event",None)
         if callback:callback(event,game,dt,payload)
 

@@ -1,0 +1,2621 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "LaboratoryFixture",
+  "official": true,
+  "public": {
+    "name": "Laboratory fixture",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "default": "brace"
+      },
+      "anchor_id": {
+        "type": "string",
+        "default": ""
+      }
+    },
+    "entry_points": [
+      "draw"
+    ]
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "Entity",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "x"
+      },
+      {
+        "name": "y"
+      },
+      {
+        "name": "kind",
+        "default": "brace"
+      },
+      {
+        "name": "anchor_id",
+        "default": ""
+      },
+      {
+        "name": "width",
+        "default": 10
+      },
+      {
+        "name": "height",
+        "default": 17
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      4
+    ],
+    "initial_state": {
+      "world": {
+        "parameter": "world"
+      },
+      "kind": {
+        "parameter": "kind"
+      },
+      "anchor_id": {
+        "parameter": "anchor_id"
+      }
+    }
+  },
+  "graphs": {
+    "draw": {
+      "nodes": [
+        {
+          "id": "entry",
+          "op": "event.draw",
+          "name": "Begin draw",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "self",
+          "op": "entity.self",
+          "name": "Laboratory fixture",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "x",
+          "op": "entity.get",
+          "name": "X",
+          "inputs": {
+            "property": "x"
+          },
+          "editor": {
+            "x": 280,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "y",
+          "op": "entity.get",
+          "name": "Y",
+          "inputs": {
+            "property": "y"
+          },
+          "editor": {
+            "x": 280,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "height",
+          "op": "entity.get",
+          "name": "Height",
+          "inputs": {
+            "property": "height"
+          },
+          "editor": {
+            "x": 280,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "kind",
+          "op": "entity.get",
+          "name": "Kind",
+          "inputs": {
+            "property": "kind"
+          },
+          "editor": {
+            "x": 280,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "anchor_id",
+          "op": "entity.get",
+          "name": "Anchor id",
+          "inputs": {
+            "property": "anchor_id"
+          },
+          "editor": {
+            "x": 280,
+            "y": 600,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "anchor",
+          "op": "entity.reference",
+          "name": "Anchor",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "anchor_valid",
+          "op": "logic.valid",
+          "name": "Anchor valid",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "anchor_enabled",
+          "op": "entity.get",
+          "name": "Anchor enabled",
+          "inputs": {
+            "property": "enabled"
+          },
+          "editor": {
+            "x": 840,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "visible",
+          "op": "logic.select",
+          "name": "Visible",
+          "inputs": {
+            "false": true
+          },
+          "editor": {
+            "x": 1120,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "fixture_present",
+          "op": "control.if",
+          "name": "Fixture present",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "center_x",
+          "op": "math.add",
+          "name": "Center x",
+          "inputs": {
+            "b": 5
+          },
+          "editor": {
+            "x": 560,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "half_height",
+          "op": "math.multiply",
+          "name": "Half height",
+          "inputs": {
+            "b": 0.5
+          },
+          "editor": {
+            "x": 560,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "center_y",
+          "op": "math.add",
+          "name": "Center y",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "center",
+          "op": "value.vector",
+          "name": "Center",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "mount_position",
+          "op": "value.vector",
+          "name": "Mount position",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "mount_size",
+          "op": "value.vector",
+          "name": "Mount size",
+          "inputs": {
+            "x": 10
+          },
+          "editor": {
+            "x": 560,
+            "y": 600,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "mount",
+          "op": "draw.rectangle",
+          "name": "Bolted machine mounting plate",
+          "inputs": {
+            "color": [
+              41,
+              52,
+              53
+            ]
+          },
+          "editor": {
+            "x": 1680,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "kind_switch",
+          "op": "control.switch",
+          "name": "Kind switch",
+          "inputs": {},
+          "editor": {
+            "x": 1960,
+            "y": 0,
+            "native_layout": true
+          },
+          "cases": [
+            "brace",
+            "conduit",
+            "pressure"
+          ]
+        },
+        {
+          "id": "rail_x_0",
+          "op": "math.add",
+          "name": "Rail x 0",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 750,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rail_position_0",
+          "op": "value.vector",
+          "name": "Rail position 0",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rail_size_0",
+          "op": "value.vector",
+          "name": "Rail size 0",
+          "inputs": {
+            "x": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 900,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "brace_rail_0",
+          "op": "draw.rectangle",
+          "name": "Corroded structural rail",
+          "inputs": {
+            "color": [
+              131,
+              94,
+              58
+            ]
+          },
+          "editor": {
+            "x": 2240,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rail_x_1",
+          "op": "math.add",
+          "name": "Rail x 1",
+          "inputs": {
+            "b": 7
+          },
+          "editor": {
+            "x": 560,
+            "y": 1050,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rail_position_1",
+          "op": "value.vector",
+          "name": "Rail position 1",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 600,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rail_size_1",
+          "op": "value.vector",
+          "name": "Rail size 1",
+          "inputs": {
+            "x": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 1200,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "brace_rail_1",
+          "op": "draw.rectangle",
+          "name": "Corroded structural rail",
+          "inputs": {
+            "color": [
+              131,
+              94,
+              58
+            ]
+          },
+          "editor": {
+            "x": 2520,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_x_0",
+          "op": "math.add",
+          "name": "Cross x 0",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 1350,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_y_0",
+          "op": "math.add",
+          "name": "Cross y 0",
+          "inputs": {
+            "b": 3
+          },
+          "editor": {
+            "x": 560,
+            "y": 1500,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_start_0",
+          "op": "value.vector",
+          "name": "Cross start 0",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 750,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_x_0",
+          "op": "math.add",
+          "name": "Cross end x 0",
+          "inputs": {
+            "b": 8
+          },
+          "editor": {
+            "x": 560,
+            "y": 1650,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_y_0",
+          "op": "math.add",
+          "name": "Cross end y 0",
+          "inputs": {
+            "b": 6
+          },
+          "editor": {
+            "x": 560,
+            "y": 1800,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_0",
+          "op": "value.vector",
+          "name": "Cross end 0",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 900,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rust_cross_0",
+          "op": "draw.line",
+          "name": "Pitted diagonal brace",
+          "inputs": {
+            "color": [
+              175,
+              119,
+              63
+            ]
+          },
+          "editor": {
+            "x": 2800,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_x_1",
+          "op": "math.add",
+          "name": "Cross x 1",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 1950,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_y_1",
+          "op": "math.add",
+          "name": "Cross y 1",
+          "inputs": {
+            "b": 8
+          },
+          "editor": {
+            "x": 560,
+            "y": 2100,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_start_1",
+          "op": "value.vector",
+          "name": "Cross start 1",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1050,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_x_1",
+          "op": "math.add",
+          "name": "Cross end x 1",
+          "inputs": {
+            "b": 8
+          },
+          "editor": {
+            "x": 560,
+            "y": 2250,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_y_1",
+          "op": "math.add",
+          "name": "Cross end y 1",
+          "inputs": {
+            "b": 11
+          },
+          "editor": {
+            "x": 560,
+            "y": 2400,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_1",
+          "op": "value.vector",
+          "name": "Cross end 1",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1200,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rust_cross_1",
+          "op": "draw.line",
+          "name": "Pitted diagonal brace",
+          "inputs": {
+            "color": [
+              175,
+              119,
+              63
+            ]
+          },
+          "editor": {
+            "x": 3080,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_x_2",
+          "op": "math.add",
+          "name": "Cross x 2",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 2550,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_y_2",
+          "op": "math.add",
+          "name": "Cross y 2",
+          "inputs": {
+            "b": 13
+          },
+          "editor": {
+            "x": 560,
+            "y": 2700,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_start_2",
+          "op": "value.vector",
+          "name": "Cross start 2",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1350,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_x_2",
+          "op": "math.add",
+          "name": "Cross end x 2",
+          "inputs": {
+            "b": 8
+          },
+          "editor": {
+            "x": 560,
+            "y": 2850,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_y_2",
+          "op": "math.add",
+          "name": "Cross end y 2",
+          "inputs": {
+            "b": 16
+          },
+          "editor": {
+            "x": 560,
+            "y": 3000,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "cross_end_2",
+          "op": "value.vector",
+          "name": "Cross end 2",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1500,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "rust_cross_2",
+          "op": "draw.line",
+          "name": "Pitted diagonal brace",
+          "inputs": {
+            "color": [
+              175,
+              119,
+              63
+            ]
+          },
+          "editor": {
+            "x": 3360,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "insulator_x",
+          "op": "math.add",
+          "name": "Insulator x",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 3150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "insulator_position",
+          "op": "value.vector",
+          "name": "Insulator position",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1650,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "insulator_size",
+          "op": "value.vector",
+          "name": "Insulator size",
+          "inputs": {
+            "x": 6
+          },
+          "editor": {
+            "x": 560,
+            "y": 3300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "insulator",
+          "op": "draw.rectangle",
+          "name": "Ceramic high voltage insulator",
+          "inputs": {
+            "color": [
+              97,
+              127,
+              130
+            ]
+          },
+          "editor": {
+            "x": 2240,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "conductor_x",
+          "op": "math.add",
+          "name": "Conductor x",
+          "inputs": {
+            "b": 4
+          },
+          "editor": {
+            "x": 560,
+            "y": 3450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "conductor_position",
+          "op": "value.vector",
+          "name": "Conductor position",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1800,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "conductor_size",
+          "op": "value.vector",
+          "name": "Conductor size",
+          "inputs": {
+            "x": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 3600,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "live_core",
+          "op": "draw.rectangle",
+          "name": "Exposed cyan electrical conductor",
+          "inputs": {
+            "color": [
+              120,
+              222,
+              224
+            ]
+          },
+          "editor": {
+            "x": 2520,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_x_0",
+          "op": "math.add",
+          "name": "Ring x 0",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 3750,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_y_0",
+          "op": "math.add",
+          "name": "Ring y 0",
+          "inputs": {
+            "b": 2
+          },
+          "editor": {
+            "x": 560,
+            "y": 3900,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_position_0",
+          "op": "value.vector",
+          "name": "Ring position 0",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 1950,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ceramic_ring_0",
+          "op": "draw.rectangle",
+          "name": "Insulating ring",
+          "inputs": {
+            "size": [
+              8,
+              1
+            ],
+            "color": [
+              193,
+              203,
+              193
+            ]
+          },
+          "editor": {
+            "x": 2800,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_x_1",
+          "op": "math.add",
+          "name": "Ring x 1",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 4050,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_y_1",
+          "op": "math.add",
+          "name": "Ring y 1",
+          "inputs": {
+            "b": 6
+          },
+          "editor": {
+            "x": 560,
+            "y": 4200,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_position_1",
+          "op": "value.vector",
+          "name": "Ring position 1",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 2100,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ceramic_ring_1",
+          "op": "draw.rectangle",
+          "name": "Insulating ring",
+          "inputs": {
+            "size": [
+              8,
+              1
+            ],
+            "color": [
+              193,
+              203,
+              193
+            ]
+          },
+          "editor": {
+            "x": 3080,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_x_2",
+          "op": "math.add",
+          "name": "Ring x 2",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 4350,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_y_2",
+          "op": "math.add",
+          "name": "Ring y 2",
+          "inputs": {
+            "b": 10
+          },
+          "editor": {
+            "x": 560,
+            "y": 4500,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_position_2",
+          "op": "value.vector",
+          "name": "Ring position 2",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 2250,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ceramic_ring_2",
+          "op": "draw.rectangle",
+          "name": "Insulating ring",
+          "inputs": {
+            "size": [
+              8,
+              1
+            ],
+            "color": [
+              193,
+              203,
+              193
+            ]
+          },
+          "editor": {
+            "x": 3360,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_x_3",
+          "op": "math.add",
+          "name": "Ring x 3",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 4650,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_y_3",
+          "op": "math.add",
+          "name": "Ring y 3",
+          "inputs": {
+            "b": 14
+          },
+          "editor": {
+            "x": 560,
+            "y": 4800,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ring_position_3",
+          "op": "value.vector",
+          "name": "Ring position 3",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 2400,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "ceramic_ring_3",
+          "op": "draw.rectangle",
+          "name": "Insulating ring",
+          "inputs": {
+            "size": [
+              8,
+              1
+            ],
+            "color": [
+              193,
+              203,
+              193
+            ]
+          },
+          "editor": {
+            "x": 3640,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "tank_height",
+          "op": "math.multiply",
+          "name": "Tank height",
+          "inputs": {
+            "b": 0.45
+          },
+          "editor": {
+            "x": 560,
+            "y": 4950,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "tank_size",
+          "op": "value.vector",
+          "name": "Tank size",
+          "inputs": {
+            "x": 4
+          },
+          "editor": {
+            "x": 840,
+            "y": 2550,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "pressure_tank",
+          "op": "draw.ellipse",
+          "name": "Pressurized coolant reservoir",
+          "inputs": {
+            "color": [
+              116,
+              137,
+              129
+            ]
+          },
+          "editor": {
+            "x": 2240,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "stripe_x",
+          "op": "math.add",
+          "name": "Stripe x",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 5100,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "stripe_y",
+          "op": "math.add",
+          "name": "Stripe y",
+          "inputs": {
+            "b": 4
+          },
+          "editor": {
+            "x": 560,
+            "y": 5250,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "stripe_position",
+          "op": "value.vector",
+          "name": "Stripe position",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 2700,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "tank_stripe",
+          "op": "draw.rectangle",
+          "name": "Pressure warning stripe",
+          "inputs": {
+            "size": [
+              8,
+              2
+            ],
+            "color": [
+              190,
+              157,
+              70
+            ]
+          },
+          "editor": {
+            "x": 2520,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "gauge_x",
+          "op": "math.add",
+          "name": "Gauge x",
+          "inputs": {
+            "b": 5
+          },
+          "editor": {
+            "x": 560,
+            "y": 5400,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "gauge_y",
+          "op": "math.add",
+          "name": "Gauge y",
+          "inputs": {
+            "b": 12
+          },
+          "editor": {
+            "x": 560,
+            "y": 5550,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "gauge_position",
+          "op": "value.vector",
+          "name": "Gauge position",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 2850,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "pressure_gauge",
+          "op": "draw.circle",
+          "name": "Analogue pressure gauge",
+          "inputs": {
+            "radius": 2,
+            "color": [
+              216,
+              220,
+              191
+            ]
+          },
+          "editor": {
+            "x": 2800,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "needle_x",
+          "op": "math.add",
+          "name": "Needle x",
+          "inputs": {
+            "b": 6
+          },
+          "editor": {
+            "x": 560,
+            "y": 5700,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "needle_y",
+          "op": "math.add",
+          "name": "Needle y",
+          "inputs": {
+            "b": 13
+          },
+          "editor": {
+            "x": 560,
+            "y": 5850,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "needle_end",
+          "op": "value.vector",
+          "name": "Needle end",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 3000,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "gauge_needle",
+          "op": "draw.line",
+          "name": "Pressure needle points into red",
+          "inputs": {
+            "color": [
+              166,
+              56,
+              39
+            ]
+          },
+          "editor": {
+            "x": 3080,
+            "y": 300,
+            "native_layout": true
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "height",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "kind",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "anchor_id",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "anchor_id",
+            "value"
+          ],
+          "to": [
+            "anchor",
+            "id"
+          ]
+        },
+        {
+          "from": [
+            "anchor",
+            "value"
+          ],
+          "to": [
+            "anchor_valid",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "anchor",
+            "value"
+          ],
+          "to": [
+            "anchor_enabled",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "anchor_valid",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "anchor_enabled",
+            "value"
+          ],
+          "to": [
+            "visible",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "visible",
+            "value"
+          ],
+          "to": [
+            "fixture_present",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "fixture_present",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "center_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "half_height",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "center_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "half_height",
+            "value"
+          ],
+          "to": [
+            "center_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "center_x",
+            "value"
+          ],
+          "to": [
+            "center",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "center_y",
+            "value"
+          ],
+          "to": [
+            "center",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "mount_position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "mount_position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "mount_size",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "mount_position",
+            "value"
+          ],
+          "to": [
+            "mount",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "mount_size",
+            "value"
+          ],
+          "to": [
+            "mount",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "fixture_present",
+            "then"
+          ],
+          "to": [
+            "mount",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "kind",
+            "value"
+          ],
+          "to": [
+            "kind_switch",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "mount",
+            "exec"
+          ],
+          "to": [
+            "kind_switch",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "rail_x_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rail_x_0",
+            "value"
+          ],
+          "to": [
+            "rail_position_0",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "rail_position_0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "rail_size_0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "rail_position_0",
+            "value"
+          ],
+          "to": [
+            "brace_rail_0",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "rail_size_0",
+            "value"
+          ],
+          "to": [
+            "brace_rail_0",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "kind_switch",
+            "brace"
+          ],
+          "to": [
+            "brace_rail_0",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "rail_x_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rail_x_1",
+            "value"
+          ],
+          "to": [
+            "rail_position_1",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "rail_position_1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "rail_size_1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "rail_position_1",
+            "value"
+          ],
+          "to": [
+            "brace_rail_1",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "rail_size_1",
+            "value"
+          ],
+          "to": [
+            "brace_rail_1",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "brace_rail_0",
+            "exec"
+          ],
+          "to": [
+            "brace_rail_1",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_x_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_y_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_x_0",
+            "value"
+          ],
+          "to": [
+            "cross_start_0",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_y_0",
+            "value"
+          ],
+          "to": [
+            "cross_start_0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_end_x_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_end_y_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_x_0",
+            "value"
+          ],
+          "to": [
+            "cross_end_0",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_y_0",
+            "value"
+          ],
+          "to": [
+            "cross_end_0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "cross_start_0",
+            "value"
+          ],
+          "to": [
+            "rust_cross_0",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_0",
+            "value"
+          ],
+          "to": [
+            "rust_cross_0",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "brace_rail_1",
+            "exec"
+          ],
+          "to": [
+            "rust_cross_0",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_x_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_y_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_x_1",
+            "value"
+          ],
+          "to": [
+            "cross_start_1",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_y_1",
+            "value"
+          ],
+          "to": [
+            "cross_start_1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_end_x_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_end_y_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_x_1",
+            "value"
+          ],
+          "to": [
+            "cross_end_1",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_y_1",
+            "value"
+          ],
+          "to": [
+            "cross_end_1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "cross_start_1",
+            "value"
+          ],
+          "to": [
+            "rust_cross_1",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_1",
+            "value"
+          ],
+          "to": [
+            "rust_cross_1",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "rust_cross_0",
+            "exec"
+          ],
+          "to": [
+            "rust_cross_1",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_x_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_y_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_x_2",
+            "value"
+          ],
+          "to": [
+            "cross_start_2",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_y_2",
+            "value"
+          ],
+          "to": [
+            "cross_start_2",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "cross_end_x_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "cross_end_y_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_x_2",
+            "value"
+          ],
+          "to": [
+            "cross_end_2",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_y_2",
+            "value"
+          ],
+          "to": [
+            "cross_end_2",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "cross_start_2",
+            "value"
+          ],
+          "to": [
+            "rust_cross_2",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "cross_end_2",
+            "value"
+          ],
+          "to": [
+            "rust_cross_2",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "rust_cross_1",
+            "exec"
+          ],
+          "to": [
+            "rust_cross_2",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "insulator_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "insulator_x",
+            "value"
+          ],
+          "to": [
+            "insulator_position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "insulator_position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "insulator_size",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "insulator_position",
+            "value"
+          ],
+          "to": [
+            "insulator",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "insulator_size",
+            "value"
+          ],
+          "to": [
+            "insulator",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "kind_switch",
+            "conduit"
+          ],
+          "to": [
+            "insulator",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "conductor_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "conductor_x",
+            "value"
+          ],
+          "to": [
+            "conductor_position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "conductor_position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "conductor_size",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "conductor_position",
+            "value"
+          ],
+          "to": [
+            "live_core",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "conductor_size",
+            "value"
+          ],
+          "to": [
+            "live_core",
+            "size"
+          ]
+        },
+        {
+          "from": [
+            "insulator",
+            "exec"
+          ],
+          "to": [
+            "live_core",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "ring_x_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "ring_y_0",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "ring_x_0",
+            "value"
+          ],
+          "to": [
+            "ring_position_0",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "ring_y_0",
+            "value"
+          ],
+          "to": [
+            "ring_position_0",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "ring_position_0",
+            "value"
+          ],
+          "to": [
+            "ceramic_ring_0",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "live_core",
+            "exec"
+          ],
+          "to": [
+            "ceramic_ring_0",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "ring_x_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "ring_y_1",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "ring_x_1",
+            "value"
+          ],
+          "to": [
+            "ring_position_1",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "ring_y_1",
+            "value"
+          ],
+          "to": [
+            "ring_position_1",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "ring_position_1",
+            "value"
+          ],
+          "to": [
+            "ceramic_ring_1",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "ceramic_ring_0",
+            "exec"
+          ],
+          "to": [
+            "ceramic_ring_1",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "ring_x_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "ring_y_2",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "ring_x_2",
+            "value"
+          ],
+          "to": [
+            "ring_position_2",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "ring_y_2",
+            "value"
+          ],
+          "to": [
+            "ring_position_2",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "ring_position_2",
+            "value"
+          ],
+          "to": [
+            "ceramic_ring_2",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "ceramic_ring_1",
+            "exec"
+          ],
+          "to": [
+            "ceramic_ring_2",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "ring_x_3",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "ring_y_3",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "ring_x_3",
+            "value"
+          ],
+          "to": [
+            "ring_position_3",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "ring_y_3",
+            "value"
+          ],
+          "to": [
+            "ring_position_3",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "ring_position_3",
+            "value"
+          ],
+          "to": [
+            "ceramic_ring_3",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "ceramic_ring_2",
+            "exec"
+          ],
+          "to": [
+            "ceramic_ring_3",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "height",
+            "value"
+          ],
+          "to": [
+            "tank_height",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "tank_height",
+            "value"
+          ],
+          "to": [
+            "tank_size",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "center",
+            "value"
+          ],
+          "to": [
+            "pressure_tank",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "tank_size",
+            "value"
+          ],
+          "to": [
+            "pressure_tank",
+            "radius"
+          ]
+        },
+        {
+          "from": [
+            "kind_switch",
+            "pressure"
+          ],
+          "to": [
+            "pressure_tank",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "stripe_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "stripe_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "stripe_x",
+            "value"
+          ],
+          "to": [
+            "stripe_position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "stripe_y",
+            "value"
+          ],
+          "to": [
+            "stripe_position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "stripe_position",
+            "value"
+          ],
+          "to": [
+            "tank_stripe",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "pressure_tank",
+            "exec"
+          ],
+          "to": [
+            "tank_stripe",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "gauge_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "gauge_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "gauge_x",
+            "value"
+          ],
+          "to": [
+            "gauge_position",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "gauge_y",
+            "value"
+          ],
+          "to": [
+            "gauge_position",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "gauge_position",
+            "value"
+          ],
+          "to": [
+            "pressure_gauge",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "tank_stripe",
+            "exec"
+          ],
+          "to": [
+            "pressure_gauge",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "x",
+            "value"
+          ],
+          "to": [
+            "needle_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "y",
+            "value"
+          ],
+          "to": [
+            "needle_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "needle_x",
+            "value"
+          ],
+          "to": [
+            "needle_end",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "needle_y",
+            "value"
+          ],
+          "to": [
+            "needle_end",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "gauge_position",
+            "value"
+          ],
+          "to": [
+            "gauge_needle",
+            "start"
+          ]
+        },
+        {
+          "from": [
+            "needle_end",
+            "value"
+          ],
+          "to": [
+            "gauge_needle",
+            "end"
+          ]
+        },
+        {
+          "from": [
+            "pressure_gauge",
+            "exec"
+          ],
+          "to": [
+            "gauge_needle",
+            "exec"
+          ]
+        }
+      ],
+      "variables": {}
+    }
+  }
+}

@@ -818,7 +818,7 @@ class Editor:
         scene=self.game.dungeon
         if scene is None:return
         from editor.visibility import apply_preview
-        apply_preview(self.game,timeline)
+        apply_preview(self.game,timeline,revision=(id(self.project),self.project.edit_version,id(self.world_owner),getattr(self.world_owner,'edit_version',0)))
         for block in scene.puzzles.blocks:block.enabled=timeline in block.timelines
         for box in scene.puzzles.boxes:box.enabled=not box.timebox or box.timeline==timeline
         for piston in scene.puzzles.pistons:
@@ -863,7 +863,6 @@ class Editor:
                     self.game._timecat_debug_enabled=False
                 if not self.playing:self.game.elapsed_time=now/1000
                 try:
-                    self.apply_preview_timeline(timeline)
                     canvas,hint=self.renderer.frame(self.game,size=world.size);image=self.renderer.pixel_surface(canvas)
                 finally:
                     self.game._timecat_debug_enabled=tracing
@@ -884,14 +883,12 @@ class Editor:
                 backgrounds=getattr(self,'_drag_backgrounds',{})
                 previous=backgrounds.get(timeline)
                 if not previous or previous[0]!=drag_key:
-                    self.apply_preview_timeline(timeline)
                     draw_scene(self,world,exclude=moving)
                     previous=(drag_key,self.screen.subsurface(world).copy())
                     backgrounds[timeline]=previous;self._drag_backgrounds=backgrounds
                 self.screen.blit(previous[1],world)
                 draw_scene(self,world,only=moving,background=False)
             elif moving_geometry or not cached or cached[0]!=key:
-                self.apply_preview_timeline(timeline)
                 draw_scene(self,world)
                 cache[timeline]=(key,self.screen.subsurface(world).copy());self._scene_images=cache
             else:self.screen.blit(cached[1],world)

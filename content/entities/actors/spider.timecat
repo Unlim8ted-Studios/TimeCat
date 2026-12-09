@@ -48,7 +48,8 @@
         "parameter": "encounter"
       },
       "center_x": 2075,
-      "center_y": 25
+      "center_y": 25,
+      "body_angle": 0
     },
     "method_interfaces": {
       "leg_points": {
@@ -826,6 +827,301 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "surface_self",
+          "op": "entity.self",
+          "name": "Spider encounter",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_feet",
+          "op": "entity.get",
+          "name": "Contact feet",
+          "inputs": {
+            "property": "surface_feet"
+          },
+          "editor": {
+            "x": 280,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_valid",
+          "op": "logic.valid",
+          "name": "Contact valid",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_rig",
+          "op": "control.if",
+          "name": "Contact rig",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_index",
+          "op": "function.parameter",
+          "name": "Contact index",
+          "inputs": {
+            "name": "index"
+          },
+          "editor": {
+            "x": 0,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_foot",
+          "op": "array.get",
+          "name": "Contact foot",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_x",
+          "op": "entity.get",
+          "name": "Contact x",
+          "inputs": {
+            "property": "center_x"
+          },
+          "editor": {
+            "x": 280,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_y",
+          "op": "entity.get",
+          "name": "Contact y",
+          "inputs": {
+            "property": "center_y"
+          },
+          "editor": {
+            "x": 280,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_left",
+          "op": "logic.less",
+          "name": "Contact left",
+          "inputs": {
+            "b": 4
+          },
+          "editor": {
+            "x": 280,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_side",
+          "op": "logic.select",
+          "name": "Contact side",
+          "inputs": {
+            "true": -1,
+            "false": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_hip_offset",
+          "op": "math.multiply",
+          "name": "Contact hip offset",
+          "inputs": {
+            "b": 9
+          },
+          "editor": {
+            "x": 840,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_hip_x",
+          "op": "math.add",
+          "name": "Contact hip x",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_hip_y",
+          "op": "math.subtract",
+          "name": "Contact hip y",
+          "inputs": {
+            "b": 1
+          },
+          "editor": {
+            "x": 560,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_hip",
+          "op": "value.vector",
+          "name": "Contact hip",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_foot_x",
+          "op": "array.get",
+          "name": "Contact foot x",
+          "inputs": {
+            "index": 0
+          },
+          "editor": {
+            "x": 840,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_foot_y",
+          "op": "array.get",
+          "name": "Contact foot y",
+          "inputs": {
+            "index": 1
+          },
+          "editor": {
+            "x": 840,
+            "y": 450,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_mid_x",
+          "op": "math.lerp",
+          "name": "Contact mid x",
+          "inputs": {
+            "factor": 0.58
+          },
+          "editor": {
+            "x": 1120,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_knee_bend",
+          "op": "math.multiply",
+          "name": "Contact knee bend",
+          "inputs": {
+            "b": 7
+          },
+          "editor": {
+            "x": 840,
+            "y": 600,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_knee_x",
+          "op": "math.add",
+          "name": "Contact knee x",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 150,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_mid_y",
+          "op": "math.lerp",
+          "name": "Contact mid y",
+          "inputs": {
+            "factor": 0.45
+          },
+          "editor": {
+            "x": 1120,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_knee_y",
+          "op": "math.add",
+          "name": "Contact knee y",
+          "inputs": {
+            "b": 5
+          },
+          "editor": {
+            "x": 1400,
+            "y": 300,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_knee",
+          "op": "value.vector",
+          "name": "Contact knee",
+          "inputs": {},
+          "editor": {
+            "x": 1680,
+            "y": 0,
+            "native_layout": true
+          }
+        },
+        {
+          "id": "surface_contact_points",
+          "op": "collection.pack",
+          "name": "Contact points",
+          "inputs": {},
+          "editor": {
+            "x": 1960,
+            "y": 0,
+            "native_layout": true
+          },
+          "arity": 3,
+          "output_type": "array"
+        },
+        {
+          "id": "surface_return_24",
+          "op": "function.return",
+          "name": "Return 24",
+          "inputs": {},
+          "editor": {
+            "x": 2240,
+            "y": 0,
+            "native_layout": true
+          }
         }
       ],
       "links": [
@@ -1541,8 +1837,338 @@
         },
         {
           "from": [
+            "surface_self",
+            "value"
+          ],
+          "to": [
+            "surface_contact_feet",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_feet",
+            "value"
+          ],
+          "to": [
+            "surface_contact_valid",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_valid",
+            "value"
+          ],
+          "to": [
+            "surface_contact_rig",
+            "condition"
+          ]
+        },
+        {
+          "from": [
             "entry",
             "exec"
+          ],
+          "to": [
+            "surface_contact_rig",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_feet",
+            "value"
+          ],
+          "to": [
+            "surface_contact_foot",
+            "array"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_index",
+            "value"
+          ],
+          "to": [
+            "surface_contact_foot",
+            "index"
+          ]
+        },
+        {
+          "from": [
+            "surface_self",
+            "value"
+          ],
+          "to": [
+            "surface_contact_x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "surface_self",
+            "value"
+          ],
+          "to": [
+            "surface_contact_y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_index",
+            "value"
+          ],
+          "to": [
+            "surface_contact_left",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_left",
+            "value"
+          ],
+          "to": [
+            "surface_contact_side",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_side",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip_offset",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_hip_offset",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_hip_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_hip_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_hip",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "surface_contact_foot_x",
+            "array"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "surface_contact_foot_y",
+            "array"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_mid_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_mid_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_side",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee_bend",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_mid_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_knee_bend",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_mid_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_mid_y",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_mid_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_knee_x",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_knee_y",
+            "value"
+          ],
+          "to": [
+            "surface_contact_knee",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_hip",
+            "value"
+          ],
+          "to": [
+            "surface_contact_points",
+            "0"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_knee",
+            "value"
+          ],
+          "to": [
+            "surface_contact_points",
+            "1"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "surface_contact_points",
+            "2"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_points",
+            "value"
+          ],
+          "to": [
+            "surface_return_24",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_rig",
+            "then"
+          ],
+          "to": [
+            "surface_return_24",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_rig",
+            "else"
           ],
           "to": [
             "return_points",
@@ -7808,6 +8434,43 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "body_angle",
+          "op": "entity.get",
+          "name": "Follow the climbing wall orientation",
+          "inputs": {
+            "property": "body_angle"
+          },
+          "editor": {
+            "x": 300,
+            "y": 2400
+          }
+        },
+        {
+          "id": "body_center",
+          "op": "value.vector",
+          "name": "Rotate about the body, not its feet",
+          "inputs": {},
+          "editor": {
+            "x": 600,
+            "y": 2400
+          }
+        },
+        {
+          "id": "body_rotation",
+          "op": "draw.transform",
+          "name": "Body banks into the climbing surface",
+          "inputs": {
+            "scale": [
+              1,
+              1
+            ]
+          },
+          "editor": {
+            "x": 900,
+            "y": 2400
+          }
         }
       ],
       "links": [
@@ -7859,16 +8522,6 @@
           "to": [
             "body_shadow",
             "position"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "exec"
-          ],
-          "to": [
-            "body_shadow",
-            "exec"
           ]
         },
         {
@@ -9240,6 +9893,76 @@
             "cable_right",
             "exec"
           ]
+        },
+        {
+          "from": [
+            "self",
+            "value"
+          ],
+          "to": [
+            "body_angle",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "center_x",
+            "value"
+          ],
+          "to": [
+            "body_center",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "center_y",
+            "value"
+          ],
+          "to": [
+            "body_center",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "body_angle",
+            "value"
+          ],
+          "to": [
+            "body_rotation",
+            "rotation"
+          ]
+        },
+        {
+          "from": [
+            "body_center",
+            "value"
+          ],
+          "to": [
+            "body_rotation",
+            "position"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "body_rotation",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "body_rotation",
+            "body"
+          ],
+          "to": [
+            "body_shadow",
+            "exec"
+          ]
         }
       ],
       "variables": {}
@@ -10361,6 +11084,28 @@
             "native_layout": true,
             "web_layout": true
           }
+        },
+        {
+          "id": "pursuit_mode",
+          "op": "entity.get",
+          "name": "Continuous pursuit draws world-space threats",
+          "inputs": {
+            "property": "cinematic_pursuit"
+          },
+          "editor": {
+            "x": 600,
+            "y": 1800
+          }
+        },
+        {
+          "id": "pursuit_art",
+          "op": "control.if",
+          "name": "Use pursuit choreography instead of arena attack effects",
+          "inputs": {},
+          "editor": {
+            "x": 900,
+            "y": 1800
+          }
         }
       ],
       "links": [
@@ -10462,16 +11207,6 @@
           "to": [
             "attack_kind",
             "value"
-          ]
-        },
-        {
-          "from": [
-            "entry",
-            "exec"
-          ],
-          "to": [
-            "attack_kind",
-            "exec"
           ]
         },
         {
@@ -11511,6 +12246,46 @@
           ],
           "to": [
             "acid_glow",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "encounter",
+            "value"
+          ],
+          "to": [
+            "pursuit_mode",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "pursuit_mode",
+            "value"
+          ],
+          "to": [
+            "pursuit_art",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "entry",
+            "exec"
+          ],
+          "to": [
+            "pursuit_art",
+            "exec"
+          ]
+        },
+        {
+          "from": [
+            "pursuit_art",
+            "else"
+          ],
+          "to": [
+            "attack_kind",
             "exec"
           ]
         }

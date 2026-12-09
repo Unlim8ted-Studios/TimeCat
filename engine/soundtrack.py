@@ -24,19 +24,33 @@ class Soundtrack:
                 self.lab_room=room
             boss=getattr(scene,'boss',None);betrayal=getattr(scene,'betrayal',None)
             if boss is not None and boss.active:
-                cue='boss_intro' if boss.state=='intro' else 'boss'
+                cue='boss_intro' if boss.state=='intro' or (getattr(boss,'cinematic_pursuit',False) and boss.state in ('waiting','breach') and boss.time<3) else 'boss'
+                if getattr(boss,'cinematic_pursuit',False):
+                    if boss.state in ('escape','rat_arrival'):cue='victory'
+                    elif boss.state=='aftermath':cue='lab'
             if betrayal is not None and betrayal.state=='combat':cue='boss'
-            if betrayal is not None and betrayal.state in ('chuckle','laughter','lift_box','smash','retrieve','adjust','swallow','silence','lunge','finished'):
-                cue='rats'
+            if betrayal is not None and getattr(betrayal,'active',False):
+                state=betrayal.state
+                if state in ('enter','climb') or (state=='dialogue' and not betrayal.recording_found):
+                    cue='victory'
+                if state in ('chuckle','laughter','descend','grab_box','lift_box','smash','retrieve','adjust','swallow','silence','lunge'):
+                    cue='betrayal_quiet'
+                if state=='finished':cue='rats'
             if getattr(getattr(scene,'chase',None),'active',False):cue='rats'
         if cue==self.cue:return
         self.cue=cue
+        if cue=='betrayal_quiet':
+            self.audio.stop_music()
+            callback=getattr(game,'on_sound',None)
+            if callback:callback('music:stop')
+            self.track=None
+            return
         tracks={'happy':'BeachDance-happy.wav','rain':'BeachDance-mysterious.wav',
                 'fall':'lab-ambience-mysterious.wav','lab':'lab-ambience-mysterious.wav',
-                'boss_intro':'LabBossIntro.wav','boss':'LabBossLoop.wav','rats':'rats.wav'}
+                'boss_intro':'LabBossIntro.wav','boss':'LabBossLoop.wav','victory':'LabBossOutro.wav','rats':'rats.wav'}
         # Keep the laboratory bed running across the fall/arrival boundary.
         if cue!='lab' or not self.entered_lab or getattr(self,'track',None)!=tracks[cue]:
-            self.audio.music(tracks[cue],.65 if cue in ('boss','rats') else .45)
+            self.audio.music(tracks[cue],.65 if cue in ('boss','rats') else .45,**({'loops':0} if cue=='victory' else {}))
         self.track=tracks[cue]
         if cue=='fall':
             self.audio.play('storm-thunder.mp3',volume=1)

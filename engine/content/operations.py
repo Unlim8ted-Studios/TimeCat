@@ -13,6 +13,7 @@ def spec(category,inputs,outputs=None,defaults=None):
 
 REGISTRY={}
 REGISTRY['physics.integrate']=spec('Physics',{'exec':'execution','entity':'entity','dt':'number','acceleration':'vector','angular_velocity':'number'},{'exec':'execution'},{'acceleration':[0,0],'angular_velocity':0})
+REGISTRY['animation.surface_feet']=spec('Animation',{'exec':'execution','entity':'entity','offsets':'array','dt':'number','radius':'number','stride':'number','lift':'number'},{'exec':'execution','value':'array'},{'radius':18,'stride':10,'lift':3})
 REGISTRY['animation.spring']=spec('Animation',{'exec':'execution','entity':'entity','value_property':'string','speed_property':'string','target':'number','stiffness':'number','damping':'number','dt':'number'},{'exec':'execution'},{'value_property':'value','speed_property':'speed','stiffness':35,'damping':7})
 REGISTRY['physics.force_field']=spec('Physics',{'exec':'execution','entity':'entity','force_x':'number','force_y':'number','dt':'number','affect_player':'boolean','affect_boxes':'boolean','affect_particles':'boolean'},{'exec':'execution','value':'number'},{'force_x':0,'force_y':40,'affect_player':True,'affect_boxes':True,'affect_particles':True})
 REGISTRY['physics.wind']=spec('Physics',{'exec':'execution','entity':'entity','direction':'number','power':'number','distance':'number','width':'number','dt':'number'},{'exec':'execution','value':'number'},{'direction':90,'power':120,'distance':40,'width':10})
@@ -35,7 +36,7 @@ REGISTRY['function.delegate']=spec('Functions',{'name':'string','arguments':'dic
 REGISTRY['function.reference']=spec('Functions',{'module':'string','name':'string'},{'value':'any'})
 REGISTRY['function.method']=spec('Functions',{'receiver':'any','name':'string'},{'value':'any'})
 REGISTRY['function.evaluate']=spec('Functions',{'receiver':'any','name':'string','arguments':'dictionary'})
-REGISTRY['physics.surface']=spec('Physics',{'x':'number'},{'value':'any'})
+REGISTRY['physics.surface']=spec('Physics',{'x':'number','width':'number','maximum_y':'any'},{'value':'any'},{'width':0,'maximum_y':None})
 REGISTRY['physics.solve_limb']=spec('Physics',{'origin':'vector','target':'vector','upper_length':'number','lower_length':'number','bend':'number'},{'knee':'vector','paw':'vector'},{'upper_length':2.4,'lower_length':2.4,'bend':1})
 REGISTRY['validation.require']=spec('Logic',{'exec':'execution','condition':'boolean','message':'string'},{'exec':'execution'})
 REGISTRY['draw.material']=spec('Drawing',{'exec':'execution','position':'vector','size':'vector','material':'string','pristine':'boolean','foreground':'boolean'},{'exec':'execution'},{'material':'slab','foreground':True})
@@ -143,6 +144,9 @@ PURE={name for name,definition in REGISTRY.items() if 'exec' not in definition['
 def execute(ctx,key,op,args):
     get=lambda name,default=None:args.get(name,default)
     if op not in PURE and op not in ('local.set','local.append','local.assign','random.sample','animation.pose','draw.procedural_forest','draw.painterly_house','draw.actor','draw.world','draw.vine_surface','draw.dynamic_fluid','draw.water_region','draw.water','draw.vector_asset','draw.material','draw.pixel','draw.screen_pixel','draw.ballistic_tiles','draw.terrain','draw.monitor','draw.archive_lighting','draw.text','draw.tint','draw.distort_rows','draw.sphere','draw.polyline'):ctx.writable()
+    if op=='animation.surface_feet':
+        from engine.surface_rig import advance_feet
+        return advance_feet(ctx.game,get('entity'),get('offsets',[]),get('dt',0),get('radius',18),get('stride',10),get('lift',3))
     if op=='physics.integrate':
         entity=get('entity');dt=max(0,get('dt',0));ax,ay=get('acceleration',[0,0])
         vx,vy=entity.velocity_x,entity.velocity_y;squared=dt*dt
@@ -312,7 +316,11 @@ def execute(ctx,key,op,args):
         if ctx.canvas is not None:lettering(ctx.canvas,get('text',''),*get('position',[0,0]),tuple(get('color',[255,255,255])),get('scale',.6))
         return
     if op=='context.game':return ctx.game
-    if op=='physics.surface':return ctx.game.surface(get('x',0))
+    if op=='physics.surface':
+        if get('width',0)>0:
+            from engine.collisions import support_height
+            return support_height(ctx.game,get('x',0),get('width'),get('maximum_y'))
+        return ctx.game.surface(get('x',0))
     if op=='animation.rig_point':return get('entity').transform_point(*get('point'))
     if op=='animation.rig_points':return [get('entity').transform_point(*point) for point in get('points',[])]
     if op=='animation.pose':

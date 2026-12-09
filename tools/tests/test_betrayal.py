@@ -47,27 +47,25 @@ class BetrayalTests(unittest.TestCase):
         self.assertEqual(self.sequence.state, "investigate")
         self.assertFalse(self.game.controls_locked)
 
-    def test_empty_sections_are_contiguous_editable_shells(self):
+    def test_authored_sections_roundtrip_with_story_references_intact(self):
         document = read_document()
-        previous = next(data for data in document["levels"] if data["id"] == "boss")
-        for index in range(1, 6):
-            room = next(data for data in document["levels"] if data["id"] == "deep_lab_" + str(index))
-            self.assertEqual(room["left"], previous["right"])
-            self.assertEqual(room["floor"], previous["floor"])
-            self.assertEqual([obj["type"] for obj in room["objects"]], ["block", "block"])
-            previous = room
-        self.assertEqual(previous["right"], self.sequence.data["left"])
+        rooms=[data for data in document['levels'] if data['id'].startswith('deep_lab_')]
+        self.assertTrue(rooms)
+        for room in rooms:self.assertTrue(room['objects'])
+        final=next(data for data in document['levels'] if data['id']=='final_boss')
+        identifiers={obj['id'] for obj in final['objects']}
+        self.assertTrue(set(final['refs'].values()).issubset(identifiers))
         parsed = builder_document(generate_builders(document))
         validate_document(parsed)
-        self.assertEqual(len(parsed["levels"]), len(document["levels"]))
+        self.assertEqual(len(parsed['levels']),len(document['levels']))
 
     def test_first_escape_opens_route_instead_of_ending_game(self):
         self.scene.preview_level(self.game, "boss")
-        self.scene.boss.change_state("aftermath")
+        self.scene.boss.finish_aftermath()
         self.scene.boss.update(.05)
         barrier = self.scene.puzzles.level_objects["boss_far_wall"]
         self.assertFalse(barrier.enabled)
-        self.assertEqual(barrier.timelines, ())
+        self.assertEqual(tuple(barrier.timelines), ("lab",))
         self.assertFalse(self.scene.completed)
         self.player.x = self.scene.active_data["right"] + 1
         self.scene.locate(self.game)
@@ -136,10 +134,13 @@ class BetrayalTests(unittest.TestCase):
     def test_room_and_story_marks_can_be_moved_in_editor(self):
         document = copy.deepcopy(read_document())
         data = next(room for room in document["levels"] if room["id"] == "final_boss")
+        expected_floor=data['floor']+80
+        expected_remains=next(obj['x'] for obj in data['objects'] if obj['id']==data['refs']['remains'])+1000
         data["left"] += 1000
         data["right"] += 1000
         data["floor"] += 80
         data["checkpoint"] = [data["checkpoint"][0] + 1000, data["checkpoint"][1] + 80]
+        data["bounds_polygon"]=[[x+1000,y+80] for x,y in data.get("bounds_polygon",[])]
         for obj in data["objects"]:
             obj["x"] += 1000
             obj["y"] += 80
@@ -148,8 +149,8 @@ class BetrayalTests(unittest.TestCase):
         enter(self.game, document=document)
         self.game.dungeon.preview_level(self.game, "final_boss")
         sequence = self.game.dungeon.betrayal
-        self.assertEqual(sequence.floor, 12)
-        self.assertEqual(sequence.anchors["remains"].x, 4301)
+        self.assertEqual(sequence.floor, expected_floor)
+        self.assertEqual(sequence.anchors["remains"].x, expected_remains)
         self.game.dungeon.puzzles.external_signals["final_spider_defeated"] = True
         self.game.update(.05)
         self.assertEqual(sequence.state, "enter")

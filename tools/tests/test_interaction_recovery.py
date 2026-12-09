@@ -224,17 +224,16 @@ class InteractionRecoveryTests(unittest.TestCase):
         for _ in range(18):watch.update(self.game,.25)
         self.assertIsNone(self.game.recovery)
 
-    def test_acid_is_visible_above_floor_and_health_is_text(self):
+    def test_acid_is_visible_and_pursuit_has_no_combat_health_hud(self):
         self.scene.preview_level(self.game,'boss')
-        self.player.x=2000
-        boss=self.scene.boss
-        boss.phase=3;boss.state='combat';boss.acid=.7
-        canvas=Canvas(100,42,1950,-74,(9,12,17))
-        boss.draw_overlay(canvas)
-        _,row=canvas.screen_position(1960,boss.floor+1)
+        boss=self.scene.boss;left=self.scene.active_data['left']
+        boss.state='tunnel';boss.acid_front=left+145
+        canvas=Canvas(100,42,left+120,boss.floor-45,(9,12,17))
+        boss.draw_background(canvas)
+        _,row=canvas.screen_position(left+135,boss.floor-41)
         self.assertTrue(any(color[1]>color[0]*1.2 for color in canvas.pixels[int(row)]))
-        self.assertIn('CAT 5/5',self.scene.hint())
-        self.assertIn('CORE 5/5',self.scene.hint())
+        self.assertNotIn('CAT 5/5',self.scene.hint())
+        self.assertNotIn('CORE 5/5',self.scene.hint())
 
     def test_terminal_frame_uses_synchronized_rows_without_newline_scroll(self):
         frame=self.game.draw()

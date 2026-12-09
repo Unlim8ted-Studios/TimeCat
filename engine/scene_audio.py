@@ -215,7 +215,7 @@ class SceneAudio:
         self.channels = []
         self.channel = None
 
-    def music(self, filename, volume=.5):
+    def music(self, filename, volume=.5, loops=-1):
         if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
         callback = getattr(self.game, "on_sound", None)
         if callback:
@@ -238,7 +238,7 @@ class SceneAudio:
                     pygame.mixer.music.load(self._music_bytes,"ogg")
                 else:pygame.mixer.music.load(str(path))
                 pygame.mixer.music.set_volume(volume*getattr(self.game,'preferences',{}).get('music_volume',1.))
-                pygame.mixer.music.play(-1, fade_ms=900)
+                pygame.mixer.music.play(loops, fade_ms=900)
         except pygame.error:
             pass
 

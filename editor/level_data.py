@@ -159,10 +159,15 @@ def validate_document(document):
             "boss",
         }.issubset(level_ids):
             raise ValueError("Keep the story level IDs; their geometry is freely editable.")
+        # References are authoring bindings, not a reason to reject a draft.
+        # Deleting a target clears its stale binding; required intro anchors are
+        # checked separately below because the introductory machinery needs them.
         for level in document["levels"]:
-            for name, reference in level.get("refs", {}).items():
-                if reference not in ids:
-                    raise ValueError("Missing story reference: " + name)
+            refs=level.get('refs',{})
+            for name,reference in list(refs.items()):
+                if reference is not None and not isinstance(reference,str):
+                    raise ValueError('Reference '+str(name)+' must be an object ID')
+                if not reference or reference not in ids:refs.pop(name,None)
         intro = next(
             level for level in document["levels"] if level["id"] == "dungeon_intro"
         )

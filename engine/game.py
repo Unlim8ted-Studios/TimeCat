@@ -21,6 +21,8 @@ class Game(UI):
         from engine.softlock import SoftlockWatch
 
         self.recovery = None
+        self.cinematic_slow_remaining=0
+        self.cinematic_slow_scale=.45
         if hasattr(self,"soundtrack"):self.soundtrack.audio.stop();del self.soundtrack
         self.node_globals = {}
         self.node_input_locked=False
@@ -214,6 +216,11 @@ class Game(UI):
         if boss is not None and boss.active and boss.hit_pause > 0:
             boss.hit_pause = max(0, boss.hit_pause - delta_time)
             return
+        slow_remaining=max(0,getattr(self,'cinematic_slow_remaining',0))
+        if slow_remaining>0:
+            slowed=min(delta_time,slow_remaining)
+            self.cinematic_slow_remaining=slow_remaining-slowed
+            delta_time-=slowed*(1-max(.3,min(1,getattr(self,'cinematic_slow_scale',.45))))
         self.elapsed_time += delta_time
         self.flash_time = max(0, self.flash_time - delta_time)
         previous_scene = self.dungeon

@@ -15,7 +15,11 @@ def apply(level,changes):
     for key,value in changes.items():
         if key=='auto_bounds':result['auto_bounds']=bool(value);continue
         if key in ('name','checkpoint_name'):result['name']=str(value);continue
-        if key.startswith('ref:'):result.setdefault('refs',{})[key[4:]]=str(value);continue
+        if key.startswith('ref:'):
+            name=key[4:];reference='' if value is None else str(value).strip()
+            if reference:result.setdefault('refs',{})[name]=reference
+            else:result.setdefault('refs',{}).pop(name,None)
+            continue
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):raise ValueError(key+' must be a finite number')
         if key.startswith('visual:'):
 
