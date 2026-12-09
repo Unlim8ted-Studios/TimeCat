@@ -56,3 +56,20 @@ class PolygonSolidTests(unittest.TestCase):
         from editor.polygon_tools import snap_point
         self.assertEqual(snap_point({},1.26,-2.22),[1.5,-2.])
         self.assertEqual(snap_point({'snap_points':False},1.26,-2.22),[1.26,-2.22])
+
+    def test_descending_jump_recovers_shallow_slope_overlap(self):
+        game,world,block=self.triangle()
+        body=game.player;body.width=1;body.height=2
+        body.x=4;body.y=4.5;body.velocity_y=-2
+        result=move_on_terrain(game,body,.2,-.2)
+        self.assertTrue(result.grounded)
+        self.assertAlmostEqual(body.y,support_height(game,body.x,body.width))
+        self.assertEqual(body.velocity_y,0)
+
+    def test_slope_does_not_pull_up_a_body_far_below_surface(self):
+        game,world,block=self.triangle()
+        body=game.player;body.width=1;body.height=2
+        body.x=4;body.y=2;body.velocity_y=-2
+        result=move_on_terrain(game,body,0,-.2)
+        self.assertFalse(result.grounded)
+        self.assertLess(body.y,2)

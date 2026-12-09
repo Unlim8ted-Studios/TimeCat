@@ -128,3 +128,15 @@ def _custom_sockets(paths):
         if base in ("PressurePlate","Door","Piston"):
             result.setdefault(data["id"],{}).update({key:"boolean" for key in {"PressurePlate":["pressed"],"Door":["open"],"Piston":["signal","powered"]}[base]})
     return result
+
+
+def resolve_level_id(identifier,root=None):
+    if root is None:
+        from engine.content.files import ROOT
+        root=ROOT
+    project=Path(root)/'content/project.timecat'
+    aliases=read(project).get('level_aliases',{}) if project.exists() else {}
+    seen=set()
+    while identifier in aliases and identifier not in seen:
+        seen.add(identifier);identifier=aliases[identifier]
+    return identifier

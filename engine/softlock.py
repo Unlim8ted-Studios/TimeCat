@@ -19,6 +19,7 @@ class SoftlockWatch:
         self.last_position = None
         self.context = None
         self.reason = ""
+        self.resource_shortage=False
 
     def enclosed_pocket(self, game):
         """Prove enclosure in both dates, allowing reachable switches to open doors.
@@ -28,6 +29,7 @@ class SoftlockWatch:
         replace the old fixed-radius grid, so a large sealed room is still found.
         """
 
+        self.resource_shortage=False
         from bisect import bisect_left, bisect_right
         from collections import deque
         from engine.entities import Box,Door,Piston,SwingingPlatform
@@ -44,9 +46,13 @@ class SoftlockWatch:
         xs={left,right,player.x};ys={bottom,top,player.y}
         barriers={phase:[] for phase in phases}
         plates=list(scene.puzzles.plates.values())
+        from engine.puzzle_feasibility import CircuitModel
+        model=CircuitModel(scene)
         for phase in phases:
             for solid in game.solids:
                 if solid.dead or isinstance(solid,(Box,Piston,SwingingPlatform)):continue
+                from engine.level_regions import resident
+                if not resident(game,solid):continue
                 if phase not in getattr(solid,"timelines",(scene.timeline,)):continue
                 if solid.x+solid.width<left or solid.x-player.width>right or solid.y+solid.height<bottom or solid.y-player.height>top:continue
                 if isinstance(solid,Door):
@@ -54,9 +60,12 @@ class SoftlockWatch:
                     # Script and graph gates may open through actions outside
                     # the pressure-plate model; they cannot prove enclosure.
                     graph_open=getattr(solid,'_graph_open',None)
-                    if graph_open is True:continue
-                    if graph_open is False and not (*solid.inputs,*solid.latch_inputs):continue
-                    if phase==scene.timeline and (solid.powered or not solid.enabled):continue
+                    needs_resources=model.persistent_requirements(solid)
+                    known_graph=(getattr(solid,'editor_id',None),'open') in model.links and model.condition(solid) is not None
+                    if graph_open is True and not needs_resources:continue
+                    if graph_open is False and not (*solid.inputs,*solid.latch_inputs) and not known_graph:continue
+                    if phase==scene.timeline and (solid.powered or not solid.enabled) and not needs_resources:continue
+                    if phase==scene.timeline and not solid.enabled and not solid.powered:continue
                 elif phase==scene.timeline and not solid.enabled:continue
                 barriers[phase].append(solid)
                 xs.update((max(left,solid.x-player.width+.02),min(right,solid.x+solid.width-.02)))
@@ -65,6 +74,11 @@ class SoftlockWatch:
             if left<=plate.x<=right and bottom<=plate.y<=top:
                 xs.update((max(left,plate.x+.5-player.width),min(right,plate.x+plate.width-.5)))
                 ys.add(plate.y)
+        for box in scene.puzzles.boxes:
+            if box.dead:continue
+            positions=[(box.x,box.y)]+list(getattr(box,'positions',{}).values())
+            for bx,by in positions:
+                if left<=bx<=right and bottom<=by<=top:xs.add(bx);ys.add(by)
         def axis(values):
             values=sorted(values)
             return sorted(set(values)|{(a+b)/2 for a,b in zip(values,values[1:])})
@@ -81,7 +95,11 @@ class SoftlockWatch:
                     if solid in opened[phase]:continue
                     x0=bisect_right(xs,solid.x-player.width+.02);x1=bisect_left(xs,solid.x+solid.width-.02)
                     y0=bisect_right(ys,solid.y-player.height+.02);y1=bisect_left(ys,solid.y+solid.height-.02)
-                    for y in range(y0,y1):cells.update(range(y*width+x0,y*width+x1))
+                    for y in range(y0,y1):
+                        if getattr(solid,'polygon_points',None):
+                            for x in range(x0,x1):
+                                if solid.body_overlap(xs[x],ys[y],player.width,player.height,0)>.01:cells.add(y*width+x)
+                        else:cells.update(range(y*width+x0,y*width+x1))
                 occupied[phase]=cells
             queue=deque([start]);seen={start}
             while queue:
@@ -93,35 +111,34 @@ class SoftlockWatch:
                 for point in candidates:
                     if point not in seen and point[1]*width+point[0] not in occupied[point[2]]:
                         seen.add(point);queue.append(point)
-            signals={phase:set() for phase in phases}
-            # A box may already hold a remote switch in the other date. Do not
-            # require the cat to reach that switch before recognising the exit.
-            for phase in phases:
-                signals[phase].update(name for name,value in scene.puzzles.external_signals.items() if value)
-                for plate in plates:
-                    if phase not in getattr(plate,"timelines",BOTH):continue
-                    for box in scene.puzzles.boxes:
-                        if box.dead or box.carried or (box.timebox and box.timeline!=phase):continue
-                        if phase==scene.timeline:
-                            if not box.enabled:continue
-                            x,y=box.x,box.y
-                        elif box.timebox:x,y=box.x,box.y
-                        else:x,y=box.positions.get(phase,box.initial_state[:2])
-                        if x+box.width>plate.x+.5 and x<plate.x+plate.width-.5 and abs(y-plate.y)<=.9:
-                            signals[phase].add(plate.name);break
+            reachable={phase:set() for phase in phases}
             for plate in plates:
                 for phase in phases:
                     if phase not in getattr(plate,"timelines",BOTH):continue
                     x0=bisect_right(xs,plate.x+.5-player.width);x1=bisect_left(xs,plate.x+plate.width-.5)
                     y0=bisect_left(ys,plate.y-1);y1=bisect_right(ys,plate.y+1)
                     if any((x,y,phase) in seen for y in range(y0,y1) for x in range(x0,x1)):
-                        signals[phase].add(plate.name)
+                        reachable[phase].add(plate.name)
+            resources={phase:[] for phase in phases}
+            for phase in phases:
+                for box in scene.puzzles.boxes:
+                    if box.dead:continue
+                    if box.timebox and box.timeline!=phase:
+                        if not travel:continue
+                        bx,by=box.x,box.y
+                    elif phase==scene.timeline or box.timebox:bx,by=box.x,box.y
+                    else:bx,by=box.positions.get(phase,box.initial_state[:2])
+                    x0=bisect_left(xs,bx-player.width-2);x1=bisect_right(xs,bx+box.width+2)
+                    y0=bisect_left(ys,by-3);y1=bisect_right(ys,by+box.height+3)
+                    movable=not getattr(box,'trapped',False) and any((ix,iy,era) in seen for era in (phases if box.timebox and travel else (phase,)) for iy in range(y0,y1) for ix in range(x0,x1))
+                    if movable or (not box.timebox or box.timeline==phase):resources[phase].append((box,bx,by,movable))
             expanded=False
             for phase in phases:
                 for solid in barriers[phase]:
                     if not isinstance(solid,Door) or solid in opened[phase]:continue
-                    if signals[phase].intersection((*solid.inputs,*solid.latch_inputs)):
+                    if model.can_open(game,solid,phase,reachable[phase],resources[phase],deadline):
                         opened[phase].add(solid);expanded=True
+                    elif model.persistent_requirements(solid):self.resource_shortage=True
             if not expanded:return True
 
     def update(self, game, delta_time):
@@ -197,7 +214,7 @@ class SoftlockWatch:
         if not trapped and all(math.isfinite(value) for value in position):
             trapped = self.enclosed_pocket(game)
             if trapped:
-                self.reason = "Trapped between closed barriers"
+                self.reason = "Not enough reachable boxes to hold the exit switches" if self.resource_shortage else "Trapped between closed barriers"
         self.blocked_time = self.blocked_time + elapsed if trapped else 0
         if self.blocked_time > 3:
             self.blocked_time = 0

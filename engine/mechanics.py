@@ -903,6 +903,8 @@ class LevelSession:
         self.locate(game)
 
     def preview_level(self, game, name):
+        from engine.content.levels import resolve_level_id
+        name=resolve_level_id(name)
         self.button_eaten = self.button.eaten = self.time_unlocked = (
             self.power_hint_shown
         ) = self.gap_seen = self.rat_spoken = True

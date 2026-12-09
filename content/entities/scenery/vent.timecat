@@ -574,12 +574,14 @@
             "y",
             "opened",
             "cover_time",
-            "direction"
+            "direction",
+            "scenery"
           ],
           "defaults": {
             "opened": false,
             "cover_time": null,
-            "direction": 1
+            "direction": 1,
+            "scenery": true
           },
           "event": "draw",
           "graph": {
@@ -1049,6 +1051,28 @@
                   "x": "number",
                   "y": "number"
                 }
+              },
+              {
+                "id": "scenery",
+                "op": "function.parameter",
+                "name": "Draw stationary vent",
+                "inputs": {
+                  "name": "scenery"
+                },
+                "editor": {
+                  "x": 0,
+                  "y": 2200
+                }
+              },
+              {
+                "id": "draw_scenery",
+                "op": "control.if",
+                "name": "Stationary artwork belongs to the entity layer",
+                "inputs": {},
+                "editor": {
+                  "x": 300,
+                  "y": 2200
+                }
               }
             ],
             "links": [
@@ -1100,16 +1124,6 @@
                 "to": [
                   "frame",
                   "position"
-                ]
-              },
-              {
-                "from": [
-                  "entry",
-                  "exec"
-                ],
-                "to": [
-                  "frame",
-                  "exec"
                 ]
               },
               {
@@ -1479,6 +1493,46 @@
                 ],
                 "to": [
                   "detached_cover",
+                  "exec"
+                ]
+              },
+              {
+                "from": [
+                  "entry",
+                  "exec"
+                ],
+                "to": [
+                  "draw_scenery",
+                  "exec"
+                ]
+              },
+              {
+                "from": [
+                  "scenery",
+                  "value"
+                ],
+                "to": [
+                  "draw_scenery",
+                  "condition"
+                ]
+              },
+              {
+                "from": [
+                  "draw_scenery",
+                  "then"
+                ],
+                "to": [
+                  "frame",
+                  "exec"
+                ]
+              },
+              {
+                "from": [
+                  "draw_scenery",
+                  "else"
+                ],
+                "to": [
+                  "flying_cover",
                   "exec"
                 ]
               }

@@ -5,6 +5,9 @@ import os
 
 
 def apply_editor_checkpoint(game,identifier=None,timeline=None,spawn=None):
+    if identifier is not None:
+        from engine.content.levels import resolve_level_id
+        identifier=resolve_level_id(identifier)
     explicit=identifier is not None
     source = None if explicit else os.environ.get("ASCIICAT_ART_SOURCE")
     if source:

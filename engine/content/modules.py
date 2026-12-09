@@ -80,6 +80,15 @@ class NodeModuleFinder(importlib.abc.MetaPathFinder):
             source = ROOT / 'content/levels' / (fullname.rsplit(".", 1)[1] + ".timecat")
         else:
             return None
+        if not source.is_file() and fullname.startswith('levels.level'):
+            project=ROOT/'content/project.timecat'
+            aliases=read(project).get('level_module_aliases',{}) if project.exists() else {}
+            target=fullname;seen=set()
+            while target in aliases and target not in seen:
+                seen.add(target);target=aliases[target]
+            leaf=target.rsplit('.',1)[-1]
+            if target.startswith('levels.level') and leaf[5:].isdigit():
+                source=ROOT/'content/levels'/(leaf+'.timecat')
         if source.is_file():
             return importlib.util.spec_from_loader(fullname, NodeModuleLoader(fullname, source), origin=str(source))
         from engine.content.native import official_spec

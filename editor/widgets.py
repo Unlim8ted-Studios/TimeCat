@@ -497,7 +497,7 @@ class Widgets:
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
             'Timeline':self.timeline,'Arrange nodes':editor.arrange_nodes,
             'Append statement':editor.append_statement,'Audio on/off':self.toggle_audio,
-            'Make instance unique':self.make_unique,'Campaign order':self.campaign_order,'Auto level outline':self.auto_level_outline,'Edit level boundary':self.level_boundary,'Click levels in order':self.click_level_order}
+            'Make instance unique':self.make_unique,'Campaign order':self.campaign_order,'Auto level outline':self.auto_level_outline,'Edit level boundary':self.level_boundary,'Click levels in order':self.click_level_order,'Merge selected levels':self.merge_levels,'Undo level merge':self.undo_level_merge}
         tools=[('World map',self.show_map,86),('Edit section',self.show_section,89),
                ('+ Level',editor.new_level,88),('Fit',self.fit,39),
                ('Select',lambda:self.tool('select'),55),('+ Add objects',lambda:self.palette('objects'),103),
@@ -555,6 +555,14 @@ class Widgets:
             camera=self.editor.game.camera;area=self.editor.regions()[0]
             width=level['right']-level['left'];camera.zoom=(width+20)/max(30,area.w//6)
             camera.x=level['left']-10;camera.y=level['floor']-camera.visible_height*.25
+
+    def merge_levels(self):
+        from editor.merge_levels import MergeLevels
+        self.merge_dialog=MergeLevels(self)
+
+    def undo_level_merge(self):
+        from editor.merge_levels import undo_merge
+        undo_merge(self.editor)
 
     def auto_level_outline(self):
         from editor.level_boundary import regenerate

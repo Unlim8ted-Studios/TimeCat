@@ -34,6 +34,8 @@ def current_level(game):
     return scene.handlers.get(scene.active_data["id"], level1) if scene else level1
 
 def start_scene(game, name):
+    from engine.content.levels import resolve_level_id
+    name=resolve_level_id(name)
     if getattr(game.dungeon,'custom_campaign',False):
         data=next((level for level in game.dungeon.layout if level['id']==name),None)
         if data:game.dungeon.puzzles.respawn(game,tuple(data['checkpoint']));game.dungeon.locate(game)

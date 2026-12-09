@@ -180,10 +180,13 @@ def move_on_terrain(game, entity, delta_x, delta_y, follow_ground=False):
             entity.y = floor
             previous_y = floor
         entity.y += step_y
+        # Horizontal movement permits shallow foot clearance on slopes.
+        # Landing must resolve that same clearance, or the feet can remain
+        # just below the rising surface and miss every subsequent sweep.
         if (
             step_y <= 0
             and floor is not None
-            and previous_y >= floor - 0.02
+            and previous_y >= floor - 0.65
             and entity.y <= floor
         ):
             entity.y = floor

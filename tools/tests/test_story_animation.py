@@ -62,11 +62,18 @@ class StoryAnimationTests(unittest.TestCase):
     def test_vent_exists_on_both_visits_and_both_dates(self):
         game = Game(Keyboard(), 100, 44)
         game.start_scene("restoration")
-        for phase in ("lab", "moss"):
-            game.dungeon.timeline = phase
-            with patch("vents.draw_vent") as draw:
-                game.dungeon.chase.draw_stage(game.camera.create_canvas((0, 0, 0)))
-                self.assertGreaterEqual(draw.call_count, 2)
+        vents = [e for e in game.entities if type(e).__name__ == 'Vent']
+        self.assertGreaterEqual(len(vents), 3)
+        for vent in vents:
+            self.assertEqual(set(vent.editor_timelines), {'lab', 'moss'})
+        # Stationary vents use the normal entity pass, never the overlay.
+        import vents as artwork
+        from engine.render import Canvas
+        canvas=Canvas(30,20,0,0,(0,0,0))
+        artwork.draw_vent(canvas,10,8,scenery=False)
+        self.assertFalse(any(any(pixel) for row in canvas.pixels for pixel in row))
+        artwork.draw_vent(canvas,10,8,scenery=False,cover_time=.1)
+        self.assertTrue(any(any(pixel) for row in canvas.pixels for pixel in row))
 
     def test_freeze_has_a_still_beat_then_distortion(self):
         game = Game(Keyboard(), 100, 44)
