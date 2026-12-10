@@ -98,6 +98,10 @@ def translate(record,dx,dy):
         if key in record:record[key]+=value
     for key in ("route","points","polygon_points","dirt_polygon"):
         if key in record:record[key]=[[x+dx,y+dy] for x,y in record[key]]
+    if record.get('entity_class')=='Elevator':
+        settings=record.get('settings',{})
+        for key,delta in [('end_x',dx),('end_y',dy)]:
+            if settings.get(key) is not None:settings[key]+=delta
     if record.get('entity_class')=='CameraTrigger':
         settings=record.get('settings',{})
         for key,delta in [('target_x',dx),('target_y',dy)]:
@@ -166,6 +170,12 @@ class SpatialTools:
         pane,timeline=editor.pane_at(event.pos)
         record=editor.selected_object()
         if record and not visible(record,timeline,level):record=None
+        if record and record.get('entity_class')=='Elevator':
+            from editor.elevator_route import hit
+            endpoint=hit(editor,record,event.pos)
+            if endpoint is not None:
+                editor.project.checkpoint_level();self.drag=('elevator_endpoint',record,endpoint)
+                return True
         if record and record.get('entity_class')=='CameraTrigger' and not pg.key.get_mods()&pg.KMOD_ALT:
             from editor.camera_boxes import target_bounds,handles
             rect=target_bounds(record)
@@ -502,6 +512,10 @@ class SpatialTools:
                 if math.dist(screen_start,event.pos)<4:return True
                 self.drag=('marquee',start,start,originals if shift else set(),timeline)
                 editor.selected=None;mode='marquee'
+            if mode=='elevator_endpoint':
+                from editor.elevator_route import move
+                move(self.drag[1],self.drag[2],tuple(map(self.snap,editor.pick_world(event.pos))))
+                return True
             if mode=='camera_target':
                 from editor.camera_boxes import edit
                 record,rect,start,side=self.drag[1:]
@@ -573,7 +587,7 @@ class SpatialTools:
             if self.drag[0]=='pending_selection':
                 hit,start,screen_start,originals,timeline,shift=self.drag[1:]
                 self.drag=None;self.select(hit,shift);return True
-            changed=self.drag[0] in ("section","sections","vertex","objects","resize","wire_point","bounds","camera_target","level_boundary")
+            changed=self.drag[0] in ("section","sections","vertex","objects","resize","wire_point","bounds","camera_target","level_boundary","elevator_endpoint")
             if self.drag[0]=='sections':
                 from editor.map_selection import finish
                 finish(self)
@@ -660,6 +674,9 @@ class SpatialTools:
                 if record.get('entity_class')=='Fan':
                     from editor.fan_preview import draw as draw_fan_preview
                     draw_fan_preview(editor,record)
+                if record.get('entity_class')=='Elevator':
+                    from editor.elevator_route import draw as draw_elevator_route
+                    draw_elevator_route(editor,record,selected=True)
                 if record.get('entity_class')=='CameraTrigger':
                     from editor.camera_boxes import draw as draw_camera_boxes
                     draw_camera_boxes(editor,record)

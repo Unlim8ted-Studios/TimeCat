@@ -46,9 +46,12 @@ def draw_scene(editor, area, *, only=None, exclude=(), background=True):
         if not visible(record,editor.preview_timeline,level):continue
         x,y,w,h=bounds(record);kind=record['type']
         if kind!='wire' and (x+w<x0-20 or x>x1+20):continue
+        if record.get('entity_class')=='Elevator':
+            from editor.elevator_route import draw as draw_elevator_route
+            draw_elevator_route(editor,record)
         vertices=points(record)
         transform=None
-        if record.get('entity_class') not in ('Effector','CameraTrigger') and not vertices and draw_artwork(editor,area,record):continue
+        if record.get('entity_class') not in ('Effector','CameraTrigger','BossTrigger') and not vertices and draw_artwork(editor,area,record):continue
         x,y,w,h=base_bounds(record)
         if kind not in ('wire','piston') and not vertices:transform=(x,y,w,h,record.get('scale_x',1),record.get('scale_y',1),math.radians(record.get('rotation',0)))
         if vertices and __import__('editor.polygon_tools',fromlist=['closed']).closed(record):

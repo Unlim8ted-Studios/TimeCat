@@ -8,6 +8,9 @@ def visible(entity,canvas):
     margin=getattr(entity,'draw_margin',margins.get(kind,40))
     if any(getattr(entity,key,None) for key in ('artwork','artwork_past','artwork_present')):
         margin=max(margin,40)
+    if hasattr(entity,'visual_bounds'):
+        x,y,w,h=entity.visual_bounds
+        return x+w>=canvas.x-margin and x<=canvas.x+canvas.world_width+margin and y+h>=canvas.y-margin and y<=canvas.y+canvas.world_height+margin
     width=max(entity.width,getattr(entity,'art_width',entity.width))
     height=max(entity.height,getattr(entity,'art_height',entity.height))
     return (entity.x+width>=canvas.x-margin and entity.x<=canvas.x+canvas.world_width+margin

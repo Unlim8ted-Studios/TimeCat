@@ -222,6 +222,7 @@ def compile_engine(source,destination,manifest):
         "--include-package=cryptography",
         "--include-package=editor",
         "--include-package=engine.render",
+        "--include-package=engine.mechanisms",
         "--include-module=compiler.generate",
         "--include-module=compiler.audio",
         "--include-package=resvg_py",

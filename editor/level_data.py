@@ -252,7 +252,7 @@ def validate_document(document):
             raise ValueError("Circuit references an unknown pressure plate.")
         if item["type"] == "wire" and (
             item.get("target") not in by_id
-            or (by_id[item["target"]]["type"] not in ("door", "piston", "particles") and by_id[item['target']].get('entity_class') not in ('Fan','Effector'))
+            or (by_id[item["target"]]["type"] not in ("door", "piston", "particles") and by_id[item['target']].get('entity_class') not in ('Fan','Effector','Elevator'))
         ):
             raise ValueError("Wire target must reference a door, piston, particle system or fan.")
     return document

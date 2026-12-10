@@ -1122,6 +1122,224 @@
             "y": 0,
             "native_layout": true
           }
+        },
+        {
+          "id": "strike_encounter",
+          "op": "entity.get",
+          "name": "Strike encounter",
+          "inputs": {
+            "property": "encounter"
+          },
+          "editor": {
+            "x": 280,
+            "y": 4850
+          }
+        },
+        {
+          "id": "selected_leg",
+          "op": "entity.get",
+          "name": "Selected leg",
+          "inputs": {
+            "property": "striking_leg"
+          },
+          "editor": {
+            "x": 560,
+            "y": 4850
+          }
+        },
+        {
+          "id": "this_strikes",
+          "op": "logic.equal",
+          "name": "This strikes",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 4850
+          }
+        },
+        {
+          "id": "strike_kind",
+          "op": "entity.get",
+          "name": "Strike kind",
+          "inputs": {
+            "property": "attack"
+          },
+          "editor": {
+            "x": 1120,
+            "y": 4850
+          }
+        },
+        {
+          "id": "limb_attack",
+          "op": "logic.contains",
+          "name": "Limb attack",
+          "inputs": {
+            "a": [
+              "stab",
+              "slam"
+            ]
+          },
+          "editor": {
+            "x": 0,
+            "y": 5000
+          }
+        },
+        {
+          "id": "active_strike",
+          "op": "logic.and",
+          "name": "Active strike",
+          "inputs": {},
+          "editor": {
+            "x": 280,
+            "y": 5000
+          }
+        },
+        {
+          "id": "strike_age",
+          "op": "entity.get",
+          "name": "Strike age",
+          "inputs": {
+            "property": "attack_time"
+          },
+          "editor": {
+            "x": 560,
+            "y": 5000
+          }
+        },
+        {
+          "id": "strike_warning",
+          "op": "entity.get",
+          "name": "Strike warning",
+          "inputs": {
+            "property": "telegraph"
+          },
+          "editor": {
+            "x": 840,
+            "y": 5000
+          }
+        },
+        {
+          "id": "after_warning",
+          "op": "math.subtract",
+          "name": "After warning",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 5000
+          }
+        },
+        {
+          "id": "extension",
+          "op": "math.divide",
+          "name": "Extension",
+          "inputs": {
+            "b": 0.12
+          },
+          "editor": {
+            "x": 0,
+            "y": 5150
+          }
+        },
+        {
+          "id": "retract_time",
+          "op": "math.subtract",
+          "name": "Retract time",
+          "inputs": {
+            "a": 0.55
+          },
+          "editor": {
+            "x": 280,
+            "y": 5150
+          }
+        },
+        {
+          "id": "retraction",
+          "op": "math.divide",
+          "name": "Retraction",
+          "inputs": {
+            "b": 0.25
+          },
+          "editor": {
+            "x": 560,
+            "y": 5150
+          }
+        },
+        {
+          "id": "extension_envelope",
+          "op": "math.min",
+          "name": "Extension envelope",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 5150
+          }
+        },
+        {
+          "id": "extension_fraction",
+          "op": "math.clamp",
+          "name": "Extension fraction",
+          "inputs": {
+            "min": 0,
+            "max": 1
+          },
+          "editor": {
+            "x": 1120,
+            "y": 5150
+          }
+        },
+        {
+          "id": "strike_target_x",
+          "op": "entity.get",
+          "name": "Strike target x",
+          "inputs": {
+            "property": "target_x"
+          },
+          "editor": {
+            "x": 0,
+            "y": 5300
+          }
+        },
+        {
+          "id": "strike_target_y",
+          "op": "entity.get",
+          "name": "Strike target y",
+          "inputs": {
+            "property": "target_y"
+          },
+          "editor": {
+            "x": 280,
+            "y": 5300
+          }
+        },
+        {
+          "id": "strike_target",
+          "op": "value.vector",
+          "name": "Strike target",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 5300
+          }
+        },
+        {
+          "id": "striking_foot",
+          "op": "math.lerp",
+          "name": "Striking foot",
+          "inputs": {},
+          "editor": {
+            "x": 840,
+            "y": 5300
+          }
+        },
+        {
+          "id": "animated_contact",
+          "op": "logic.select",
+          "name": "Animated contact",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 5300
+          }
         }
       ],
       "links": [
@@ -1997,7 +2215,7 @@
         },
         {
           "from": [
-            "surface_contact_foot",
+            "animated_contact",
             "value"
           ],
           "to": [
@@ -2007,7 +2225,7 @@
         },
         {
           "from": [
-            "surface_contact_foot",
+            "animated_contact",
             "value"
           ],
           "to": [
@@ -2137,7 +2355,7 @@
         },
         {
           "from": [
-            "surface_contact_foot",
+            "animated_contact",
             "value"
           ],
           "to": [
@@ -2173,6 +2391,286 @@
           "to": [
             "return_points",
             "exec"
+          ]
+        },
+        {
+          "from": [
+            "surface_self",
+            "value"
+          ],
+          "to": [
+            "strike_encounter",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "selected_leg",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "selected_leg",
+            "value"
+          ],
+          "to": [
+            "this_strikes",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_index",
+            "value"
+          ],
+          "to": [
+            "this_strikes",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_kind",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_kind",
+            "value"
+          ],
+          "to": [
+            "limb_attack",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "this_strikes",
+            "value"
+          ],
+          "to": [
+            "active_strike",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "limb_attack",
+            "value"
+          ],
+          "to": [
+            "active_strike",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_age",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_warning",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_age",
+            "value"
+          ],
+          "to": [
+            "after_warning",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "strike_warning",
+            "value"
+          ],
+          "to": [
+            "after_warning",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "after_warning",
+            "value"
+          ],
+          "to": [
+            "extension",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "after_warning",
+            "value"
+          ],
+          "to": [
+            "retract_time",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "retract_time",
+            "value"
+          ],
+          "to": [
+            "retraction",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "extension",
+            "value"
+          ],
+          "to": [
+            "extension_envelope",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "retraction",
+            "value"
+          ],
+          "to": [
+            "extension_envelope",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "extension_envelope",
+            "value"
+          ],
+          "to": [
+            "extension_fraction",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_target_x",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_target_y",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_target_x",
+            "value"
+          ],
+          "to": [
+            "strike_target",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "strike_target_y",
+            "value"
+          ],
+          "to": [
+            "strike_target",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "striking_foot",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "strike_target",
+            "value"
+          ],
+          "to": [
+            "striking_foot",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "extension_fraction",
+            "value"
+          ],
+          "to": [
+            "striking_foot",
+            "factor"
+          ]
+        },
+        {
+          "from": [
+            "active_strike",
+            "value"
+          ],
+          "to": [
+            "animated_contact",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "striking_foot",
+            "value"
+          ],
+          "to": [
+            "animated_contact",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "animated_contact",
+            "false"
           ]
         }
       ],

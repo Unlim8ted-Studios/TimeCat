@@ -80,7 +80,7 @@ def placement_graph(level, previous=None):
             for signal in record.get("inputs", [record.get("source")]):
                 if signal in names:
                     links.append({"from": [names[signal], "pressed"], "to": [record["id"], "open" if record["type"]=="door" else "signal"], "binding": "circuit"})
-        if record.get('entity_class') in ('Fan','Effector'):
+        if record.get('entity_class') in ('Fan','Effector','Elevator'):
             overridden=any(link['to']==[record['id'],'signal'] and link.get('binding') not in ('entity_signal','circuit') for link in previous.get('links',[]))
             if not overridden:
                 for signal in record.get('inputs',[]):

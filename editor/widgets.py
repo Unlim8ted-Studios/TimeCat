@@ -227,7 +227,7 @@ class Widgets:
         values=record if record else (node.get("fields",{}) if editor.syntax() else node.setdefault("inputs",{})) if node else {}
         if record:
             from editor.world_tools import object_layer
-            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
+            values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False,'timelines':['lab','moss']} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
             if record.get('type')=='particles':
                 from engine.particles import inspector_values
                 values=inspector_values(values)
@@ -251,7 +251,7 @@ class Widgets:
         if node and editor.nodes_visible:
             if record:
                 from editor.world_tools import object_layer
-                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
+                values={'rotation':0,'scale_x':1,'scale_y':1,'opacity':1,**({'slippery':False,'polygon_mode':False,'timelines':['lab','moss']} if record.get('type')=='block' else {}),**({'timelines':['lab','moss']} if record.get('type')=='collapse' else {}),**record,'layer':object_layer(record)}
                 if record.get('type')=='particles':
                     from engine.particles import inspector_values
                     values=inspector_values(values)
@@ -259,7 +259,7 @@ class Widgets:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
             else:values={}
-        if record and record.get('type')=='tunnel':values={**values,'dirt_polygon':record.get('dirt_polygon',[])}
+        if record and record.get('type')=='tunnel':values={**values,'dirt_polygon':record.get('dirt_polygon',[]),'fill_polygon':record.get('fill_polygon',False)}
         if record:
             from editor.world_tools import points
             if points(record) or record.get('type')=='tunnel':values={**values,'snap_points':record.get('snap_points',True)}

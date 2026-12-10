@@ -1,0 +1,137 @@
+{
+  "format": "timecat",
+  "version": 1,
+  "kind": "entity",
+  "id": "BossTrigger",
+  "official": true,
+  "public": {
+    "name": "BossTrigger",
+    "properties": {
+      "x": {
+        "default": 0,
+        "type": "number"
+      },
+      "y": {
+        "default": 0,
+        "type": "number"
+      },
+      "width": {
+        "default": 8,
+        "type": "number"
+      },
+      "height": {
+        "default": 14,
+        "type": "number"
+      },
+      "action": {
+        "default": "start_encounter",
+        "type": "string"
+      },
+      "target": {
+        "default": "",
+        "type": "string"
+      },
+      "required_state": {
+        "default": "",
+        "type": "string"
+      },
+      "once": {
+        "default": true,
+        "type": "boolean"
+      },
+      "timelines": {
+        "default": [
+          "lab",
+          "moss"
+        ],
+        "type": "array"
+      }
+    },
+    "entry_points": [
+      "update",
+      "draw"
+    ]
+  },
+  "blueprint": {
+    "authoring": "manual",
+    "base": "BossTriggerRuntime",
+    "base_scope": "module",
+    "parameters": [
+      {
+        "name": "world"
+      },
+      {
+        "name": "x",
+        "default": 0
+      },
+      {
+        "name": "y",
+        "default": 0
+      },
+      {
+        "name": "width",
+        "default": 8
+      },
+      {
+        "name": "height",
+        "default": 14
+      },
+      {
+        "name": "action",
+        "default": "start_encounter"
+      },
+      {
+        "name": "target",
+        "default": ""
+      },
+      {
+        "name": "required_state",
+        "default": ""
+      },
+      {
+        "name": "once",
+        "default": true
+      },
+      {
+        "name": "timelines",
+        "default": [
+          "lab",
+          "moss"
+        ]
+      }
+    ],
+    "base_arguments": [
+      {
+        "parameter": "world"
+      },
+      {
+        "parameter": "x"
+      },
+      {
+        "parameter": "y"
+      },
+      {
+        "parameter": "width"
+      },
+      {
+        "parameter": "height"
+      },
+      {
+        "parameter": "action"
+      },
+      {
+        "parameter": "target"
+      },
+      {
+        "parameter": "required_state"
+      },
+      {
+        "parameter": "once"
+      },
+      {
+        "parameter": "timelines"
+      }
+    ]
+  },
+  "graphs": {}
+}

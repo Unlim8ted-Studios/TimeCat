@@ -687,6 +687,177 @@
         ],
         "scale_x": 1.5,
         "scale_y": 1.25
+      },
+      {
+        "id": "boss_trigger_reveal",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Start Encounter",
+        "x": 1406,
+        "y": -50,
+        "width": 8,
+        "height": 14,
+        "settings": {
+          "action": "start_encounter",
+          "required_state": "waiting",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_attempt",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Start Breaking Wall",
+        "x": 1537.0,
+        "y": -49.0,
+        "width": 12,
+        "height": 46.0,
+        "settings": {
+          "action": "start_breaking_wall",
+          "required_state": "breach",
+          "target": "boss_escape_wall"
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_breach",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Break Wall",
+        "x": 1556.0,
+        "y": -49.0,
+        "width": 7,
+        "height": 46.0,
+        "settings": {
+          "action": "break_wall",
+          "required_state": "breach",
+          "target": "boss_escape_wall"
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_shaft",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Enter Shaft",
+        "x": 1421.0,
+        "y": -79.0,
+        "width": 15,
+        "height": 16,
+        "settings": {
+          "action": "enter_shaft",
+          "required_state": "box_route",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_tunnel",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Start Tunnel",
+        "x": 1436.0,
+        "y": -79.0,
+        "width": 8,
+        "height": 15,
+        "settings": {
+          "action": "start_tunnel",
+          "required_state": "shaft",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_acid",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Start Acid",
+        "x": 1445.0,
+        "y": -79.0,
+        "width": 8,
+        "height": 15,
+        "settings": {
+          "action": "start_acid",
+          "required_state": "tunnel",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_climb",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Start Climb",
+        "x": 1528.0,
+        "y": -79.0,
+        "width": 18,
+        "height": 22,
+        "settings": {
+          "action": "start_climb",
+          "required_state": "tunnel",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_burst",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Burst Wall",
+        "x": 1610.0,
+        "y": -46.0,
+        "width": 24,
+        "height": 20,
+        "settings": {
+          "action": "burst_wall",
+          "required_state": "climb",
+          "target": "boss_climb_burst_wall"
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
+      },
+      {
+        "id": "boss_trigger_final",
+        "type": "actor",
+        "entity_class": "BossTrigger",
+        "name": "Final Chamber",
+        "x": 1657.0,
+        "y": 6.0,
+        "width": 25,
+        "height": 18,
+        "settings": {
+          "action": "final_chamber",
+          "required_state": "climb",
+          "target": ""
+        },
+        "timelines": [
+          "lab",
+          "moss"
+        ]
       }
     ],
     "visuals": {
@@ -1293,9 +1464,108 @@
         }
       },
       {
+        "id": "boss_trigger_reveal",
+        "op": "entity.instance",
+        "entity": "boss_trigger_reveal",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 1350
+        }
+      },
+      {
+        "id": "boss_trigger_attempt",
+        "op": "entity.instance",
+        "entity": "boss_trigger_attempt",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 1350
+        }
+      },
+      {
+        "id": "boss_trigger_breach",
+        "op": "entity.instance",
+        "entity": "boss_trigger_breach",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 960,
+          "y": 1350
+        }
+      },
+      {
+        "id": "boss_trigger_shaft",
+        "op": "entity.instance",
+        "entity": "boss_trigger_shaft",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 0,
+          "y": 1500
+        }
+      },
+      {
+        "id": "boss_trigger_tunnel",
+        "op": "entity.instance",
+        "entity": "boss_trigger_tunnel",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 240,
+          "y": 1500
+        }
+      },
+      {
+        "id": "boss_trigger_acid",
+        "op": "entity.instance",
+        "entity": "boss_trigger_acid",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 480,
+          "y": 1500
+        }
+      },
+      {
+        "id": "boss_trigger_climb",
+        "op": "entity.instance",
+        "entity": "boss_trigger_climb",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 720,
+          "y": 1500
+        }
+      },
+      {
+        "id": "boss_trigger_burst",
+        "op": "entity.instance",
+        "entity": "boss_trigger_burst",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 960,
+          "y": 1500
+        }
+      },
+      {
+        "id": "boss_trigger_final",
+        "op": "entity.instance",
+        "entity": "boss_trigger_final",
+        "definition": "BossTrigger",
+        "sockets": {},
+        "editor": {
+          "x": 0,
+          "y": 1650
+        }
+      },
+      {
         "id": "cutscene_SpiderBossEncounter",
         "op": "cutscene.definition",
-        "name": "Spider pursuit — continuous playable choreography",
+        "name": "Spider pursuit \u00e2\u20ac\u201d continuous playable choreography",
         "inputs": {},
         "implementation": {
           "format": "timecat",
@@ -1323,7 +1593,15 @@
               },
               "islands": [],
               "aftermath_rat": null,
-              "cinematic_pursuit": true
+              "cinematic_pursuit": true,
+              "external_triggers": true,
+              "trigger_generation": 0,
+              "allow_wall_break": false,
+              "trying_wall": false,
+              "break_target": "boss_escape_wall",
+              "attacks_enabled": true,
+              "acid_active": false,
+              "striking_leg": 1
             },
             "flags": {
               "floor": -68
@@ -4166,6 +4444,94 @@
                     "y": 0,
                     "native_layout": true
                   }
+                },
+                {
+                  "id": "trigger_generation",
+                  "op": "entity.get",
+                  "name": "Trigger generation",
+                  "inputs": {
+                    "property": "trigger_generation"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 4850
+                  }
+                },
+                {
+                  "id": "next_trigger_generation",
+                  "op": "math.add",
+                  "name": "Next trigger generation",
+                  "inputs": {
+                    "b": 1
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 5000
+                  }
+                },
+                {
+                  "id": "reset_triggers",
+                  "op": "entity.set",
+                  "name": "Reset triggers",
+                  "inputs": {
+                    "property": "trigger_generation"
+                  },
+                  "editor": {
+                    "x": 280,
+                    "y": 5000
+                  }
+                },
+                {
+                  "id": "reset_allow_wall_break",
+                  "op": "entity.set",
+                  "name": "Reset allow wall break",
+                  "inputs": {
+                    "property": "allow_wall_break",
+                    "value": false
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 5000
+                  }
+                },
+                {
+                  "id": "reset_trying_wall",
+                  "op": "entity.set",
+                  "name": "Reset trying wall",
+                  "inputs": {
+                    "property": "trying_wall",
+                    "value": false
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 5000
+                  }
+                },
+                {
+                  "id": "reset_acid_active",
+                  "op": "entity.set",
+                  "name": "Reset acid active",
+                  "inputs": {
+                    "property": "acid_active",
+                    "value": false
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 5000
+                  }
+                },
+                {
+                  "id": "reset_attacks_enabled",
+                  "op": "entity.set",
+                  "name": "Reset attacks enabled",
+                  "inputs": {
+                    "property": "attacks_enabled",
+                    "value": true
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 5150
+                  }
                 }
               ],
               "links": [
@@ -4267,16 +4633,6 @@
                   "to": [
                     "actor",
                     "entity"
-                  ]
-                },
-                {
-                  "from": [
-                    "entry",
-                    "exec"
-                  ],
-                  "to": [
-                    "cleanup_rat",
-                    "exec"
                   ]
                 },
                 {
@@ -5436,6 +5792,146 @@
                   ],
                   "to": [
                     "entry_signal",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_generation",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_generation",
+                    "value"
+                  ],
+                  "to": [
+                    "next_trigger_generation",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_triggers",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "next_trigger_generation",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_triggers",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "reset_triggers",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_allow_wall_break",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "reset_triggers",
+                    "exec"
+                  ],
+                  "to": [
+                    "reset_allow_wall_break",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_trying_wall",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "reset_allow_wall_break",
+                    "exec"
+                  ],
+                  "to": [
+                    "reset_trying_wall",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_acid_active",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "reset_trying_wall",
+                    "exec"
+                  ],
+                  "to": [
+                    "reset_acid_active",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "reset_attacks_enabled",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "reset_acid_active",
+                    "exec"
+                  ],
+                  "to": [
+                    "reset_attacks_enabled",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "reset_attacks_enabled",
+                    "exec"
+                  ],
+                  "to": [
+                    "cleanup_rat",
                     "exec"
                   ]
                 }
@@ -7204,6 +7700,197 @@
                   "parameters": {
                     "name": "any"
                   }
+                },
+                {
+                  "id": "trying_wall",
+                  "op": "entity.get",
+                  "name": "Trying wall",
+                  "inputs": {
+                    "property": "trying_wall"
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 3200
+                  }
+                },
+                {
+                  "id": "break_target",
+                  "op": "entity.get",
+                  "name": "Break target",
+                  "inputs": {
+                    "property": "break_target"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3200
+                  }
+                },
+                {
+                  "id": "breach_wall",
+                  "op": "entity.reference",
+                  "name": "Breach wall",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "breach_x",
+                  "op": "entity.get",
+                  "name": "Breach x",
+                  "inputs": {
+                    "property": "x"
+                  },
+                  "editor": {
+                    "x": 280,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "breach_width",
+                  "op": "entity.get",
+                  "name": "Breach width",
+                  "inputs": {
+                    "property": "width"
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "half_wall",
+                  "op": "math.multiply",
+                  "name": "Half wall",
+                  "inputs": {
+                    "b": 0.5
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "wall_center",
+                  "op": "math.add",
+                  "name": "Wall center",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1120,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "breach_y",
+                  "op": "entity.get",
+                  "name": "Breach y",
+                  "inputs": {
+                    "property": "y"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "wall_exists",
+                  "op": "logic.valid",
+                  "name": "Wall exists",
+                  "inputs": {},
+                  "editor": {
+                    "x": 280,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "aim_at_wall",
+                  "op": "logic.and",
+                  "name": "Aim at wall",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "choose_capture_target_x",
+                  "op": "logic.select",
+                  "name": "Choose capture target x",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "choose_capture_target_y",
+                  "op": "logic.select",
+                  "name": "Choose capture target y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1120,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "actor",
+                  "op": "entity.get",
+                  "name": "Actor",
+                  "inputs": {
+                    "property": "actor"
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 3650
+                  }
+                },
+                {
+                  "id": "body_x",
+                  "op": "entity.get",
+                  "name": "Body x",
+                  "inputs": {
+                    "property": "center_x"
+                  },
+                  "editor": {
+                    "x": 280,
+                    "y": 3650
+                  }
+                },
+                {
+                  "id": "target_on_right",
+                  "op": "logic.greater",
+                  "name": "Target on right",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 3650
+                  }
+                },
+                {
+                  "id": "strike_index",
+                  "op": "logic.select",
+                  "name": "Strike index",
+                  "inputs": {
+                    "true": 5,
+                    "false": 1
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 3650
+                  }
+                },
+                {
+                  "id": "choose_striking_leg",
+                  "op": "entity.set",
+                  "name": "Choose striking leg",
+                  "inputs": {
+                    "property": "striking_leg"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3650
+                  }
                 }
               ],
               "links": [
@@ -7369,16 +8056,6 @@
                 },
                 {
                   "from": [
-                    "target_middle",
-                    "value"
-                  ],
-                  "to": [
-                    "capture_target_x",
-                    "value"
-                  ]
-                },
-                {
-                  "from": [
                     "attack_clock",
                     "exec"
                   ],
@@ -7395,16 +8072,6 @@
                   "to": [
                     "capture_target_y",
                     "entity"
-                  ]
-                },
-                {
-                  "from": [
-                    "player_y",
-                    "value"
-                  ],
-                  "to": [
-                    "capture_target_y",
-                    "value"
                   ]
                 },
                 {
@@ -7459,16 +8126,6 @@
                 },
                 {
                   "from": [
-                    "capture_target_y",
-                    "exec"
-                  ],
-                  "to": [
-                    "warn_duration",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
                     "self",
                     "value"
                   ],
@@ -7494,6 +8151,296 @@
                   ],
                   "to": [
                     "warning_sound",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trying_wall",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "break_target",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "break_target",
+                    "value"
+                  ],
+                  "to": [
+                    "breach_wall",
+                    "id"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "breach_x",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "breach_width",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_width",
+                    "value"
+                  ],
+                  "to": [
+                    "half_wall",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_x",
+                    "value"
+                  ],
+                  "to": [
+                    "wall_center",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "half_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "wall_center",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "breach_y",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "wall_exists",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "trying_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "aim_at_wall",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "wall_exists",
+                    "value"
+                  ],
+                  "to": [
+                    "aim_at_wall",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "aim_at_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_x",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "wall_center",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_x",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_middle",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_x",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "choose_capture_target_x",
+                    "value"
+                  ],
+                  "to": [
+                    "capture_target_x",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "aim_at_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_y",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_y",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_y",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "player_y",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_capture_target_y",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "choose_capture_target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "capture_target_y",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "actor",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "actor",
+                    "value"
+                  ],
+                  "to": [
+                    "body_x",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_middle",
+                    "value"
+                  ],
+                  "to": [
+                    "target_on_right",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "body_x",
+                    "value"
+                  ],
+                  "to": [
+                    "target_on_right",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "target_on_right",
+                    "value"
+                  ],
+                  "to": [
+                    "strike_index",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_striking_leg",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "strike_index",
+                    "value"
+                  ],
+                  "to": [
+                    "choose_striking_leg",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "capture_target_y",
+                    "exec"
+                  ],
+                  "to": [
+                    "choose_striking_leg",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "choose_striking_leg",
+                    "exec"
+                  ],
+                  "to": [
+                    "warn_duration",
                     "exec"
                   ]
                 }
@@ -8018,9 +8965,7 @@
                   "id": "ref_boss_escape_wall",
                   "op": "entity.reference",
                   "name": "Ref boss escape wall",
-                  "inputs": {
-                    "id": "boss_escape_wall"
-                  },
+                  "inputs": {},
                   "editor": {
                     "x": 0,
                     "y": 450,
@@ -8907,6 +9852,100 @@
                   "parameters": {
                     "state": "any"
                   }
+                },
+                {
+                  "id": "allow_wall_break",
+                  "op": "entity.get",
+                  "name": "Allow wall break",
+                  "inputs": {
+                    "property": "allow_wall_break"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 5600
+                  }
+                },
+                {
+                  "id": "success_trigger_received",
+                  "op": "logic.and",
+                  "name": "Only the second trigger permits the breach",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 5750
+                  }
+                },
+                {
+                  "id": "breach_target",
+                  "op": "entity.get",
+                  "name": "Breach target",
+                  "inputs": {
+                    "property": "break_target"
+                  },
+                  "editor": {
+                    "x": 280,
+                    "y": 5750
+                  }
+                },
+                {
+                  "id": "machine_exists_0",
+                  "op": "logic.valid",
+                  "name": "Machine exists 0",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 5750
+                  }
+                },
+                {
+                  "id": "valid_machine_0",
+                  "op": "logic.and",
+                  "name": "Valid machine 0",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 5750
+                  }
+                },
+                {
+                  "id": "machine_exists_1",
+                  "op": "logic.valid",
+                  "name": "Machine exists 1",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1120,
+                    "y": 5750
+                  }
+                },
+                {
+                  "id": "valid_machine_1",
+                  "op": "logic.and",
+                  "name": "Valid machine 1",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 5900
+                  }
+                },
+                {
+                  "id": "machine_exists_2",
+                  "op": "logic.valid",
+                  "name": "Machine exists 2",
+                  "inputs": {},
+                  "editor": {
+                    "x": 280,
+                    "y": 5900
+                  }
+                },
+                {
+                  "id": "valid_machine_2",
+                  "op": "logic.and",
+                  "name": "Valid machine 2",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 5900
+                  }
                 }
               ],
               "links": [
@@ -9462,16 +10501,6 @@
                 },
                 {
                   "from": [
-                    "strike_wall",
-                    "value"
-                  ],
-                  "to": [
-                    "break_wall",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "environment",
                     "exec"
                   ],
@@ -9712,16 +10741,6 @@
                 },
                 {
                   "from": [
-                    "machine_ready_0",
-                    "value"
-                  ],
-                  "to": [
-                    "machine_failure_0",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "final_resolution",
                     "then"
                   ],
@@ -9962,16 +10981,6 @@
                 },
                 {
                   "from": [
-                    "machine_ready_1",
-                    "value"
-                  ],
-                  "to": [
-                    "machine_failure_1",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "machine_failure_0",
                     "else"
                   ],
@@ -10212,16 +11221,6 @@
                 },
                 {
                   "from": [
-                    "machine_ready_2",
-                    "value"
-                  ],
-                  "to": [
-                    "machine_failure_2",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "machine_failure_1",
                     "else"
                   ],
@@ -10348,6 +11347,186 @@
                   "to": [
                     "escape",
                     "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "allow_wall_break",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "allow_wall_break",
+                    "value"
+                  ],
+                  "to": [
+                    "success_trigger_received",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "strike_wall",
+                    "value"
+                  ],
+                  "to": [
+                    "success_trigger_received",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "success_trigger_received",
+                    "value"
+                  ],
+                  "to": [
+                    "break_wall",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "breach_target",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "breach_target",
+                    "value"
+                  ],
+                  "to": [
+                    "ref_boss_escape_wall",
+                    "id"
+                  ]
+                },
+                {
+                  "from": [
+                    "ref_boss_corroded_brace",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_exists_0",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_exists_0",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_0",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_ready_0",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_0",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "valid_machine_0",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_failure_0",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "ref_boss_live_conduit",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_exists_1",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_exists_1",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_1",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_ready_1",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_1",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "valid_machine_1",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_failure_1",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "ref_boss_pressure_pipe",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_exists_2",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_exists_2",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_2",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "machine_ready_2",
+                    "value"
+                  ],
+                  "to": [
+                    "valid_machine_2",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "valid_machine_2",
+                    "value"
+                  ],
+                  "to": [
+                    "machine_failure_2",
+                    "condition"
                   ]
                 }
               ],
@@ -11483,7 +12662,7 @@
                   "op": "logic.equal",
                   "name": "Present",
                   "inputs": {
-                    "b": "moss"
+                    "b": "unused"
                   },
                   "editor": {
                     "x": 900,
@@ -12045,6 +13224,18 @@
                   },
                   "parameters": {
                     "kind": "any"
+                  }
+                },
+                {
+                  "id": "attacks_enabled",
+                  "op": "entity.get",
+                  "name": "Attacks enabled",
+                  "inputs": {
+                    "property": "attacks_enabled"
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 5000
                   }
                 }
               ],
@@ -12791,16 +13982,6 @@
                 },
                 {
                   "from": [
-                    "present",
-                    "value"
-                  ],
-                  "to": [
-                    "present_attack",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "attacks",
                     "then"
                   ],
@@ -13327,6 +14508,26 @@
                   "to": [
                     "warn",
                     "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "attacks_enabled",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "attacks_enabled",
+                    "value"
+                  ],
+                  "to": [
+                    "present_attack",
+                    "condition"
                   ]
                 }
               ],
@@ -16596,77 +17797,6 @@
                     "y": 0,
                     "native_layout": true
                   }
-                },
-                {
-                  "id": "leg_shadow",
-                  "op": "draw.line",
-                  "name": "Heavy limb punches through the ceiling",
-                  "inputs": {
-                    "color": [
-                      33,
-                      40,
-                      42
-                    ]
-                  },
-                  "editor": {
-                    "x": 2240,
-                    "y": 150,
-                    "native_layout": true
-                  }
-                },
-                {
-                  "id": "edge_x",
-                  "op": "math.add",
-                  "name": "Edge x",
-                  "inputs": {
-                    "b": 0.5
-                  },
-                  "editor": {
-                    "x": 560,
-                    "y": 2550,
-                    "native_layout": true
-                  }
-                },
-                {
-                  "id": "edge_y",
-                  "op": "math.add",
-                  "name": "Edge y",
-                  "inputs": {
-                    "b": 21
-                  },
-                  "editor": {
-                    "x": 560,
-                    "y": 2700,
-                    "native_layout": true
-                  }
-                },
-                {
-                  "id": "edge_origin",
-                  "op": "value.vector",
-                  "name": "Edge origin",
-                  "inputs": {},
-                  "editor": {
-                    "x": 840,
-                    "y": 1650,
-                    "native_layout": true
-                  }
-                },
-                {
-                  "id": "leg_edge",
-                  "op": "draw.line",
-                  "name": "Steel cutting edge",
-                  "inputs": {
-                    "color": [
-                      132,
-                      154,
-                      151
-                    ]
-                  },
-                  "editor": {
-                    "x": 2520,
-                    "y": 150,
-                    "native_layout": true
-                  }
                 }
               ],
               "links": [
@@ -17367,106 +18497,6 @@
                   ],
                   "to": [
                     "acid_splash",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
-                    "strike_origin",
-                    "value"
-                  ],
-                  "to": [
-                    "leg_shadow",
-                    "start"
-                  ]
-                },
-                {
-                  "from": [
-                    "strike_tip",
-                    "value"
-                  ],
-                  "to": [
-                    "leg_shadow",
-                    "end"
-                  ]
-                },
-                {
-                  "from": [
-                    "acid_strike",
-                    "else"
-                  ],
-                  "to": [
-                    "leg_shadow",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
-                    "target_x",
-                    "value"
-                  ],
-                  "to": [
-                    "edge_x",
-                    "a"
-                  ]
-                },
-                {
-                  "from": [
-                    "target_y",
-                    "value"
-                  ],
-                  "to": [
-                    "edge_y",
-                    "a"
-                  ]
-                },
-                {
-                  "from": [
-                    "edge_x",
-                    "value"
-                  ],
-                  "to": [
-                    "edge_origin",
-                    "x"
-                  ]
-                },
-                {
-                  "from": [
-                    "edge_y",
-                    "value"
-                  ],
-                  "to": [
-                    "edge_origin",
-                    "y"
-                  ]
-                },
-                {
-                  "from": [
-                    "edge_origin",
-                    "value"
-                  ],
-                  "to": [
-                    "leg_edge",
-                    "start"
-                  ]
-                },
-                {
-                  "from": [
-                    "strike_tip",
-                    "value"
-                  ],
-                  "to": [
-                    "leg_edge",
-                    "end"
-                  ]
-                },
-                {
-                  "from": [
-                    "leg_shadow",
-                    "exec"
-                  ],
-                  "to": [
-                    "leg_edge",
                     "exec"
                   ]
                 }
@@ -18676,6 +19706,40 @@
                   "parameters": {
                     "state": "any"
                   }
+                },
+                {
+                  "id": "trigger_driven",
+                  "op": "entity.get",
+                  "name": "Trigger driven",
+                  "inputs": {
+                    "property": "external_triggers"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3050
+                  }
+                },
+                {
+                  "id": "manual_phases",
+                  "op": "control.if",
+                  "name": "Spatial triggers own this phase",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 3200
+                  }
+                },
+                {
+                  "id": "wait_for_trigger",
+                  "op": "function.return",
+                  "name": "Wait for a trigger",
+                  "inputs": {
+                    "value": null
+                  },
+                  "editor": {
+                    "x": 280,
+                    "y": 3200
+                  }
                 }
               ],
               "links": [
@@ -18851,21 +19915,61 @@
                 },
                 {
                   "from": [
-                    "entry",
-                    "exec"
-                  ],
-                  "to": [
-                    "start",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
                     "start",
                     "then"
                   ],
                   "to": [
                     "enter",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_driven",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_driven",
+                    "value"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "then"
+                  ],
+                  "to": [
+                    "wait_for_trigger",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "else"
+                  ],
+                  "to": [
+                    "start",
                     "exec"
                   ]
                 }
@@ -19091,6 +20195,40 @@
                   "parameters": {
                     "state": "any"
                   }
+                },
+                {
+                  "id": "trigger_driven",
+                  "op": "entity.get",
+                  "name": "Trigger driven",
+                  "inputs": {
+                    "property": "external_triggers"
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 3050
+                  }
+                },
+                {
+                  "id": "manual_phases",
+                  "op": "control.if",
+                  "name": "Spatial triggers own this phase",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 3050
+                  }
+                },
+                {
+                  "id": "wait_for_trigger",
+                  "op": "function.return",
+                  "name": "Wait for a trigger",
+                  "inputs": {
+                    "value": null
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3050
+                  }
                 }
               ],
               "links": [
@@ -19226,16 +20364,6 @@
                 },
                 {
                   "from": [
-                    "entry",
-                    "exec"
-                  ],
-                  "to": [
-                    "descended",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
                     "self",
                     "value"
                   ],
@@ -19261,6 +20389,56 @@
                   ],
                   "to": [
                     "shaft",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_driven",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_driven",
+                    "value"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "then"
+                  ],
+                  "to": [
+                    "wait_for_trigger",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "else"
+                  ],
+                  "to": [
+                    "descended",
                     "exec"
                   ]
                 }
@@ -19552,6 +20730,40 @@
                   "parameters": {
                     "name": "any"
                   }
+                },
+                {
+                  "id": "trigger_driven",
+                  "op": "entity.get",
+                  "name": "Trigger driven",
+                  "inputs": {
+                    "property": "external_triggers"
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 3200
+                  }
+                },
+                {
+                  "id": "manual_phases",
+                  "op": "control.if",
+                  "name": "Spatial triggers own this phase",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 3200
+                  }
+                },
+                {
+                  "id": "wait_for_trigger",
+                  "op": "function.return",
+                  "name": "Wait for a trigger",
+                  "inputs": {
+                    "value": null
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3200
+                  }
                 }
               ],
               "links": [
@@ -19727,16 +20939,6 @@
                 },
                 {
                   "from": [
-                    "entry",
-                    "exec"
-                  ],
-                  "to": [
-                    "enter_tunnel",
-                    "exec"
-                  ]
-                },
-                {
-                  "from": [
                     "room_left",
                     "value"
                   ],
@@ -19792,6 +20994,56 @@
                   ],
                   "to": [
                     "acid_sound",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_driven",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_driven",
+                    "value"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "then"
+                  ],
+                  "to": [
+                    "wait_for_trigger",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "else"
+                  ],
+                  "to": [
+                    "enter_tunnel",
                     "exec"
                   ]
                 }
@@ -20165,6 +21417,60 @@
                   "parameters": {
                     "source_x": "any"
                   }
+                },
+                {
+                  "id": "trigger_driven",
+                  "op": "entity.get",
+                  "name": "Trigger driven",
+                  "inputs": {
+                    "property": "external_triggers"
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 3350
+                  }
+                },
+                {
+                  "id": "automatic_route",
+                  "op": "logic.not",
+                  "name": "Automatic route",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "automatic_tunnel_exit",
+                  "op": "logic.and",
+                  "name": "Automatic tunnel exit",
+                  "inputs": {},
+                  "editor": {
+                    "x": 280,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "acid_active",
+                  "op": "entity.get",
+                  "name": "Acid active",
+                  "inputs": {
+                    "property": "acid_active"
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "acid_has_started",
+                  "op": "logic.and",
+                  "name": "Acid has started",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 3500
+                  }
                 }
               ],
               "links": [
@@ -20290,16 +21596,6 @@
                 },
                 {
                   "from": [
-                    "tunnel_cleared",
-                    "value"
-                  ],
-                  "to": [
-                    "out_of_tunnel",
-                    "condition"
-                  ]
-                },
-                {
-                  "from": [
                     "entry",
                     "exec"
                   ],
@@ -20336,16 +21632,6 @@
                   "to": [
                     "pouring",
                     "a"
-                  ]
-                },
-                {
-                  "from": [
-                    "pouring",
-                    "value"
-                  ],
-                  "to": [
-                    "acid_delay",
-                    "condition"
                   ]
                 },
                 {
@@ -20526,6 +21812,96 @@
                   "to": [
                     "acid_hurt",
                     "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_driven",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_driven",
+                    "value"
+                  ],
+                  "to": [
+                    "automatic_route",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "automatic_route",
+                    "value"
+                  ],
+                  "to": [
+                    "automatic_tunnel_exit",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "tunnel_cleared",
+                    "value"
+                  ],
+                  "to": [
+                    "automatic_tunnel_exit",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "automatic_tunnel_exit",
+                    "value"
+                  ],
+                  "to": [
+                    "out_of_tunnel",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "acid_active",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "acid_active",
+                    "value"
+                  ],
+                  "to": [
+                    "acid_has_started",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "pouring",
+                    "value"
+                  ],
+                  "to": [
+                    "acid_has_started",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "acid_has_started",
+                    "value"
+                  ],
+                  "to": [
+                    "acid_delay",
+                    "condition"
                   ]
                 }
               ],
@@ -20966,6 +22342,40 @@
                   "parameters": {
                     "state": "any"
                   }
+                },
+                {
+                  "id": "trigger_driven",
+                  "op": "entity.get",
+                  "name": "Trigger driven",
+                  "inputs": {
+                    "property": "external_triggers"
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "manual_phases",
+                  "op": "control.if",
+                  "name": "Spatial triggers own this phase",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1120,
+                    "y": 3500
+                  }
+                },
+                {
+                  "id": "wait_for_trigger",
+                  "op": "function.return",
+                  "name": "Wait for a trigger",
+                  "inputs": {
+                    "value": null
+                  },
+                  "editor": {
+                    "x": 0,
+                    "y": 3650
+                  }
                 }
               ],
               "links": [
@@ -21127,16 +22537,6 @@
                   "to": [
                     "burst_once",
                     "condition"
-                  ]
-                },
-                {
-                  "from": [
-                    "entry",
-                    "exec"
-                  ],
-                  "to": [
-                    "burst_once",
-                    "exec"
                   ]
                 },
                 {
@@ -21376,6 +22776,56 @@
                   ],
                   "to": [
                     "final",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "self",
+                    "value"
+                  ],
+                  "to": [
+                    "trigger_driven",
+                    "entity"
+                  ]
+                },
+                {
+                  "from": [
+                    "trigger_driven",
+                    "value"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "entry",
+                    "exec"
+                  ],
+                  "to": [
+                    "manual_phases",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "then"
+                  ],
+                  "to": [
+                    "wait_for_trigger",
+                    "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "manual_phases",
+                    "else"
+                  ],
+                  "to": [
+                    "burst_once",
                     "exec"
                   ]
                 }
@@ -23563,6 +25013,7 @@
                   "inputs": {
                     "property": "editor_timelines",
                     "value": [
+                      "lab",
                       "moss"
                     ]
                   },
@@ -23634,6 +25085,134 @@
                     "x": 5880,
                     "y": 0,
                     "native_layout": true
+                  }
+                },
+                {
+                  "id": "climb_step_x",
+                  "op": "math.multiply",
+                  "name": "Climb step x",
+                  "inputs": {
+                    "b": 10
+                  },
+                  "editor": {
+                    "x": 560,
+                    "y": 4550
+                  }
+                },
+                {
+                  "id": "climb_negative_x",
+                  "op": "math.multiply",
+                  "name": "Climb negative x",
+                  "inputs": {
+                    "b": -1
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 4550
+                  }
+                },
+                {
+                  "id": "climb_delta_x",
+                  "op": "math.subtract",
+                  "name": "Climb delta x",
+                  "inputs": {},
+                  "editor": {
+                    "x": 1120,
+                    "y": 4550
+                  }
+                },
+                {
+                  "id": "climb_limit_x",
+                  "op": "math.clamp",
+                  "name": "Climb limit x",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 4700
+                  }
+                },
+                {
+                  "id": "climb_position_x",
+                  "op": "math.add",
+                  "name": "Climb position x",
+                  "inputs": {},
+                  "editor": {
+                    "x": 280,
+                    "y": 4700
+                  }
+                },
+                {
+                  "id": "slow_climb_x",
+                  "op": "logic.select",
+                  "name": "Climb follow speed: ten world units per second",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 4700
+                  }
+                },
+                {
+                  "id": "climb_step_y",
+                  "op": "math.multiply",
+                  "name": "Climb step y",
+                  "inputs": {
+                    "b": 10
+                  },
+                  "editor": {
+                    "x": 840,
+                    "y": 4700
+                  }
+                },
+                {
+                  "id": "climb_negative_y",
+                  "op": "math.multiply",
+                  "name": "Climb negative y",
+                  "inputs": {
+                    "b": -1
+                  },
+                  "editor": {
+                    "x": 1120,
+                    "y": 4700
+                  }
+                },
+                {
+                  "id": "climb_delta_y",
+                  "op": "math.subtract",
+                  "name": "Climb delta y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 0,
+                    "y": 4850
+                  }
+                },
+                {
+                  "id": "climb_limit_y",
+                  "op": "math.clamp",
+                  "name": "Climb limit y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 280,
+                    "y": 4850
+                  }
+                },
+                {
+                  "id": "climb_position_y",
+                  "op": "math.add",
+                  "name": "Climb position y",
+                  "inputs": {},
+                  "editor": {
+                    "x": 560,
+                    "y": 4850
+                  }
+                },
+                {
+                  "id": "slow_climb_y",
+                  "op": "logic.select",
+                  "name": "Climb follow speed: ten world units per second",
+                  "inputs": {},
+                  "editor": {
+                    "x": 840,
+                    "y": 4850
                   }
                 }
               ],
@@ -24130,16 +25709,6 @@
                 },
                 {
                   "from": [
-                    "body_x",
-                    "value"
-                  ],
-                  "to": [
-                    "follow_x",
-                    "value"
-                  ]
-                },
-                {
-                  "from": [
                     "entry",
                     "exec"
                   ],
@@ -24186,16 +25755,6 @@
                   "to": [
                     "follow_y",
                     "entity"
-                  ]
-                },
-                {
-                  "from": [
-                    "body_y",
-                    "value"
-                  ],
-                  "to": [
-                    "follow_y",
-                    "value"
                   ]
                 },
                 {
@@ -24726,6 +26285,266 @@
                   "to": [
                     "body_orientation",
                     "exec"
+                  ]
+                },
+                {
+                  "from": [
+                    "dt",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_step_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_step_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_negative_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "body_target_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_delta_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "center_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_delta_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_delta_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_x",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_negative_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_x",
+                    "min"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_step_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_x",
+                    "max"
+                  ]
+                },
+                {
+                  "from": [
+                    "center_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_position_x",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_limit_x",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_position_x",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "climbing",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_x",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_position_x",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_x",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "body_x",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_x",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "slow_climb_x",
+                    "value"
+                  ],
+                  "to": [
+                    "follow_x",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "dt",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_step_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_step_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_negative_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "body_target_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_delta_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "center_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_delta_y",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_delta_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_y",
+                    "value"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_negative_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_y",
+                    "min"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_step_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_limit_y",
+                    "max"
+                  ]
+                },
+                {
+                  "from": [
+                    "center_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_position_y",
+                    "a"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_limit_y",
+                    "value"
+                  ],
+                  "to": [
+                    "climb_position_y",
+                    "b"
+                  ]
+                },
+                {
+                  "from": [
+                    "climbing",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_y",
+                    "condition"
+                  ]
+                },
+                {
+                  "from": [
+                    "climb_position_y",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_y",
+                    "true"
+                  ]
+                },
+                {
+                  "from": [
+                    "body_y",
+                    "value"
+                  ],
+                  "to": [
+                    "slow_climb_y",
+                    "false"
+                  ]
+                },
+                {
+                  "from": [
+                    "slow_climb_y",
+                    "value"
+                  ],
+                  "to": [
+                    "follow_y",
+                    "value"
                   ]
                 }
               ],

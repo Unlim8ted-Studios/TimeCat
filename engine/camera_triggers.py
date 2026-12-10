@@ -32,7 +32,7 @@ def update(game,dt,*,instant=False):
         y=region.y+region.height/2-height/2 if y is None else y
         state.update(target=max(.25,min(12,zoom)),seconds=max(0,region.transition_seconds),restore=region.restore_on_exit,
                      target_x=region.offset_x,target_y=region.offset_y,size=getattr(region,'affect_size',True),
-                     position=getattr(region,'affect_position',False),center=(x+width/2,y+height/2),
+                     position=getattr(region,'affect_position',False),affect_x=getattr(region,'affect_x',True),affect_y=getattr(region,'affect_y',True),center=(x+width/2,y+height/2),
                      shake_target=max(0,getattr(region,'shake_strength',1)) if getattr(region,'affect_shake',False) else 0,
                      shake_speed=max(0,getattr(region,'shake_speed',12)),
                      shake_horizontal=getattr(region,'shake_horizontal',True),shake_vertical=getattr(region,'shake_vertical',True))
@@ -57,18 +57,20 @@ def update(game,dt,*,instant=False):
     base_x=camera.x-camera.viewport_width*(state['zoom']-old_zoom)*.36
     base_y=camera.y-camera.viewport_height*(state['zoom']-old_zoom)*.2
     camera.zoom=state['zoom']
-    if state.get('position',False):
-        desired_x=state['center'][0]-camera.visible_width/2+state['target_x']
-        desired_y=state['center'][1]-camera.visible_height/2+state['target_y']
-        state.setdefault('position_x',base_x+state.get('offset_x',0));state.setdefault('position_y',base_y+state.get('offset_y',0))
-    else:desired_x=base_x+state['target_x'];desired_y=base_y+state['target_y']
-    if 'position_x' in state:
-        state['position_x']+=(desired_x-state['position_x'])*amount
-        state['position_y']+=(desired_y-state['position_y'])*amount
-        camera.x=state['position_x'];camera.y=state['position_y']
-    else:
-        for key in ('offset_x','offset_y'):state[key]+=(state['target_x' if key=='offset_x' else 'target_y']-state[key])*amount
-        camera.x=base_x+state['offset_x'];camera.y=base_y+state['offset_y']
+    for axis,index,base in (('x',0,base_x),('y',1,base_y)):
+        enabled=state.get('affect_'+axis,True)
+        position='position_'+axis;offset='offset_'+axis
+        if state.get('position',False) and enabled:
+            span=camera.visible_width if axis=='x' else camera.visible_height
+            desired=state['center'][index]-span/2+state['target_'+axis]
+            state.setdefault(position,base+state.get(offset,0))
+            state[position]+=(desired-state[position])*amount
+            setattr(camera,axis,state[position])
+        else:
+            state.pop(position,None)
+            target=state['target_'+axis] if enabled else 0
+            state[offset]+=(target-state[offset])*amount
+            setattr(camera,axis,base+state[offset])
     camera._region_applied_offset=(camera.x-base_x,camera.y-base_y)
     state['applied_offset']=camera._region_applied_offset
     if region is None and state.get('restore',True) and abs(state['zoom']-state['baseline'])<.001 and abs(camera.x-base_x)+abs(camera.y-base_y)<.001 and state.get('shake',0)<.001:

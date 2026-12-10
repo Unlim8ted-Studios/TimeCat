@@ -57,29 +57,30 @@ def build_burrow(world, data):
 
     x, y, width, height = data["x"], data["y"], data["width"], data["height"]
     parent = world.game.add(Entity(x, y, width, height, 2))
-    for distance in range(0, math.ceil(width), 2):
-        step = min(2, width - distance)
-        floor, ceiling = tunnel_profile(
-            distance, width, height, data.get("seed", 17), data.get("roughness", 1)
-        )
-        for bottom, top in ((y - 12, y + floor), (y + ceiling, y + height + 48)):
+    fill=bool(data.get('fill_polygon') and data.get('dirt_polygon'))
+    if fill:
+        polygon=data['dirt_polygon'];left=min(p[0] for p in polygon);right=max(p[0] for p in polygon)
+        low=min(p[1] for p in polygon);high=max(p[1] for p in polygon)
+        step=max(2,(right-left)/512)
+        edges=sorted({left,right,*[left+i*step for i in range(1,math.ceil((right-left)/step))],*[v for v in (x,x+width) if left<v<right]})
+        slices=[(a,b-a) for a,b in zip(edges,edges[1:])]
+    else:slices=[(x+d,min(2,width-d)) for d in range(0,math.ceil(width),2)]
+    for start,step in slices:
+        distance=max(0,min(width,start-x))
+        floor,ceiling=tunnel_profile(distance,width,height,data.get('seed',17),data.get('roughness',1))
+        spans=((low,high),) if fill and (start+step<=x or start>=x+width) else ((low if fill else y-12,y+floor),(y+ceiling,high if fill else y+height+48))
+        for bottom,top in spans:
+            if top<=bottom:continue
             polygon=None
             if data.get('dirt_polygon'):
                 from engine.polygon_solids import clip,area
-                polygon=clip(data['dirt_polygon'],(x+distance,bottom,step,top-bottom))
+                polygon=clip(data['dirt_polygon'],(start,bottom,step,top-bottom))
                 if len(polygon)<3 or area(polygon)<.001:continue
-            block = world.block(
-                x + distance,
-                bottom,
-                step,
-                top - bottom,
-                data.get("timelines", ("moss",)),
-            )
+            block=world.block(start,bottom,step,top-bottom,data.get('timelines',('moss',)))
             if polygon:
                 from engine.polygon_solids import attach
                 attach(block,polygon)
-            block.material = "dirt"
-            block.editor_id = data["id"]
+            block.material='dirt';block.editor_id=data['id']
     return parent
 
 

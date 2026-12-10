@@ -36,7 +36,7 @@ def record_box(record):
     """Maximum authored extents, excluding invisible camera/force helpers."""
     import math
     kind=record.get('type');settings=record.get('settings',{})
-    if record.get('entity_class') in ('CameraTrigger','Effector'):return None
+    if record.get('entity_class') in ('CameraTrigger','Effector','BossTrigger'):return None
     points=record.get('dirt_polygon') if kind=='tunnel' else record.get('polygon_points') if record.get('polygon_mode') else None
     if points:
         return min(p[0] for p in points),min(p[1] for p in points),max(p[0] for p in points),max(p[1] for p in points)
