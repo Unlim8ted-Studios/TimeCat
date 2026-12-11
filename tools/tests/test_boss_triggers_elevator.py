@@ -272,6 +272,26 @@ class SpiderDamageIntegrationTests(unittest.TestCase):
                     if game.recovery is not None:break
                 self.assertIsNotNone(game.recovery)
 
+    def test_first_strike_kills_at_low_fps_and_finishes_respawn(self):
+        for dt in (.05,.1,.15):
+            with self.subTest(dt=dt):
+                game=Game(Keyboard(),100,44);game.start_scene('boss');boss=game.dungeon.boss
+                boss.change_state('breach');boss.begin_attack('slam')
+                for _ in range(100):
+                    game.update(dt)
+                    if game.recovery is not None:break
+                    if boss.attack_serial>1:break
+                self.assertIsNotNone(game.recovery)
+                self.assertEqual(boss.attack_serial,1)
+                self.assertEqual(game.recovery.reason,'boss')
+                checkpoint=tuple(game.dungeon.active_data['checkpoint'])
+                for _ in range(40):
+                    game.update(.1)
+                    if game.recovery is None:break
+                self.assertIsNone(game.recovery)
+                self.assertAlmostEqual(game.player.x,checkpoint[0],delta=.1)
+                self.assertAlmostEqual(game.player.y,checkpoint[1],delta=.1)
+
     def test_dodging_clear_of_visible_strike_remains_safe(self):
         game=Game(Keyboard(),100,44);game.start_scene('boss');boss=game.dungeon.boss
         boss.change_state('breach');boss.begin_attack('stab')

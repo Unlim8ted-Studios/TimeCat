@@ -64,7 +64,7 @@ class SpiderChoreography:
 
     def begin_attack(self,kind):
         self.graph_begin_attack(kind)
-        self.attack_serial+=1;self.strike_dust=False
+        self.attack_serial+=1;self.strike_dust=False;self.strike_damaged=False
         wall=self.target_wall()
         self.strike_hits_wall=wall is not None and self.state=='climb' and self.climb_breaching
         if wall is not None and self.state=='climb' and self.climb_breaching:
@@ -81,9 +81,11 @@ class SpiderChoreography:
             self.striking_leg=5 if self.target_x>=self.actor.center_x else 1
 
     def update(self,delta_time):
+        previous_serial=self.attack_serial;previous_time=self.attack_time
         self.graph_update(delta_time)
         if not self.active:return
-        if self.attack is not None:self.check_strike_hit()
+        if self.attack is not None:
+            self.check_strike_hit(previous_time if previous_serial==self.attack_serial else 0)
         if self.state=='shaft' and self.attack and self.attack_time>self.telegraph+.55:self.attack=None
         self.breach_lunge=max(0,self.breach_lunge-delta_time)
         self.breach_shock=max(0,self.breach_shock-delta_time)
@@ -235,18 +237,29 @@ class SpiderChoreography:
                     'opacity':.25 if dust else 1,
                     'color':(143,139,117) if dust else (113,130,125)}))
 
-    def check_strike_hit(self):
-        if self.claw_remaining>0 or self.climb_breaching:return
+    def check_strike_hit(self,previous_time=None):
+        if self.claw_remaining>0 or self.climb_breaching or getattr(self,'strike_damaged',False):return
         if self.attack in ('stab','slam'):
-            if not self.telegraph+.1<=self.attack_time<=self.telegraph+.4:return
-            # Use the same hip/knee/tip chain drawn on screen, including the
-            # strike's follow-through. A remembered target is not a hitbox.
+            # Low frame rates can jump over the instant the tip passes through
+            # the cat. Sample the intervening visible poses, not just the last
+            # pose after follow-through. This also handles slow-motion frames.
+            now=self.attack_time;start=now if previous_time is None else max(previous_time,self.telegraph+.08)
+            end=min(now,self.telegraph+.4)
+            if start>end or now<self.telegraph+.08:return
             from engine.polygon_solids import segment_hit
-            p=self.game.player;pad=.3
+            p=self.game.player;pad=.35
             rect=[[p.x-pad,p.y-pad],[p.x+p.width+pad,p.y-pad],
                   [p.x+p.width+pad,p.y+p.height+pad],[p.x-pad,p.y+p.height+pad]]
-            chain=self.actor.leg_points(self.striking_leg)
-            if any(segment_hit(rect,a,b) is not None for a,b in zip(chain,chain[1:])):self.hurt_player(chain[-1][0])
+            steps=max(1,math.ceil((end-start)/.02));hit=None
+            try:
+                for step in range(steps+1):
+                    self.attack_time=start+(end-start)*step/steps
+                    chain=self.actor.leg_points(self.striking_leg)
+                    if any(segment_hit(rect,a,b) is not None for a,b in zip(chain,chain[1:])):
+                        hit=chain[-1][0];break
+            finally:self.attack_time=now
+            if hit is not None:
+                self.strike_damaged=True;self.hurt_player(hit)
         else:self.graph_check_strike_hit()
 
     def body_solids(self,left,width):

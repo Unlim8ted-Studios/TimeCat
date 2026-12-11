@@ -11,7 +11,8 @@ def apply_wind(game, emitter, direction, power, distance, width, dt):
     if timeline not in getattr(emitter,'editor_timelines',('lab','moss')):return 0
     angle=math.radians(direction);dx,dy=math.cos(angle),math.sin(angle)
     ox=emitter.x+emitter.width*.5;oy=emitter.y+emitter.height*.5
-    targets=list(game.entities)
+    from engine.level_regions import resident_entities
+    targets=list(resident_entities(game))
     for system in getattr(game,'particle_systems',()):targets.extend(system.particles)
     affected=0
     for target in targets:

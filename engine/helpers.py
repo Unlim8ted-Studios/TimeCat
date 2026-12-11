@@ -80,7 +80,7 @@ def build_burrow(world, data):
             if polygon:
                 from engine.polygon_solids import attach
                 attach(block,polygon)
-            block.material='dirt';block.editor_id=data['id']
+            block.material='dirt';block.tunnel_dirt=True;block.editor_id=data['id']
     return parent
 
 

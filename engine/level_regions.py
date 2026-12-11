@@ -161,3 +161,18 @@ def resident(game,entity):
     loaded=getattr(game,'loaded_sections',None)
     owner=getattr(entity,'level_id',None)
     return loaded is None or owner is None or owner in loaded
+
+
+def resident_entities(game):
+    """Reuse the active-room snapshot until entities or residency change.
+
+    Spawn/death and editor rebuilds invalidate it; animation and camera movement
+    inside the same set of rooms do not require scanning the entire campaign.
+    """
+    entities=game.entities;loaded=getattr(game,'loaded_sections',None)
+    key=None if loaded is None else frozenset(loaded)
+    cache=getattr(game,'_resident_entities_cache',None)
+    if cache is None or cache[0] is not entities or cache[1]!=len(entities) or cache[2]!=key:
+        result=tuple(entities) if loaded is None else tuple(e for e in entities if getattr(e,'level_id',None) is None or e.level_id in loaded)
+        cache=(entities,len(entities),key,result);game._resident_entities_cache=cache
+    return cache[3]

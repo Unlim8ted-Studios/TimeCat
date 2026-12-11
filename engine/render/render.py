@@ -103,7 +103,7 @@ class Canvas(VectorCommands):
                 for index in range(left, right):
                     previous = row[index]
                     if previous not in colors:
-                        colors[previous] = mix(previous, color, alpha)
+                        colors[previous] = _blend_pixel(previous, tuple(color), alpha)
                     row[index] = colors[previous]
 
     def rectangle(self, x, y, width, height, color, alpha=1):
@@ -436,8 +436,9 @@ def draw_solid_material(canvas, bounds, laboratory=False):
     for sx in range(max(0,math.floor(start_x)),min(canvas.width,math.ceil(end_x))):
         wx=canvas.x+(sx+.5)*scale
         if left<=wx<left+width:columns.append((sx,wx%12<rim,left+width-wx<rim,wx-left<rim))
+    if not columns:return
     face_tints=[tuple(channel+tint for channel in face) for tint in range(7)]
-    direct=getattr(canvas,'pixels',None)
+    direct=getattr(canvas,'pixels',None);row_patterns={}
     for sy in range(max(0,math.floor(start_y)),min(canvas.height,math.ceil(end_y))):
         wy=canvas.y+(sy+.5)*scale
         if not bottom<=wy<bottom+height:continue
@@ -445,6 +446,16 @@ def draw_solid_material(canvas, bounds, laboratory=False):
         row_color=seam if panel_y<rim else highlight if panel_y>6-rim else face_tints[(math.floor(wy/6)*3)%7]
         upper=bottom+height-wy<rim;lower=wy-bottom<rim
         row=direct[sy] if direct is not None else None
+        if row is not None:
+            # Tall past-room walls repeat a handful of panel rows. Build each
+            # pattern once, then copy the row in C instead of shading every
+            # world pixel in Python on every frame.
+            key=(row_color,upper,lower);pattern=row_patterns.get(key)
+            if pattern is None:
+                pattern=[highlight if upper or right_edge else seam if lower or left_edge or joint else row_color for _,joint,right_edge,left_edge in columns]
+                row_patterns[key]=pattern
+            first=columns[0][0];row[first:first+len(pattern)]=pattern
+            continue
         for sx,joint,right_edge,left_edge in columns:
             color=highlight if upper or right_edge else seam if lower or left_edge or joint else row_color
             if row is not None:row[sx]=color
@@ -809,6 +820,9 @@ def draw_entity(game, entity, canvas):
     """Apply authored transforms without changing collision dimensions during play."""
     if type(entity).__name__ in getattr(canvas,'visual_replacements',()):return
     if id(entity) in getattr(canvas,'painterly_hidden_entities',()):return
+    if getattr(entity,'material',None)=='dirt' and not getattr(entity,'tunnel_dirt',False):
+        from engine.render.dirt_blocks import draw
+        draw(canvas,entity);return
     if getattr(entity,'polygon_points',None):
         from engine.polygon_solids import draw
         timeline=getattr(getattr(entity,'world',None),'timeline','moss')
@@ -848,7 +862,10 @@ def draw_entity(game, entity, canvas):
             elif drawing is not None and getattr(drawing,"_editor_art",False):
                 drawing.draw(entity,game,canvas)
             else:entity.draw(game,canvas)
-        else:entity.draw(game,canvas)
+        else:
+            native=getattr(entity,'_graph_native_callbacks',{}).get('draw')
+            if native is not None:native(entity,game=game,canvas=canvas)
+            else:entity.draw(game,canvas)
     finally:
         entity.width,entity.height=width,height
 

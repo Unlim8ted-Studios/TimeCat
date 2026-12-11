@@ -926,6 +926,8 @@ class Context:
                 return callback(self.scene,self.game,0,owner=library._timecat_function_scope,canvas=self.canvas,payload=values)
             target=self.owner if receiver is None else receiver
             if target is self.owner and name in self.functions:return self.functions[name]()
+            native=getattr(target,'_graph_native_callbacks',{}).get(name)
+            if native is not None:return native(target,**{'canvas':self.canvas,'game':self.game,**arguments})
             callback=getattr(target,'_graph_'+name,None)
             if callback is None:raise ValueError('Unknown entity function: '+name)
             values={**getattr(target,'_graph_defaults',{}).get(name,{}),**arguments}

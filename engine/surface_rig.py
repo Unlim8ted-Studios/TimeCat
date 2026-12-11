@@ -6,7 +6,8 @@ from engine.level_regions import resident
 def nearest_surface(game,point,radius):
     px,py=point;best=radius*radius;result=None
     from engine.collisions import date_active
-    for solid in (*game.solids,*getattr(game,'terrain',())):
+    from engine.collisions import nearby_solids
+    for solid in (*nearby_solids(game,px-radius,radius*2),*getattr(game,'terrain',())):
         if solid.dead or not getattr(solid,'enabled',True) or not resident(game,solid):continue
         if not date_active(game,solid) or getattr(solid,'carried',False):continue
         if px+radius<solid.x or px-radius>solid.x+solid.width or py+radius<solid.y or py-radius>solid.y+solid.height:continue

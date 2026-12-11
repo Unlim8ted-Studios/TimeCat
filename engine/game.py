@@ -89,6 +89,7 @@ class Game(UI):
             self.particle_systems.append(system)
             return entity
         self.entities.append(entity)
+        self._resident_entities_cache=None
         if getattr(entity,"water_volume",False):self.water_volumes.append(entity)
         if hasattr(entity,"timecat_event"):entity._node_spawn_pending=True
         if getattr(entity, "solid", False):
@@ -230,8 +231,8 @@ class Game(UI):
         if self.dungeon is not None and self.dungeon.chase.frozen:
             return
         from engine.level_regions import resident
-        for entity in self.entities[:]:
-            if not resident(self,entity):continue
+        from engine.level_regions import resident_entities
+        for entity in resident_entities(self):
             if not entity.dead and self.cutscene is None:
                 if self._forest_gpu_visuals and type(entity).__name__ in ('Grass','Tree','Rock','LightBeam','Branch'):
                     continue
@@ -278,7 +279,9 @@ class Game(UI):
             for entity in self.entities[:]:
                 if entity.dead and hasattr(entity, "timecat_event"):
                     entity.timecat_event("death", self)
-        self.entities = [entity for entity in self.entities if not entity.dead]
+        if any(entity.dead for entity in self.entities):
+            self.entities = [entity for entity in self.entities if not entity.dead]
+            self._resident_entities_cache=None
         self.water_volumes = [volume for volume in self.water_volumes if not volume.dead]
         self.softlock_watch.update(self, delta_time)
         if not hasattr(self,"soundtrack"):
@@ -291,7 +294,8 @@ class Game(UI):
             autosave_checkpoint(self)
 
     def _draw_entities(self, canvas, include_particles=True):
-        drawables = list(self.entities)
+        from engine.level_regions import resident_entities
+        drawables = list(resident_entities(self))
         if include_particles:
             drawables.extend(
                 particle
