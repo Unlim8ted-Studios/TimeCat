@@ -507,6 +507,7 @@ class Widgets:
             button(label,action,x,10,width);x+=width+6
         self.more_actions={
             'Reload .timecat':editor.rebuild,'Import SVG':self.import_svg,
+            'Export HTML':lambda:__import__('editor.web_export',fromlist=['open_dialog']).open_dialog(self),
             'Open content':self.open,'New entity':self.new_entity,'Artwork':self.open_art,
             'Entity properties':self.values,'Graph groups':self.groups,'Helper graphs':self.entity_helpers,
             'Add node':lambda:self.palette('nodes'),'Shared scripts':lambda:self.palette('scripts'),
@@ -1034,6 +1035,8 @@ class Widgets:
         return bool(consumed)
 
     def update(self,elapsed):
+        from editor.web_export import poll
+        poll(self)
         from editor.theme import update_windows
         update_windows(self.manager)
         if self.docs is not None and not self.docs.closed:self.docs.layout()

@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /playtests/{uid}/sessions/{session}/batches/{batch} {
+      allow read, delete: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'buildId', 'sessionId', 'eventCount', 'createdAt', 'eventsJson'
+        ])
+        && request.resource.data.buildId is string
+        && request.resource.data.sessionId == session
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.eventCount is int
+        && request.resource.data.eventCount > 0
+        && request.resource.data.eventCount <= 50
+        && request.resource.data.eventsJson is string
+        && request.resource.data.eventsJson.size() < 100000;
+    }
+  }
+}

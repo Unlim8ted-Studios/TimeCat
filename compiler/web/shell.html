@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231c3036%27/%3E%3Ctext x=%2716%27 y=%2724%27 text-anchor=%27middle%27 fill=%27%23bddaa3%27 font-size=%2726%27%3ET%3C/text%3E%3C/svg%3E">
+<style>
+#terminal,#status,#spinner,#progress{display:none!important}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101c20;color:#e1e9db}*{box-sizing:border-box}body{margin:0;overflow:hidden}header{height:46px;display:flex;align-items:center;gap:12px;padding:7px 14px;background:#1c3036}header strong{margin-right:auto}button{background:#375f55;color:#f0f0d3;border:1px solid #759b88;border-radius:5px;padding:7px 12px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}#canvas{display:block;image-rendering:pixelated;width:100vw;height:calc(100vh - 74px);outline:0}footer{height:28px;padding:4px 14px;font-size:12px;background:#182a2c}#checkpoint{float:right}#menu{position:fixed;inset:46px 0 28px;background:#0b171beF;display:grid;place-items:center}#menu[hidden]{display:none}.card{width:min(620px,92vw);padding:30px;border:1px solid #507361;border-radius:12px;background:#1b3033}h1{font-size:42px;margin:0 0 8px}p{line-height:1.5;color:#b8c9bf}.actions{display:flex;gap:12px;margin:24px 0}label{font-size:13px;line-height:1.6;display:block}#runtime-error{white-space:pre-wrap;color:#efbf9c;max-height:30vh;overflow:auto;font-size:12px}#telemetry{border-top:1px solid #466056;padding-top:14px}small{color:#9cb4a9}
+</style></head><body>
+<header><strong>@@LABEL@@</strong><button id="menu-button">Menu</button><button id="export-edits">Export level changes</button><button id="download-log">Download playtest log</button><button id="mute">Mute</button><button id="fullscreen">Fullscreen</button></header>
+<canvas id="canvas" width="1280" height="720" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<footer><span id="tc-status">Loading browser runtime…</span><span id="checkpoint"></span></footer>
+<section id="menu"><div class="card"><h1>TimeCat</h1><small>@@LABEL@@</small><p>@@DESCRIPTION@@</p><p>A/D: move · Space: jump · F: switch timeline · E: interact · Escape: pause</p>
+<div class="actions"><button id="start" data-ready disabled>Play</button><button id="edit" data-ready disabled>Open level editor</button></div>
+<div id="telemetry"><label><input id="consent" type="checkbox"> Share anonymous playtest diagnostics when a server is configured.</label><p><small>Diagnostics include checkpoint progress, deaths, timeline changes, movement samples, puzzle activity, frame timing and errors. No typed text or account details are recorded. You can download your log. @@TELEMETRY_STATUS@@</small></p></div>
+<p><small>@@RUNTIME_NOTICE@@</small></p><pre id="runtime-error" hidden></pre></div></section>
+<script type="application/json" id="timecat-config">@@CONFIG@@</script>
+<script>@@HOST@@</script>
+<textarea id="timecat-payload" hidden>@@PAYLOAD@@</textarea>
+<script src="@@RUNTIME@@pythons.js" type="module" id="__main__" data-os="vtx,fs,gui" data-python="python3.12" async defer>
+#<!--
+import asyncio,base64,io,os,sys,zipfile
+import platform
+import pygame
+from pathlib import Path
+os.environ['TIMECAT_WEB']='1'
+os.environ['TIMECAT_USER_ROOT']='/tmp/timecat-user'
+os.environ['TIMECAT_CACHE_ROOT']='/tmp/timecat-cache'
+root=Path('/tmp/timecat-app');root.mkdir(parents=True,exist_ok=True)
+raw=base64.b64decode(str(platform.window.document.getElementById('timecat-payload').textContent).strip())
+with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+    archive.extractall(root)
+os.chdir(root);sys.path.insert(0,str(root))
+from engine.web.runtime import run
+async def main():
+    try:await run()
+    except Exception:
+        import traceback
+        platform.window.timecat.error(traceback.format_exc())
+asyncio.run(main())
+#-->
+</script></body></html>

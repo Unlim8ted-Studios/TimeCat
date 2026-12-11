@@ -9,7 +9,7 @@ import io
 import math
 import random
 import sys
-import wave
+import struct
 from contextlib import contextmanager
 from contextvars import ContextVar
 _EDITOR_SILENCE=ContextVar('timecat_editor_silence',default=False)
@@ -55,13 +55,10 @@ def scene_sound_wav(name):
         samples.append(int(max(-1, min(1, value * envelope)) * 12000))
     if sys.byteorder != "little":
         samples.byteswap()
-    output = io.BytesIO()
-    with wave.open(output, "wb") as stream:
-        stream.setnchannels(1)
-        stream.setsampwidth(2)
-        stream.setframerate(rate)
-        stream.writeframes(samples.tobytes())
-    return output.getvalue()
+    raw=samples.tobytes()
+    # PCM WAV header, also available in the browser's reduced standard library.
+    return (b'RIFF'+struct.pack('<I',36+len(raw))+b'WAVEfmt '+struct.pack('<IHHIIHH',16,1,1,rate,rate*2,2,16)+b'data'+struct.pack('<I',len(raw))+raw)
+
 
 
 class SceneAudio:
@@ -72,6 +69,8 @@ class SceneAudio:
     @classmethod
     def prewarm(cls,pygame):
         """Decode large environmental clips while the title screen is open."""
+        from engine.web import enabled
+        if enabled():return
         if pygame.display.get_driver() in ('dummy','offscreen'):return
         try:
             if not pygame.mixer.get_init():pygame.mixer.init()
@@ -114,6 +113,10 @@ class SceneAudio:
     def muffle_environment(self):
         """Replace outside weather with a quiet low-pass version underground."""
         self.environment_muffled=True
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('muffle');return
         pygame=sys.modules.get('pygame')
         if pygame is None or not pygame.mixer.get_init():return
         generation=self.generation
@@ -137,6 +140,10 @@ class SceneAudio:
             threading.Thread(target=filter_sound,name='timecat-weather-muffle',daemon=True).start()
 
     def fade_environment(self,milliseconds=3000):
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('fade_environment',milliseconds);return
         self.generation+=1
         for name,(channel,*_) in self.playing.items():
             if name in ('raining.mp3','storm-thunder.mp3','thunder.mp3','earth-crumble.wav','rocks-falling.mp3'):
@@ -145,6 +152,10 @@ class SceneAudio:
     def play(self, name, loops=0, volume=1, pitch=1):
         if name in ('opening_theme','ending_theme','chase_pulse'):return
         if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import play
+            play(self.game,name,loops,volume,pitch);return
         callback = getattr(self.game, "on_sound", None)
         if callback is not None:
             callback(name)
@@ -209,6 +220,10 @@ class SceneAudio:
             pass
 
     def stop(self):
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('stop');return
         self.generation += 1
         for channel in self.channels:
             channel.stop()
@@ -217,6 +232,10 @@ class SceneAudio:
 
     def music(self, filename, volume=.5, loops=-1):
         if _EDITOR_SILENCE.get() or getattr(self.game,'_editor_muted',False):return
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import play
+            play(self.game,filename,loops,volume,music=True);return
         callback = getattr(self.game, "on_sound", None)
         if callback:
             callback("music:" + filename)
@@ -244,6 +263,10 @@ class SceneAudio:
 
     @staticmethod
     def stop_music():
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('stop_music');return
         pygame = sys.modules.get("pygame")
         if pygame is not None and pygame.mixer.get_init():
             if SceneAudio._music_channel is not None:
@@ -253,6 +276,10 @@ class SceneAudio:
 
     @staticmethod
     def freeze_world():
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('pause',True);return
         pygame = sys.modules.get("pygame")
         if pygame is not None and pygame.mixer.get_init():
             pygame.mixer.pause()
@@ -260,6 +287,10 @@ class SceneAudio:
 
     @staticmethod
     def release_world():
+        from engine.web import enabled
+        if enabled():
+            from engine.web.audio import command
+            command('release');return
         pygame = sys.modules.get("pygame")
         if pygame is not None and pygame.mixer.get_init():
             pygame.mixer.stop()
