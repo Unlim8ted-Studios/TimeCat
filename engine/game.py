@@ -299,7 +299,7 @@ class Game(UI):
                 for particle in system.visible_particles(canvas)
             )
         from engine.level_regions import resident
-        for entity in sorted(drawables, key=lambda entity: entity.layer):
+        for entity in sorted(drawables, key=lambda entity: (entity.layer,bool(getattr(entity,'timebox',False)))):
             if not resident(self,entity):continue
             from engine.collisions import date_active
             if not date_active(self,entity):continue

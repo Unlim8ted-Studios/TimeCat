@@ -1340,6 +1340,232 @@
             "x": 1120,
             "y": 5300
           }
+        },
+        {
+          "id": "windup_progress",
+          "op": "math.divide",
+          "name": "Windup progress",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 8640
+          }
+        },
+        {
+          "id": "windup_recovery",
+          "op": "math.add",
+          "name": "Windup recovery",
+          "inputs": {
+            "a": 0.55
+          },
+          "editor": {
+            "x": 280,
+            "y": 8640
+          }
+        },
+        {
+          "id": "windup_left",
+          "op": "math.subtract",
+          "name": "Windup left",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 8640
+          }
+        },
+        {
+          "id": "windup_fade",
+          "op": "math.divide",
+          "name": "Windup fade",
+          "inputs": {
+            "b": 0.25
+          },
+          "editor": {
+            "x": 840,
+            "y": 8640
+          }
+        },
+        {
+          "id": "windup_envelope",
+          "op": "math.min",
+          "name": "Windup envelope",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 8640
+          }
+        },
+        {
+          "id": "windup_amount",
+          "op": "math.clamp",
+          "name": "Windup amount",
+          "inputs": {
+            "min": 0,
+            "max": 1
+          },
+          "editor": {
+            "x": 0,
+            "y": 8800
+          }
+        },
+        {
+          "id": "cocked_side",
+          "op": "math.multiply",
+          "name": "Cocked side",
+          "inputs": {
+            "b": -6
+          },
+          "editor": {
+            "x": 280,
+            "y": 8800
+          }
+        },
+        {
+          "id": "cocked_x",
+          "op": "math.add",
+          "name": "Cocked x",
+          "inputs": {},
+          "editor": {
+            "x": 560,
+            "y": 8800
+          }
+        },
+        {
+          "id": "cocked_y",
+          "op": "math.add",
+          "name": "Cocked y",
+          "inputs": {
+            "b": 15
+          },
+          "editor": {
+            "x": 840,
+            "y": 8800
+          }
+        },
+        {
+          "id": "cocked_contact",
+          "op": "value.vector",
+          "name": "Cocked contact",
+          "inputs": {},
+          "editor": {
+            "x": 1120,
+            "y": 8800
+          }
+        },
+        {
+          "id": "prepared_contact",
+          "op": "math.lerp",
+          "name": "Prepared contact",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 8960
+          }
+        },
+        {
+          "id": "strike_phase",
+          "op": "entity.get",
+          "name": "Strike phase",
+          "inputs": {
+            "property": "state"
+          },
+          "editor": {
+            "x": 280,
+            "y": 8960
+          }
+        },
+        {
+          "id": "open_room_strike",
+          "op": "logic.equal",
+          "name": "Open room strike",
+          "inputs": {
+            "b": "breach"
+          },
+          "editor": {
+            "x": 560,
+            "y": 8960
+          }
+        },
+        {
+          "id": "follow_through",
+          "op": "math.multiply",
+          "name": "Follow through",
+          "inputs": {
+            "b": 10
+          },
+          "editor": {
+            "x": 840,
+            "y": 8960
+          }
+        },
+        {
+          "id": "follow_through_distance",
+          "op": "logic.select",
+          "name": "Follow through distance",
+          "inputs": {
+            "false": 0
+          },
+          "editor": {
+            "x": 1120,
+            "y": 8960
+          }
+        },
+        {
+          "id": "follow_through_x",
+          "op": "math.add",
+          "name": "Follow through x",
+          "inputs": {},
+          "editor": {
+            "x": 0,
+            "y": 9120
+          }
+        },
+        {
+          "id": "follow_through_age",
+          "op": "math.subtract",
+          "name": "Follow through age",
+          "inputs": {
+            "b": 0.12
+          },
+          "editor": {
+            "x": 1400,
+            "y": 14220
+          }
+        },
+        {
+          "id": "follow_through_fraction",
+          "op": "math.divide",
+          "name": "Follow through fraction",
+          "inputs": {
+            "b": 0.12
+          },
+          "editor": {
+            "x": 1400,
+            "y": 14240
+          }
+        },
+        {
+          "id": "follow_through_clamp",
+          "op": "math.clamp",
+          "name": "Follow through clamp",
+          "inputs": {
+            "min": 0,
+            "max": 1
+          },
+          "editor": {
+            "x": 1400,
+            "y": 14260
+          }
+        },
+        {
+          "id": "timed_follow_through",
+          "op": "math.multiply",
+          "name": "Timed follow through",
+          "inputs": {},
+          "editor": {
+            "x": 1400,
+            "y": 14280
+          }
         }
       ],
       "links": [
@@ -2595,7 +2821,7 @@
         },
         {
           "from": [
-            "strike_target_x",
+            "follow_through_x",
             "value"
           ],
           "to": [
@@ -2615,7 +2841,7 @@
         },
         {
           "from": [
-            "surface_contact_foot",
+            "prepared_contact",
             "value"
           ],
           "to": [
@@ -2671,6 +2897,306 @@
           "to": [
             "animated_contact",
             "false"
+          ]
+        },
+        {
+          "from": [
+            "strike_age",
+            "value"
+          ],
+          "to": [
+            "windup_progress",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "strike_warning",
+            "value"
+          ],
+          "to": [
+            "windup_progress",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "strike_warning",
+            "value"
+          ],
+          "to": [
+            "windup_recovery",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "windup_recovery",
+            "value"
+          ],
+          "to": [
+            "windup_left",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "strike_age",
+            "value"
+          ],
+          "to": [
+            "windup_left",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "windup_left",
+            "value"
+          ],
+          "to": [
+            "windup_fade",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "windup_progress",
+            "value"
+          ],
+          "to": [
+            "windup_envelope",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "windup_fade",
+            "value"
+          ],
+          "to": [
+            "windup_envelope",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "windup_envelope",
+            "value"
+          ],
+          "to": [
+            "windup_amount",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_side",
+            "value"
+          ],
+          "to": [
+            "cocked_side",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_x",
+            "value"
+          ],
+          "to": [
+            "cocked_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cocked_side",
+            "value"
+          ],
+          "to": [
+            "cocked_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_y",
+            "value"
+          ],
+          "to": [
+            "cocked_y",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cocked_x",
+            "value"
+          ],
+          "to": [
+            "cocked_contact",
+            "x"
+          ]
+        },
+        {
+          "from": [
+            "cocked_y",
+            "value"
+          ],
+          "to": [
+            "cocked_contact",
+            "y"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_foot",
+            "value"
+          ],
+          "to": [
+            "prepared_contact",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "cocked_contact",
+            "value"
+          ],
+          "to": [
+            "prepared_contact",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "windup_amount",
+            "value"
+          ],
+          "to": [
+            "prepared_contact",
+            "factor"
+          ]
+        },
+        {
+          "from": [
+            "strike_encounter",
+            "value"
+          ],
+          "to": [
+            "strike_phase",
+            "entity"
+          ]
+        },
+        {
+          "from": [
+            "strike_phase",
+            "value"
+          ],
+          "to": [
+            "open_room_strike",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "surface_contact_side",
+            "value"
+          ],
+          "to": [
+            "follow_through",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "open_room_strike",
+            "value"
+          ],
+          "to": [
+            "follow_through_distance",
+            "condition"
+          ]
+        },
+        {
+          "from": [
+            "follow_through",
+            "value"
+          ],
+          "to": [
+            "follow_through_distance",
+            "true"
+          ]
+        },
+        {
+          "from": [
+            "strike_target_x",
+            "value"
+          ],
+          "to": [
+            "follow_through_x",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "timed_follow_through",
+            "value"
+          ],
+          "to": [
+            "follow_through_x",
+            "b"
+          ]
+        },
+        {
+          "from": [
+            "after_warning",
+            "value"
+          ],
+          "to": [
+            "follow_through_age",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "follow_through_age",
+            "value"
+          ],
+          "to": [
+            "follow_through_fraction",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "follow_through_fraction",
+            "value"
+          ],
+          "to": [
+            "follow_through_clamp",
+            "value"
+          ]
+        },
+        {
+          "from": [
+            "follow_through_clamp",
+            "value"
+          ],
+          "to": [
+            "timed_follow_through",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "follow_through_distance",
+            "value"
+          ],
+          "to": [
+            "timed_follow_through",
+            "b"
           ]
         }
       ],

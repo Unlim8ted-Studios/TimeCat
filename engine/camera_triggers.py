@@ -12,9 +12,20 @@ def update(game,dt,*,instant=False):
         game.camera._region_shake=(0,0)
         return
     camera=game.camera;timeline=getattr(game.dungeon,'timeline','moss')
-    regions=[entity for entity in game.entities if getattr(entity,'camera_trigger',False) and not entity.dead and getattr(entity,'enabled',True) and timeline in getattr(entity,'timelines',('lab','moss')) and contains(entity,game.player)]
+    regions=[]
+    for entity in game.entities:
+        if not getattr(entity,'camera_trigger',False) or entity.dead:continue
+        inside=getattr(entity,'enabled',True) and timeline in getattr(entity,'timelines',('lab','moss')) and contains(entity,game.player)
+        if inside and not getattr(entity,'_camera_timer_started',False):entity._camera_timer_started=True;entity._camera_elapsed=0
+        duration=max(0,getattr(entity,'disable_after',0))
+        if duration and getattr(entity,'_camera_timer_started',False) and not getattr(entity,'_camera_expired',False):
+            entity._camera_elapsed+=max(0,dt)
+            if entity._camera_elapsed>=duration:entity._camera_expired=True
+        if inside and not getattr(entity,'_camera_expired',False):regions.append(entity)
     region=max(regions,key=lambda item:getattr(item,'priority',0)) if regions else None
     state=getattr(camera,'_region_state',None)
+    if state is not None and getattr(state.get('trigger'),'_camera_expired',False):
+        state['restore']=True;state['seconds']=max(.25,state.get('seconds',0))
     if state is None:
         if region is None:
             camera._region_shake=(0,0)
@@ -22,6 +33,14 @@ def update(game,dt,*,instant=False):
         state={'baseline':camera.zoom,'zoom':camera.zoom,'offset_x':0.,'offset_y':0.}
         camera._region_state=state
     if region is not None:
+        previous=state.get('trigger')
+        if previous is not None and previous is not region:
+            # Carry the displayed displacement across framing modes/axes.
+            # Absolute -> offset/follow must not discard the outgoing view.
+            state['offset_x'],state['offset_y']=state.get('applied_offset',(0,0))
+            state.pop('position_x',None);state.pop('position_y',None)
+            seconds=max(.35,state.get('seconds',0),region.transition_seconds)
+            state['handoff_seconds']=seconds;state['handoff_remaining']=seconds*1.5
         state.pop('exiting',None)
         width=getattr(region,'target_width',0);height=getattr(region,'target_height',0)
         zoom=max(width/camera.viewport_width,height/camera.viewport_height) if width>0 and height>0 else region.zoom
@@ -30,7 +49,7 @@ def update(game,dt,*,instant=False):
         x=getattr(region,'target_x',None);y=getattr(region,'target_y',None)
         x=region.x+region.width/2-width/2 if x is None else x
         y=region.y+region.height/2-height/2 if y is None else y
-        state.update(target=max(.25,min(12,zoom)),seconds=max(0,region.transition_seconds),restore=region.restore_on_exit,
+        state.update(trigger=region,target=max(.25,min(12,zoom)),seconds=max(0,region.transition_seconds),restore=region.restore_on_exit,
                      target_x=region.offset_x,target_y=region.offset_y,size=getattr(region,'affect_size',True),
                      position=getattr(region,'affect_position',False),affect_x=getattr(region,'affect_x',True),affect_y=getattr(region,'affect_y',True),center=(x+width/2,y+height/2),
                      shake_target=max(0,getattr(region,'shake_strength',1)) if getattr(region,'affect_shake',False) else 0,
@@ -44,6 +63,9 @@ def update(game,dt,*,instant=False):
             state.pop('position_x',None);state.pop('position_y',None)
             state['exiting']=True
         state.update(target=state['baseline'],target_x=0,target_y=0,size=True,position=False,shake_target=0)
+    if state.get('handoff_remaining',0)>0:
+        state['seconds']=max(state.get('seconds',0),state['handoff_seconds'])
+        state['handoff_remaining']=max(0,state['handoff_remaining']-max(0,dt))
     amount=1 if instant or state.get('seconds',0)<=0 else 1-math.exp(-max(0,dt)*5/state['seconds'])
     state['shake']=state.get('shake',0)+(state.get('shake_target',0)-state.get('shake',0))*amount
     state['shake_clock']=state.get('shake_clock',0)+max(0,dt)*state.get('shake_speed',12)*math.tau
@@ -81,6 +103,9 @@ def update(game,dt,*,instant=False):
 
 def respawn(game):
     """Settle the checkpoint view while recovery still covers the screen."""
+    for entity in game.entities:
+        if getattr(entity,'camera_trigger',False):
+            entity._camera_expired=False;entity._camera_timer_started=False;entity._camera_elapsed=0
     camera=game.camera;previous=getattr(camera,'_region_state',None)
     if previous is not None:camera.zoom=previous['baseline']
     camera._region_state=None;camera._region_applied_offset=(0,0);camera._region_shake=(0,0)

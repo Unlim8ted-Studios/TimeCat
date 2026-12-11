@@ -106,6 +106,8 @@ class UI:
             return canvas, ""
         if self.dungeon is not None:
             self.dungeon.draw_background(self, canvas)
+            from engine.render.background_transition import transition
+            transition(self.dungeon,self,canvas)
             from engine.render.laboratory import draw_decay
             draw_decay(self.dungeon,self,canvas,layer='vegetation')
             self._draw_entities(canvas)

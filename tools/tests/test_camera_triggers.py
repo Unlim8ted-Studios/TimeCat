@@ -22,8 +22,9 @@ class CameraTriggerTests(unittest.TestCase):
         game,region=self.make_game();region.transition_seconds=1
         update(game,.05);self.assertGreater(game.camera.zoom,1);self.assertLess(game.camera.zoom,2)
         other=CameraTrigger(None,0,0,zoom=3,transition_seconds=0,priority=10)
-        game.entities.append(other);update(game,.1);self.assertEqual(game.camera.zoom,3)
-        game.cutscene=object();other.zoom=4;update(game,.1);self.assertEqual(game.camera.zoom,3)
+        game.entities.append(other);update(game,.1);self.assertGreater(game.camera.zoom,1);self.assertLess(game.camera.zoom,3)
+        before=game.camera.zoom
+        game.cutscene=object();other.zoom=4;update(game,.1);self.assertEqual(game.camera.zoom,before)
         self.assertFalse(region.solid)
     def test_region_resizing_updates_real_dimensions(self):
         record={'type':'actor','entity_class':'CameraTrigger','x':0,'y':0,'settings':{'width':25,'height':20}}

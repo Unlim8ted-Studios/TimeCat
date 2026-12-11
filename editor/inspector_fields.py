@@ -8,7 +8,7 @@ def fields(values):
             yield (path[0] if len(path)==1 else path),value
         elif isinstance(value,dict) and value:
             for key,item in value.items():yield from walk(item,path+(key,))
-        elif isinstance(value,(list,tuple)) and value and not (len(path)==1 and path[0] in PRESERVE):
+        elif isinstance(value,(list,tuple)) and value and not (len(path)==1 and path[0] in PRESERVE or path[-1] in {'timeline','timelines','active_timelines','editor_timelines','exit_timeline'}):
             for index,item in enumerate(value):yield from walk(item,path+(index,))
         else:yield (path[0] if len(path)==1 else path),value
     for key,value in values.items():yield from walk(value,(key,))

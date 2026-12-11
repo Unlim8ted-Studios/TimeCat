@@ -206,7 +206,7 @@ class Widgets:
         editor=self.editor;gui=self.gui;pg=self.pg
         for item in self.inspector_widgets:item.kill()
         self.references.rows=[];self.references.menus={}
-        self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
+        self.inspector_widgets=[];self.field_actions={};self.boolean_fields=set();self.choice_fields=set();self.timeline_fields={};self.timeline_buttons={};self.node_detail_actions={}
         w,h=editor.screen.get_size();x=w-editor.inspector_width+12;width=editor.inspector_width-26
         record=editor.selected_object();node=editor.selected
         position_key=(str(editor.project.path),editor.group,record['id'] if record else node['id'] if node else 'level')
@@ -259,6 +259,8 @@ class Widgets:
                 from editor.level_settings import values as level_values
                 self.level_target=editor.display_level;values=level_values(editor.display_level)
             else:values={}
+        if record and record.get('entity_class')=='CameraTrigger':
+            values={**values,'settings':{'affect_x':True,'affect_y':True,'disable_after':0,**values.get('settings',{})}}
         if record and record.get('type')=='tunnel':values={**values,'dirt_polygon':record.get('dirt_polygon',[]),'fill_polygon':record.get('fill_polygon',False)}
         if record:
             from editor.world_tools import points
@@ -266,6 +268,7 @@ class Widgets:
         top=0
         for key,value in inspector_fields(values):
             if key in ("id","type","op"):continue
+            field_name=key[-1] if isinstance(key,tuple) else key
             label=gui.elements.UILabel(pg.Rect(2,top,width-18,21),field_label(key),self.manager,container=scroll)
             if 'color' in str(key).lower() and isinstance(value,(list,tuple)) and len(value) in (3,4) and all(isinstance(c,(int,float)) for c in value):
                 entry=gui.elements.UIButton(pg.Rect(2,top+23,width-18,29),'Choose color  #'+''.join(f'{max(0,min(255,round(c))):02X}' for c in value[:3]),self.manager,container=scroll)
@@ -287,9 +290,13 @@ class Widgets:
                 self.inspector_actions[entry]=lambda:self.edit_route()
                 self.inspector_widgets.extend((label,entry));top+=61
                 continue
-            if key in ('timeline','exit_timeline') and value in ('lab','moss'):
+            if record is not None and record.get('entity_class')=='BossTrigger' and key in ('action',('settings','action')):
+                from engine.mechanisms.boss_triggers import BOSS_ACTIONS
+                entry=gui.elements.UIDropDownMenu(list(BOSS_ACTIONS),value,pg.Rect(2,top+23,width-18,29),self.manager,container=scroll)
+                self.choice_fields.add(entry)
+            elif field_name in ('timeline','exit_timeline') and value in ('lab','moss'):
                 entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
-            elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
+            elif field_name in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                 entry=self.timeline_field(pg.Rect(2,top+23,width-18,29),scroll,value)
             elif isinstance(value,bool):
                 label.set_text(field_label(key)+':')
@@ -322,10 +329,11 @@ class Widgets:
             self.inspector_widgets.append(fields);top=0
             self._inspector_nodes=fields
             for key,value in inspector_fields(node_values):
+                field_name=key[-1] if isinstance(key,tuple) else key
                 label=gui.elements.UILabel(pg.Rect(1,top,node_width-32,21),node.get('socket_labels',{}).get(key,field_label(key)),self.manager,container=fields)
-                if key in ('timeline','exit_timeline') and value in ('lab','moss'):
+                if field_name in ('timeline','exit_timeline') and value in ('lab','moss'):
                     entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
-                elif key in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
+                elif field_name in ('timelines','active_timelines','editor_timelines') and isinstance(value,(list,tuple)):
                     entry=self.timeline_field(pg.Rect(1,top+23,node_width-32,28),fields,value)
                 elif isinstance(value,bool):
                     label.set_text(node.get('socket_labels',{}).get(key,field_label(key))+':')
@@ -452,7 +460,7 @@ class Widgets:
         if value==original and not (record is not None and len(self.editor.selection)>1):return
         owner=self.editor.world_owner if record is None and node is None and self.level_target else self.editor.project
         field=key[0] if isinstance(key,tuple) else key
-        geometry_fields={'x','y','width','height','rotation','scale_x','scale_y','layer','opacity','color','timelines','active_timelines','route','polygon_points','dirt_polygon','settings'}
+        geometry_fields={'x','y','width','height','rotation','scale_x','scale_y','layer','opacity','color','timelines','active_timelines','route','polygon_points','dirt_polygon','fill_polygon','settings'}
         if owner.level and ((record is not None and field in geometry_fields) or (record is None and node is None and self.level_target)):
             owner.checkpoint_level()
         else:owner.checkpoint()
@@ -969,6 +977,8 @@ class Widgets:
             value=self.timeline_fields[event.ui_element][event.text]
             self.apply_field(SimpleNamespace(ui_element=event.ui_element,text=json.dumps(value)))
             self.refresh_inspector();return True
+        if event.type==gui.UI_DROP_DOWN_MENU_CHANGED and event.ui_element in getattr(self,'choice_fields',set()):
+            self.apply_field(event);return True
         if event.type==gui.UI_TEXT_ENTRY_FINISHED and event.ui_element in self.field_actions:
             from types import SimpleNamespace
             self.apply_field(SimpleNamespace(ui_element=event.ui_element,text=event.ui_element.get_text()));return True

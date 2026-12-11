@@ -1,7 +1,7 @@
 """Editor-authored volumes dispatch explicit spider encounter beats."""
 
 BOSS_ACTIONS=('start_encounter','start_breaking_wall','break_wall','enter_shaft','start_tunnel','start_acid',
-              'start_climb','burst_wall','final_chamber','enable_attacks','disable_attacks','escape')
+              'start_climb','attempt_climb_wall','burst_wall','final_chamber','enable_attacks','disable_attacks','stab','slam','spit_acid','claw','escape')
 
 class BossTriggerRuntime:
     __timecat_custom__=True
@@ -13,7 +13,7 @@ class BossTriggerRuntime:
         self.enabled=True;self.fired=False;self._inside=False;self._generation=None
     def update(self,game,dt):
         boss=getattr(self.world.scene,'boss',None)
-        if boss is None:return
+        if boss is None or getattr(game,'_editor_visual_only',False):return
         generation=getattr(boss,'trigger_generation',0)
         if self._generation!=generation:self._generation=generation;self.fired=False;self._inside=False
         active=self.enabled and self.world.timeline in self.timelines
@@ -29,23 +29,23 @@ class BossTriggerRuntime:
         if self.action in states:boss.change_state(states[self.action])
         if self.action=='start_encounter':boss.trying_wall=False
         if self.action=='start_breaking_wall':
-            boss.trying_wall=True;boss.break_target=self.target or 'boss_escape_wall';boss.allow_wall_break=False
-            boss.begin_attack('slam')
+            boss.trying_wall=False;boss.break_target=self.target or 'boss_escape_wall';boss.allow_wall_break=False
+            boss.begin_attack('slam');boss.directed_focus=None;boss.reveal_remaining=0
+        if self.action in ('stab','slam','spit_acid'):boss.begin_attack('acid' if self.action=='spit_acid' else self.action)
+        if self.action=='claw':boss.claw()
         if self.action=='enter_shaft':boss.piston_seen=True
-        if self.action=='start_tunnel':boss.acid_front=self.x;boss.acid_active=False
-        if self.action=='start_acid':boss.acid_active=True;boss.acid_front=self.x
+        if self.action=='start_tunnel':
+            boss.acid_front=self.x;boss.acid_active=False;boss.claw()
+        if self.action=='start_acid':boss.start_acid_reveal()
+        if self.action in ('start_climb','attempt_climb_wall'):boss.attempt_climb(self.target)
+        if self.action=='enter_shaft':boss.claw()
         if self.action in ('start_encounter','start_breaking_wall','enable_attacks'):boss.attacks_enabled=True
         if self.action=='disable_attacks':boss.attacks_enabled=False;boss.attack=None
         if self.action=='break_wall':
             wall=self.world.level_objects.get(self.target or 'boss_escape_wall')
             if wall is None:return
-            boss.trying_wall=True;boss.allow_wall_break=True;boss.break_target=self.target or 'boss_escape_wall';boss.change_state('breach')
-            boss.begin_attack('slam');boss.target_x=wall.x+wall.width/2;boss.target_y=wall.y
-        if self.action=='burst_wall':
-            wall=self.world.level_objects.get(self.target or 'boss_climb_burst_wall')
-            if wall is not None:
-                wall.timelines=tuple(era for era in wall.timelines if era!=self.world.timeline);wall.enabled=False
-                boss.impact(wall.x+wall.width/2,wall.y+wall.height/2,1.2,False)
-            boss.burst_done=True
+            boss.trying_wall=False;boss.allow_wall_break=True;boss.break_target=self.target or 'boss_escape_wall';boss.change_state('breach')
+            if boss.attack is None or boss.attack_resolved:boss.begin_attack('slam')
+        if self.action=='burst_wall':boss.release_climb(self.target)
         self.world.external_signals['boss:'+self.action]=True
     def draw(self,game,canvas):pass

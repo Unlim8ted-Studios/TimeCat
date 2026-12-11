@@ -162,6 +162,7 @@ class PuzzleWorld:
         colliders=[block for block in self.blocks+self.pistons if block.enabled]
         colliders += [door for door in self.doors if target in door.timelines and not door.powered]
         colliders += [box for box in self.boxes if box.enabled and not box.carried]
+        colliders += [part for entity in game.entities if getattr(entity,'elevator',False) and target in entity.timelines for part in entity.parts if part.enabled]
         from engine.piston_collision import collision_parts
         colliders=[part for solid in colliders for part in collision_parts(solid)]
         from engine.level_regions import resident
@@ -232,6 +233,8 @@ class PuzzleWorld:
             self.carried.carried = False
             self.carried.save()
             self.carried = None
+        for entity in game.entities:
+            if getattr(entity,'elevator',False) and getattr(entity,'level_id',None)==getattr(self.scene,'active_data',{}).get('id'):entity.reset()
         game.player.x, game.player.y = checkpoint
         game.player.velocity_x = game.player.velocity_y = game.player.tilt = 0
         game.player.grounded = False
